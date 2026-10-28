@@ -178,7 +178,7 @@ func TestSliceChildCardinality(t *testing.T) {
 	}
 }
 
-// TestValueDiscriminator_FollowsTypeProfileChain reproduces the FALP/SUSHI bug where
+// TestValueDiscriminator_FollowsTypeProfileChain reproduces the SUSHI bug where
 // a slice declares its expected url implicitly via type[0].profile pointing to an
 // Extension StructureDefinition whose Extension.url.fixedUri carries the canonical URL.
 // HAPI/HL7 IG Publisher follow this chain; we must too.
@@ -189,17 +189,17 @@ func TestSliceChildCardinality(t *testing.T) {
 // when slice.Type[0].Profile carries multiple URLs — match should succeed if the
 // instance's url matches the fixedUri of ANY referenced profile.
 // TestSlicingValidation_TypeProfileChain_NoCardinalityError end-to-end reproduction
-// of the FALP/paito-fhir-server v0.13.0 regression: an ActivityDefinition profile
+// of the paito-fhir-server v0.13.0 regression: an ActivityDefinition profile
 // declares `extension:category 1..1` via type.profile, the instance carries that
 // extension by URL, and the validator must NOT emit SLICING_CARDINALITY_MIN.
 func TestSlicingValidation_TypeProfileChain_NoCardinalityError(t *testing.T) {
-	const extURL = "https://falp.cl/fhir/ctms/StructureDefinition/falp-activity-category-ext"
-	const profileURL = "https://falp.cl/fhir/ctms/StructureDefinition/falp-activity-definition"
+	const extURL = "http://example.org/fhir/ctms/StructureDefinition/activity-category-ext"
+	const profileURL = "http://example.org/fhir/ctms/StructureDefinition/activity-definition"
 
 	extSD := []byte(`{
 		"resourceType": "StructureDefinition",
 		"url": "` + extURL + `",
-		"name": "FalpActivityCategoryExt",
+		"name": "ActivityCategoryExt",
 		"type": "Extension",
 		"kind": "complex-type",
 		"abstract": false,
@@ -220,7 +220,7 @@ func TestSlicingValidation_TypeProfileChain_NoCardinalityError(t *testing.T) {
 	activityProfile := []byte(`{
 		"resourceType": "StructureDefinition",
 		"url": "` + profileURL + `",
-		"name": "FalpActivityDefinition",
+		"name": "CtmsActivityDefinition",
 		"type": "ActivityDefinition",
 		"kind": "resource",
 		"abstract": false,
