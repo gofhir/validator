@@ -1,0 +1,20 @@
+[
+  {
+    "resource": "5.0.0/cases/b-DomainResource.json",
+    "valid": true,
+    "errors": 0,
+    "warnings": 1,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Bundle.entry[0].resource"
+        ]
+      }
+    ],
+    "duration": "4.303ms"
+  }
+]

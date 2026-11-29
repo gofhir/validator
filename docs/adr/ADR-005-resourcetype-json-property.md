@@ -57,3 +57,19 @@ Con `"resourceType": 42`, el segundo pedía un Scope que el primero no tenía, y
   (plan §2.6).
 - Si una versión futura agrega un elemento con un hijo `resourceType` bajo el que haya un recurso, la guarda falla y
   este ADR se revisa.
+
+## Consecuencia: el objeto que no es un recurso se quita (incremento 2a)
+
+Un objeto en una posición de tipo `Resource` (`contained`, `Bundle.entry.resource`, `Parameters.parameter.resource`,
+`Bundle.entry.response.outcome`) cuyo `resourceType` falta, no es un string, es `""` o no nombra un tipo que el
+registro conozca, se informa una vez, en su ruta escrita, y **se quita** (`structural.Normalize`): ninguna fase lo lee,
+no cuenta para FHIRPath, no calza en un slice y no se validan sus hijos (json.html#resources dice que no es un recurso;
+que ninguna fase lo lea es la lectura de HL7 7.0.4, medida en R4, R4B y R5). `HumanName`, `Resource` y `DomainResource`
+sí son nombres conocidos y no se quitan.
+
+HL7 deja un nodo vacío en su lugar, así que los ítems que siguen **conservan el índice escrito** en las rutas de salida
+(`org-1` en `contained[1]`), a diferencia de un valor mal escrito, que se quita y renumera. La edición es distinta
+(`edits.dropResource`) y solo ella cambia la ruta de salida (`Normalized.WrittenResources`). Un objeto suelto y roto
+donde va el arreglo se quita entero. Si las ediciones no se pueden aplicar, los datos quedan como se escribieron y la
+fase estructural lo informa, una sola vez. Pruebas: `pkg/validator/invalid_resource_test.go` y `pkg/structural`
+(`TestNormalizeDropsNonResources`).

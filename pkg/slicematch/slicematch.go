@@ -555,12 +555,12 @@ func (m *Matcher) keyType(node *registry.ElementNode, key string) string {
 const resourceTypeKey = "resourceType"
 
 // IsResource dice si m es un recurso según el formato JSON (json.html#resources): un objeto cuya propiedad
-// resourceType es un string. Un valor de otro tipo (un número, null, un objeto) no nombra un tipo, así que
+// resourceType es un string no vacío. Un valor de otro tipo (un número, null, un objeto) o "" no nombra un tipo, así que
 // m no es un recurso; si el nombre existe o no como tipo es otra pregunta. Es la única definición de «es un
 // recurso» por sintaxis: el índice de posiciones y quien le pide un Scope la comparten (ADR-005).
 func IsResource(m map[string]any) bool {
-	_, ok := m[resourceTypeKey].(string)
-	return ok
+	name, _ := m[resourceTypeKey].(string)
+	return name != ""
 }
 
 // anyPresent reports whether the instance has an element where any of ends stopped.

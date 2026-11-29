@@ -1,0 +1,44 @@
+[
+  {
+    "resource": "5.0.0/cases/c-DomainResource.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "Unknown element 'family'",
+        "expression": [
+          "Patient.contained[0].family"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "value",
+        "diagnostics": "Invalid reference target type 'DomainResource'. Allowed: Organization",
+        "expression": [
+          "Patient.managingOrganization"
+        ]
+      }
+    ],
+    "duration": "3.847ms"
+  }
+]

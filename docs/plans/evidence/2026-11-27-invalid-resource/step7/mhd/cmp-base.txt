@@ -1,0 +1,135 @@
+======== 01-mut-break-013
+  HL7  E Bundle Validation_VAL_Profile_Minimum_SLICE | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[0].resource.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name 'Device-roto')
+  HL7  E Bundle.entry[0].resource.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Bundle.entry[0].resource.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Bundle.entry[0].resource.source Reference_REF_CantResolve | Unable to resolve resource with reference '#node'
+  HL7  E Bundle.entry[0].resource.source Reference_REF_NotFound_Bundle | Bundled or contained reference not found within the bundle/resource #node
+  HL7  E Bundle.entry[0].resource.source http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: node; ids: 
+  HL7  E Bundle.entry[2] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[2].resource.parameter[0].part[1].value.ofType(code) Extension_PROF_Type | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+  HL7  E Bundle.entry[2].resource.parameter[0].part[2].value.ofType(code) Extension_PROF_Type | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+  HL7  W Bundle.entry[0].resource.extension[0].value.ofType(CodeableConcept).coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[0].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.category[0].coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:document-category' could not be found, so the code cannot be validat
+  HL7  W Bundle.entry[1].resource.content[0].attachment  | Error fetching the content: Attachment content cannot be checked because there was an error accessing https://
+  HL7  W Bundle.entry[1].resource.context.facilityType.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:facility-type' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:practice-setting' could not be found, so the code cannot be validate
+  HL7  W Bundle.entry[1].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.masterIdentifier.type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  GOF  E Bundle.entry:SubmissionSet | Minimum cardinality of 'Bundle.entry:SubmissionSet' is 1, but found 0
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource.contained[0] | Unknown resourceType 'Device-roto'
+  GOF  E Bundle.entry[0].resource.source | Invalid reference target type 'Device-roto'. Allowed: Practitioner, PractitionerRole, Patient, Device
+  GOF  E Bundle.entry[2] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[2].resource.parameter[0].part[1].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:type.value[x]': valueCode, valueSt
+  GOF  E Bundle.entry[2].resource.parameter[0].part[2].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:value.value[x]': valueCode, valueS
+  GOF  W Bundle.entry[0].resource.extension[0].valueCodeableConcept.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node for 'node-publication'
+  GOF  W Bundle.entry[0].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.category[0].coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:document-category for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.facilityType.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:facility-type for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:practice-setting for 'laboratory'
+  GOF  W Bundle.entry[1].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.masterIdentifier.type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+======== 02-mut-break-013
+  HL7  E Bundle Validation_VAL_Profile_Minimum_SLICE | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[0].resource.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name 'Device-roto')
+  HL7  E Bundle.entry[0].resource.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Bundle.entry[0].resource.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Bundle.entry[0].resource.source Reference_REF_CantResolve | Unable to resolve resource with reference '#node'
+  HL7  E Bundle.entry[0].resource.source Reference_REF_NotFound_Bundle | Bundled or contained reference not found within the bundle/resource #node
+  HL7  E Bundle.entry[0].resource.source http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: node; ids: 
+  HL7  E Bundle.entry[2] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[2].resource.parameter[0].part[1].value.ofType(code) Extension_PROF_Type | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+  HL7  E Bundle.entry[2].resource.parameter[0].part[2].value.ofType(code) Extension_PROF_Type | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+  HL7  W Bundle.entry[0].resource.extension[0].value.ofType(CodeableConcept).coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[0].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.category[0].coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:document-category' could not be found, so the code cannot be validat
+  HL7  W Bundle.entry[1].resource.content[0].attachment  | Error fetching the content: Attachment content cannot be checked because there was an error accessing https://
+  HL7  W Bundle.entry[1].resource.context.facilityType.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:facility-type' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:practice-setting' could not be found, so the code cannot be validate
+  HL7  W Bundle.entry[1].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.masterIdentifier.type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  GOF  E Bundle.entry:SubmissionSet | Minimum cardinality of 'Bundle.entry:SubmissionSet' is 1, but found 0
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource.contained[0] | Unknown resourceType 'Device-roto'
+  GOF  E Bundle.entry[0].resource.source | Invalid reference target type 'Device-roto'. Allowed: Practitioner, PractitionerRole, Patient, Device
+  GOF  E Bundle.entry[2] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[2].resource.parameter[0].part[1].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:type.value[x]': valueCode, valueSt
+  GOF  E Bundle.entry[2].resource.parameter[0].part[2].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:value.value[x]': valueCode, valueS
+  GOF  W Bundle.entry[0].resource.extension[0].valueCodeableConcept.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node for 'node-publication'
+  GOF  W Bundle.entry[0].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.category[0].coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:document-category for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.facilityType.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:facility-type for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:practice-setting for 'laboratory'
+  GOF  W Bundle.entry[1].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.masterIdentifier.type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+======== 03-mut-drop-060
+  HL7  E Bundle.entry[1] Bundle_BUNDLE_Entry_NoFullUrl | Bundle entry missing fullUrl
+  HL7  E Bundle.entry[1] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  W Bundle.entry[0].resource.entry[0].item Bundle_BUNDLE_Not_Local | URN reference is not locally contained within the bundle urn:uuid:93d13682-a2ae-4da1-accd-8f84d85de954
+  HL7  W Bundle.entry[0].resource.extension[0].value.ofType(CodeableConcept).coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[0].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.category[0].coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:document-category' could not be found, so the code cannot be validat
+  HL7  W Bundle.entry[1].resource.content[0].attachment  | Error fetching the content: Attachment content cannot be checked because there was an error accessing https://
+  HL7  W Bundle.entry[1].resource.context.facilityType.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:facility-type' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:practice-setting' could not be found, so the code cannot be validate
+  HL7  W Bundle.entry[1].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.masterIdentifier.type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  GOF  W Bundle.entry[0].resource.entry[0].item | URN reference is not locally contained within the bundle urn:uuid:93d13682-a2ae-4da1-accd-8f84d85de954
+  GOF  W Bundle.entry[0].resource.extension[0].valueCodeableConcept.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node for 'node-publication'
+  GOF  W Bundle.entry[0].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.category[0].coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:document-category for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.facilityType.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:facility-type for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:practice-setting for 'laboratory'
+  GOF  W Bundle.entry[1].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.masterIdentifier.type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+======== 04-mut-drop-006
+  HL7  E Bundle.entry[1] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[1].resource.contained[1]  | Unable to find resourceType property
+  HL7  E Bundle.entry[1].resource.contained[1] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Bundle.entry[1].resource.contained[1] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Bundle.entry[1].resource.context.sourcePatientInfo Reference_REF_CantResolve | Unable to resolve resource with reference '#pat'
+  HL7  E Bundle.entry[1].resource.context.sourcePatientInfo Reference_REF_NotFound_Bundle | Bundled or contained reference not found within the bundle/resource #pat
+  HL7  E Bundle.entry[1].resource.context.sourcePatientInfo http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: pat; ids: l
+  HL7  W Bundle.entry[0].resource.extension[0].value.ofType(CodeableConcept).coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[0].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.category[0].coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:document-category' could not be found, so the code cannot be validat
+  HL7  W Bundle.entry[1].resource.content[0].attachment  | Error fetching the content: Attachment content cannot be checked because there was an error accessing https://
+  HL7  W Bundle.entry[1].resource.context.facilityType.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:facility-type' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node:practice-setting' could not be found, so the code cannot be validate
+  HL7  W Bundle.entry[1].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  HL7  W Bundle.entry[1].resource.masterIdentifier.type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  GOF  E Bundle.entry[1] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[1].resource.contained[1] | Missing 'resourceType' property
+  GOF  W Bundle.entry[0].resource.extension[0].valueCodeableConcept.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node for 'node-publication'
+  GOF  W Bundle.entry[0].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.category[0].coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:document-category for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.facilityType.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:facility-type for 'laboratory'
+  GOF  W Bundle.entry[1].resource.context.practiceSetting.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node:practice-setting for 'laboratory'
+  GOF  W Bundle.entry[1].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+  GOF  W Bundle.entry[1].resource.masterIdentifier.type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+======== 11-mut-dropall-0161
+  HL7  E Bundle Validation_VAL_Profile_Minimum_SLICE | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[0].resource.entry[0].item Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([List, DocumentReference])
+  HL7  E Bundle.entry[1] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[1].resource  | Unable to find resourceType property
+  HL7  W Bundle.entry[0].resource.extension[0].value.ofType(CodeableConcept).coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[0].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  GOF  E Bundle.entry[1].resource | Missing 'resourceType' property
+  GOF  W Bundle.entry[0].resource.extension[0].valueCodeableConcept.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node for 'node-publication'
+  GOF  W Bundle.entry[0].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 
+======== 13-mut-type-007
+  HL7  E Bundle Validation_VAL_Profile_Minimum_SLICE | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[0].resource.entry[0].item Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([List, DocumentReference])
+  HL7  E Bundle.entry[1] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+  HL7  E Bundle.entry[1].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  W Bundle.entry[0].resource.extension[0].value.ofType(CodeableConcept).coding[0].system UNKNOWN_CODESYSTEM | A definition for CodeSystem 'urn:mhd:node' could not be found, so the code cannot be validated
+  HL7  W Bundle.entry[0].resource.identifier[0].type Terminology_TX_NoValid_2_CC | None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-ty
+  GOF  E Bundle.entry[1].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[0].resource.extension[0].valueCodeableConcept.coding[0].system | CodeSystem is unknown and can't be validated: urn:mhd:node for 'node-publication'
+  GOF  W Bundle.entry[0].resource.identifier[0].type | None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/identifier-type|4.0.1', and a 

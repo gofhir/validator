@@ -1,0 +1,17 @@
+======== renum
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.contained[1] http://hl7.org/fhir/StructureDefinition/Organization#org-1 | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more tha
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Patient.contained[1] | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more tha
+======== renum-shape
+  HL7  E Patient.contained[0].alias  | Error parsing JSON: the primitive value must be a string
+  HL7  E Patient.contained[1] CONTAINED_ORPHAN_DOM3 | The contained resource 'c2' is not referenced to from elsewhere in the containing resource nor does it refer t
+  HL7  E Patient.contained[1] http://hl7.org/fhir/StructureDefinition/Organization#org-1 | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more tha
+  HL7  E Patient.managingOrganization  | The property managingOrganization must be an Object, not an Array (at Patient.managingOrganization)
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+  GOF  E Patient.contained[0].alias[0] | Error parsing JSON: the primitive value must be a string
+  GOF  E Patient.contained[1] | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more tha
+  GOF  E Patient.managingOrganization | 'managingOrganization' must be a JSON object, not an array

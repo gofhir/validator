@@ -1,0 +1,12 @@
+======== x-child-5
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-child-Foo
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  GOF  E Bundle.entry[0].resource | Unknown resourceType 'Foo'
+======== x-child-empty
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name '')
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property

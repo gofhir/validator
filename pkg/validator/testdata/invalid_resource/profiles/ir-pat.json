@@ -1,0 +1,25 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir-pat",
+ "url": "http://example.org/fhir/StructureDefinition/ir-pat",
+ "name": "IrPat",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Patient",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+ "differential": {
+  "element": [
+   {
+    "id": "Patient",
+    "path": "Patient"
+   },
+   {
+    "id": "Patient.name",
+    "path": "Patient.name",
+    "min": 1
+   }
+  ]
+ }
+}

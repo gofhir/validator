@@ -1,0 +1,21 @@
+======== oc-missing
+  HL7  E Bundle.entry[0].response.outcome  | Unable to find resourceType property
+  GOF  E Bundle.entry[0].response.outcome | Missing 'resourceType' property
+======== oc-num
+  HL7  E Bundle.entry[0].response.outcome  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[0].response.outcome | The JSON element 'resourceType' has the wrong JSON type: Number
+======== oc-unknown
+  HL7  E Bundle.entry[0].response.outcome  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  GOF  E Bundle.entry[0].response.outcome | Unknown resourceType 'Foo'
+======== pp-missing
+  HL7  E Parameters.parameter[0] http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+  HL7  E Parameters.parameter[0].resource  | Unable to find resourceType property
+  GOF  E Parameters.parameter[0].resource | Missing 'resourceType' property
+======== pp-num
+  HL7  E Parameters.parameter[0] http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+  HL7  E Parameters.parameter[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Parameters.parameter[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== pp-unknown
+  HL7  E Parameters.parameter[0] http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+  HL7  E Parameters.parameter[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  GOF  E Parameters.parameter[0].resource | Unknown resourceType 'Foo'

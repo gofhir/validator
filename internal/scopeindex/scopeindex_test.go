@@ -340,7 +340,8 @@ func TestEnsureIndexesTheHolder(t *testing.T) {
 	}
 }
 
-// Un mapa cuyo resourceType no es un string no es un recurso (json.html#resources): el índice no lo tiene, y
+// Un mapa cuyo resourceType no es un string no vacío no es un recurso (json.html#resources; "" no nombra un tipo,
+// plan 2026-11-28-invalid-resource §2.2): el índice no lo tiene, y
 // preguntarle su Scope no es un fallo del índice. Uno con resourceType string que el índice no tiene sí lo es.
 func TestResolveOfANonResourceIsNotAFailure(t *testing.T) {
 	p := res("Patient", "p")
@@ -351,6 +352,7 @@ func TestResolveOfANonResourceIsNotAFailure(t *testing.T) {
 		"array":  {"resourceType": []any{"Patient"}, "id": "n"},
 		"bool":   {"resourceType": true, "id": "n"},
 		"absent": {"id": "n"},
+		"empty":  {"resourceType": "", "id": "n"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			ctx := With(context.Background(), Build(p, nil))

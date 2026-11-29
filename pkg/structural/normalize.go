@@ -51,7 +51,20 @@ func (n *Normalized) Written(path string) string {
 	if n == nil || n.edits == nil || len(n.edits.arrays) == 0 {
 		return path
 	}
-	return n.edits.written(path)
+	return n.edits.written(path, false)
+}
+
+// WrittenResources es la ruta de un valor en path, de la instancia ya editada, tal como la informa el
+// validador de HL7: escrita solo en los arreglos de los que se quitó un objeto que no es un recurso, cuyos
+// ítems siguientes conservan su índice escrito (HL7 deja un nodo vacío en su lugar). En los demás arreglos
+// queda como en la instancia editada, renumerada después de los valores quitados por su forma. Se traduce
+// el prefijo que es una ruta de la instancia: un segmento que no lo es (un fragmento de FHIRPath, el nombre
+// de un slice) y lo que sigue quedan sin cambios, como en Written.
+func (n *Normalized) WrittenResources(path string) string {
+	if n == nil || n.edits == nil || len(n.edits.arrays) == 0 {
+		return path
+	}
+	return n.edits.written(path, true)
 }
 
 // ContentJudged reports whether the content of m, an object of the resource as left, was judged on
@@ -103,7 +116,8 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 		switch issue.DiagnosticID(is.MessageID) {
 		case issue.DiagStructureEmptyObject, issue.DiagStructureArrayEmpty:
 			n.Issues.AddIssue(is)
-		case issue.DiagStructureArrayExpected, issue.DiagStructureObjectExpected, issue.DiagStructureValueExpected:
+		case issue.DiagStructureArrayExpected, issue.DiagStructureObjectExpected, issue.DiagStructureValueExpected,
+			issue.DiagStructureNoResourceType, issue.DiagStructureResourceTypeWrongJSONType, issue.DiagStructureUnknownResource:
 			if applied { // else data is as written, and the structural phase reports them on it
 				n.Issues.AddIssue(is)
 			}
@@ -139,11 +153,15 @@ type edit struct {
 	drop    []int
 }
 
-// arrayEdit is how the items of an array as left are written: the indices dropped from it, or
-// wrapped when the array is a single value written where the array goes.
+// arrayEdit es cómo están escritos los ítems de un arreglo de la instancia editada: los índices quitados, o
+// wrapped si el arreglo es un solo valor escrito donde va el arreglo. El campo resources guarda, entre los
+// quitados, los de objetos que no son un recurso (dropResource): HL7 deja un nodo vacío en su lugar, así que los ítems
+// siguientes conservan su índice escrito en las rutas que informa (WrittenResources), a diferencia de los
+// que siguen a un valor mal escrito.
 type arrayEdit struct {
-	dropped []int
-	wrapped bool
+	dropped   []int
+	resources []int
+	wrapped   bool
 }
 
 func (e *edits) at(parent map[string]any, key string) *edit {
@@ -202,6 +220,24 @@ func (e *edits) dropItem(parent map[string]any, key string, i int, primitive boo
 		s := e.array(path[:strings.LastIndex(path, ".")+1] + "_" + key)
 		s.dropped = append(s.dropped, i)
 	}
+}
+
+// dropResource quita el ítem i del arreglo de key, en path tal como está escrito: un objeto en posición de
+// recurso que no es un recurso (resourceType ausente, que no es un string, vacío o de un tipo desconocido).
+// Es como dropItem, pero HL7 conserva su lugar, así que la renumeración no se informa (arrayEdit.resources).
+// No es un primitivo: no hay ítem "_key" que quitar con él.
+func (e *edits) dropResource(parent map[string]any, key string, i int, path string) {
+	if e == nil {
+		return
+	}
+	x := e.at(parent, key)
+	if slices.Contains(x.drop, i) {
+		return
+	}
+	x.drop = append(x.drop, i)
+	a := e.array(path)
+	a.dropped = append(a.dropped, i)
+	a.resources = append(a.resources, i)
 }
 
 // empty records m, an empty object, and parent, the object that holds it, as judged on the source.
@@ -283,7 +319,10 @@ func (x *edit) on(parent map[string]any) {
 }
 
 // written is the path, as the source writes it, of path in the instance as left (Normalized.Written).
-func (e *edits) written(path string) string {
+// Con resourcesOnly, solo se escriben los arreglos de los que se quitó un objeto que no es un recurso: en
+// ellos el índice es el que informa HL7 (el escrito, menos los valores quitados antes por su forma); en los
+// demás es el de la instancia editada (WrittenResources).
+func (e *edits) written(path string, resourcesOnly bool) string {
 	segments := strings.Split(path, ".")
 	var out strings.Builder
 	out.WriteString(segments[0])
@@ -295,21 +334,43 @@ func (e *edits) written(path string) string {
 		if !indexed {
 			continue
 		}
+		shown := index // el índice que lleva la salida
 		if a, ok := e.arrays[element]; ok {
 			if a.wrapped && index == 0 {
-				continue // a single value written where the array goes: no index as written
+				if !resourcesOnly {
+					continue // a single value written where the array goes: no index as written
+				}
+				out.WriteString("[0]")
+				continue
 			}
 			for _, d := range slices.Sorted(slices.Values(a.dropped)) {
 				if d <= index {
 					index++
 				}
 			}
+			if !resourcesOnly {
+				shown = index
+			} else if len(a.resources) > 0 {
+				shown = hl7Index(index, a)
+			}
 		}
-		item := fmt.Sprintf("[%d]", index)
-		element += item
-		out.WriteString(item)
+		element += fmt.Sprintf("[%d]", index)
+		fmt.Fprintf(&out, "[%d]", shown)
 	}
 	return out.String()
+}
+
+// hl7Index es el índice que HL7 informa para el ítem de a escrito en written: el escrito, menos los ítems
+// anteriores quitados por su forma, que HL7 renumera; los que no son un recurso conservan su lugar. Cada
+// eliminación se compara con el índice escrito, no con uno ya descontado (code review R1).
+func hl7Index(written int, a *arrayEdit) int {
+	shape := 0
+	for _, d := range a.dropped {
+		if d < written && !slices.Contains(a.resources, d) {
+			shape++
+		}
+	}
+	return written - shape
 }
 
 // splitIndex splits a path segment "name[3]" into its name and index.

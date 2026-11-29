@@ -1,0 +1,28 @@
+{
+ "resourceType": "Bundle",
+ "id": "b1",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:11111111-1111-4111-8111-111111111110",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p1",
+    "name": [
+     {
+      "family": "X"
+     }
+    ],
+    "contained": [
+     {
+      "resourceType": 5,
+      "id": "c1"
+     }
+    ],
+    "managingOrganization": {
+     "reference": "#c1"
+    }
+   }
+  }
+ ]
+}

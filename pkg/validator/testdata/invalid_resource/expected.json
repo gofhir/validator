@@ -1,0 +1,3970 @@
+{
+ "after-valid": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "b-emptyresource": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "b-noresource": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   }
+  ]
+ },
+ "b-ref-ActorDefinition": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Validation_VAL_Profile_Minimum"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Validation_VAL_Profile_Minimum"
+   }
+  ]
+ },
+ "b-ref-DomainResource": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ]
+ },
+ "b-ref-HumanName": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:ele-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:ele-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:ele-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ]
+ },
+ "b-ref-Resource": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ]
+ },
+ "b-ref-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "b-ref-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "b-ref-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "b-ref-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "b-ref-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "bb-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "bb-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "bb-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "bb-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "bb-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-orphan-empty": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-orphan-missing": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-orphan-num": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-orphan-obj": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-orphan-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-ref-ActorDefinition": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Validation_VAL_Profile_Minimum"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Validation_VAL_Profile_Minimum"
+   }
+  ]
+ },
+ "c-ref-DomainResource": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ]
+ },
+ "c-ref-HumanName": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "constraint:ele-1"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "constraint:ele-1"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "constraint:ele-1"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ]
+ },
+ "c-ref-Resource": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_BadTargetType"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Unrecognized property 'name'"
+   }
+  ]
+ },
+ "c-ref-empty": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-ref-missing": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-ref-num": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-ref-obj": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-ref-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ce-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ce-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ce-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ce-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ce-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "keyorder-num": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "mix-interleaved": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[2]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[2]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[2]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "mix-prim-first": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "mix-res-first": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:The property contained must be an Array, not a Primitive pro"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "nested-renum": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "oc-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "oc-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "oc-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "oc-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "oc-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].response.outcome",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "pp-empty": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "pp-missing": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "pp-num": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "pp-obj": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "pp-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ppart-empty": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ppart-missing": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ppart-num": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ppart-obj": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ppart-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0].part[0]",
+    "kind": "constraint:inv-1"
+   },
+   {
+    "expression": "Parameters.parameter[0].part[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "prim-meta": {
+  "4.0.1": [
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "constraint:ext-1"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "other:The property extension must be an Array, not a Primitive pro"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "constraint:ext-1"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "other:The property extension must be an Array, not a Primitive pro"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "constraint:ext-1"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.birthDate.extension[0]",
+    "kind": "other:The property extension must be an Array, not a Primitive pro"
+   }
+  ]
+ },
+ "prim-plain": {
+  "4.0.1": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "constraint:ext-1"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:The property extension must be an Array, not a Primitive pro"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "constraint:ext-1"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:The property extension must be an Array, not a Primitive pro"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "constraint:ext-1"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:The property extension must be an Array, not a Primitive pro"
+   }
+  ]
+ },
+ "renum-empty": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "renum-missing": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "renum-num": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "renum-obj": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "renum-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-profile-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-profile-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-profile-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-profile-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-profile-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-type-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-type-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-type-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-type-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "s-type-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "single-empty": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "single-missing": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "single-num": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "single-obj": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "single-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "other:Reference_REF_CantResolve"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "other:The property contained must be a JSON Array, not an Object ("
+   },
+   {
+    "expression": "Patient.contained",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "two-broken": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[2]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[2]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[2]",
+    "kind": "constraint:org-1"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:CONTAINED_ORPHAN_DOM3"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Patient.contained[1]",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "two-profiles": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "not-slice"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ }
+}

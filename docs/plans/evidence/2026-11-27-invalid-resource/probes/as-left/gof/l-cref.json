@@ -1,0 +1,36 @@
+[
+  {
+    "resource": "cases/l-cref.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 1,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided'",
+        "expression": [
+          "Patient.managingOrganization"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invalid",
+        "diagnostics": "Contained resource 'c1' not found. Reference is not defined within the resource",
+        "expression": [
+          "Patient.managingOrganization.reference"
+        ]
+      }
+    ],
+    "duration": "3.696ms"
+  }
+]
