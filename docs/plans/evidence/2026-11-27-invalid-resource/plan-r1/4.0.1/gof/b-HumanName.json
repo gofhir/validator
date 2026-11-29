@@ -1,0 +1,28 @@
+[
+  {
+    "resource": "4.0.1/cases/b-HumanName.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 0,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "Unknown element 'resourceType'",
+        "expression": [
+          "Bundle.entry[0].resource.resourceType"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)",
+        "expression": [
+          "Bundle.entry[0].resource"
+        ]
+      }
+    ],
+    "duration": "3.192ms"
+  }
+]

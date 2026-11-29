@@ -1,0 +1,20 @@
+======== l-bref
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  W Bundle.entry[1].resource.managingOrganization Bundle_BUNDLE_Not_Local | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== l-cref
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c1; ids: ) 
+  GOF  E Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided'
+  GOF  E Patient.managingOrganization.reference | Contained resource 'c1' not found. Reference is not defined within the resource
+======== l-sprofile
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+======== l-stype
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')

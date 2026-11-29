@@ -1,0 +1,36 @@
+[
+  {
+    "resource": "4.0.1/cases/single-ok.json",
+    "valid": false,
+    "errors": 1,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'contained' repeats: it must be a JSON array, not an object",
+        "expression": [
+          "Patient.contained"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      }
+    ],
+    "duration": "3.338ms"
+  }
+]

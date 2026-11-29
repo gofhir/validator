@@ -1,0 +1,28 @@
+[
+  {
+    "resource": "5.0.0/cases/b-ActorDefinition.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 0,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "required",
+        "diagnostics": "Minimum cardinality of 'Bundle.entry[0].resource.status' is 1, but found 0",
+        "expression": [
+          "Bundle.entry[0].resource.status"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "required",
+        "diagnostics": "Minimum cardinality of 'Bundle.entry[0].resource.type' is 1, but found 0",
+        "expression": [
+          "Bundle.entry[0].resource.type"
+        ]
+      }
+    ],
+    "duration": "4.485ms"
+  }
+]

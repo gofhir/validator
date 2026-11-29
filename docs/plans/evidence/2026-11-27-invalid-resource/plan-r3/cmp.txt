@@ -1,0 +1,16 @@
+======== prim-meta
+  HL7  E Patient.birthDate.extension[0]  | The property extension must be an Array, not a Primitive property (at Patient.birthDate.extension[0])
+  HL7  E Patient.birthDate.extension[0] Extension_EXT_Unknown_NotHere | The extension http://example.org/x could not be found so is not allowed here
+  HL7  E Patient.birthDate.extension[0] http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/
+  HL7  E Patient.birthDate.extension[0].url TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Example URLs are not allowed in this context (http://example.org/x)
+  GOF  E Patient._birthDate.extension[0] | 'extension' must be a JSON object, not a primitive value
+  GOF  E Patient.birthDate.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/
+  GOF  W Patient.birthDate.extension[0] | Unknown extension 'http://example.org/x'
+======== prim-meta-plain
+  HL7  E Patient.extension[0]  | The property extension must be an Array, not a Primitive property (at Patient.extension[0])
+  HL7  E Patient.extension[0] Extension_EXT_Unknown_NotHere | The extension http://example.org/x could not be found so is not allowed here
+  HL7  E Patient.extension[0] http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/
+  HL7  E Patient.extension[0].url TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Example URLs are not allowed in this context (http://example.org/x)
+  GOF  E Patient.extension[0] | 'extension' must be a JSON object, not a primitive value
+  GOF  E Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/
+  GOF  W Patient.extension[0] | Unknown extension 'http://example.org/x'

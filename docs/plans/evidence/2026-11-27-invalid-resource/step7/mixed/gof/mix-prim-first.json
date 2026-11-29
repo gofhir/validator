@@ -1,0 +1,52 @@
+[
+  {
+    "resource": "cases/mix-prim-first.json",
+    "valid": false,
+    "errors": 3,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'contained' must be a JSON object, not a primitive value",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "The JSON element 'resourceType' has the wrong JSON type: Number",
+        "expression": [
+          "Patient.contained[1]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient.contained[1]"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more than one'",
+        "expression": [
+          "Patient.contained[1]"
+        ]
+      }
+    ],
+    "duration": "3.693ms"
+  }
+]

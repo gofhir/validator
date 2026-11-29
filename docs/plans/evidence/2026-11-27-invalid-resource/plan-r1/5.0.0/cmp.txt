@@ -1,0 +1,46 @@
+======== b-ActorDefinition
+  HL7  E Bundle.entry[0].resource Validation_VAL_Profile_Minimum | ActorDefinition.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/A
+  HL7  E Bundle.entry[0].resource Validation_VAL_Profile_Minimum | ActorDefinition.type: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Act
+  GOF  E Bundle.entry[0].resource.status | Minimum cardinality of 'Bundle.entry[0].resource.status' is 1, but found 0
+  GOF  E Bundle.entry[0].resource.type | Minimum cardinality of 'Bundle.entry[0].resource.type' is 1, but found 0
+======== b-DomainResource
+======== b-HumanName
+  HL7  E Bundle.entry[0].resource http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S
+  GOF  E Bundle.entry[0].resource | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S
+  GOF  E Bundle.entry[0].resource.resourceType | Unknown element 'resourceType'
+======== b-Resource
+======== c-ActorDefinition
+  HL7  E Patient.contained[0]  | Unrecognized property 'family'
+  HL7  E Patient.contained[0] Validation_VAL_Profile_Minimum | ActorDefinition.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/A
+  HL7  E Patient.contained[0] Validation_VAL_Profile_Minimum | ActorDefinition.type: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Act
+  HL7  E Patient.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found ActorDefinition, but expected one of ([Organization])
+  GOF  E Patient.contained[0].family | Unknown element 'family'
+  GOF  E Patient.contained[0].status | Minimum cardinality of 'Patient.contained[0].status' is 1, but found 0
+  GOF  E Patient.contained[0].type | Minimum cardinality of 'Patient.contained[0].type' is 1, but found 0
+  GOF  E Patient.managingOrganization | Invalid reference target type 'ActorDefinition'. Allowed: Organization
+======== c-DomainResource
+  HL7  E Patient.contained[0]  | Unrecognized property 'family'
+  HL7  E Patient.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found DomainResource, but expected one of ([Organization])
+  GOF  E Patient.contained[0].family | Unknown element 'family'
+  GOF  E Patient.managingOrganization | Invalid reference target type 'DomainResource'. Allowed: Organization
+======== c-HumanName
+  HL7  E Patient.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found HumanName, but expected one of ([Organization])
+  GOF  E Patient.contained[0].resourceType | Unknown element 'resourceType'
+  GOF  E Patient.managingOrganization | Invalid reference target type 'HumanName'. Allowed: Organization
+======== c-Resource
+  HL7  E Patient.contained[0]  | Unrecognized property 'family'
+  HL7  E Patient.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Patient.contained[0].family | Unknown element 'family'
+  GOF  E Patient.managingOrganization | Invalid reference target type 'Resource'. Allowed: Organization
+======== single-num
+  HL7  E Patient.contained  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained  | The property contained must be a JSON Array, not an Object (at Patient)
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.contained | 'contained' repeats: it must be a JSON array, not an object
+  GOF  E Patient.contained | The JSON element 'resourceType' has the wrong JSON type: Number
+======== single-ok
+  HL7  E Patient.contained  | The property contained must be a JSON Array, not an Object (at Patient)
+  GOF  E Patient.contained | 'contained' repeats: it must be a JSON array, not an object

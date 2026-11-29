@@ -701,8 +701,8 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	// written) and dropped, so that no phase reads it (an invariant of the element that holds it
 	// included), and the items after it are renumbered.
 	written := resource
-	var locate func(i int, path string) string
-	ctx, resource, locate = v.normalize(ctx, data, resource, coreSD, result)
+	var locate, express func(i int, path string) string
+	ctx, resource, locate, express = v.normalize(ctx, data, resource, coreSD, result)
 
 	// Extract meta.profile if present
 	metaProfiles := extractMetaProfiles(data)
@@ -810,6 +810,7 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	// Located in the source as written: the issues of the shape check name its paths, the others
 	// the resource as left, renumbered.
 	enrichLocations(written, result, locate)
+	rewriteExpressions(result, express)
 
 	logger.Info("Validated %s in %.3fms: %d errors, %d warnings",
 		resourceType,
@@ -837,7 +838,7 @@ func resultOrAbort(result *issue.Result, failure error) (*issue.Result, error) {
 // invariant of the element that holds it included), and the items after it are renumbered. It
 // returns the context holding the resource as left, its JSON, and how to locate an issue in raw:
 // the shape issues by their paths, the others by theirs as written.
-func (v *Validator) normalize(ctx context.Context, data map[string]any, raw []byte, coreSD *registry.StructureDefinition, result *issue.Result) (left context.Context, leftRaw []byte, locate func(i int, path string) string) {
+func (v *Validator) normalize(ctx context.Context, data map[string]any, raw []byte, coreSD *registry.StructureDefinition, result *issue.Result) (left context.Context, leftRaw []byte, locate, express func(i int, path string) string) {
 	n := v.structValidator.Normalize(data, raw, coreSD)
 	asWritten := &writtenIssues{keys: map[string]bool{}}
 	for _, is := range n.Issues.Issues {
@@ -852,7 +853,13 @@ func (v *Validator) normalize(ctx context.Context, data map[string]any, raw []by
 		}
 		return n.Written(path)
 	}
-	return withWrittenIssues(withNormalized(ctx, n), asWritten), n.Raw, locate
+	express = func(i int, path string) string {
+		if asWritten.has(result.Issues[i]) {
+			return path
+		}
+		return n.WrittenResources(path)
+	}
+	return withWrittenIssues(withNormalized(ctx, n), asWritten), n.Raw, locate, express
 }
 
 // structuralPhase checks data's structure against sd. The HL7 validator's parser reports these, at
@@ -1074,6 +1081,21 @@ var profileCardinality = map[issue.DiagnosticID]bool{
 // issueKey identifies an issue whatever its severity, which dropReported keeps the highest of.
 func issueKey(is issue.Issue) string {
 	return is.MessageID + "\x00" + strings.Join(is.Expression, ",") + "\x00" + is.Diagnostics
+}
+
+// rewriteExpressions deja las rutas de cada issue como van en la salida: donde se quitó un objeto que no es
+// un recurso, la que informa HL7 (los ítems siguientes conservan su índice escrito). Va después de las
+// ubicaciones, que usan la ruta de la instancia editada.
+func rewriteExpressions(result *issue.Result, express func(i int, path string) string) {
+	for i := range result.Issues {
+		expression := make([]string, len(result.Issues[i].Expression))
+		for j, e := range result.Issues[i].Expression {
+			expression[j] = express(i, e) // antes de cambiar ninguna: un issue se identifica por ellas
+		}
+		if len(expression) > 0 {
+			result.Issues[i].Expression = expression
+		}
+	}
 }
 
 // enrichLocations adds each issue's line and column in the source JSON, locating every issue in
