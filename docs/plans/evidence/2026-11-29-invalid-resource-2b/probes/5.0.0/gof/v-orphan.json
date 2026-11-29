@@ -1,0 +1,36 @@
+[
+  {
+    "resource": "p/5.0.0/cases/v-orphan.json",
+    "valid": false,
+    "errors": 1,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      }
+    ],
+    "duration": "4.205ms"
+  }
+]

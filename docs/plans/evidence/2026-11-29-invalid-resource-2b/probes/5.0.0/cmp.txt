@@ -1,0 +1,88 @@
+======== t-any-num
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.entry[0].item | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== t-noresource
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  W Bundle.entry[1].resource.managingOrganization Bundle_BUNDLE_Not_Local | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+  GOF  E Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== t-org-missing
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Unable to find resourceType property
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== t-org-num
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== t-org-unknown
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0].resource | Unknown resourceType 'Foo'
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== t-rel-num
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  HL7  E Bundle.entry[0] BUNDLE_ENTRY_URL_MATCHES_NO_ID | The fullUrl 'http://example.org/fhir/Organization/c1' looks like a RESTful server URL, but the resource has no
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[0].resource Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries mu
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== v-noid
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+======== v-noid-ref
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.managingOrganization.reference | The reference '#' names the resource that contains this one, but this resource is not contained
+======== v-orphan
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'c1' is not referenced to from elsewhere in the containing resource nor does it refer t
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== v-ref
+======== v-two-one-orphan
+  HL7  E Patient.contained[1] CONTAINED_ORPHAN_DOM3 | The contained resource 'c2' is not referenced to from elsewhere in the containing resource nor does it refer t
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== x-and-valid
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-orphan-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-ref-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.managingOrganization.reference | Contained resource 'c1' not found. Reference is not defined within the resource

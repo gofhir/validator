@@ -1,0 +1,41 @@
+======== q-gp-num
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.generalPractitioner[0] Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Practitioner, Organization, PractitionerRo
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.generalPractitioner[0] | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== q-gp-ok
+======== q-none
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir2-pat#irb-1 | Constraint failed: irb-1: 'managingOrganization resolves'
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_NotFound_Bundle | Bundled or contained reference not found within the bundle/resource urn:uuid:11111111-1111-4111-8111-111111111
+  HL7  W Bundle.entry[1].resource.managingOrganization Bundle_BUNDLE_Not_Local | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'managingOrganization resolves'
+  GOF  E Bundle.entry[1].resource.managingOrganization.reference | Reference 'urn:uuid:11111111-1111-4111-8111-111111111110' is not aggregated as the element allows: its target 
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== q-num
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir2-pat#irb-1 | Constraint failed: irb-1: 'managingOrganization resolves'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir2-pat#irb-2 | Constraint failed: irb-2: 'managingOrganization resolves to an Organization'
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'managingOrganization resolves'
+  GOF  E Bundle.entry[1].resource.managingOrganization.reference | Reference 'urn:uuid:11111111-1111-4111-8111-111111111110' is not aggregated as the element allows: its target 
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== q-ok
+======== q-type-num
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir2-pat#irb-1 | Constraint failed: irb-1: 'managingOrganization resolves'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir2-pat#irb-2 | Constraint failed: irb-2: 'managingOrganization resolves to an Organization'
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Organization, but expected one of (Resource)
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'managingOrganization resolves'
+  GOF  E Bundle.entry[1].resource.managingOrganization.reference | Reference 'urn:uuid:11111111-1111-4111-8111-111111111110' is not aggregated as the element allows: its target 
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110

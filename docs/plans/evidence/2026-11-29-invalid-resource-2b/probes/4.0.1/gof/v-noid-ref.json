@@ -1,0 +1,44 @@
+[
+  {
+    "resource": "p/4.0.1/cases/v-noid-ref.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided'",
+        "expression": [
+          "Patient.managingOrganization"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invalid",
+        "diagnostics": "The reference '#' names the resource that contains this one, but this resource is not contained",
+        "expression": [
+          "Patient.managingOrganization.reference"
+        ]
+      }
+    ],
+    "duration": "8.452ms"
+  }
+]

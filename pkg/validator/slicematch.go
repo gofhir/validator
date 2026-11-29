@@ -424,8 +424,19 @@ func (c conformer) check(ctx context.Context, data map[string]any, profile *regi
 	// respuestas que pueden ser provisionales, y settle las descarta sin descartar los grupos
 	// (holderGroups).
 	ctx = withoutHolderGroups(ctx)
-	c.v.validateAgainstProfile(withExtensionScope(constraint.WithReportScope(ctx)), data, raw, profile, &valueScope{scope: scope, state: st, profileOnly: c.profileOnly, at: c.at}, result)
+	c.v.validateAgainstProfile(withExtensionScope(constraint.WithReportScope(ctx)), data, raw, profile, &valueScope{scope: scope, state: st, profileOnly: c.profileOnly, at: c.at, declared: lostTypeOf(ctx, data, scope)}, result)
 	return result.ErrorCount() == 0
+}
+
+// lostTypeOf es el tipo que declara la posición de data si es el destino vacío de una entry cuyo recurso no es
+// un recurso (bundleref.Index.LostType), o "". Ese nodo no tiene resourceType: el tipo llega a la comprobación
+// explícito, sin un hijo visible para FHIRPath (ADR-005).
+func lostTypeOf(ctx context.Context, data map[string]any, scope slicematch.Scope) string {
+	if scope.Container == nil || len(data) != 0 {
+		return ""
+	}
+	typeName, _ := bundleref.IndexOf(ctx, scope.Container).LostType(data)
+	return typeName
 }
 
 // checkPrimitive decides whether a primitive conforms to profile, a definition of its type: the pipeline runs on
@@ -470,12 +481,15 @@ type valueScope struct {
 	at *datatypeAt
 	// primitive is the value when it is a primitive, whose "_key" sibling is the data of the run (checkPrimitive).
 	primitive registry.PrimitiveValue
+	// declared es el tipo que declara su posición, cuando el valor es el destino vacío de una entry cuyo recurso
+	// no es un recurso (lostTypeOf): el valor no tiene resourceType.
+	declared string
 }
 
 // constraintOptions returns the resources a value's constraints read as %resource and
 // %rootResource.
 func (s *valueScope) constraintOptions() *constraint.ValidateOptions {
-	opts := &constraint.ValidateOptions{BundleData: s.scope.Container, OuterBundles: s.scope.Outer, Scope: &s.scope}
+	opts := &constraint.ValidateOptions{BundleData: s.scope.Container, OuterBundles: s.scope.Outer, Scope: &s.scope, ResourceType: s.declared}
 	if s.state != nil {
 		opts.Resource = s.state.collection(s.scope.Resource)
 		opts.RootResource = s.state.collection(s.scope.RootResource)

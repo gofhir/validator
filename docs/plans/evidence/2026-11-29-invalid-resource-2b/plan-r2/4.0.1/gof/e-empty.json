@@ -1,0 +1,44 @@
+[
+  {
+    "resource": "s/4.0.1/cases/e-empty.json",
+    "valid": false,
+    "errors": 3,
+    "warnings": 1,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'resource' is an empty object: an element must have a value or children",
+        "expression": [
+          "Bundle.entry[0].resource"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "Missing 'resourceType' property",
+        "expression": [
+          "Bundle.entry[0].resource"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: bdl-5: 'must be a resource unless there's a request or response'",
+        "expression": [
+          "Bundle.entry[0]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Bundle.entry[1].resource"
+        ]
+      }
+    ],
+    "duration": "3.831ms"
+  }
+]

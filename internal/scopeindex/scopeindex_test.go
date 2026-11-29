@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gofhir/validator/v2/internal/bundleref"
 	"github.com/gofhir/validator/v2/pkg/slicematch"
 )
 
@@ -385,4 +386,77 @@ func TestResolveOfANonResourceIsNotAFailure(t *testing.T) {
 			t.Errorf("index holds %d scopes, want only the Bundle's", x.Len())
 		}
 	})
+}
+
+// El destino vacío de una entry cuyo recurso no es un recurso (bundleref.Classifier, docs/plans/2026-11-29-invalid-resource-2b.md
+// §2.3) no tiene resourceType y tiene Scope: es su propio %resource y %rootResource, en el Bundle que tiene su entry y
+// en los que lo tienen (bundle.html#references, fhirpath.html#variables). Resolve lo encuentra por identidad.
+func TestAdoptEntryResolvesByIdentity(t *testing.T) {
+	inner := res("Bundle", "inner")
+	outer := res("Bundle", "outer", "entry", []any{m{"fullUrl": "urn:uuid:1", "resource": inner}})
+	x := Build(outer, nil)
+	ctx := With(context.Background(), x)
+
+	target := m{}
+	if _, ok := Resolve(ctx, target, "test", slicematch.Scope{}); ok {
+		t.Fatal("an empty map nobody adopted resolves")
+	}
+	if x.Err() != nil {
+		t.Fatalf("not a resource, but it failed the index: %v", x.Err())
+	}
+
+	x.AdoptEntry(inner, target)
+	got, ok := Resolve(ctx, target, "test", slicematch.Scope{})
+	if !ok {
+		t.Fatal("the adopted target does not resolve")
+	}
+	want := slicematch.Scope{Resource: target, RootResource: target, Container: inner, Outer: []m{outer}}
+	if !Equal(got, want) {
+		t.Errorf("Scope = %+v, want %+v", got, want)
+	}
+	// Otro mapa vacío sigue sin Scope
+	if _, ok := Resolve(ctx, m{}, "test", slicematch.Scope{}); ok {
+		t.Error("another empty map resolves")
+	}
+	// El índice de entries que se arma bajo el contexto adopta solo los destinos vacíos de sus entries rotas.
+	broken := func(holder map[string]any, key string) (string, bool) {
+		r, ok := holder[key].(map[string]any)
+		return "Resource", ok && r["resourceType"] == nil
+	}
+	bundle := res("Bundle", "b", "entry", []any{m{"fullUrl": "urn:uuid:2", "resource": m{"id": "x"}}})
+	y := Build(bundle, nil)
+	ctx = bundleref.WithClassifier(bundleref.WithIndexes(With(context.Background(), y)), broken)
+	found, ok, _ := bundleref.IndexOf(ctx, bundle).Find("urn:uuid:2", "")
+	if !ok {
+		t.Fatal("the broken entry is not indexed")
+	}
+	if _, ok := Resolve(ctx, found, "test", slicematch.Scope{}); !ok {
+		t.Error("the index of entries did not adopt its broken entry's target")
+	}
+}
+
+// AdoptEntry es idempotente por destino: un índice de entries cacheado lo ofrece otra vez y no cambia el Scope ni
+// retiene el mapa de nuevo.
+func TestAdoptEntryIdempotent(t *testing.T) {
+	inner := res("Bundle", "inner")
+	outer := res("Bundle", "outer", "entry", []any{m{"fullUrl": "urn:uuid:1", "resource": inner}})
+	x := Build(outer, nil)
+	target := m{}
+
+	x.AdoptEntry(inner, target)
+	first, ok := x.Scope(target)
+	if !ok {
+		t.Fatal("the adopted target has no Scope")
+	}
+	keep := len(x.keep)
+
+	x.AdoptEntry(inner, target)
+	x.AdoptEntry(outer, target) // otro Bundle: el primero que lo adoptó manda
+	second, _ := x.Scope(target)
+	if !Equal(first, second) {
+		t.Errorf("Scope changed: %+v, then %+v", first, second)
+	}
+	if len(x.keep) != keep {
+		t.Errorf("kept %d maps, want %d", len(x.keep), keep)
+	}
 }

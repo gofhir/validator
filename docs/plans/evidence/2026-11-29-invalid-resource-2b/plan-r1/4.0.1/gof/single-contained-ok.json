@@ -1,0 +1,44 @@
+[
+  {
+    "resource": "r/4.0.1/cases/single-contained-ok.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'contained' repeats: it must be a JSON array, not an object",
+        "expression": [
+          "Patient.contained"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more than one'",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      }
+    ],
+    "duration": "3.656ms"
+  }
+]

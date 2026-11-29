@@ -1,0 +1,44 @@
+[
+  {
+    "resource": "p/4.3.0/cases/x-ref-num.json",
+    "valid": false,
+    "errors": 3,
+    "warnings": 1,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "The JSON element 'resourceType' has the wrong JSON type: Number",
+        "expression": [
+          "Patient.contained[0]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http://hl7.org/fhir/StructureDefinition/Reference)",
+        "expression": [
+          "Patient.managingOrganization"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invalid",
+        "diagnostics": "Contained resource 'c1' not found. Reference is not defined within the resource",
+        "expression": [
+          "Patient.managingOrganization.reference"
+        ]
+      }
+    ],
+    "duration": "3.682ms"
+  }
+]

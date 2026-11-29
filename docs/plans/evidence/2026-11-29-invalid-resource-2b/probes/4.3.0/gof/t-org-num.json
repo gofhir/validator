@@ -1,0 +1,44 @@
+[
+  {
+    "resource": "p/4.3.0/cases/t-org-num.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "The JSON element 'resourceType' has the wrong JSON type: Number",
+        "expression": [
+          "Bundle.entry[0].resource"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)",
+        "expression": [
+          "Bundle.entry[0]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Bundle.entry[1].resource"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "not-found",
+        "diagnostics": "URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110",
+        "expression": [
+          "Bundle.entry[1].resource.managingOrganization"
+        ]
+      }
+    ],
+    "duration": "4.345ms"
+  }
+]

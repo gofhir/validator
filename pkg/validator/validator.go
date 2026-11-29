@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/gofhir/validator/v2/internal/bundleref"
 	"github.com/gofhir/validator/v2/internal/scopeindex"
 	"github.com/gofhir/validator/v2/internal/slicerecord"
 	"github.com/gofhir/validator/v2/pkg/binding"
@@ -781,6 +782,10 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	ctx = withConformState(ctx)
 	ctx = registry.WithProfileChooser(ctx, typeChooser{v: v})
 	ctx = reference.WithIndexes(ctx)
+	// Una entry cuyo recurso no es un recurso sigue siendo un destino de referencia: lo que Normalize quitó, y lo
+	// que sigue escrito y no es un recurso (ADR-005).
+	lost := normalizedIn(ctx).LostResource
+	ctx = bundleref.WithClassifier(ctx, bundleref.NewClassifier(v.registry, lost))
 	ctx = walker.WithDiscoveries(ctx)
 	ctx = constraint.WithReportScope(ctx)
 	ctx = withExtensionScope(ctx)

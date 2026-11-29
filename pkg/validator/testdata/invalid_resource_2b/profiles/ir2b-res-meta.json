@@ -1,0 +1,25 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2b-res-meta",
+ "url": "http://example.org/fhir/StructureDefinition/ir2b-res-meta",
+ "name": "Ir2Bresmeta",
+ "status": "active",
+ "kind": "resource",
+ "abstract": true,
+ "type": "Resource",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Resource",
+ "differential": {
+  "element": [
+   {
+    "id": "Resource",
+    "path": "Resource"
+   },
+   {
+    "id": "Resource.meta",
+    "path": "Resource.meta",
+    "min": 1
+   }
+  ]
+ }
+}

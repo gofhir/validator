@@ -1,0 +1,67 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2b-pat",
+ "url": "http://example.org/fhir/StructureDefinition/ir2b-pat",
+ "name": "Ir2Bpat",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Patient",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+ "differential": {
+  "element": [
+   {
+    "id": "Patient",
+    "path": "Patient",
+    "constraint": [
+     {
+      "key": "irb-1",
+      "severity": "error",
+      "human": "irb-1",
+      "expression": "managingOrganization.exists() implies managingOrganization.resolve().exists()"
+     },
+     {
+      "key": "irb-2",
+      "severity": "error",
+      "human": "irb-2",
+      "expression": "managingOrganization.resolve().all($this is Organization)"
+     },
+     {
+      "key": "irb-3",
+      "severity": "error",
+      "human": "irb-3",
+      "expression": "managingOrganization.resolve().count() = 0"
+     },
+     {
+      "key": "irb-4",
+      "severity": "error",
+      "human": "irb-4",
+      "expression": "managingOrganization.resolve().empty()"
+     },
+     {
+      "key": "irb-5",
+      "severity": "error",
+      "human": "irb-5",
+      "expression": "managingOrganization.resolve().all(false)"
+     }
+    ]
+   },
+   {
+    "id": "Patient.managingOrganization",
+    "path": "Patient.managingOrganization",
+    "type": [
+     {
+      "code": "Reference",
+      "targetProfile": [
+       "http://hl7.org/fhir/StructureDefinition/Organization"
+      ],
+      "aggregation": [
+       "bundled"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

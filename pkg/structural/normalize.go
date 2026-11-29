@@ -23,6 +23,8 @@ type Normalized struct {
 	Raw []byte
 
 	edits *edits
+	// lost son las posiciones de las que se quitó un objeto que no es un recurso (LostResource)
+	lost map[elementKey]lostResource
 	// empty are the objects written empty, reported; hadContent the objects that, as written, held
 	// one or a value that was dropped. Both by address, holding them.
 	empty, hadContent objects
@@ -42,6 +44,20 @@ func (o *objects) add(m map[string]any) {
 		*o = objects{}
 	}
 	(*o)[reflect.ValueOf(m).Pointer()] = m
+}
+
+// LostResource dice si de la posición key de holder, un objeto de la instancia ya editada, se quitó un objeto que
+// no es un recurso (un recurso sin resourceType válido, json.html#resources), y el tipo que declara esa posición
+// (ElementDefinition.type.code: Bundle.entry.resource declara «Resource»). Normalize lo quita para que ninguna
+// fase lo lea, pero la posición sigue siendo un destino de referencia (ADR-005): quien lo necesita lo pregunta
+// por el objeto que la tenía y la clave. No lo registra el arreglo escrito para un elemento que no se repite,
+// que es un error de forma y no un recurso roto.
+func (n *Normalized) LostResource(holder map[string]any, key string) (typeName string, ok bool) {
+	if n == nil || holder == nil {
+		return "", false
+	}
+	l, ok := n.lost[elementKey{reflect.ValueOf(holder).Pointer(), key}]
+	return l.typeName, ok
 }
 
 // Written is the path, as the source writes it, of a value at path in the resource as left: the
@@ -100,6 +116,7 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 	defer issue.ReleaseResult(all)
 	v.validateElement(data, sd.Type, sd.Type, idx, ctx, all)
 	n.empty, n.hadContent = ctx.edits.empties, ctx.edits.holders
+	n.lost = ctx.edits.lost
 	applied := len(ctx.edits.byElement) == 0
 	if !applied {
 		var left []byte
@@ -136,6 +153,15 @@ type edits struct {
 	arrays map[string]*arrayEdit
 	// empties are the objects written empty, and holders the objects that hold one
 	empties, holders objects
+	// lost son las posiciones de las que se quitó un objeto que no es un recurso (Normalized.LostResource)
+	lost map[elementKey]lostResource
+}
+
+// lostResource es la posición de la que se quitó un objeto que no es un recurso: el objeto que la tenía, que
+// retiene su dirección, y el tipo que la posición declara.
+type lostResource struct {
+	holder   map[string]any
+	typeName string
 }
 
 type elementKey struct {
@@ -238,6 +264,18 @@ func (e *edits) dropResource(parent map[string]any, key string, i int, path stri
 	a := e.array(path)
 	a.dropped = append(a.dropped, i)
 	a.resources = append(a.resources, i)
+}
+
+// lose registra que se quitó de la posición key de parent un objeto que no es un recurso; declared es el tipo que
+// la posición declara.
+func (e *edits) lose(parent map[string]any, key, declared string) {
+	if e == nil {
+		return
+	}
+	if e.lost == nil {
+		e.lost = map[elementKey]lostResource{}
+	}
+	e.lost[elementKey{reflect.ValueOf(parent).Pointer(), key}] = lostResource{holder: parent, typeName: declared}
 }
 
 // empty records m, an empty object, and parent, the object that holds it, as judged on the source.

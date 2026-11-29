@@ -1,0 +1,41 @@
+======== e-empty
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | Object must have some content
+  HL7  E Bundle.entry[0].resource  | Unable to find resourceType property
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | 'resource' is an empty object: an element must have a value or children
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== e-empty-any
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | Object must have some content
+  HL7  E Bundle.entry[0].resource  | Unable to find resourceType property
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | 'resource' is an empty object: an element must have a value or children
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== inv-false-broken
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.entry[0].item Reference_REF_CantMatchChoice | Unable to find a profile match for urn:uuid:11111111-1111-4111-8111-111111111110 among choices: http://example
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.entry[0].item | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== inv-false-valid
+  HL7  E Bundle.entry[1].resource.entry[0].item Reference_REF_BadTargetType | Invalid Resource target type. Found Organization, but expected one of ([Resource])
+  GOF  E Bundle.entry[1].resource.entry[0].item | Unable to find a profile match for urn:uuid:11111111-1111-4111-8111-111111111110 among choices: http://example
+======== inv-id-broken
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.entry[0].item Reference_REF_CantMatchChoice | Unable to find a profile match for urn:uuid:11111111-1111-4111-8111-111111111110 among choices: http://example
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.entry[0].item | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== inv-id-valid
+  HL7  E Bundle.entry[1].resource.entry[0].item Reference_REF_BadTargetType | Invalid Resource target type. Found Organization, but expected one of ([Resource])
+  GOF  E Bundle.entry[1].resource.entry[0].item | Unable to find a profile match for urn:uuid:11111111-1111-4111-8111-111111111110 among choices: http://example
+======== inv-true-broken
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.entry[0].item | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110

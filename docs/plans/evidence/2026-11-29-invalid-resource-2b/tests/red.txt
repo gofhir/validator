@@ -1,0 +1,961 @@
+=== RUN   TestInvalidResourceTargetMatchesHL7
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/batch-post
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/c-none-plain
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/c-none
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/c-ok
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/dup-broken-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "not-local @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/dup-broken-valid
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-7 @ Bundle" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/dup-valid-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "resource-type @ Bundle.entry[1].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/dup-valid-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-emptyobj
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/from-contained
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.contained[0].organization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.contained[0].organization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/from-params
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/gp-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.generalPractitioner[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.generalPractitioner[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/inv-false-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/inv-false-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/inv-id-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/inv-id-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/inv-true-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/inv-true-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/neg-array
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/nest-in-params
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Parameters.parameter[0].resource.entry[0]" "not-local @ Parameters.parameter[0].resource.entry[1].resource.managingOrganization" "resource-type @ Parameters.parameter[0].resource.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Parameters.parameter[0].resource.entry[0]" "reference-target @ Parameters.parameter[0].resource.entry[1].resource.managingOrganization" "resource-type @ Parameters.parameter[0].resource.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/nest-inner-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[1].resource.entry[0]" "constraint:irb-3 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-4 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource.entry[1].resource" "not-local @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[1].resource.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource.entry[1].resource" "reference-target @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/res-core-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/res-meta-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/res-meta-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/tx-nofullurl
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/tx-post
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/tx-put-rel
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["resource-type @ Bundle.entry[0].resource"]
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/type-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.0.1/ver-broken
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/batch-post
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/c-none-plain
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/c-none
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/c-ok
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/dup-broken-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "not-local @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/dup-broken-valid
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-7 @ Bundle" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/dup-valid-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "resource-type @ Bundle.entry[1].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/dup-valid-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-emptyobj
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/from-contained
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.contained[0].organization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.contained[0].organization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/from-params
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/gp-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.generalPractitioner[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.generalPractitioner[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/inv-false-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/inv-false-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/inv-id-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/inv-id-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/inv-true-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/inv-true-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/neg-array
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/nest-in-params
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Parameters.parameter[0].resource.entry[0]" "not-local @ Parameters.parameter[0].resource.entry[1].resource.managingOrganization" "resource-type @ Parameters.parameter[0].resource.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Parameters.parameter[0].resource.entry[0]" "reference-target @ Parameters.parameter[0].resource.entry[1].resource.managingOrganization" "resource-type @ Parameters.parameter[0].resource.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/nest-inner-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[1].resource.entry[0]" "constraint:irb-3 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-4 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource.entry[1].resource" "not-local @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[1].resource.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource.entry[1].resource" "reference-target @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/res-core-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/res-meta-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/res-meta-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/tx-nofullurl
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/tx-post
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/tx-put-rel
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["resource-type @ Bundle.entry[0].resource"]
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/type-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/4.3.0/ver-broken
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/batch-post
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3c @ Bundle" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3c @ Bundle" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/c-none-plain
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/c-none
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/c-ok
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/dup-broken-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "not-local @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/dup-broken-valid
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-7 @ Bundle" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/dup-valid-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "resource-type @ Bundle.entry[1].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[1]" "constraint:bdl-7 @ Bundle" "multiple-matches @ Bundle.entry[2].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/dup-valid-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-emptyobj
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-empty
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-emptyobj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-missing
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-obj
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-unknown
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/from-contained
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.contained[0].organization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.contained[0].organization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/from-params
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/gp-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.generalPractitioner[0]" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.generalPractitioner[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/inv-false-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/inv-false-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/inv-id-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/inv-id-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/inv-true-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/inv-true-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/neg-array
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/nest-in-params
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Parameters.parameter[0].resource" "constraint:bdl-5 @ Parameters.parameter[0].resource.entry[0]" "not-local @ Parameters.parameter[0].resource.entry[1].resource.managingOrganization" "resource-type @ Parameters.parameter[0].resource.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Parameters.parameter[0].resource" "constraint:bdl-5 @ Parameters.parameter[0].resource.entry[0]" "reference-target @ Parameters.parameter[0].resource.entry[1].resource.managingOrganization" "resource-type @ Parameters.parameter[0].resource.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/nest-inner-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle.entry[1].resource" "constraint:bdl-5 @ Bundle.entry[1].resource.entry[0]" "constraint:irb-3 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-4 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource.entry[1].resource" "not-local @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle.entry[1].resource" "constraint:bdl-5 @ Bundle.entry[1].resource.entry[0]" "constraint:irb-1 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource.entry[1].resource" "reference-target @ Bundle.entry[1].resource.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[1].resource.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/res-core-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/res-meta-broken
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target-profile @ Bundle.entry[1].resource.entry[0].item" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/res-meta-valid
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/tx-nofullurl
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/tx-post
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3c @ Bundle" "constraint:irb-1 @ Bundle.entry[1].resource" "not-local @ Bundle.entry[1].resource.managingOrganization" "reference-aggregation @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3c @ Bundle" "constraint:irb-1 @ Bundle.entry[1].resource" "constraint:irb-2 @ Bundle.entry[1].resource" "constraint:irb-3 @ Bundle.entry[1].resource" "constraint:irb-5 @ Bundle.entry[1].resource" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/tx-put-rel
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3c @ Bundle" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3c @ Bundle" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/type-num
+    invalid_resource_2b_test.go:193: issues differ from HL7 7.0.4
+         got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-local @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+        want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "reference-target @ Bundle.entry[1].resource.managingOrganization" "reference-target @ Bundle.entry[1].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource"]
+=== RUN   TestInvalidResourceTargetMatchesHL7/5.0.0/ver-broken
+--- FAIL: TestInvalidResourceTargetMatchesHL7 (2.53s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/batch-post (0.01s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/c-none-plain (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/c-none (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/c-ok (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/dup-broken-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/dup-broken-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/dup-valid-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/dup-valid-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-empty (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-any-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-prof-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-rel-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/f-urn-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/from-contained (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/from-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/gp-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/inv-false-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/inv-false-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/inv-id-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/inv-id-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/inv-true-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/inv-true-valid (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/neg-array (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/nest-in-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/nest-inner-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/res-core-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/res-meta-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/res-meta-valid (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/tx-nofullurl (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/tx-post (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/tx-put-rel (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.0.1/type-num (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.0.1/ver-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/batch-post (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/c-none-plain (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/c-none (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/c-ok (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/dup-broken-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/dup-broken-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/dup-valid-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/dup-valid-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-empty (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-any-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-prof-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-rel-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/f-urn-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/from-contained (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/from-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/gp-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/inv-false-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/inv-false-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/inv-id-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/inv-id-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/inv-true-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/inv-true-valid (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/neg-array (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/nest-in-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/nest-inner-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/res-core-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/res-meta-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/res-meta-valid (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/tx-nofullurl (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/tx-post (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/tx-put-rel (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/4.3.0/type-num (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/4.3.0/ver-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/batch-post (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/c-none-plain (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/c-none (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/c-ok (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/dup-broken-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/dup-broken-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/dup-valid-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/dup-valid-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-empty (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-any-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-prof-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-rel-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/f-urn-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/from-contained (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/from-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/gp-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/inv-false-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/inv-false-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/inv-id-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/inv-id-valid (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/inv-true-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/inv-true-valid (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/neg-array (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/nest-in-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/nest-inner-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/res-core-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/res-meta-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/res-meta-valid (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/tx-nofullurl (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/tx-post (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/tx-put-rel (0.00s)
+    --- FAIL: TestInvalidResourceTargetMatchesHL7/5.0.0/type-num (0.00s)
+    --- PASS: TestInvalidResourceTargetMatchesHL7/5.0.0/ver-broken (0.00s)
+=== RUN   TestInvalidResourceTargetDirectAPI
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/gp-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.generalPractitioner[0]"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/type-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization" "reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/dup-broken-broken
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/c-none-plain
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/ver-broken
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/from-params
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/from-contained
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.contained[0].organization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-missing
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-obj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-empty
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-unknown
+    invalid_resource_2b_test.go:244: target type of a broken entry reported as other than Resource: Invalid reference target type 'Foo'. Allowed: Organization
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-emptyobj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-missing
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-obj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-empty
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-unknown
+    invalid_resource_2b_test.go:244: target type of a broken entry reported as other than Resource: Invalid reference target type 'Foo'. Allowed: Organization
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-emptyobj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-any-missing
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-any-num
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-any-obj
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-any-empty
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-any-unknown
+=== RUN   TestInvalidResourceTargetDirectAPI/4.0.1/f-any-emptyobj
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/gp-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.generalPractitioner[0]"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/type-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization" "reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/dup-broken-broken
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/c-none-plain
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/ver-broken
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/from-params
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/from-contained
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.contained[0].organization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-missing
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-obj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-empty
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-unknown
+    invalid_resource_2b_test.go:244: target type of a broken entry reported as other than Resource: Invalid reference target type 'Foo'. Allowed: Organization
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-emptyobj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-missing
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-obj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-empty
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-unknown
+    invalid_resource_2b_test.go:244: target type of a broken entry reported as other than Resource: Invalid reference target type 'Foo'. Allowed: Organization
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-emptyobj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-any-missing
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-any-num
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-any-obj
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-any-empty
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-any-unknown
+=== RUN   TestInvalidResourceTargetDirectAPI/4.3.0/f-any-emptyobj
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/gp-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.generalPractitioner[0]"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/type-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization" "reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/dup-broken-broken
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/c-none-plain
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/ver-broken
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/from-params
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.parameter[0].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/from-contained
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.contained[0].organization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-missing
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-obj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-empty
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-unknown
+    invalid_resource_2b_test.go:244: target type of a broken entry reported as other than Resource: Invalid reference target type 'Foo'. Allowed: Organization
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-emptyobj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-missing
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-num
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-obj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-empty
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-unknown
+    invalid_resource_2b_test.go:244: target type of a broken entry reported as other than Resource: Invalid reference target type 'Foo'. Allowed: Organization
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-emptyobj
+    invalid_resource_2b_test.go:242: issues differ from HL7 7.0.4
+         got: []
+        want: ["reference-target @ Bundle.entry[1].resource.managingOrganization"]
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-any-missing
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-any-num
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-any-obj
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-any-empty
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-any-unknown
+=== RUN   TestInvalidResourceTargetDirectAPI/5.0.0/f-any-emptyobj
+--- FAIL: TestInvalidResourceTargetDirectAPI (0.01s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/gp-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/type-num (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/dup-broken-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/c-none-plain (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/ver-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/from-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/from-contained (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-urn-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.0.1/f-rel-emptyobj (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/f-any-missing (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/f-any-num (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/f-any-obj (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/f-any-empty (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/f-any-unknown (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.0.1/f-any-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/gp-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/type-num (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/dup-broken-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/c-none-plain (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/ver-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/from-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/from-contained (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-urn-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/4.3.0/f-rel-emptyobj (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/f-any-missing (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/f-any-num (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/f-any-obj (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/f-any-empty (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/f-any-unknown (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/4.3.0/f-any-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/gp-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/type-num (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/dup-broken-broken (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/c-none-plain (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/ver-broken (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/from-params (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/from-contained (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-urn-emptyobj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-missing (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-num (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-obj (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-empty (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-unknown (0.00s)
+    --- FAIL: TestInvalidResourceTargetDirectAPI/5.0.0/f-rel-emptyobj (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/f-any-missing (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/f-any-num (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/f-any-obj (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/f-any-empty (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/f-any-unknown (0.00s)
+    --- PASS: TestInvalidResourceTargetDirectAPI/5.0.0/f-any-emptyobj (0.00s)
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/validator	3.432s
+FAIL

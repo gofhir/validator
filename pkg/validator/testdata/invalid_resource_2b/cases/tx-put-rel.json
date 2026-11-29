@@ -1,0 +1,37 @@
+{
+ "resourceType": "Bundle",
+ "id": "b1",
+ "type": "transaction",
+ "entry": [
+  {
+   "fullUrl": "http://example.org/fhir/Organization/c1",
+   "resource": {
+    "resourceType": 5,
+    "id": "c1"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Organization/c1"
+   }
+  },
+  {
+   "fullUrl": "http://example.org/fhir/Patient/p1",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p1",
+    "name": [
+     {
+      "family": "X"
+     }
+    ],
+    "managingOrganization": {
+     "reference": "Organization/c1"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/p1"
+   }
+  }
+ ]
+}

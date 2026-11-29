@@ -46,6 +46,10 @@ type ValidateOptions struct {
 	Resource     fhirpath.Collection
 	RootResource fhirpath.Collection
 
+	// ResourceType es el tipo del valor cuando no tiene resourceType y es un recurso: el destino vacío de una entry
+	// cuyo recurso no es un recurso, del tipo que declara su posición (ADR-005). Vacío en los demás casos.
+	ResourceType string
+
 	// Data is the instance resourceData holds, already parsed by the caller. Slice matching, which
 	// tells the slice a value belongs to, keeps what it learns about a value (its conformance to a
 	// profile) by the value's identity, so the phases that share a parse share that too. Nil means
@@ -273,7 +277,8 @@ func (v *Validator) Validate(ctx context.Context, resourceData json.RawMessage, 
 		return
 	}
 	root := sd.Tree().Root()
-	if root == nil || sd.RootName(resource) == "" {
+	rootName := rootNameOf(sd, resource, opts)
+	if root == nil || rootName == "" {
 		return
 	}
 	probe := walkprobe.From(ctx)
@@ -303,10 +308,19 @@ func (v *Validator) Validate(ctx context.Context, resourceData json.RawMessage, 
 	evalOpts.resolver = resolverWithin(evalOpts.resolver, evalOpts.scope.RootResource, nil)
 
 	if opts != nil && opts.Primitive.Valid() {
-		v.walkPrimitiveProfile(sd, root, resource, opts.Primitive, resourceData, sd.RootName(resource), evalOpts, result)
+		v.walkPrimitiveProfile(sd, root, resource, opts.Primitive, resourceData, rootName, evalOpts, result)
 		return
 	}
-	v.walk(sd, root, "", resource, registry.PrimitiveValue{}, resourceData, nil, sd.RootName(resource), evalOpts, result)
+	v.walk(sd, root, "", resource, registry.PrimitiveValue{}, resourceData, nil, rootName, evalOpts, result)
+}
+
+// rootNameOf es el nombre en que se enraíza el valor (registry.StructureDefinition.RootName), o, si no tiene, el tipo
+// que declara su posición (ValidateOptions.ResourceType).
+func rootNameOf(sd *registry.StructureDefinition, resource map[string]any, opts *ValidateOptions) string {
+	if name := sd.RootName(resource); name != "" || opts == nil {
+		return name
+	}
+	return opts.ResourceType
 }
 
 // walkPrimitiveProfile checks a primitive against sd, a profile of its type: the constraints of its root on

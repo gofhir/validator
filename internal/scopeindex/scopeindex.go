@@ -20,6 +20,7 @@ import (
 	"reflect"
 	"sync"
 
+	"github.com/gofhir/validator/v2/internal/bundleref"
 	"github.com/gofhir/validator/v2/pkg/slicematch"
 )
 
@@ -37,6 +38,9 @@ type Index struct {
 
 	mu      sync.Mutex
 	failure error
+	// adopted son los destinos vacíos de las entries rotas de un Bundle (AdoptEntry), por dirección. Se agregan
+	// después de armar el índice, cuando se arma el índice de entries de su Bundle, así que van aparte y con mu.
+	adopted map[uintptr]slicematch.Scope
 }
 
 // External es un Bundle, y los Bundles que lo tienen (el más interno primero), de los que el llamador
@@ -174,12 +178,41 @@ func key(m map[string]any) uintptr { return reflect.ValueOf(m).Pointer() }
 
 func sameMap(a, b map[string]any) bool { return key(a) == key(b) }
 
+// AdoptEntry registra target, el destino vacío de una entry de bundle cuyo recurso no es un recurso
+// (bundleref.Classifier), con el Scope que le da su posición: es su propio %resource y %rootResource, y está en
+// bundle y en los Bundles que lo tienen, como cualquier otra entry. Es un map nuevo por entry, así que se
+// respeta «un map, un Scope».
+func (x *Index) AdoptEntry(bundle, target map[string]any) {
+	if x == nil || target == nil {
+		return
+	}
+	scope := slicematch.Scope{Resource: target, RootResource: target, Container: bundle}
+	if s, ok := x.Scope(bundle); ok {
+		scope = childScope(s, target, false)
+	}
+	x.mu.Lock()
+	defer x.mu.Unlock()
+	if _, done := x.adopted[key(target)]; done {
+		return // ya adoptado: idempotente por destino
+	}
+	if x.adopted == nil {
+		x.adopted = map[uintptr]slicematch.Scope{}
+	}
+	x.adopted[key(target)] = scope
+	x.keep = append(x.keep, target)
+}
+
 // Scope devuelve el Scope de res, y si el índice lo tiene.
 func (x *Index) Scope(res map[string]any) (slicematch.Scope, bool) {
 	if x == nil || res == nil {
 		return slicematch.Scope{}, false
 	}
-	s, ok := x.scopes[key(res)]
+	if s, ok := x.scopes[key(res)]; ok {
+		return s, true
+	}
+	x.mu.Lock()
+	defer x.mu.Unlock()
+	s, ok := x.adopted[key(res)]
 	return s, ok
 }
 
@@ -223,8 +256,10 @@ func (x *Index) Err() error {
 type indexKey struct{}
 
 // With devuelve ctx con x, el índice de una validación de nivel superior: las comprobaciones que hace lo heredan.
+// Los destinos vacíos de las entries rotas que arme el índice de entries de un Bundle bajo ctx se registran en x
+// (AdoptEntry).
 func With(ctx context.Context, x *Index) context.Context {
-	return context.WithValue(ctx, indexKey{}, x)
+	return bundleref.WithAdopter(context.WithValue(ctx, indexKey{}, x), x)
 }
 
 // From devuelve el índice de ctx, o nil.
@@ -258,9 +293,9 @@ func Ensure(ctx context.Context, root map[string]any, external *External, holder
 }
 
 // Resolve devuelve el Scope de res, un recurso, según el índice de ctx; site nombra dónde se pide.
-// Es false sin más cuando res no es un recurso (slicematch.IsResource: su resourceType no es un string),
-// que el índice no tiene ni debe tener. Es false también cuando el índice no tiene un res que sí lo es, lo
-// que registra (Err), y para todo pedido posterior: nada
+// Es false sin más cuando res no es un recurso (slicematch.IsResource: su resourceType no es un string) y
+// el índice no lo tiene por identidad (el destino vacío de una entry rota sí). Es false también cuando el índice no tiene un res que sí lo es,
+// lo que registra (Err), y para todo pedido posterior: nada
 // se evalúa entonces con un Scope que no fuera el del recurso. Sin índice en ctx (una comprobación
 // que corre sola) devuelve fallback, el Scope que tiene quien llama.
 func Resolve(ctx context.Context, res map[string]any, site string, fallback slicematch.Scope) (slicematch.Scope, bool) {
@@ -268,15 +303,19 @@ func Resolve(ctx context.Context, res map[string]any, site string, fallback slic
 	if x == nil {
 		return fallback, true
 	}
-	if x.Err() != nil || !slicematch.IsResource(res) {
+	if x.Err() != nil {
 		return slicematch.Scope{}, false
 	}
+	// Primero por identidad: el destino vacío de una entry rota (AdoptEntry) no tiene resourceType y tiene Scope.
 	s, ok := x.Scope(res)
-	if !ok {
-		x.fail(res, site)
+	if ok {
+		return s, true
+	}
+	if !slicematch.IsResource(res) {
 		return slicematch.Scope{}, false
 	}
-	return s, true
+	x.fail(res, site)
+	return slicematch.Scope{}, false
 }
 
 // Aborted dice si el índice de ctx falló.
