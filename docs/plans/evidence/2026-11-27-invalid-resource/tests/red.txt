@@ -1,0 +1,700 @@
+--- FAIL: TestInvalidResourceMatchesHL7 (2.53s)
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/after-valid (0.01s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+            want: ["constraint:org-1 @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/b-ref-ActorDefinition (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/b-ref-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/b-ref-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/b-ref-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/b-ref-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/b-ref-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/bb-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/bb-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/bb-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/bb-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/bb-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/c-ref-ActorDefinition (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/c-ref-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/c-ref-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/c-ref-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/c-ref-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/c-ref-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ce-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ce-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ce-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ce-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ce-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/keyorder-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/nested-renum (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Bundle.entry[1].resource" "constraint:org-1 @ Bundle.entry[1].resource.contained[1]" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource.contained[0]"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:org-1 @ Bundle.entry[1].resource.contained[1]" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/pp-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/pp-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/pp-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/pp-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/pp-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ppart-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ppart-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ppart-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ppart-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/ppart-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/renum-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/renum-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/renum-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/renum-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/renum-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-profile-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-profile-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-profile-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-profile-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-profile-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-type-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-type-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-type-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-type-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/s-type-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/single-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/single-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/single-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/single-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/single-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/two-broken (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[2]" "resource-type @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+            want: ["constraint:org-1 @ Patient.contained[2]" "resource-type @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.0.1/two-profiles (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/after-valid (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+            want: ["constraint:org-1 @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/b-ref-ActorDefinition (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/b-ref-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/b-ref-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/b-ref-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/b-ref-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/b-ref-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/bb-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/bb-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/bb-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/bb-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/bb-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-orphan-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-orphan-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-orphan-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-orphan-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-orphan-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-ref-ActorDefinition (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-ref-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-ref-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-ref-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-ref-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/c-ref-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ce-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ce-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ce-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ce-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ce-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/keyorder-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/nested-renum (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Bundle.entry[1].resource" "constraint:org-1 @ Bundle.entry[1].resource.contained[1]" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource.contained[0]"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "constraint:org-1 @ Bundle.entry[1].resource.contained[1]" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/pp-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/pp-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/pp-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/pp-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/pp-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ppart-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ppart-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ppart-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ppart-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/ppart-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/renum-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/renum-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/renum-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/renum-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/renum-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-profile-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-profile-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-profile-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-profile-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-profile-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-type-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-type-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-type-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-type-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/s-type-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/single-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/single-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/single-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/single-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/single-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/two-broken (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[2]" "resource-type @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+            want: ["constraint:org-1 @ Patient.contained[2]" "resource-type @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/4.3.0/two-profiles (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/after-valid (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+            want: ["constraint:org-1 @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/b-ref-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/b-ref-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/b-ref-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/b-ref-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/b-ref-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/bb-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle.entry[0].resource" "constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/bb-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle.entry[0].resource" "constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/bb-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle.entry[0].resource" "constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/bb-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle.entry[0].resource" "constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/bb-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle.entry[0].resource" "constraint:bdl-5 @ Bundle.entry[0].resource.entry[0]" "resource-type @ Bundle.entry[0].resource.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/c-ref-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/c-ref-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/c-ref-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/c-ref-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/c-ref-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ce-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ce-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ce-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ce-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ce-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource.contained[0]"]
+            want: ["constraint:ref-1 @ Bundle.entry[0].resource.managingOrganization" "resource-type @ Bundle.entry[0].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/keyorder-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/nested-renum (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Bundle.entry[1].resource" "constraint:org-1 @ Bundle.entry[1].resource.contained[1]" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource.contained[0]"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "constraint:org-1 @ Bundle.entry[1].resource.contained[1]" "resource-type @ Bundle.entry[0].resource" "resource-type @ Bundle.entry[1].resource.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/pp-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/pp-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/pp-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/pp-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/pp-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ppart-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ppart-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ppart-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ppart-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/ppart-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Parameters.parameter[0].part[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0].part[0]" "resource-type @ Parameters.parameter[0].part[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/renum-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/renum-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/renum-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/renum-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/renum-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+            want: ["constraint:org-1 @ Patient.contained[1]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-profile-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-profile-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-profile-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-profile-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-profile-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-type-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-type-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-type-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-type-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/s-type-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/single-empty (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/single-missing (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/single-num (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/single-obj (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/single-unknown (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained"]
+            want: ["constraint:ref-1 @ Patient.managingOrganization" "resource-type @ Patient.contained"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/two-broken (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[2]" "resource-type @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+            want: ["constraint:org-1 @ Patient.contained[2]" "resource-type @ Patient.contained[0]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceMatchesHL7/5.0.0/two-profiles (0.00s)
+        invalid_resource_test.go:168: errors differ from HL7 7.0.4
+             got: ["not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "not-slice @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/validator	3.089s
+FAIL

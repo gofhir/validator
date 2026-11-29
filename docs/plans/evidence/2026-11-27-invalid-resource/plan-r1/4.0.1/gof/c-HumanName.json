@@ -1,0 +1,36 @@
+[
+  {
+    "resource": "4.0.1/cases/c-HumanName.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 1,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "Unknown element 'resourceType'",
+        "expression": [
+          "Patient.contained[0].resourceType"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "value",
+        "diagnostics": "Invalid reference target type 'HumanName'. Allowed: Organization",
+        "expression": [
+          "Patient.managingOrganization"
+        ]
+      }
+    ],
+    "duration": "3.257ms"
+  }
+]

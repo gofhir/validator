@@ -1,0 +1,52 @@
+[
+  {
+    "resource": "5.0.0/cases/c-ActorDefinition.json",
+    "valid": false,
+    "errors": 4,
+    "warnings": 1,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "Unknown element 'family'",
+        "expression": [
+          "Patient.contained[0].family"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "required",
+        "diagnostics": "Minimum cardinality of 'Patient.contained[0].status' is 1, but found 0",
+        "expression": [
+          "Patient.contained[0].status"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "required",
+        "diagnostics": "Minimum cardinality of 'Patient.contained[0].type' is 1, but found 0",
+        "expression": [
+          "Patient.contained[0].type"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "value",
+        "diagnostics": "Invalid reference target type 'ActorDefinition'. Allowed: Organization",
+        "expression": [
+          "Patient.managingOrganization"
+        ]
+      }
+    ],
+    "duration": "4.173ms"
+  }
+]

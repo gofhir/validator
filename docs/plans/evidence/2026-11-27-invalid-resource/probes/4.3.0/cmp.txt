@@ -1,0 +1,158 @@
+======== b-emptyresource
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Object must have some content
+  HL7  E Bundle.entry[0].resource  | Unable to find resourceType property
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0].resource | 'resource' is an empty object: an element must have a value or children
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== b-noresource
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+======== b-ref-empty
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name '')
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== b-ref-missing
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Unable to find resourceType property
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== b-ref-num
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== b-ref-obj
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Object
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Object
+======== b-ref-unknown
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0].resource | Unknown resourceType 'Foo'
+  GOF  E Bundle.entry[1].resource.managingOrganization | Invalid reference target type 'Foo'. Allowed: Organization
+======== c-orphan-empty
+  HL7  E Patient.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name '')
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== c-orphan-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== c-orphan-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== c-orphan-obj
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Object
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Object
+======== c-orphan-unknown
+  HL7  E Patient.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+  GOF  E Patient.contained[0] | Unknown resourceType 'Foo'
+======== c-ref-empty
+  HL7  E Patient.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name '')
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== c-ref-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== c-ref-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== c-ref-obj
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Object
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Object
+======== c-ref-unknown
+  HL7  E Patient.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+  GOF  E Patient.contained[0] | Unknown resourceType 'Foo'
+  GOF  E Patient.managingOrganization | Invalid reference target type 'Foo'. Allowed: Organization
+======== s-profile-empty
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name '')
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== s-profile-missing
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Unable to find resourceType property
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== s-profile-num
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== s-profile-obj
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Object
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Object
+======== s-profile-unknown
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource | Unknown resourceType 'Foo'
+======== s-type-empty
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name '')
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== s-type-missing
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Unable to find resourceType property
+  GOF  E Bundle.entry[0].resource | Missing 'resourceType' property
+======== s-type-num
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== s-type-obj
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Object
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Object
+======== s-type-unknown
+  HL7  E Bundle.entry[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  GOF  E Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Bundle.entry[0].resource | Unknown resourceType 'Foo'
