@@ -1,0 +1,36 @@
+[
+  {
+    "resource": "r/4.0.1/cases/tx-put-rel.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 1,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "The JSON element 'resourceType' has the wrong JSON type: Number",
+        "expression": [
+          "Bundle.entry[0].resource"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Bundle.entry[1].resource"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: irb-1: 'irb-1'",
+        "expression": [
+          "Bundle.entry[1].resource"
+        ]
+      }
+    ],
+    "duration": "5.525ms"
+  }
+]

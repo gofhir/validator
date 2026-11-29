@@ -1,0 +1,28 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2b-res-id",
+ "url": "http://example.org/fhir/StructureDefinition/ir2b-res-id",
+ "name": "Ir2Bresid",
+ "status": "active",
+ "kind": "resource",
+ "abstract": true,
+ "type": "Resource",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Resource",
+ "differential": {
+  "element": [
+   {
+    "id": "Resource",
+    "path": "Resource",
+    "constraint": [
+     {
+      "key": "irr-id",
+      "severity": "error",
+      "human": "irr-id",
+      "expression": "id.exists()"
+     }
+    ]
+   }
+  ]
+ }
+}

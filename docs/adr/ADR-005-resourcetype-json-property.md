@@ -73,3 +73,24 @@ HL7 deja un nodo vacío en su lugar, así que los ítems que siguen **conservan 
 donde va el arreglo se quita entero. Si las ediciones no se pueden aplicar, los datos quedan como se escribieron y la
 fase estructural lo informa, una sola vez. Pruebas: `pkg/validator/invalid_resource_test.go` y `pkg/structural`
 (`TestNormalizeDropsNonResources`).
+
+## Consecuencia: la entry rota sigue siendo un destino de referencia (incremento 2b)
+
+Quitar el objeto no quita la entry. Una entry de un Bundle cuyo recurso no es un recurso (quitado por `Normalize`, o
+que sigue escrito y no lo es, como `{}`) **sigue siendo un destino de referencia** (bundle.html#references), y lo ven
+igual todos los consumidores: la fase de referencias, `resolve()` de FHIRPath, el slicing y la conformidad del
+destino.
+
+- **El destino.** Es un nodo vacío, propio de cada entry, del tipo que declara su posición (el `type.code` del
+  `ElementDefinition`, `Resource` para `Bundle.entry.resource`).
+- **Con un `targetProfile` de tipos restringidos,** el destino no calza: `REFERENCE_INVALID_TARGET` («'Resource'»,
+  `Reference_REF_BadTargetType` en HL7). Con `Reference(Any)` o el `Resource` del core, no se informa nada.
+- **Contra un perfil derivado de `Resource`,** el nodo vacío se comprueba (cardinalidad e invariantes).
+- **`Not_Local` no se informa,** porque la entry está. Por lo mismo, la agregación `bundled` se cumple.
+- **Con un `fullUrl` duplicado,** cuenta como una coincidencia más.
+- **En un Bundle anidado,** la búsqueda no sigue en el externo.
+
+Para HL7 7.0.4 es lo mismo en R4, R4B y R5. Qué entry es rota lo decide `bundleref.Classifier`, con el registro de lo
+quitado (`Normalized.LostResource`) y el predicado `registry.IsResource`. La API directa de `pkg/reference` usa el
+mismo predicado. Pruebas: `pkg/validator/invalid_resource_2b_test.go`, `invalid_resource_2b_cache_test.go` e
+`invalid_resource_2b_conformance_test.go`, e `internal/bundleref`.

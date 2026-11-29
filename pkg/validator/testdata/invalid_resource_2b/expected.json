@@ -1,0 +1,3074 @@
+{
+ "batch-post": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3c"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "c-none": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-aggregation"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-aggregation"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-aggregation"
+   }
+  ]
+ },
+ "c-none-plain": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   }
+  ]
+ },
+ "c-ok": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   }
+  ]
+ },
+ "dup-broken-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "dup-broken-valid": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "dup-valid-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[1]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "dup-valid-valid": {
+  "4.0.1": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-7"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-4"
+   },
+   {
+    "expression": "Bundle.entry[2].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[2].resource.managingOrganization",
+    "kind": "multiple-matches"
+   }
+  ]
+ },
+ "f-any-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-any-emptyobj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-any-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-any-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-any-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-any-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-prof-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-prof-emptyobj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-prof-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-prof-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-prof-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-prof-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-rel-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-rel-emptyobj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-rel-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-rel-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-rel-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-rel-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Resource_RES_ID_Missing"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-urn-empty": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-urn-emptyobj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:Object must have some content"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-urn-missing": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-urn-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-urn-obj": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "f-urn-unknown": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "from-contained": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0].organization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0].organization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.contained[0].organization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "from-params": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.parameter[0].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.parameter[0].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.parameter[0].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "gp-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.generalPractitioner[0]",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.generalPractitioner[0]",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.generalPractitioner[0]",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "inv-false-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "inv-false-valid": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ]
+ },
+ "inv-id-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "inv-id-valid": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ]
+ },
+ "inv-true-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "inv-true-valid": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ]
+ },
+ "neg-array": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:The property resource must be an Object, not an Array (at Bu"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:The property resource must be an Object, not an Array (at Bu"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "other:The property resource must be an Object, not an Array (at Bu"
+   }
+  ]
+ },
+ "nest-in-params": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Parameters.parameter[0].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "nest-inner-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "res-core-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "res-meta-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target-profile"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "res-meta-valid": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[1].resource.entry[0].item",
+    "kind": "reference-target"
+   }
+  ]
+ },
+ "tx-nofullurl": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3c"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "tx-post": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3c"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-1"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-2"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-3"
+   },
+   {
+    "expression": "Bundle.entry[1].resource",
+    "kind": "constraint:irb-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "tx-put-rel": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3c"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "other:BUNDLE_ENTRY_URL_MATCHES_NO_ID"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "type-num": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "reference-target"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ },
+ "ver-broken": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[1].resource.managingOrganization",
+    "kind": "not-local"
+   },
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "resource-type"
+   }
+  ]
+ }
+}

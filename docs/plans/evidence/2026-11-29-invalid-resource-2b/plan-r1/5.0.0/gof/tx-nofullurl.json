@@ -1,0 +1,52 @@
+[
+  {
+    "resource": "r/5.0.0/cases/tx-nofullurl.json",
+    "valid": false,
+    "errors": 3,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "The JSON element 'resourceType' has the wrong JSON type: Number",
+        "expression": [
+          "Bundle.entry[0].resource"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: bdl-3c: 'For collections of type transaction or batch, all entries must contain request elements, and resources if the method is POST, PUT or PATCH' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)",
+        "expression": [
+          "Bundle"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Bundle.entry[1].resource"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: irb-1: 'irb-1'",
+        "expression": [
+          "Bundle.entry[1].resource"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "not-found",
+        "diagnostics": "URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110",
+        "expression": [
+          "Bundle.entry[1].resource.managingOrganization"
+        ]
+      }
+    ],
+    "duration": "5.467ms"
+  }
+]

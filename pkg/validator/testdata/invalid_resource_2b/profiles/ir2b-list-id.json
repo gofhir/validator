@@ -1,0 +1,32 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2b-list-id",
+ "url": "http://example.org/fhir/StructureDefinition/ir2b-list-id",
+ "name": "Ir2Blistid",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "List",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/List",
+ "differential": {
+  "element": [
+   {
+    "id": "List",
+    "path": "List"
+   },
+   {
+    "id": "List.entry.item",
+    "path": "List.entry.item",
+    "type": [
+     {
+      "code": "Reference",
+      "targetProfile": [
+       "http://example.org/fhir/StructureDefinition/ir2b-res-id"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

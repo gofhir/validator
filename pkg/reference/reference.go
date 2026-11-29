@@ -211,6 +211,9 @@ type Validator struct {
 	registry  *registry.Registry
 	walker    *walker.Walker
 	conformer slicematch.Conformer
+	// defaultClassifier instala el Classifier del registro, con una sola identidad, en las llamadas directas sin
+	// el de la validación: dos llamadas que comparten el almacén de índices comparten sus índices.
+	defaultClassifier func(context.Context) context.Context
 	// definitions names the definition a value declares for itself (an extension's url).
 	definitions DefinitionSource
 }
@@ -231,6 +234,7 @@ func New(reg *registry.Registry, opts ...Option) *Validator {
 		registry: reg,
 		walker:   walker.New(reg),
 	}
+	v.defaultClassifier = bundleref.ShareClassifier(bundleref.NewClassifier(reg, nil))
 	for _, o := range opts {
 		o(v)
 	}
@@ -400,6 +404,15 @@ func (rc *refContext) urnType(ref string) (string, bool) {
 	return t, true
 }
 
+// lostType dice si target, el destino de una referencia hallado en el Bundle de rc, es el destino vacío de una
+// entry cuyo recurso no es un recurso (bundleref.Index.LostType), y el tipo que declara su posición.
+func (rc *refContext) lostType(target map[string]any) (string, bool) {
+	if target == nil || rc.container == nil {
+		return "", false
+	}
+	return bundleref.IndexOf(rc.ctx, rc.container).LostType(target)
+}
+
 // WithIndexes returns ctx with a new store of the entry indexes references are resolved with,
 // for one validation: its conformance checks share it. A store keys Bundles by address, so it
 // must not outlive the validation.
@@ -486,6 +499,10 @@ func (v *Validator) ValidateDataWithBundleContext(ctx context.Context, resource 
 
 	// Build contained resource index for the root resource
 	ctx = bundleref.EnsureIndexes(ctx)
+	if bundleref.ClassifierFrom(ctx) == nil {
+		// Sin Normalize (la API directa): el objeto roto sigue en el mapa, y el registro lo reconoce.
+		ctx = v.defaultClassifier(ctx)
+	}
 	in, _ := ctx.Value(containerKey{}).(containers)
 	var external *scopeindex.External
 	if in.container != nil {
@@ -796,6 +813,11 @@ func (v *Validator) getAggregationModes(elemDef *registry.ElementDefinition) []s
 func (v *Validator) targetOf(refStr string, rc *refContext) (target map[string]any, targetType string) {
 	target, resolved := resolveTarget(refStr, rc)
 	if t, _ := target["resourceType"].(string); resolved && t != "" {
+		return target, t
+	}
+	if t, lost := rc.lostType(target); resolved && lost {
+		// La entry está en el Bundle y su recurso no es un recurso: un destino vacío del tipo que declara su
+		// posición, no el que dice la URL ni Reference.type (ADR-005).
 		return target, t
 	}
 	targetType = v.extractResourceType(refStr)

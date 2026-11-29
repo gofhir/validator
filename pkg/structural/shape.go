@@ -92,7 +92,7 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 		ctx.edits.drop(data, key, primitive)
 		return nil, false
 	case isArray:
-		v.checkItems(data, key, items, primitive, v.registry.HoldsResource(resolved.elemDef), path, ctx, result)
+		v.checkItems(data, key, items, primitive, v.registry.HoldsResource(resolved.elemDef), resolved.resolvedType, path, ctx, result)
 		return value, true
 	case repeats(resolved):
 		result.AddErrorWithID(issue.DiagStructureArrayExpected,
@@ -104,6 +104,7 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 			}
 			if v.holdsNoResource(resolved, m) {
 				ctx.edits.drop(data, key, false) // el único ítem no es un recurso: no queda nada
+				ctx.edits.lose(data, key, resolved.resolvedType)
 				return m, true
 			}
 			// the array's one item, as HL7 reads it
@@ -125,6 +126,7 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 		ctx.edits.drop(data, key, primitive)
 	} else if m, ok := value.(map[string]any); ok && v.holdsNoResource(resolved, m) {
 		ctx.edits.drop(data, key, false)
+		ctx.edits.lose(data, key, resolved.resolvedType)
 	}
 	return value, true
 }
@@ -133,8 +135,7 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 // (json.html#resources): su resourceType es un string que nombra un tipo que el registro conoce. Cualquier
 // otro objeto se informa y se quita, y ninguna fase lo lee (ADR-005).
 func (v *Validator) isResource(m map[string]any) bool {
-	name, _ := m[resourceTypeKey].(string)
-	return name != "" && v.registry.GetByType(name) != nil
+	return v.registry.IsResource(m)
 }
 
 // holdsNoResource dice si m, el valor de un elemento que contiene un recurso, no es uno.
@@ -142,10 +143,11 @@ func (v *Validator) holdsNoResource(resolved *resolvedElement, m map[string]any)
 	return v.registry.HoldsResource(resolved.elemDef) && !v.isResource(m)
 }
 
-// checkItems revisa los items de key, un array de data en path (un elemento que se repite), y reporta
+// checkItems revisa los items de key, un array de data en path (un elemento que se repite; declared es el tipo
+// que declara su posición), y reporta
 // los que están escritos de otro modo que como dice el elemento; con ctx.edits, registra cómo los deja
 // el parser de HL7.
-func (v *Validator) checkItems(data map[string]any, key string, items []any, primitive, holdsResource bool, path string, ctx *validationContext, result *issue.Result) {
+func (v *Validator) checkItems(data map[string]any, key string, items []any, primitive, holdsResource bool, declared, path string, ctx *validationContext, result *issue.Result) {
 	siblings, _ := data["_"+key].([]any)
 	var reported map[string]bool // a primitive array's items are reported at the array: once per shape
 	for i, item := range items {
@@ -160,6 +162,7 @@ func (v *Validator) checkItems(data map[string]any, key string, items []any, pri
 		}
 		if m, ok := item.(map[string]any); ok && holdsResource && !v.isResource(m) {
 			ctx.edits.dropResource(data, key, i, path)
+			ctx.edits.lose(data, key, declared)
 			continue
 		}
 		if !misshapenItem(primitive, item, sibling) {

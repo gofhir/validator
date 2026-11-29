@@ -979,6 +979,15 @@ func (r *Registry) IsResourceType(typeName string) bool {
 	return sd.Kind == KindResource
 }
 
+// IsResource dice si m, un objeto en posición de recurso, es un recurso como lo lee el validador de HL7
+// (json.html#resources): su resourceType es un string que nombra un tipo que el registro conoce. Cualquier otro
+// objeto no es un recurso (ADR-005). Es el único predicado de «es un recurso» que usa el registro de tipos:
+// Normalize, el clasificador de las entries de un Bundle y quien lo pregunta con un registro a mano lo comparten.
+func (r *Registry) IsResource(m map[string]any) bool {
+	name, _ := m["resourceType"].(string)
+	return name != "" && r.GetByType(name) != nil
+}
+
 // HoldsResource reports whether an element of definition def holds a resource: it has types, and
 // each is a resource type (kind resource), as Bundle.entry.resource, DomainResource.contained and
 // Parameters.parameter.resource are. An element named resourceType is not one

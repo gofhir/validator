@@ -1,0 +1,167 @@
+======== dup-broken-broken
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-7 | Constraint failed: bdl-7: 'FullUrl must be unique in a bundle, or else entries with the same fullUrl must have
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[1].resource  | Unable to find resourceType property
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-2 | Constraint failed: irb-2: 'irb-2'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  HL7  E Bundle.entry[2].resource.managingOrganization Bundle_BUNDLE_MultipleMatches | Multiple matches in bundle for reference urn:uuid:11111111-1111-4111-8111-111111111110
+  HL7  E Bundle.entry[2].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle | Constraint failed: bdl-7: 'FullUrl must be unique in a bundle, or else entries with the same fullUrl must have
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[1].resource | Missing 'resourceType' property
+  GOF  E Bundle.entry[2].resource | Constraint failed: irb-1: 'irb-1'
+  GOF  W Bundle.entry[2].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== dup-broken-valid
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-7 | Constraint failed: bdl-7: 'FullUrl must be unique in a bundle, or else entries with the same fullUrl must have
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-2 | Constraint failed: irb-2: 'irb-2'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  HL7  E Bundle.entry[2].resource.managingOrganization Bundle_BUNDLE_MultipleMatches | Multiple matches in bundle for reference urn:uuid:11111111-1111-4111-8111-111111111110
+  GOF  E Bundle | Constraint failed: bdl-7: 'FullUrl must be unique in a bundle, or else entries with the same fullUrl must have
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[2].resource | Constraint failed: irb-3: 'irb-3'
+  GOF  E Bundle.entry[2].resource | Constraint failed: irb-4: 'irb-4'
+  GOF  E Bundle.entry[2].resource | Constraint failed: irb-5: 'irb-5'
+======== dup-valid-broken
+  HL7  E Bundle http://hl7.org/fhir/StructureDefinition/Bundle#bdl-7 | Constraint failed: bdl-7: 'FullUrl must be unique in a bundle, or else entries with the same fullUrl must have
+  HL7  E Bundle.entry[1] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[1].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-4 | Constraint failed: irb-4: 'irb-4'
+  HL7  E Bundle.entry[2].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  HL7  E Bundle.entry[2].resource.managingOrganization Bundle_BUNDLE_MultipleMatches | Multiple matches in bundle for reference urn:uuid:11111111-1111-4111-8111-111111111110
+  HL7  E Bundle.entry[2].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle | Constraint failed: bdl-7: 'FullUrl must be unique in a bundle, or else entries with the same fullUrl must have
+  GOF  E Bundle.entry[1] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[1].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[2].resource | Constraint failed: irb-3: 'irb-3'
+  GOF  E Bundle.entry[2].resource | Constraint failed: irb-4: 'irb-4'
+  GOF  E Bundle.entry[2].resource | Constraint failed: irb-5: 'irb-5'
+======== from-contained
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.contained[0].organization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.contained[0].organization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== from-params
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.parameter[0].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.parameter[0].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== nest-inner-broken
+  HL7  E Bundle.entry[1].resource.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[1].resource.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  E Bundle.entry[1].resource.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-2 | Constraint failed: irb-2: 'irb-2'
+  HL7  E Bundle.entry[1].resource.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[1].resource.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  HL7  E Bundle.entry[1].resource.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[1].resource.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[1].resource.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource.entry[1].resource | Constraint failed: irb-3: 'irb-3'
+  GOF  E Bundle.entry[1].resource.entry[1].resource | Constraint failed: irb-4: 'irb-4'
+  GOF  E Bundle.entry[1].resource.entry[1].resource | Constraint failed: irb-5: 'irb-5'
+  GOF  W Bundle.entry[1].resource.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== r-none
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  W Bundle.entry[1].resource.managingOrganization Bundle_BUNDLE_Not_Local | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'irb-1'
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== r-num
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-2 | Constraint failed: irb-2: 'irb-2'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'irb-1'
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== r-ok
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-4 | Constraint failed: irb-4: 'irb-4'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-3: 'irb-3'
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-4: 'irb-4'
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-5: 'irb-5'
+======== res-core-broken
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.entry[0].item | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== res-profile-broken
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource.entry[0].item Reference_REF_CantMatchChoice | Unable to find a profile match for urn:uuid:11111111-1111-4111-8111-111111111110 among choices: http://example
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  W Bundle.entry[1].resource.entry[0].item | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== res-profile-valid
+  HL7  E Bundle.entry[1].resource.entry[0].item Reference_REF_BadTargetType | Invalid Resource target type. Found Organization, but expected one of ([Resource])
+  GOF  E Bundle.entry[1].resource.entry[0].item | Unable to find a profile match for urn:uuid:11111111-1111-4111-8111-111111111110 among choices: http://example
+======== single-contained
+  HL7  E Patient.contained  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained  | The property contained must be a JSON Array, not an Object (at Patient)
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained | 'contained' repeats: it must be a JSON array, not an object
+  GOF  E Patient.contained | The JSON element 'resourceType' has the wrong JSON type: Number
+======== single-contained-ok
+  HL7  E Patient.contained  | The property contained must be a JSON Array, not an Object (at Patient)
+  HL7  E Patient.contained[0] http://hl7.org/fhir/StructureDefinition/Organization#org-1 | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more tha
+  GOF  E Patient.contained | 'contained' repeats: it must be a JSON array, not an object
+  GOF  E Patient.contained[0] | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibly more tha
+======== tx-nofullurl
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  W Bundle.entry[1].resource.managingOrganization Bundle_BUNDLE_Not_Local | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'irb-1'
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== tx-post
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-2 | Constraint failed: irb-2: 'irb-2'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'irb-1'
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110
+======== tx-put-rel
+  HL7  E Bundle.entry[0] BUNDLE_ENTRY_URL_MATCHES_NO_ID | The fullUrl 'http://example.org/fhir/Organization/c1' looks like a RESTful server URL, but the resource has no
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-2 | Constraint failed: irb-2: 'irb-2'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-3 | Constraint failed: irb-3: 'irb-3'
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-5 | Constraint failed: irb-5: 'irb-5'
+  HL7  E Bundle.entry[1].resource.managingOrganization Reference_REF_BadTargetType | Invalid Resource target type. Found Resource, but expected one of ([Organization])
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'irb-1'
+======== ver-broken
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[1].resource http://example.org/fhir/StructureDefinition/ir3-pat#irb-1 | Constraint failed: irb-1: 'irb-1'
+  HL7  W Bundle.entry[1].resource.managingOrganization Bundle_BUNDLE_Not_Local | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110/_histor
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[1].resource | Constraint failed: irb-1: 'irb-1'
+  GOF  W Bundle.entry[1].resource.managingOrganization | URN reference is not locally contained within the bundle urn:uuid:11111111-1111-4111-8111-111111111110/_histor

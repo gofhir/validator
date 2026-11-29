@@ -1,0 +1,20 @@
+M1 LostResource siempre falso: killed by ./pkg/structural/ (--- FAIL: TestLostResource (1.36s)) 2s
+M2 el clasificador no mira los objetos que quedan: killed by ./internal/bundleref/ (--- FAIL: TestNewClassifier (0.72s)) 2s
+M3 la API directa sin clasificador: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceIndexCacheOrder (0.77s)) 3s (corrida aparte, tras actualizar el fragmento)
+M4 el tipo del destino es el de la URL: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceIndexCacheOrder (0.83s)) 3s
+M5 OfVersion acepta el destino vacio: killed by ./internal/bundleref/ (--- FAIL: TestIndexBrokenEntryRelativeAndVersion (0.00s)) 1s
+M6 Not_Local con el destino vacio: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceTargetMatchesHL7 (0.00s)) 5s
+M7 la agregacion sin el destino vacio: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceTargetMatchesHL7 (0.01s)) 5s
+M8 el destino vacio fuera de byFullURL: killed by ./internal/bundleref/ (--- FAIL: TestIndexBrokenEntryIsAnEmptyTarget (0.00s)) 1s
+M9 una entry sin resource es rota: killed by ./internal/bundleref/ (--- FAIL: TestNewClassifier (0.85s)) 2s
+M10 el arreglo de un elemento que no se repite es un recurso perdido: killed by ./pkg/structural/ (--- FAIL: TestLostResource (1.47s)) 2s
+M11 sin comprobar la conformidad del destino vacio: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceAdopterAcrossCalls (0.01s)) 5s
+M12 el destino vacio sin Scope: killed by ./internal/scopeindex/ (--- FAIL: TestAdoptEntryResolvesByIdentity (0.00s)) 1s
+M13 el tipo declarado no llega a constraint: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceAdopterAcrossCallsRealConformance (0.00s)) 5s
+M14 lostTypeOf vacio: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceAdopterAcrossCallsRealConformance (0.00s)) 4s
+M15 IsResource sin el registro: killed by ./internal/bundleref/ (--- FAIL: TestNewClassifier (0.72s)) 2s
+M16 sin registrar el elemento que no se repite: killed by ./pkg/structural/ (--- FAIL: TestLostResource (1.25s)) 2s
+M17 sin registrar el que se repite escrito como objeto: killed by ./pkg/structural/ (--- FAIL: TestLostResource (0.67s)) 1s
+M18 tipo declarado vacio en el clasificador de la API directa: killed by ./internal/bundleref/ (--- FAIL: TestNewClassifier (0.72s)) 2s
+M19 la clave del cache sin el clasificador (R1-1): killed by ./internal/bundleref/ (--- FAIL: TestIndexOfKeyedByClassifier (0.00s)) 2s
+M20 sin adoptar en un acierto del cache (R1-2): killed by ./internal/bundleref/ (--- FAIL: TestIndexAdoptsBrokenEntryTargets (0.00s)) 1s
