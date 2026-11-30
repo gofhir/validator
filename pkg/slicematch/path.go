@@ -175,7 +175,7 @@ func (w walker) walk(start cursor, values []any, valueless bool, prim registry.P
 	for _, v := range values {
 		tc := start.typeCode
 		if tc == "" {
-			tc = w.typeOf(start.allowed(), v)
+			tc = w.typeAt(start.node, start.allowed(), v)
 		}
 		states = append(states, state{cur: start, value: v, present: valueless && v == nil, typeCode: tc, prim: prim})
 	}
@@ -315,7 +315,7 @@ func (w walker) nameIn(st state, sd *registry.StructureDefinition, children []*r
 			if v == nil && el == nil {
 				continue
 			}
-			tc := w.typeOf(elementTypes(child, types), v)
+			tc := w.typeAt(child, elementTypes(child, types), v)
 			next := state{branch: st.branch, cur: cursor{sd: sd, node: child, key: key, types: types},
 				value: v, present: v == nil, typeCode: tc, frames: frames, in: w.within(st, child, v)}
 			if _, isObject := v.(map[string]any); !isObject && tc != "" && w.m.reg.IsPrimitiveTypeCode(tc) {
@@ -513,6 +513,34 @@ func itemAt(list []any, i int) any {
 		return list[i]
 	}
 	return nil
+}
+
+// typeAt es el tipo del valor v de node: como typeOf, salvo un objeto sin resourceType en la posición de un recurso,
+// el nodo vacío de un objeto roto (ADR-005), que tiene el tipo que declara la posición en la definición base y no
+// el de node, que puede restringirlo (una rebanada de Organization): un recurso vacío no es de su tipo.
+func (w walker) typeAt(node *registry.ElementNode, types []registry.Type, v any) string {
+	if m, ok := v.(map[string]any); ok && node != nil && w.holdsResource(types) {
+		if _, has := m[resourceTypeKey]; !has {
+			if declared := w.declaredResource(node.Def); declared != "" {
+				return declared
+			}
+		}
+	}
+	return w.typeOf(types, v)
+}
+
+// declaredResource es el tipo que declara la posición def, un elemento que contiene un recurso, en su definición
+// base («Resource» en contained), o "" si declara más de un tipo.
+func (w walker) declaredResource(def *registry.ElementDefinition) string {
+	if def.Base != nil && def.Base.Path != "" {
+		if base := w.m.reg.GetElementDefinition(def.Base.Path); base != nil {
+			def = base
+		}
+	}
+	if len(def.Type) != 1 || !w.m.reg.HoldsResource(def) {
+		return ""
+	}
+	return def.Type[0].Code
 }
 
 // typeOf returns the type of an instance value of an element of types: the resourceType of a

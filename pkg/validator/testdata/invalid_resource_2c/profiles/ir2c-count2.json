@@ -1,0 +1,29 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-count2",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-count2",
+ "name": "Ir2ccount2",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Patient",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+ "differential": {
+  "element": [
+   {
+    "id": "Patient",
+    "path": "Patient",
+    "constraint": [
+     {
+      "key": "count2",
+      "severity": "error",
+      "human": "contained.count() = 2",
+      "expression": "contained.count() = 2",
+      "source": "http://example.org/fhir/StructureDefinition/ir2c-count2"
+     }
+    ]
+   }
+  ]
+ }
+}

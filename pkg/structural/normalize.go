@@ -23,11 +23,32 @@ type Normalized struct {
 	Raw []byte
 
 	edits *edits
-	// lost son las posiciones de las que se quitó un objeto que no es un recurso (LostResource)
+	// lost son las posiciones en que un nodo vacío reemplazó a un objeto que no es un recurso (LostResource)
 	lost map[elementKey]lostResource
 	// empty are the objects written empty, reported; hadContent the objects that, as written, held
 	// one or a value that was dropped. Both by address, holding them.
 	empty, hadContent objects
+	// placeholders son los nodos vacíos que Normalize puso en la posición de un recurso roto, por dirección
+	placeholders placeholders
+	// emptyResources son los objetos vacíos escritos en la fuente en la posición de un recurso: no son un nodo de
+	// Normalize (se informan y se validan como escritos), pero su posición declara un tipo
+	emptyResources placeholders
+}
+
+// placeholders son los nodos vacíos puestos en lugar de un objeto que no es un recurso, por dirección: cada uno retiene
+// el nodo (su dirección no se reutiliza mientras viva) y el tipo que declara su posición.
+type placeholders map[uintptr]placeholder
+
+type placeholder struct {
+	node     map[string]any
+	typeName string
+}
+
+func (p *placeholders) add(m map[string]any, typeName string) {
+	if *p == nil {
+		*p = placeholders{}
+	}
+	(*p)[reflect.ValueOf(m).Pointer()] = placeholder{m, typeName}
 }
 
 // objects is a set of objects by address, which holds them (an address is not reused while it
@@ -46,9 +67,9 @@ func (o *objects) add(m map[string]any) {
 	(*o)[reflect.ValueOf(m).Pointer()] = m
 }
 
-// LostResource dice si de la posición key de holder, un objeto de la instancia ya editada, se quitó un objeto que
-// no es un recurso (un recurso sin resourceType válido, json.html#resources), y el tipo que declara esa posición
-// (ElementDefinition.type.code: Bundle.entry.resource declara «Resource»). Normalize lo quita para que ninguna
+// LostResource dice si en la posición key de holder, un objeto de la instancia ya editada, un nodo vacío reemplazó
+// a un objeto que no es un recurso (un recurso sin resourceType válido, json.html#resources), y el tipo que declara esa posición
+// (ElementDefinition.type.code: Bundle.entry.resource declara «Resource»). Normalize lo reemplaza para que ninguna
 // fase lo lea, pero la posición sigue siendo un destino de referencia (ADR-005): quien lo necesita lo pregunta
 // por el objeto que la tenía y la clave. No lo registra el arreglo escrito para un elemento que no se repite,
 // que es un error de forma y no un recurso roto.
@@ -58,6 +79,35 @@ func (n *Normalized) LostResource(holder map[string]any, key string) (typeName s
 	}
 	l, ok := n.lost[elementKey{reflect.ValueOf(holder).Pointer(), key}]
 	return l.typeName, ok
+}
+
+// Placeholder dice si m es uno de los nodos vacíos que Normalize puso en la posición de un objeto que no es un
+// recurso (ADR-005): el objeto roto no se lee, pero su posición sigue ocupada. Un objeto vacío escrito en la fuente
+// no lo es. Es seguro sobre un *Normalized nil.
+func (n *Normalized) Placeholder(m map[string]any) bool {
+	_, ok := n.PlaceholderType(m)
+	return ok
+}
+
+// PlaceholderType dice si m es un nodo vacío de Normalize (Placeholder) y el tipo que declara su posición
+// (ElementDefinition.type.code: contained declara «Resource»).
+func (n *Normalized) PlaceholderType(m map[string]any) (typeName string, ok bool) {
+	if n == nil || m == nil {
+		return "", false
+	}
+	p, ok := n.placeholders[reflect.ValueOf(m).Pointer()]
+	return p.typeName, ok
+}
+
+// PositionType dice si m es el nodo vacío de un objeto que no es un recurso (PlaceholderType) o un objeto vacío escrito
+// en la fuente en la posición de un recurso, y el tipo que declara esa posición. El segundo no se salta (Placeholder
+// es falso): se informa y se valida como está escrito, pero tiene la posición de un recurso.
+func (n *Normalized) PositionType(m map[string]any) (typeName string, ok bool) {
+	if typeName, ok = n.PlaceholderType(m); ok || n == nil || m == nil {
+		return typeName, ok
+	}
+	p, ok := n.emptyResources[reflect.ValueOf(m).Pointer()]
+	return p.typeName, ok
 }
 
 // Written is the path, as the source writes it, of a value at path in the resource as left: the
@@ -71,11 +121,11 @@ func (n *Normalized) Written(path string) string {
 }
 
 // WrittenResources es la ruta de un valor en path, de la instancia ya editada, tal como la informa el
-// validador de HL7: escrita solo en los arreglos de los que se quitó un objeto que no es un recurso, cuyos
-// ítems siguientes conservan su índice escrito (HL7 deja un nodo vacío en su lugar). En los demás arreglos
-// queda como en la instancia editada, renumerada después de los valores quitados por su forma. Se traduce
-// el prefijo que es una ruta de la instancia: un segmento que no lo es (un fragmento de FHIRPath, el nombre
-// de un slice) y lo que sigue quedan sin cambios, como en Written.
+// validador de HL7: como Written, salvo que el único ítem de un arreglo escrito como un solo valor lleva su índice
+// [0]. Un objeto que no es un recurso no se quita (lo reemplaza un nodo vacío), así que no desplaza los índices que
+// siguen; los valores mal escritos quitados sí, y se renumeran como en Written. Se traduce el prefijo que es una
+// ruta de la instancia: un segmento que no lo es (un fragmento de FHIRPath, el nombre de un slice) y lo que sigue
+// quedan sin cambios, como en Written.
 func (n *Normalized) WrittenResources(path string) string {
 	if n == nil || n.edits == nil || len(n.edits.arrays) == 0 {
 		return path
@@ -129,6 +179,8 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 			}
 		}
 	}
+	n.placeholders = ctx.edits.placeholders // apply los pone
+	n.emptyResources = ctx.edits.emptyResources
 	for _, is := range all.Issues {
 		switch issue.DiagnosticID(is.MessageID) {
 		case issue.DiagStructureEmptyObject, issue.DiagStructureArrayEmpty:
@@ -153,11 +205,15 @@ type edits struct {
 	arrays map[string]*arrayEdit
 	// empties are the objects written empty, and holders the objects that hold one
 	empties, holders objects
-	// lost son las posiciones de las que se quitó un objeto que no es un recurso (Normalized.LostResource)
+	// lost son las posiciones en que un nodo vacío reemplazó a un objeto que no es un recurso (Normalized.LostResource)
 	lost map[elementKey]lostResource
+	// placeholders son los nodos vacíos puestos en lugar de un objeto que no es un recurso (Normalized.Placeholder)
+	placeholders placeholders
+	// emptyResources son los objetos vacíos escritos en la posición de un recurso (Normalized.PositionType)
+	emptyResources placeholders
 }
 
-// lostResource es la posición de la que se quitó un objeto que no es un recurso: el objeto que la tenía, que
+// lostResource es la posición en que un nodo vacío reemplazó a un objeto que no es un recurso: el objeto que la tenía, que
 // retiene su dirección, y el tipo que la posición declara.
 type lostResource struct {
 	holder   map[string]any
@@ -177,17 +233,19 @@ type edit struct {
 	dropped bool
 	wrapped bool
 	drop    []int
+	// replace son los ítems (por índice) y replaced el valor, de objetos que no son un recurso: un nodo vacío propio
+	// los reemplaza, no se quitan
+	replace  []int
+	replaced bool
+	declared string // el tipo que declara la posición, de los nodos que reemplazan
 }
 
 // arrayEdit es cómo están escritos los ítems de un arreglo de la instancia editada: los índices quitados, o
-// wrapped si el arreglo es un solo valor escrito donde va el arreglo. El campo resources guarda, entre los
-// quitados, los de objetos que no son un recurso (dropResource): HL7 deja un nodo vacío en su lugar, así que los ítems
-// siguientes conservan su índice escrito en las rutas que informa (WrittenResources), a diferencia de los
-// que siguen a un valor mal escrito.
+// wrapped si el arreglo es un solo valor escrito donde va el arreglo. Un ítem reemplazado por un nodo vacío no
+// está aquí: no desplaza a los que le siguen.
 type arrayEdit struct {
-	dropped   []int
-	resources []int
-	wrapped   bool
+	dropped []int
+	wrapped bool
 }
 
 func (e *edits) at(parent map[string]any, key string) *edit {
@@ -248,25 +306,31 @@ func (e *edits) dropItem(parent map[string]any, key string, i int, primitive boo
 	}
 }
 
-// dropResource quita el ítem i del arreglo de key, en path tal como está escrito: un objeto en posición de
-// recurso que no es un recurso (resourceType ausente, que no es un string, vacío o de un tipo desconocido).
-// Es como dropItem, pero HL7 conserva su lugar, así que la renumeración no se informa (arrayEdit.resources).
-// No es un primitivo: no hay ítem "_key" que quitar con él.
-func (e *edits) dropResource(parent map[string]any, key string, i int, path string) {
+// replaceItem reemplaza el ítem i del arreglo de key por un nodo vacío propio: un objeto en posición de recurso
+// que no es un recurso (resourceType ausente, que no es un string o de un tipo desconocido). HL7 conserva su lugar
+// (lo cuenta en la cardinalidad y en el slicing), así que no es un borrado: los ítems siguientes no cambian de
+// índice. No es un primitivo: no hay ítem "_key" con él.
+func (e *edits) replaceItem(parent map[string]any, key string, i int, declared string) {
 	if e == nil {
 		return
 	}
 	x := e.at(parent, key)
-	if slices.Contains(x.drop, i) {
-		return
+	x.declared = declared
+	if !slices.Contains(x.replace, i) {
+		x.replace = append(x.replace, i)
 	}
-	x.drop = append(x.drop, i)
-	a := e.array(path)
-	a.dropped = append(a.dropped, i)
-	a.resources = append(a.resources, i)
 }
 
-// lose registra que se quitó de la posición key de parent un objeto que no es un recurso; declared es el tipo que
+// replaceValue reemplaza el valor de key, un elemento que no se repite, por un nodo vacío propio (replaceItem).
+func (e *edits) replaceValue(parent map[string]any, key, declared string) {
+	if e == nil {
+		return
+	}
+	x := e.at(parent, key)
+	x.replaced, x.declared = true, declared
+}
+
+// lose registra que en la posición key de parent un nodo vacío reemplazó a un objeto que no es un recurso; declared es el tipo que
 // la posición declara.
 func (e *edits) lose(parent map[string]any, key, declared string) {
 	if e == nil {
@@ -276,6 +340,14 @@ func (e *edits) lose(parent map[string]any, key, declared string) {
 		e.lost = map[elementKey]lostResource{}
 	}
 	e.lost[elementKey{reflect.ValueOf(parent).Pointer(), key}] = lostResource{holder: parent, typeName: declared}
+}
+
+// emptyResource registra m, un objeto vacío escrito en la posición de un recurso que declara typeName.
+func (e *edits) emptyResource(m map[string]any, typeName string) {
+	if e == nil {
+		return
+	}
+	e.emptyResources.add(m, typeName)
 }
 
 // empty records m, an empty object, and parent, the object that holds it, as judged on the source.
@@ -316,8 +388,8 @@ func (e *edits) apply(data map[string]any, raw []byte) ([]byte, bool) {
 	}
 	for i, k := range e.order {
 		x := e.byElement[k]
-		x.on(targets[i].parsed)
-		x.on(targets[i].exact)
+		x.on(targets[i].parsed, e.placeholders.add)
+		x.on(targets[i].exact, nil)
 	}
 	var out bytes.Buffer
 	enc := json.NewEncoder(&out)
@@ -329,12 +401,25 @@ func (e *edits) apply(data map[string]any, raw []byte) ([]byte, bool) {
 }
 
 // on makes the edit on parent, the parsed object or its exact twin. An array left with no item is
-// dropped: an empty array is no value (json.html).
-func (x *edit) on(parent map[string]any) {
+// dropped: an empty array is no value (json.html). A value that is no resource is replaced by an empty node of its
+// own; register, when set, receives it (the parsed one: Normalized.Placeholder).
+func (x *edit) on(parent map[string]any, register func(map[string]any, string)) {
+	node := func() map[string]any {
+		m := map[string]any{}
+		if register != nil {
+			register(m, x.declared)
+		}
+		return m
+	}
 	switch value := parent[x.key]; {
 	case x.dropped:
 		delete(parent, x.key)
+	case x.replaced:
+		parent[x.key] = node()
 	case x.wrapped:
+		if len(x.replace) > 0 {
+			value = node()
+		}
 		parent[x.key] = []any{value}
 	default:
 		items, ok := value.([]any)
@@ -342,6 +427,11 @@ func (x *edit) on(parent map[string]any) {
 			return
 		}
 		items = slices.Clone(items)
+		for _, i := range x.replace {
+			if i < len(items) {
+				items[i] = node()
+			}
+		}
 		drop := slices.Compact(slices.Sorted(slices.Values(x.drop)))
 		for _, i := range slices.Backward(drop) {
 			if i < len(items) {
@@ -357,9 +447,8 @@ func (x *edit) on(parent map[string]any) {
 }
 
 // written is the path, as the source writes it, of path in the instance as left (Normalized.Written).
-// Con resourcesOnly, solo se escriben los arreglos de los que se quitó un objeto que no es un recurso: en
-// ellos el índice es el que informa HL7 (el escrito, menos los valores quitados antes por su forma); en los
-// demás es el de la instancia editada (WrittenResources).
+// Con resourcesOnly (WrittenResources), un arreglo escrito como un solo valor lleva su índice [0]; en los demás
+// arreglos las rutas son las mismas.
 func (e *edits) written(path string, resourcesOnly bool) string {
 	segments := strings.Split(path, ".")
 	var out strings.Builder
@@ -388,27 +477,12 @@ func (e *edits) written(path string, resourcesOnly bool) string {
 			}
 			if !resourcesOnly {
 				shown = index
-			} else if len(a.resources) > 0 {
-				shown = hl7Index(index, a)
 			}
 		}
 		element += fmt.Sprintf("[%d]", index)
 		fmt.Fprintf(&out, "[%d]", shown)
 	}
 	return out.String()
-}
-
-// hl7Index es el índice que HL7 informa para el ítem de a escrito en written: el escrito, menos los ítems
-// anteriores quitados por su forma, que HL7 renumera; los que no son un recurso conservan su lugar. Cada
-// eliminación se compara con el índice escrito, no con uno ya descontado (code review R1).
-func hl7Index(written int, a *arrayEdit) int {
-	shape := 0
-	for _, d := range a.dropped {
-		if d < written && !slices.Contains(a.resources, d) {
-			shape++
-		}
-	}
-	return written - shape
 }
 
 // splitIndex splits a path segment "name[3]" into its name and index.

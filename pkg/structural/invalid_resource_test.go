@@ -19,8 +19,9 @@ func countOf(n *Normalized, id issue.DiagnosticID, path string) int {
 	return c
 }
 
-// Un objeto sin recurso en una posición de recurso se quita de los datos y de Raw, se informa una
-// vez en su ruta escrita, y los ítems que siguen conservan el índice escrito en la salida.
+// Un objeto sin recurso en una posición de recurso se reemplaza por un nodo vacío propio, en los datos y en Raw
+// (su posición sigue ocupada, ADR-005), se informa una vez en su ruta escrita, y los ítems que siguen conservan su
+// índice.
 func TestNormalizeDropsNonResources(t *testing.T) {
 	src := `{"resourceType":"Patient","contained":[
 		{"resourceType":"Organization","id":"a"},
@@ -33,15 +34,25 @@ func TestNormalizeDropsNonResources(t *testing.T) {
 		"name":[5,{"family":"f"}]}`
 	data, n := normalize(t, src)
 	contained := data["contained"].([]any)
-	if len(contained) != 3 {
-		t.Fatalf("contained has %d items, want 3 (Organization, HumanName, Organization)", len(contained))
+	if len(contained) != 7 {
+		t.Fatalf("contained has %d items, want 7 (4 empty nodes in place of the broken ones)", len(contained))
+	}
+	for i, item := range contained {
+		m := item.(map[string]any)
+		broken := i >= 1 && i <= 4
+		if n.Placeholder(m) != broken {
+			t.Errorf("contained[%d] placeholder = %v, want %v", i, !broken, broken)
+		}
+		if broken && len(m) != 0 {
+			t.Errorf("contained[%d] = %v, want an empty node", i, m)
+		}
 	}
 	var raw map[string]any
 	if err := json.Unmarshal(n.Raw, &raw); err != nil {
 		t.Fatal(err)
 	}
-	if got := len(raw["contained"].([]any)); got != 3 {
-		t.Errorf("Raw holds %d contained, want 3: %s", got, n.Raw)
+	if got := len(raw["contained"].([]any)); got != 7 {
+		t.Errorf("Raw holds %d contained, want 7: %s", got, n.Raw)
 	}
 	for _, bad := range []string{`"id":"x"`, `"resourceType":7`, `"resourceType":""`, `"Foo"`} {
 		if strings.Contains(string(n.Raw), bad) {
@@ -62,17 +73,17 @@ func TestNormalizeDropsNonResources(t *testing.T) {
 		t.Error("HumanName is a known name: it is not dropped")
 	}
 
-	// los ítems que siguen a los recursos quitados conservan su índice escrito; un valor mal escrito renumera
+	// un reemplazo no desplaza a los ítems que siguen; un valor mal escrito quitado sí, y se renumera
 	for path, want := range map[string]string{
 		"Patient.contained[0]":     "Patient.contained[0]",
-		"Patient.contained[1].id":  "Patient.contained[5].id",
-		"Patient.contained[2].id":  "Patient.contained[6].id",
+		"Patient.contained[5].id":  "Patient.contained[5].id",
+		"Patient.contained[6].id":  "Patient.contained[6].id",
 		"Patient.name[0].family":   "Patient.name[0].family",
 		"Patient.name[0]":          "Patient.name[0]",
-		"Patient.contained[2]":     "Patient.contained[6]",
+		"Patient.contained[6]":     "Patient.contained[6]",
 		"Patient.name[0].given[1]": "Patient.name[0].given[1]",
 		// el prefijo de instancia de un fragmento de FHIRPath se traduce, y el resto queda igual (code review R2)
-		"Patient.contained[1].where(id='a')": "Patient.contained[5].where(id='a')",
+		"Patient.contained[5].where(id='a')": "Patient.contained[5].where(id='a')",
 	} {
 		if got := n.WrittenResources(path); got != want {
 			t.Errorf("WrittenResources(%s) = %s, want %s", path, got, want)
@@ -90,14 +101,14 @@ func TestNormalizeDropsNonResources(t *testing.T) {
 	}
 }
 
-// El objeto roto de un elemento simple se quita sin dejar nada, y el suelto donde va el arreglo
-// también; el informe de «must be a JSON array» se conserva.
+// El objeto roto de un elemento simple lo reemplaza un nodo vacío, y el suelto donde va el arreglo también (el
+// único ítem del arreglo); el informe de «must be a JSON array» se conserva.
 func TestNormalizeDropsSingletonNonResource(t *testing.T) {
 	data, n := normalize(t, `{"resourceType":"Bundle","type":"collection",
 		"entry":[{"resource":{"id":"x"}},{"resource":{"resourceType":"Patient"}}]}`)
 	entries := data["entry"].([]any)
-	if _, has := entries[0].(map[string]any)["resource"]; has {
-		t.Error("the broken resource was not dropped")
+	if node, _ := entries[0].(map[string]any)["resource"].(map[string]any); node == nil || len(node) != 0 || !n.Placeholder(node) {
+		t.Error("the broken resource was not replaced by an empty node")
 	}
 	if _, has := entries[1].(map[string]any)["resource"]; !has {
 		t.Error("the valid resource was dropped")
@@ -107,15 +118,15 @@ func TestNormalizeDropsSingletonNonResource(t *testing.T) {
 	}
 
 	data, n = normalize(t, `{"resourceType":"Patient","contained":{"id":"x"}}`)
-	if _, has := data["contained"]; has {
-		t.Error("the singleton broken contained was left")
+	if items, _ := data["contained"].([]any); len(items) != 1 || !n.Placeholder(items[0].(map[string]any)) {
+		t.Errorf("the singleton broken contained is %v, want an array of one empty node", data["contained"])
 	}
 	if countOf(n, issue.DiagStructureArrayExpected, "Patient.contained") != 1 ||
 		countOf(n, issue.DiagStructureNoResourceType, "Patient.contained") != 1 {
 		t.Errorf("issues %v", n.Issues.Issues)
 	}
-	if strings.Contains(string(n.Raw), `"contained"`) {
-		t.Errorf("Raw holds it: %s", n.Raw)
+	if !strings.Contains(string(n.Raw), `"contained":[{}]`) {
+		t.Errorf("Raw does not hold the empty node: %s", n.Raw)
 	}
 }
 

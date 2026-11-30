@@ -1,0 +1,19 @@
+{
+ "resourceType": "Patient",
+ "id": "p1",
+ "name": [
+  {
+   "family": "X"
+  }
+ ],
+ "contained": [
+  {
+   "resourceType": "Organization",
+   "name": "O",
+   "id": "c1"
+  }
+ ],
+ "managingOrganization": {
+  "reference": "#c1"
+ }
+}

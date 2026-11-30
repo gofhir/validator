@@ -103,7 +103,9 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 				ctx.edits.empty(data, m)
 			}
 			if v.holdsNoResource(resolved, m) {
-				ctx.edits.drop(data, key, false) // el único ítem no es un recurso: no queda nada
+				// el único ítem no es un recurso: el arreglo queda con un nodo vacío en su lugar
+				ctx.edits.wrap(data, key, path)
+				ctx.edits.replaceItem(data, key, 0, resolved.resolvedType)
 				ctx.edits.lose(data, key, resolved.resolvedType)
 				return m, true
 			}
@@ -119,13 +121,16 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 	if m, empty := v.emptyObject(ctx, primitive, value); empty {
 		v.reportEmpty(key, path, result)
 		ctx.edits.empty(data, m)
+		if v.registry.HoldsResource(resolved.elemDef) {
+			ctx.edits.emptyResource(m, resolved.resolvedType)
+		}
 		return value, true
 	}
 	if misshapenItem(primitive, value, nil) {
 		v.reportShape(primitive, key, foundShape(value), path, result)
 		ctx.edits.drop(data, key, primitive)
 	} else if m, ok := value.(map[string]any); ok && v.holdsNoResource(resolved, m) {
-		ctx.edits.drop(data, key, false)
+		ctx.edits.replaceValue(data, key, resolved.resolvedType)
 		ctx.edits.lose(data, key, resolved.resolvedType)
 	}
 	return value, true
@@ -133,7 +138,7 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 
 // isResource dice si m, un objeto en posición de recurso, es un recurso como lo lee el validador de HL7
 // (json.html#resources): su resourceType es un string que nombra un tipo que el registro conoce. Cualquier
-// otro objeto se informa y se quita, y ninguna fase lo lee (ADR-005).
+// otro objeto se informa y lo reemplaza un nodo vacío, que ninguna fase lee como recurso (ADR-005).
 func (v *Validator) isResource(m map[string]any) bool {
 	return v.registry.IsResource(m)
 }
@@ -158,10 +163,13 @@ func (v *Validator) checkItems(data map[string]any, key string, items []any, pri
 		if m, empty := v.emptyObject(ctx, primitive, item); empty {
 			v.reportEmpty(key, fmt.Sprintf("%s[%d]", path, i), result)
 			ctx.edits.empty(data, m)
+			if holdsResource {
+				ctx.edits.emptyResource(m, declared)
+			}
 			continue
 		}
 		if m, ok := item.(map[string]any); ok && holdsResource && !v.isResource(m) {
-			ctx.edits.dropResource(data, key, i, path)
+			ctx.edits.replaceItem(data, key, i, declared)
 			ctx.edits.lose(data, key, declared)
 			continue
 		}

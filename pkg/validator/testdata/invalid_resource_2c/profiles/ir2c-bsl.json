@@ -1,0 +1,53 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-bsl",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-bsl",
+ "name": "Ir2cbsl",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Bundle",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Bundle",
+ "differential": {
+  "element": [
+   {
+    "id": "Bundle",
+    "path": "Bundle"
+   },
+   {
+    "id": "Bundle.entry",
+    "path": "Bundle.entry",
+    "slicing": {
+     "discriminator": [
+      {
+       "type": "profile",
+       "path": "resource"
+      }
+     ],
+     "rules": "closed"
+    }
+   },
+   {
+    "id": "Bundle.entry:s",
+    "path": "Bundle.entry",
+    "sliceName": "s",
+    "min": 1,
+    "max": "1"
+   },
+   {
+    "id": "Bundle.entry:s.resource",
+    "path": "Bundle.entry.resource",
+    "min": 1,
+    "type": [
+     {
+      "code": "Resource",
+      "profile": [
+       "http://hl7.org/fhir/StructureDefinition/Parameters"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

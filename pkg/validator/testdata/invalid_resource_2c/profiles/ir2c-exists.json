@@ -1,0 +1,29 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-exists",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-exists",
+ "name": "Ir2cexists",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Patient",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+ "differential": {
+  "element": [
+   {
+    "id": "Patient",
+    "path": "Patient",
+    "constraint": [
+     {
+      "key": "exists",
+      "severity": "error",
+      "human": "contained.exists()",
+      "expression": "contained.exists()",
+      "source": "http://example.org/fhir/StructureDefinition/ir2c-exists"
+     }
+    ]
+   }
+  ]
+ }
+}

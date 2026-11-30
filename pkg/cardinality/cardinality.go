@@ -213,8 +213,14 @@ func (v *Validator) validateChildren(ctx context.Context, owner, data map[string
 				continue
 			}
 			// A resource held in the element (Bundle.entry.resource, contained) is validated
-			// against its own definition by the walker.
+			// against its own definition by the walker; what the profile says of it under the element
+			// (contained.id with min 1) is counted in each one the element holds, the empty node of a
+			// broken one included (ADR-005).
 			if v.registry.HoldsResource(child.Def) {
+				if len(child.Children) > 0 {
+					// el dueño de sus hijos es el recurso contenido (Instance.Owner), no el contenedor
+					v.validateChildren(ctx, registry.ResourceOwner(m), m, childSD, child.Children, cv.Path(fhirPath), true, true, done, result)
+				}
 				continue
 			}
 			v.validateNode(ctx, owner, m, childSD, child, cv.TypeCode, cv.Path(fhirPath), done, result)

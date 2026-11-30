@@ -1,0 +1,436 @@
+--- FAIL: TestInvalidResourceContainedMatchesHL7 (2.56s)
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-bmin-missing (0.01s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-bmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-closed-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-closed-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-closed-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-closed-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-closed-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["not-slice @ Patient.contained[1]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-count1-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-count1-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-count1-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-count1-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-count2-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count2 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-count2-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count2 @ Patient" "resource-type @ Patient.contained[1]"]
+            want: ["resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-idmin-noid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["card-min:0 @ Patient.contained.id"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-idmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-min:0 @ Patient.contained.id" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-max-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-max-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["card-max:2 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-max-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-max-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[1]"]
+            want: ["card-max:2 @ Patient.contained" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-min-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-min-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-pmin-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Parameters.parameter.resource" "constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-pmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Parameters.parameter.resource" "constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-slice-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sprof-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sprof-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sprof-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sprof-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sprof-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["not-slice @ Patient.contained[1]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sres-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sres-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:2 @ Patient.contained:s" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sres-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/p-sres-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["card-max:2 @ Patient.contained:s" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-id-uri-to-container (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["orphan @ Patient"]
+            want: []
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-in-entry-noid-orphan (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-in-entry-noid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-in-params-noid-orphan (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-in-transaction-noid-orphan (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-noid-and-ref (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Patient"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-noid-two (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Patient"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-noid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Patient"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.0.1/v-questionnaire-noid-orphan (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["orphan @ Questionnaire"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-bmin-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-bmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-closed-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-closed-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-closed-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-closed-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-closed-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["not-slice @ Patient.contained[1]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-count1-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-count1-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-count1-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-count1-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-count2-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count2 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-count2-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count2 @ Patient" "resource-type @ Patient.contained[1]"]
+            want: ["resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-idmin-noid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["card-min:0 @ Patient.contained.id"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-idmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-min:0 @ Patient.contained.id" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-max-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-max-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["card-max:2 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-max-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-max-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[1]"]
+            want: ["card-max:2 @ Patient.contained" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-min-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-min-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-pmin-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Parameters.parameter.resource" "constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-pmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Parameters.parameter.resource" "constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-slice-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sprof-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sprof-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sprof-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sprof-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sprof-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["not-slice @ Patient.contained[1]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sres-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sres-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:2 @ Patient.contained:s" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sres-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/4.3.0/p-sres-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["card-max:2 @ Patient.contained:s" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-bmin-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource" "constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-bmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource" "constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "resource-type @ Bundle.entry[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-closed-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-closed-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-closed-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-closed-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-closed-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["not-slice @ Patient.contained[1]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-count1-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-count1-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-count1-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-count1-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["constraint:count1 @ Patient" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-count2-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count2 @ Patient" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-count2-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["constraint:count2 @ Patient" "resource-type @ Patient.contained[1]"]
+            want: ["resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-idmin-noid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: []
+            want: ["card-min:0 @ Patient.contained.id"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-idmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-min:0 @ Patient.contained.id" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-max-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-max-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["card-max:2 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-max-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-max-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-max:1 @ Patient.contained" "resource-type @ Patient.contained[1]"]
+            want: ["card-max:2 @ Patient.contained" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-min-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-min-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Patient.contained" "resource-type @ Patient.contained[0]"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-pmin-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Parameters.parameter.resource" "constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-pmin-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["card-min:0 @ Parameters.parameter.resource" "constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+            want: ["constraint:inv-1 @ Parameters.parameter[0]" "resource-type @ Parameters.parameter[0].resource"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-slice-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sprof-emptyobj (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["empty-object @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+            want: ["empty-object @ Patient.contained[0]" "not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sprof-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sprof-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sprof-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["not-slice @ Patient.contained[0]" "resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sprof-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["not-slice @ Patient.contained[1]" "resource-type @ Patient.contained[1]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sres-missing (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sres-num-and-valid (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]"]
+            want: ["card-max:2 @ Patient.contained:s" "resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sres-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[0]" "slice-min @ Patient.contained:s"]
+            want: ["resource-type @ Patient.contained[0]"]
+    --- FAIL: TestInvalidResourceContainedMatchesHL7/5.0.0/p-sres-valid-and-num (0.00s)
+        invalid_resource_2c_test.go:244: issues differ from HL7 7.0.4
+             got: ["resource-type @ Patient.contained[1]"]
+            want: ["card-max:2 @ Patient.contained:s" "resource-type @ Patient.contained[1]"]
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/validator	3.095s
+FAIL

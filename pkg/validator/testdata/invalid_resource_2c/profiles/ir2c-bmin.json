@@ -1,0 +1,25 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-bmin",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-bmin",
+ "name": "Ir2cbmin",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Bundle",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Bundle",
+ "differential": {
+  "element": [
+   {
+    "id": "Bundle",
+    "path": "Bundle"
+   },
+   {
+    "id": "Bundle.entry.resource",
+    "path": "Bundle.entry.resource",
+    "min": 1
+   }
+  ]
+ }
+}

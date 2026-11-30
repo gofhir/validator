@@ -873,7 +873,7 @@ func (v *Validator) structuralPhase(ctx context.Context, data map[string]any, sd
 	if skip {
 		return
 	}
-	structResult := v.structValidator.ValidateData(data, sd)
+	structResult := v.structValidator.ValidateDataSkipping(data, sd, normalizedIn(ctx).Placeholder)
 	if n := normalizedIn(ctx); vs == nil && n != nil {
 		asWritten := writtenIssuesIn(ctx)
 		for i := range structResult.Issues {

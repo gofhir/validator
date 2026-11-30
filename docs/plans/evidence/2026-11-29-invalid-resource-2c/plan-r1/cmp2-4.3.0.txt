@@ -1,0 +1,14 @@
+======== bmin-num
+  HL7  E Bundle.entry[0] http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  HL7  E Bundle.entry[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org
+  GOF  E Bundle.entry[0].resource | Minimum cardinality of 'Bundle.entry[0].resource' is 1, but found 0
+  GOF  E Bundle.entry[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== bmin-valid
+======== pmin-num
+  HL7  E Parameters.parameter[0] http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http
+  HL7  E Parameters.parameter[0].resource  | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Parameters.parameter[0] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http
+  GOF  E Parameters.parameter[0].resource | Minimum cardinality of 'Parameters.parameter[0].resource' is 1, but found 0
+  GOF  E Parameters.parameter[0].resource | The JSON element 'resourceType' has the wrong JSON type: Number
+======== pmin-valid

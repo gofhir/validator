@@ -1,0 +1,24 @@
+{
+ "resourceType": "Patient",
+ "id": "p1",
+ "name": [
+  {
+   "family": "X"
+  }
+ ],
+ "contained": [
+  {
+   "resourceType": "Organization",
+   "name": "O",
+   "id": "c1"
+  },
+  {
+   "resourceType": "Organization",
+   "name": "O",
+   "id": "c2",
+   "partOf": {
+    "reference": "#c1"
+   }
+  }
+ ]
+}

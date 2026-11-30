@@ -60,6 +60,9 @@ Con `"resourceType": 42`, el segundo pedía un Scope que el primero no tenía, y
 
 ## Consecuencia: el objeto que no es un recurso se quita (incremento 2a)
 
+> Desde el incremento 2c, el objeto no se quita: lo reemplaza un nodo vacío (ver la última sección). Lo demás de
+> esta sección sigue vigente.
+
 Un objeto en una posición de tipo `Resource` (`contained`, `Bundle.entry.resource`, `Parameters.parameter.resource`,
 `Bundle.entry.response.outcome`) cuyo `resourceType` falta, no es un string, es `""` o no nombra un tipo que el
 registro conozca, se informa una vez, en su ruta escrita, y **se quita** (`structural.Normalize`): ninguna fase lo lee,
@@ -94,3 +97,36 @@ Para HL7 7.0.4 es lo mismo en R4, R4B y R5. Qué entry es rota lo decide `bundle
 quitado (`Normalized.LostResource`) y el predicado `registry.IsResource`. La API directa de `pkg/reference` usa el
 mismo predicado. Pruebas: `pkg/validator/invalid_resource_2b_test.go`, `invalid_resource_2b_cache_test.go` e
 `invalid_resource_2b_conformance_test.go`, e `internal/bundleref`.
+
+## Consecuencia: la posición del recurso roto queda ocupada por un nodo vacío (incremento 2c)
+
+Plan: [docs/plans/2026-11-29-invalid-resource-2c.md](../plans/2026-11-29-invalid-resource-2c.md). `structural.Normalize`
+ya no quita el objeto que no es un recurso: lo reemplaza, en cualquier posición de recurso (se repita o no), por un
+**nodo vacío propio**, registrado por identidad (`Normalized.Placeholder`). Es lo que hace HL7 7.0.4 en R4, R4B y R5,
+medido en `docs/plans/evidence/2026-11-29-invalid-resource-2c/`:
+
+- **La cardinalidad lo cuenta** («found 2» con un válido al lado; `Bundle.entry.resource min 1` se cumple). Lo que el
+  perfil declara bajo la posición (`contained.id min 1`) se cuenta en cada recurso que tiene, el nodo incluido («found 0»).
+- **El slicing lo evalúa** como un recurso vacío del tipo que declara la posición en la definición base (no el de la
+  rebanada que la restringe): calza en una rebanada de tipo `Resource` y no en una de un tipo concreto ni de un perfil
+  de otro tipo (`conformer.check`).
+- **FHIRPath lo ve sin valor:** `count()` lo cuenta, y `exists()` y `empty()` no (como `holdsAValue` de HL7).
+- **Ninguna otra fase lo lee:** la fase estructural lo salta (`ValidateDataSkipping`), porque ya se informó al
+  normalizar. Un `{}` escrito en la fuente no es un nodo de `Normalize` y conserva sus diagnósticos.
+- Un reemplazo no es un borrado: los ítems que siguen no cambian de índice, y `WrittenResources` ya no resta nada por él.
+
+**Contenidos huérfanos (`dom-3`).** La `dom-3` de R4 se corrige con la de R4B (errata por expresión, `pkg/registry/errata.go`):
+un contenido sin `id` que nada refiere es huérfano, y un `uri` `'#'` refiere al contenedor. La de R5 (y la de R6
+`6.0.0-snapshot1`) repite la forma de R4 y no tiene una publicación posterior que la corrija: pérdida conocida,
+reportada a HL7 (borrador A). El huérfano se informa como `dom-3` en el contenedor, donde la especificación pone la
+invariante; HL7 lo informa en cada contenido.
+
+**Diferencias deliberadas con HL7 7.0.4:**
+- `Resource_RES_ID_Missing` en los contenidos: ninguna sección exige un `id`, y el ejemplo de references.html#contained
+  (R4 y R5) tiene un contenido sin `id` que refiere al contenedor con `#` (borrador B).
+- `CONTAINED_ORPHAN_DOM3` y `RES_ID_Missing` del nodo vacío: no es un recurso.
+- `Validation_VAL_Profile_NotAllowed` sobre los elementos del contenido que `Resource` no tiene, cuando el perfil
+  despliega hijos bajo `contained`: un contenido se valida contra su propio tipo (borrador C).
+
+Pruebas: `pkg/validator/invalid_resource_2c_test.go` (145 casos por versión contra HL7, la pérdida de R5 y la
+diferencia de `NotAllowed`), `pkg/registry/errata_dom3_test.go` y `pkg/structural/invalid_resource_test.go`.
