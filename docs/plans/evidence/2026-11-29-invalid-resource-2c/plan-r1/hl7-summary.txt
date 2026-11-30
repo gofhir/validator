@@ -1,0 +1,312 @@
+##### 4.0.1
+== min-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== closed-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-valid
+== closed-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-valid
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+== slice-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 2 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-valid
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+== slice-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:org': a matching slice is required, but not found (from http://example.org/fhir/Struc
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== slice-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:org': a matching slice is required, but not found (from http://example.org/fhir/Struc
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== closed-valid
+== closed-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== slice-valid
+== max-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c2; ids: ) 
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+##### 4.3.0
+== min-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== closed-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-valid
+== closed-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-valid
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+== slice-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 2 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-valid
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+== slice-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:org': a matching slice is required, but not found (from http://example.org/fhir/Struc
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== slice-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:org': a matching slice is required, but not found (from http://example.org/fhir/Struc
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== closed-valid
+== closed-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== slice-valid
+== max-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+##### 5.0.0
+== min-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== closed-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-valid
+== closed-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-valid
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+== slice-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 2 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== max-valid
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+== slice-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:org': a matching slice is required, but not found (from http://example.org/fhir/Struc
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== slice-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:org': a matching slice is required, but not found (from http://example.org/fhir/Struc
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== closed-valid
+== closed-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-num-and-valid
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== min-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== slice-valid
+== max-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_Maximum | Patient.contained: max allowed = 0, but found 1 (from http://example.org/fhir/StructureDefinition/ir2c-max)
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-emptyobj
+   E Patient.contained[0]  | Object must have some content
+   F Patient.contained[0]  | Unable to find resourceType property
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+== count-num
+   F Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+   E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+   E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c2'
+   E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+   E Patient Validation_VAL_Profile_NoSnapshot | StructureDefinition http://example.org/fhir/StructureDefinition/ir2c-count has no snapshot - validation is aga
+   E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer

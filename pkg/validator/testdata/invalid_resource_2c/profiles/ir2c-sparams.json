@@ -1,0 +1,48 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-sparams",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-sparams",
+ "name": "Ir2csparams",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Patient",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+ "differential": {
+  "element": [
+   {
+    "id": "Patient",
+    "path": "Patient"
+   },
+   {
+    "id": "Patient.contained",
+    "path": "Patient.contained",
+    "slicing": {
+     "discriminator": [
+      {
+       "type": "profile",
+       "path": "$this"
+      }
+     ],
+     "rules": "closed"
+    }
+   },
+   {
+    "id": "Patient.contained:s",
+    "path": "Patient.contained",
+    "sliceName": "s",
+    "min": 1,
+    "max": "1",
+    "type": [
+     {
+      "code": "Resource",
+      "profile": [
+       "http://hl7.org/fhir/StructureDefinition/Parameters"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

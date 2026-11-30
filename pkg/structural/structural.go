@@ -92,6 +92,14 @@ type validationContext struct {
 	// edits, when set, records how the misshapen values leave the instance (Normalize); it is the
 	// same for the resources the root holds
 	edits *edits
+	// placeholder, when set, dice si un objeto es el nodo vacío que Normalize puso en la posición de un recurso roto
+	// (Normalized.Placeholder): ya se informó una vez y no es un recurso que validar.
+	placeholder func(map[string]any) bool
+}
+
+// skips dice si m es un nodo vacío puesto por Normalize (placeholder).
+func (c *validationContext) skips(m map[string]any) bool {
+	return c.placeholder != nil && c.placeholder(m)
 }
 
 // buildElementIndex creates an index for fast element lookup from a StructureDefinition.
@@ -167,6 +175,13 @@ func (v *Validator) Validate(resource []byte, sd *registry.StructureDefinition) 
 // ValidateData validates the structure of a pre-parsed FHIR resource against its StructureDefinition.
 // This is the preferred method when JSON has already been parsed to avoid redundant parsing.
 func (v *Validator) ValidateData(data map[string]any, sd *registry.StructureDefinition) *issue.Result {
+	return v.ValidateDataSkipping(data, sd, nil)
+}
+
+// ValidateDataSkipping es ValidateData que no valida los nodos vacíos que Normalize puso en lugar de un recurso roto
+// (placeholder, Normalized.Placeholder): ya se informaron al normalizar. Un objeto vacío escrito en la fuente no lo
+// es, y conserva sus diagnósticos.
+func (v *Validator) ValidateDataSkipping(data map[string]any, sd *registry.StructureDefinition, placeholder func(map[string]any) bool) *issue.Result {
 	result := issue.GetPooledResult()
 
 	// Get the root type from SD
@@ -181,8 +196,9 @@ func (v *Validator) ValidateData(data map[string]any, sd *registry.StructureDefi
 
 	// Create validation context
 	ctx := &validationContext{
-		rootSD:  sd,
-		rootIdx: idx,
+		rootSD:      sd,
+		rootIdx:     idx,
+		placeholder: placeholder,
 	}
 
 	// Validate the root element and all children
@@ -474,7 +490,7 @@ func (v *Validator) validateContainedResources(contained []any, baseFhirPath str
 
 	for i, item := range contained {
 		resourceMap, ok := item.(map[string]any)
-		if !ok {
+		if !ok || ctx.skips(resourceMap) {
 			continue
 		}
 
@@ -513,6 +529,8 @@ func (v *Validator) validateContainedResources(contained []any, baseFhirPath str
 			rootSD:  containedSD,
 			rootIdx: containedIdx,
 			edits:   ctx.edits,
+
+			placeholder: ctx.placeholder,
 		}
 
 		// Validate the contained resource against its own SD
@@ -524,6 +542,9 @@ func (v *Validator) validateContainedResources(contained []any, baseFhirPath str
 // validateResourceElement validates a Resource-typed element against its own StructureDefinition.
 // This is used for elements like Bundle.entry.resource or Parameters.parameter.resource.
 func (v *Validator) validateResourceElement(data map[string]any, fhirPath string, ctx *validationContext, result *issue.Result) {
+	if ctx.skips(data) {
+		return
+	}
 	resourceType, _ := data[resourceTypeKey].(string)
 	if resourceType == "" {
 		ReportNoResourceType(result, data, fhirPath)
@@ -547,6 +568,8 @@ func (v *Validator) validateResourceElement(data map[string]any, fhirPath string
 		rootSD:  resourceSD,
 		rootIdx: resourceIdx,
 		edits:   ctx.edits,
+
+		placeholder: ctx.placeholder,
 	}
 
 	// Validate the resource against its own SD

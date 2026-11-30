@@ -1,0 +1,31 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "q1",
+ "status": "draft",
+ "contained": [
+  {
+   "resourceType": "ValueSet",
+   "id": "c1",
+   "status": "draft",
+   "compose": {
+    "include": [
+     {
+      "system": "http://example.org/cs",
+      "concept": [
+       {
+        "code": "a"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "linkId": "1",
+   "type": "choice",
+   "answerValueSet": "#c1"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-psl",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-psl",
+ "name": "Ir2cpsl",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Parameters",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Parameters",
+ "differential": {
+  "element": [
+   {
+    "id": "Parameters",
+    "path": "Parameters"
+   },
+   {
+    "id": "Parameters.parameter",
+    "path": "Parameters.parameter",
+    "slicing": {
+     "discriminator": [
+      {
+       "type": "profile",
+       "path": "resource"
+      }
+     ],
+     "rules": "closed"
+    }
+   },
+   {
+    "id": "Parameters.parameter:s",
+    "path": "Parameters.parameter",
+    "sliceName": "s",
+    "min": 1,
+    "max": "1"
+   },
+   {
+    "id": "Parameters.parameter:s.resource",
+    "path": "Parameters.parameter.resource",
+    "min": 1,
+    "type": [
+     {
+      "code": "Resource",
+      "profile": [
+       "http://hl7.org/fhir/StructureDefinition/Parameters"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

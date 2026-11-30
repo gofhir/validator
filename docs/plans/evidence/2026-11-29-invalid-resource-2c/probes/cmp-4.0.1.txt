@@ -1,0 +1,109 @@
+======== v-canonical
+  HL7  E Questionnaire.contained[0].compose.include[0].system TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Example URLs are not allowed in this context (http://example.org/cs)
+======== v-dup-id
+  HL7  E Patient.contained[1] RESOURCE_DUPLICATE_CONTAINED_ID | Duplicate ID for contained resource: c1
+  GOF  E Patient.contained[1] | Duplicate ID for contained resource: c1
+======== v-id-to-container
+  HL7  W Patient.contained[0] All_observations_should_have_a_performer | Best Practice Recommendation: In general, all observations should have a performer
+  HL7  W Patient.contained[0] All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+======== v-in-entry-noid
+  HL7  E Bundle.entry[0].resource.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Bundle.entry[0].resource.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Bundle.entry[0].resource.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#'
+  GOF  E Bundle.entry[0].resource.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided'
+  GOF  E Bundle.entry[0].resource.managingOrganization.reference | The reference '#' names the resource that contains this one, but this resource is not contained
+======== v-in-entry-orphan
+  HL7  E Bundle.entry[0].resource.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'c1' is not referenced to from elsewhere in the containing resource nor does it refer t
+  GOF  E Bundle.entry[0].resource | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== v-narrative-a
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== v-narrative-img
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== v-noid
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+======== v-noid-to-container
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  W Patient.contained[0] All_observations_should_have_a_performer | Best Practice Recommendation: In general, all observations should have a performer
+  HL7  W Patient.contained[0] All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+======== v-orphan
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'c1' is not referenced to from elsewhere in the containing resource nor does it refer t
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== v-orphan-second
+  HL7  E Patient.contained[1] CONTAINED_ORPHAN_DOM3 | The contained resource 'c2' is not referenced to from elsewhere in the containing resource nor does it refer t
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== v-ref
+======== v-sibling
+======== v-sibling-chain-orphan
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'c1' is not referenced to from elsewhere in the containing resource nor does it refer t
+  HL7  E Patient.contained[1] CONTAINED_ORPHAN_DOM3 | The contained resource 'c2' is not referenced to from elsewhere in the containing resource nor does it refer t
+  GOF  E Patient | Constraint failed: dom-3: 'If the resource is contained in another resource, it SHALL be referred to from else
+======== v-uri
+======== x-empty
+  HL7  E Patient.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name '')
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== x-emptyobj
+  HL7  E Patient.contained[0]  | Object must have some content
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | 'contained' is an empty object: an element must have a value or children
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== x-in-entry
+  HL7  E Bundle.entry[0].resource.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Bundle.entry[0].resource.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Bundle.entry[0].resource.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Bundle.entry[0].resource.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== x-narrative
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.text.div Type_Specific_Checks_DT_XHTML_Resolve | Hyperlink '#c1' at 'div/a' for 'O' does not resolve
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-object
+  HL7  E Patient.contained  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained  | The property contained must be a JSON Array, not an Object (at Patient)
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained | 'contained' repeats: it must be a JSON array, not an object
+  GOF  E Patient.contained | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-ref-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c1; ids: ) 
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+  GOF  E Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided'
+  GOF  E Patient.managingOrganization.reference | Contained resource 'c1' not found. Reference is not defined within the resource
+======== x-ref-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.managingOrganization Reference_REF_CantResolve | Unable to resolve resource with reference '#c1'
+  HL7  E Patient.managingOrganization http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: c1; ids: ) 
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided'
+  GOF  E Patient.managingOrganization.reference | Contained resource 'c1' not found. Reference is not defined within the resource
+======== x-second
+  HL7  E Patient.contained[1]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[1] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[1] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[1] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== x-unknown
+  HL7  E Patient.contained[0]  | Contained resource does not appear to be a FHIR resource (unknown name 'Foo')
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | Unknown resourceType 'Foo'

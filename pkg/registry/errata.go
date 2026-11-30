@@ -239,6 +239,17 @@ var expressionErrata = []expressionErratum{{
 	published:   `name.matches('[A-Z]([A-Za-z0-9_]){0,254}')`,
 	corrected:   `name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')`,
 	source:      "hl7.fhir.r4b.core#4.3.0 StructureDefinition/CodeSystem, csd-0",
+}, {
+	// R4 publishes dom-3 (a contained resource must be referred to from the container) in a form that lets a
+	// contained resource with no id pass as referred to: without id.exists(), '#'+id is empty and the whole
+	// test is empty, not false. Its last branch repeats the canonical one where the uri one goes, so a uri
+	// equal to '#', a reference to the container, does not count. R4B applies both. The rule is published
+	// on every resource, and the snapshots of R4 spell its source four ways, so it is corrected by its
+	// expression. R5 publishes the R4 form again: no later release corrects it (plan 2c, section 2.4).
+	fhirVersion: fhirR4,
+	published:   `contained.where((('#'+id in (%resource.descendants().reference | %resource.descendants().as(canonical) | %resource.descendants().as(uri) | %resource.descendants().as(url))) or descendants().where(reference = '#').exists() or descendants().where(as(canonical) = '#').exists() or descendants().where(as(canonical) = '#').exists()).not()).trace('unmatched', id).empty()`,
+	corrected:   `contained.where(((id.exists() and ('#'+id in (%resource.descendants().reference | %resource.descendants().as(canonical) | %resource.descendants().as(uri) | %resource.descendants().as(url)))) or descendants().where(reference = '#').exists() or descendants().where(as(canonical) = '#').exists() or descendants().where(as(uri) = '#').exists()).not()).trace('unmatched', id).empty()`,
+	source:      "hl7.fhir.r4b.core#4.3.0 StructureDefinition/DomainResource, dom-3",
 }}
 
 // contextErratum adds a context of use to an extension whose published contexts leave out a target

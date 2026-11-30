@@ -1,0 +1,30 @@
+{
+ "resourceType": "Patient",
+ "id": "p1",
+ "name": [
+  {
+   "family": "X"
+  }
+ ],
+ "meta": {
+  "profile": [
+   "http://example.org/fhir/StructureDefinition/ir2c-sparams"
+  ]
+ },
+ "contained": [
+  {
+   "resourceType": "Organization",
+   "name": "O",
+   "id": "c2"
+  },
+  {
+   "resourceType": 5,
+   "id": "c1"
+  }
+ ],
+ "generalPractitioner": [
+  {
+   "reference": "#c2"
+  }
+ ]
+}

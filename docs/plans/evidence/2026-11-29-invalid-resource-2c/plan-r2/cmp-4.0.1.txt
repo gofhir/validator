@@ -1,0 +1,171 @@
+======== count1-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: count1: 'contained.count() = 1' (defined in http://example.org/fhir/StructureDefinition/ir2
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== count1-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: count1: 'contained.count() = 1' (defined in http://example.org/fhir/StructureDefinition/ir2
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== count1-num-and-valid
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-count1#count1 | Constraint failed: count1: 'contained.count() = 1' (defined in http://example.org/fhir/StructureDefinition/ir2
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== count1-two-valid
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-count1#count1 | Constraint failed: count1: 'contained.count() = 1' (defined in http://example.org/fhir/StructureDefinition/ir2
+  GOF  E Patient | Constraint failed: count1: 'contained.count() = 1' (defined in http://example.org/fhir/StructureDefinition/ir2
+======== count1-valid
+======== count2-missing
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-count2#count2 | Constraint failed: count2: 'contained.count() = 2' (defined in http://example.org/fhir/StructureDefinition/ir2
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: count2: 'contained.count() = 2' (defined in http://example.org/fhir/StructureDefinition/ir2
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== count2-num
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-count2#count2 | Constraint failed: count2: 'contained.count() = 2' (defined in http://example.org/fhir/StructureDefinition/ir2
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: count2: 'contained.count() = 2' (defined in http://example.org/fhir/StructureDefinition/ir2
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== count2-num-and-valid
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: count2: 'contained.count() = 2' (defined in http://example.org/fhir/StructureDefinition/ir2
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== count2-two-valid
+======== count2-valid
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-count2#count2 | Constraint failed: count2: 'contained.count() = 2' (defined in http://example.org/fhir/StructureDefinition/ir2
+  GOF  E Patient | Constraint failed: count2: 'contained.count() = 2' (defined in http://example.org/fhir/StructureDefinition/ir2
+======== empty-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== empty-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== empty-num-and-valid
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-empty#empty | Constraint failed: empty: 'contained.empty()' (defined in http://example.org/fhir/StructureDefinition/ir2c-emp
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: empty: 'contained.empty()' (defined in http://example.org/fhir/StructureDefinition/ir2c-emp
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== empty-two-valid
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-empty#empty | Constraint failed: empty: 'contained.empty()' (defined in http://example.org/fhir/StructureDefinition/ir2c-emp
+  GOF  E Patient | Constraint failed: empty: 'contained.empty()' (defined in http://example.org/fhir/StructureDefinition/ir2c-emp
+======== empty-valid
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-empty#empty | Constraint failed: empty: 'contained.empty()' (defined in http://example.org/fhir/StructureDefinition/ir2c-emp
+  GOF  E Patient | Constraint failed: empty: 'contained.empty()' (defined in http://example.org/fhir/StructureDefinition/ir2c-emp
+======== exists-missing
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-exists#exists | Constraint failed: exists: 'contained.exists()' (defined in http://example.org/fhir/StructureDefinition/ir2c-e
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: exists: 'contained.exists()' (defined in http://example.org/fhir/StructureDefinition/ir2c-e
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== exists-num
+  HL7  E Patient http://example.org/fhir/StructureDefinition/ir2c-exists#exists | Constraint failed: exists: 'contained.exists()' (defined in http://example.org/fhir/StructureDefinition/ir2c-e
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient | Constraint failed: exists: 'contained.exists()' (defined in http://example.org/fhir/StructureDefinition/ir2c-e
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== exists-num-and-valid
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== exists-two-valid
+======== exists-valid
+======== sexist-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.contained[0] SLICING_CANNOT_BE_EVALUATED | Slicing cannot be evaluated: Discriminator (id) is based on element existence, but slice Patient.contained:s n
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== sexist-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.contained[0] SLICING_CANNOT_BE_EVALUATED | Slicing cannot be evaluated: Discriminator (id) is based on element existence, but slice Patient.contained:s n
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== sexist-num-and-valid
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.contained[0] SLICING_CANNOT_BE_EVALUATED | Slicing cannot be evaluated: Discriminator (id) is based on element existence, but slice Patient.contained:s n
+  HL7  E Patient.contained[1] SLICING_CANNOT_BE_EVALUATED | Slicing cannot be evaluated: Discriminator (id) is based on element existence, but slice Patient.contained:s n
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+  GOF  E Patient.contained[1] | Element does not match any defined slice (slicing rules are 'closed')
+======== sexist-two-valid
+  HL7  E Patient.contained[0] SLICING_CANNOT_BE_EVALUATED | Slicing cannot be evaluated: Discriminator (id) is based on element existence, but slice Patient.contained:s n
+  HL7  E Patient.contained[1] SLICING_CANNOT_BE_EVALUATED | Slicing cannot be evaluated: Discriminator (id) is based on element existence, but slice Patient.contained:s n
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | Element does not match any defined slice (slicing rules are 'closed')
+  GOF  E Patient.contained[1] | Element does not match any defined slice (slicing rules are 'closed')
+======== sexist-valid
+  HL7  E Patient.contained[0] SLICING_CANNOT_BE_EVALUATED | Slicing cannot be evaluated: Discriminator (id) is based on element existence, but slice Patient.contained:s n
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | Element does not match any defined slice (slicing rules are 'closed')
+======== sprof-missing
+  HL7  E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:s': a matching slice is required, but not found (from http://example.org/fhir/Structu
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== sprof-num
+  HL7  E Patient Validation_VAL_Profile_Minimum_SLICE | Slice 'Patient.contained:s': a matching slice is required, but not found (from http://example.org/fhir/Structu
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== sprof-num-and-valid
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  HL7  E Patient.contained[0] Validation_VAL_Profile_NotSlice | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== sprof-two-valid
+  HL7  E Patient Validation_VAL_Profile_Maximum | Patient.contained:s: max allowed = 1, but found 2 (from http://example.org/fhir/StructureDefinition/ir2c-sprof
+  GOF  E Patient.contained:s | Maximum cardinality of 'Patient.contained:s' is 1, but found 2
+======== sprof-valid
+======== sres-missing
+  HL7  E Patient.contained[0]  | Unable to find resourceType property
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | Missing 'resourceType' property
+======== sres-num
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained:s | Minimum cardinality of 'Patient.contained:s' is 1, but found 0
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== sres-num-and-valid
+  HL7  E Patient Validation_VAL_Profile_Maximum | Patient.contained:s: max allowed = 1, but found 2 (from http://example.org/fhir/StructureDefinition/ir2c-sres)
+  HL7  E Patient.contained[0]  | The JSON element 'resourceType' has the wrong JSON type: Number
+  HL7  E Patient.contained[0] CONTAINED_ORPHAN_DOM3 | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer
+  HL7  E Patient.contained[0] Resource_RES_ID_Missing | Resource requires an id, but none is present
+  GOF  E Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+======== sres-two-valid
+  HL7  E Patient Validation_VAL_Profile_Maximum | Patient.contained:s: max allowed = 1, but found 2 (from http://example.org/fhir/StructureDefinition/ir2c-sres)
+  GOF  E Patient.contained:s | Maximum cardinality of 'Patient.contained:s' is 1, but found 2
+======== sres-valid

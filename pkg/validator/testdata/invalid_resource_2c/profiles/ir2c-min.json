@@ -1,0 +1,25 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-min",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-min",
+ "name": "Ir2cmin",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Patient",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+ "differential": {
+  "element": [
+   {
+    "id": "Patient",
+    "path": "Patient"
+   },
+   {
+    "id": "Patient.contained",
+    "path": "Patient.contained",
+    "min": 1
+   }
+  ]
+ }
+}

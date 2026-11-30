@@ -1,0 +1,29 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-empty",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-empty",
+ "name": "Ir2cempty",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Patient",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+ "differential": {
+  "element": [
+   {
+    "id": "Patient",
+    "path": "Patient",
+    "constraint": [
+     {
+      "key": "empty",
+      "severity": "error",
+      "human": "contained.empty()",
+      "expression": "contained.empty()",
+      "source": "http://example.org/fhir/StructureDefinition/ir2c-empty"
+     }
+    ]
+   }
+  ]
+ }
+}

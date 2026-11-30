@@ -1,0 +1,25 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "ir2c-pmin",
+ "url": "http://example.org/fhir/StructureDefinition/ir2c-pmin",
+ "name": "Ir2cpmin",
+ "status": "active",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Parameters",
+ "derivation": "constraint",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Parameters",
+ "differential": {
+  "element": [
+   {
+    "id": "Parameters",
+    "path": "Parameters"
+   },
+   {
+    "id": "Parameters.parameter.resource",
+    "path": "Parameters.parameter.resource",
+    "min": 1
+   }
+  ]
+ }
+}

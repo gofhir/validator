@@ -1,0 +1,16 @@
+M1 sin la errata: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.09s)) 5s
+M2 la errata también en R5: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.17s)) 5s
+M3 la errata con el published cambiado: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.04s)) 5s
+M4 la rama del uri devuelta a canonical: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.03s)) 4s
+M5 el oráculo cuenta RES_ID_Missing: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.01s)) 4s
+M6 el oráculo no empareja huérfanos: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.04s)) 4s
+M7 el roto se quita, como en el 2a: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.01s)) 4s
+M8 el nodo calza en el slice de un tipo concreto: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.02s)) 4s
+M8b el nodo no calza en ningún slice: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.13s)) 4s
+M8c conformer.check sin el tipo declarado: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.01s)) 5s
+M9 la fase estructural no salta el nodo: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceTargetMatchesHL7 (0.00s)) 5s
+M9b se salta también un {} escrito: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceTargetMatchesHL7 (0.00s)) 4s
+Ma el {} suelto sin tipo declarado: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.02s)) 4s
+Mb el test de NotAllowed no busca: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedProfiledChildrenNotAllowed (0.00s)) 4s
+M10 el nodo toma el id del roto: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceTargetMatchesHL7 (0.00s)) 4s
+M11 expected.json sin un issue: killed by ./pkg/validator/ (--- FAIL: TestInvalidResourceContainedMatchesHL7 (0.03s)) 4s

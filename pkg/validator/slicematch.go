@@ -398,7 +398,13 @@ func (st *conformState) settle(key conformKey, depth int, ans bool) {
 func (c conformer) check(ctx context.Context, data map[string]any, profile *registry.StructureDefinition, scope slicematch.Scope) bool {
 	// A resource conforms only to a profile of its own type: the phases look elements up by path,
 	// and a Patient checked against a Practitioner profile would find nothing to object to.
-	if rt, _ := data["resourceType"].(string); rt != "" && rt != profile.Type {
+	rt, _ := data["resourceType"].(string)
+	if rt != "" && rt != profile.Type {
+		return false
+	}
+	// El nodo vacío de un objeto roto no tiene resourceType, pero su posición declara un tipo (lostTypeOf): un perfil
+	// de otro tipo lo rechaza antes de validar, como a un recurso de otro tipo (ADR-005).
+	if declared := lostTypeOf(ctx, data, scope); rt == "" && declared != "" && declared != profile.Type {
 		return false
 	}
 	// EnsureSnapshot takes the definition's lock; reading Snapshot here would race with a
@@ -428,11 +434,18 @@ func (c conformer) check(ctx context.Context, data map[string]any, profile *regi
 	return result.ErrorCount() == 0
 }
 
-// lostTypeOf es el tipo que declara la posición de data si es el destino vacío de una entry cuyo recurso no es
+// lostTypeOf es el tipo que declara la posición de data si es el nodo vacío que Normalize puso en lugar de un
+// objeto que no es un recurso, o un objeto vacío escrito en esa posición (Normalized.PositionType), o el destino vacío de una entry cuyo recurso no es
 // un recurso (bundleref.Index.LostType), o "". Ese nodo no tiene resourceType: el tipo llega a la comprobación
 // explícito, sin un hijo visible para FHIRPath (ADR-005).
 func lostTypeOf(ctx context.Context, data map[string]any, scope slicematch.Scope) string {
-	if scope.Container == nil || len(data) != 0 {
+	if len(data) != 0 {
+		return ""
+	}
+	if typeName, ok := normalizedIn(ctx).PositionType(data); ok {
+		return typeName
+	}
+	if scope.Container == nil {
 		return ""
 	}
 	typeName, _ := bundleref.IndexOf(ctx, scope.Container).LostType(data)
