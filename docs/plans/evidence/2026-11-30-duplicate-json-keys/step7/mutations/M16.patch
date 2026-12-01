@@ -1,0 +1,16 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -244,7 +244,12 @@
+ var seed = maphash.MakeSeed()
+ 
+ func hash(b []byte) int {
+-	return int(maphash.Bytes(seed, b) & math.MaxInt32) // cabe en un int de 32 bits
++	h := uint32(2166136261)
++	for _, c := range b {
++		h = (h ^ uint32(c)) * 16777619
++	}
++	_ = seed
++	return int(h & math.MaxInt32)
+ }
+ 
+ // addKey registra el nombre k en el objeto f, o, si ya estaba, el miembro repetido.

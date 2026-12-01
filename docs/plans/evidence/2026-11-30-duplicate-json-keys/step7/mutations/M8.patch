@@ -1,0 +1,12 @@
+--- a/pkg/validator/validator.go
++++ b/pkg/validator/validator.go
+@@ -858,8 +858,7 @@
+ 		return data, resource, nil, err
+ 	}
+ 	kept = jsondup.Blank(resource, duplicates)
+-	data = nil
+-	err = json.Unmarshal(kept, &data)
++	_ = kept
+ 	return data, kept, duplicates, err
+ }
+ 

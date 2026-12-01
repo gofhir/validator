@@ -1,0 +1,1861 @@
+--- FAIL: TestFind (0.00s)
+    --- FAIL: TestFind/second_occurrence (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 51]]
+    --- FAIL: TestFind/three_occurrences_are_one_duplicate (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 51] [51 64]]
+    --- FAIL: TestFind/repeated_right_after_the_first (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[31 37]]
+    --- FAIL: TestFind/repeated_in_the_middle (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[37 43]]
+    --- FAIL: TestFind/repeated_last (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"b" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[37 43]]
+    --- FAIL: TestFind/resourceType_repeated (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"resourceType" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[25 54]]
+    --- FAIL: TestFind/consecutive_removals (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"} {"b" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[31 37] [37 43] [49 55]]
+    --- FAIL: TestFind/interleaved_names,_in_the_order_of_the_repeat (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"b" "Patient"} {"a" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[37 43] [43 49]]
+    --- FAIL: TestFind/escaped_letter_in_the_repeat (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 51]]
+    --- FAIL: TestFind/escaped_letter_in_the_first (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 51]]
+    --- FAIL: TestFind/escaped_d (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"d" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[31 37]]
+    --- FAIL: TestFind/surrogate_pair_against_the_raw_character (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"😀" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[42 51]]
+    --- FAIL: TestFind/surrogate_pair_in_upper_and_lower_case (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"😀" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[34 43]]
+    --- FAIL: TestFind/escaped_quote_in_the_name (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a\"b" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[34 43]]
+    --- FAIL: TestFind/quote_as_\u0022 (0.00s)
+        jsondup_test.go:128: the case is not valid JSON: {"resourceType":"Patient","a\"b":1,"a"b":2}
+    --- FAIL: TestFind/backslash_as_\u005c (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a\\b" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[34 42]]
+    --- FAIL: TestFind/solidus_escaped_and_raw (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a/b" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[34 42]]
+    --- FAIL: TestFind/braces,_quotes_and_commas_inside_strings (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"u" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[49 61]]
+    --- FAIL: TestFind/values_of_every_kind (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"} {"b" "Patient"} {"c" "Patient"} {"d" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[34 44] [53 62] [74 81] [88 95]]
+    --- FAIL: TestFind/whitespace_and_newlines_around_the_member (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[35 50]]
+    --- FAIL: TestFind/carriage_returns_and_tabs (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[34 43]]
+    --- FAIL: TestFind/array_item (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"family" "Patient.name[1]"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[62 75]]
+    --- FAIL: TestFind/nested_deeply (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"e" "Patient.a.b.c[0].d[0]"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[53 59]]
+    --- FAIL: TestFind/duplicate_inside_a_removed_value_is_not_reported (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"name" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[49 86]]
+    --- FAIL: TestFind/duplicate_inside_the_third_occurrence_is_not_reported (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[31 37] [37 55]]
+    --- FAIL: TestFind/duplicate_inside_the_kept_value_and_the_outer_one (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"family" "Patient.name[0]"} {"name" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[47 60] [62 86]]
+    --- FAIL: TestFind/companion__x_is_written_x (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"id" "Patient.gender"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[61 70]]
+    --- FAIL: TestFind/companion__given[1]_is_given[1] (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"id" "Patient.name[0].given[1]"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[77 86]]
+    --- FAIL: TestFind/companion_inside_a_contained_resource (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"id" "Patient.contained[0].name"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[107 116]]
+    --- FAIL: TestFind/the_name__x_itself_keeps_its_underscore (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"_birthDate" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[49 73]]
+    --- FAIL: TestFind/contained_resource (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"id" "Patient.contained[0]"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[78 87]]
+    --- FAIL: TestFind/Bundle_entry_resource (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"gender" "Bundle.entry[0].resource"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[107 125]]
+    --- FAIL: TestFind/Parameters_resource (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"gender" "Parameters.parameter[0].resource"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[106 124]]
+    --- FAIL: TestFind/root_name_is_the_first_resourceType,_wherever_it_is (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"id" "Observation"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 47]]
+    --- FAIL: TestFind/root_name_is_the_first_of_two_resourceType (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"resourceType" "Patient"} {"id" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[25 54] [63 72]]
+    --- FAIL: TestFind/two_objects,_source_order (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient.name[0]"} {"b" "Patient.name[1]"} {"c" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[40 46] [54 60] [68 74]]
+    --- FAIL: TestFind/empty_containers (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[32 39]]
+    --- FAIL: TestFind/dotted_name_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`a.b`"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 44]]
+    --- FAIL: TestFind/backtick_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`a\\`b`"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 44]]
+    --- FAIL: TestFind/backslash_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`a\\\\b`"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[39 45]]
+    --- FAIL: TestFind/space_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`a b`"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 44]]
+    --- FAIL: TestFind/leading_digit_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`1a`"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[37 43]]
+    --- FAIL: TestFind/hyphen_in_the_path,_in_an_array_item (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`a-b`[0]"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[39 45]]
+    --- FAIL: TestFind/control_character_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`a\\u0001b`"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[43 49]]
+    --- FAIL: TestFind/non-ASCII_letter_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.`é`"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[37 43]]
+    --- FAIL: TestFind/empty_name_in_the_path (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.``"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[35 41]]
+    --- FAIL: TestFind/simple_name_with_underscore_and_digits_is_not_quoted (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"x" "Patient.a_1"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[38 44]]
+    --- FAIL: TestFind/a_dotted_name_that_repeats (0.00s)
+        jsondup_test.go:144: duplicates
+             got: []
+            want: [{"a.b" "Patient"}]
+        jsondup_test.go:147: ranges
+             got: []
+            want: [[33 41]]
+--- FAIL: TestBlank (0.00s)
+    --- FAIL: TestBlank/second_occurrence (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"gender\":\"a\",\"gender\":\"b\"}"
+            want: "{\"resourceType\":\"Patient\",\"gender\":\"a\"             }"
+    --- FAIL: TestBlank/three_occurrences_are_one_duplicate (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"gender\":\"a\",\"gender\":\"b\",\"gender\":\"c\"}"
+            want: "{\"resourceType\":\"Patient\",\"gender\":\"a\"                          }"
+    --- FAIL: TestBlank/repeated_right_after_the_first (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":1,\"a\":2,\"b\":3}"
+            want: "{\"resourceType\":\"Patient\",\"a\":1      ,\"b\":3}"
+    --- FAIL: TestBlank/repeated_in_the_middle (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":1,\"b\":2,\"a\":3,\"c\":4}"
+            want: "{\"resourceType\":\"Patient\",\"a\":1,\"b\":2      ,\"c\":4}"
+    --- FAIL: TestBlank/repeated_last (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":1,\"b\":2,\"b\":3}"
+            want: "{\"resourceType\":\"Patient\",\"a\":1,\"b\":2      }"
+    --- FAIL: TestBlank/resourceType_repeated (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"resourceType\":\"Observation\",\"id\":\"x\"}"
+            want: "{\"resourceType\":\"Patient\"                             ,\"id\":\"x\"}"
+    --- FAIL: TestBlank/consecutive_removals (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":1,\"a\":2,\"a\":3,\"b\":4,\"b\":5}"
+            want: "{\"resourceType\":\"Patient\",\"a\":1            ,\"b\":4      }"
+    --- FAIL: TestBlank/interleaved_names,_in_the_order_of_the_repeat (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":1,\"b\":2,\"b\":3,\"a\":4}"
+            want: "{\"resourceType\":\"Patient\",\"a\":1,\"b\":2            }"
+    --- FAIL: TestBlank/escaped_letter_in_the_repeat (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"gender\":\"a\",\"gender\":\"b\"}"
+            want: "{\"resourceType\":\"Patient\",\"gender\":\"a\"             }"
+    --- FAIL: TestBlank/escaped_letter_in_the_first (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"gender\":\"a\",\"gender\":\"b\"}"
+            want: "{\"resourceType\":\"Patient\",\"gender\":\"a\"             }"
+    --- FAIL: TestBlank/escaped_d (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"d\":1,\"d\":2}"
+            want: "{\"resourceType\":\"Patient\",\"d\":1      }"
+    --- FAIL: TestBlank/surrogate_pair_against_the_raw_character (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"\\ud83d\\ude00\":1,\"😀\":2}"
+            want: "{\"resourceType\":\"Patient\",\"\\ud83d\\ude00\":1         }"
+    --- FAIL: TestBlank/surrogate_pair_in_upper_and_lower_case (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"😀\":1,\"😀\":2}"
+            want: "{\"resourceType\":\"Patient\",\"😀\":1         }"
+    --- FAIL: TestBlank/escaped_quote_in_the_name (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\\\"b\":1,\"a\\\"b\":2}"
+            want: "{\"resourceType\":\"Patient\",\"a\\\"b\":1         }"
+    --- FAIL: TestBlank/quote_as_\u0022 (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\\\"b\":1,\"a\"b\":2}"
+            want: "{\"resourceType\":\"Patient\",\"a\\\"b\":1        }"
+    --- FAIL: TestBlank/backslash_as_\u005c (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\\\\b\":1,\"a\\b\":2}"
+            want: "{\"resourceType\":\"Patient\",\"a\\\\b\":1        }"
+    --- FAIL: TestBlank/solidus_escaped_and_raw (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\\/b\":1,\"a/b\":2}"
+            want: "{\"resourceType\":\"Patient\",\"a\\/b\":1        }"
+    --- FAIL: TestBlank/braces,_quotes_and_commas_inside_strings (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"t\":\"x{}\\\",[]:\",\"u\":\"}\",\"u\":\"{,\\\"}\"}"
+            want: "{\"resourceType\":\"Patient\",\"t\":\"x{}\\\",[]:\",\"u\":\"}\"            }"
+    --- FAIL: TestBlank/values_of_every_kind (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":1.50,\"a\":1e999,\"b\":true,\"b\":null,\"c\":[1,[2]],\"c\":{},\"d\":{},\"d\":[]}"
+            want: "{\"resourceType\":\"Patient\",\"a\":1.50          ,\"b\":true         ,\"c\":[1,[2]]       ,\"d\":{}       }"
+    --- FAIL: TestBlank/whitespace_and_newlines_around_the_member (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\"\n ,\"a\":1\n ,\n  \"a\"\n  :\n  2 \n}"
+            want: "{\"resourceType\":\"Patient\"\n ,\"a\":1\n  \n     \n   \n    \n}"
+    --- FAIL: TestBlank/carriage_returns_and_tabs (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\r\n\t\"a\":1,\r\n\t\"a\":2\r\n}"
+            want: "{\"resourceType\":\"Patient\",\r\n\t\"a\":1  \n      \r\n}"
+    --- FAIL: TestBlank/array_item (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"A\"},{\"family\":\"B\",\"family\":\"C\"}]}"
+            want: "{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"A\"},{\"family\":\"B\"             }]}"
+    --- FAIL: TestBlank/nested_deeply (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":{\"b\":{\"c\":[{\"d\":[{\"e\":1,\"e\":2}]}]}}}"
+            want: "{\"resourceType\":\"Patient\",\"a\":{\"b\":{\"c\":[{\"d\":[{\"e\":1      }]}]}}}"
+    --- FAIL: TestBlank/duplicate_inside_a_removed_value_is_not_reported (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"A\"}],\"name\":[{\"family\":\"x\",\"family\":\"y\"}]}"
+            want: "{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"A\"}]                                     }"
+    --- FAIL: TestBlank/duplicate_inside_the_third_occurrence_is_not_reported (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":1,\"a\":2,\"a\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"a\":1                        }"
+    --- FAIL: TestBlank/duplicate_inside_the_kept_value_and_the_outer_one (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"A\",\"family\":\"B\"}],\"name\":[{\"family\":\"C\"}]}"
+            want: "{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"A\"             }]                        }"
+    --- FAIL: TestBlank/companion__x_is_written_x (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"gender\":\"male\",\"_gender\":{\"id\":\"a\",\"id\":\"b\"}}"
+            want: "{\"resourceType\":\"Patient\",\"gender\":\"male\",\"_gender\":{\"id\":\"a\"         }}"
+    --- FAIL: TestBlank/companion__given[1]_is_given[1] (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"name\":[{\"given\":[\"A\",\"B\"],\"_given\":[null,{\"id\":\"a\",\"id\":\"b\"}]}]}"
+            want: "{\"resourceType\":\"Patient\",\"name\":[{\"given\":[\"A\",\"B\"],\"_given\":[null,{\"id\":\"a\"         }]}]}"
+    --- FAIL: TestBlank/companion_inside_a_contained_resource (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"contained\":[{\"resourceType\":\"Organization\",\"id\":\"o\",\"name\":\"A\",\"_name\":{\"id\":\"x\",\"id\":\"y\"}}]}"
+            want: "{\"resourceType\":\"Patient\",\"contained\":[{\"resourceType\":\"Organization\",\"id\":\"o\",\"name\":\"A\",\"_name\":{\"id\":\"x\"         }}]}"
+    --- FAIL: TestBlank/the_name__x_itself_keeps_its_underscore (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"_birthDate\":{\"id\":\"a\"},\"_birthDate\":{\"id\":\"b\"}}"
+            want: "{\"resourceType\":\"Patient\",\"_birthDate\":{\"id\":\"a\"}                        }"
+    --- FAIL: TestBlank/contained_resource (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"contained\":[{\"resourceType\":\"Organization\",\"id\":\"o\",\"id\":\"p\"}]}"
+            want: "{\"resourceType\":\"Patient\",\"contained\":[{\"resourceType\":\"Organization\",\"id\":\"o\"         }]}"
+    --- FAIL: TestBlank/Bundle_entry_resource (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"resource\":{\"resourceType\":\"Patient\",\"gender\":\"male\",\"gender\":\"female\"}}]}"
+            want: "{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"resource\":{\"resourceType\":\"Patient\",\"gender\":\"male\"                  }}]}"
+    --- FAIL: TestBlank/Parameters_resource (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Parameters\",\"parameter\":[{\"name\":\"p\",\"resource\":{\"resourceType\":\"Patient\",\"gender\":\"male\",\"gender\":\"female\"}}]}"
+            want: "{\"resourceType\":\"Parameters\",\"parameter\":[{\"name\":\"p\",\"resource\":{\"resourceType\":\"Patient\",\"gender\":\"male\"                  }}]}"
+    --- FAIL: TestBlank/root_name_is_the_first_resourceType,_wherever_it_is (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"id\":\"x\",\"resourceType\":\"Observation\",\"id\":\"y\"}"
+            want: "{\"id\":\"x\",\"resourceType\":\"Observation\"         }"
+    --- FAIL: TestBlank/root_name_is_the_first_of_two_resourceType (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"resourceType\":\"Observation\",\"id\":\"a\",\"id\":\"b\"}"
+            want: "{\"resourceType\":\"Patient\"                             ,\"id\":\"a\"         }"
+    --- FAIL: TestBlank/two_objects,_source_order (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"name\":[{\"a\":1,\"a\":2},{\"b\":1,\"b\":2}],\"c\":1,\"c\":2}"
+            want: "{\"resourceType\":\"Patient\",\"name\":[{\"a\":1      },{\"b\":1      }],\"c\":1      }"
+    --- FAIL: TestBlank/empty_containers (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\":{},\"a\":[],\"b\":[[]]}"
+            want: "{\"resourceType\":\"Patient\",\"a\":{}       ,\"b\":[[]]}"
+    --- FAIL: TestBlank/dotted_name_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a.b\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"a.b\":{\"x\":1      }}"
+    --- FAIL: TestBlank/backtick_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a`b\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"a`b\":{\"x\":1      }}"
+    --- FAIL: TestBlank/backslash_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\\\\b\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"a\\\\b\":{\"x\":1      }}"
+    --- FAIL: TestBlank/space_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a b\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"a b\":{\"x\":1      }}"
+    --- FAIL: TestBlank/leading_digit_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"1a\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"1a\":{\"x\":1      }}"
+    --- FAIL: TestBlank/hyphen_in_the_path,_in_an_array_item (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a-b\":[{\"x\":1,\"x\":2}]}"
+            want: "{\"resourceType\":\"Patient\",\"a-b\":[{\"x\":1      }]}"
+    --- FAIL: TestBlank/control_character_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a\\u0001b\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"a\\u0001b\":{\"x\":1      }}"
+    --- FAIL: TestBlank/non-ASCII_letter_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"é\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"é\":{\"x\":1      }}"
+    --- FAIL: TestBlank/empty_name_in_the_path (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"\":{\"x\":1      }}"
+    --- FAIL: TestBlank/simple_name_with_underscore_and_digits_is_not_quoted (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a_1\":{\"x\":1,\"x\":2}}"
+            want: "{\"resourceType\":\"Patient\",\"a_1\":{\"x\":1      }}"
+    --- FAIL: TestBlank/a_dotted_name_that_repeats (0.00s)
+        jsondup_test.go:160: Blank
+             got: "{\"resourceType\":\"Patient\",\"a.b\":1,\"a.b\":2}"
+            want: "{\"resourceType\":\"Patient\",\"a.b\":1        }"
+--- FAIL: TestBlankProperties (0.00s)
+    --- FAIL: TestBlankProperties/second_occurrence (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestBlankProperties/three_occurrences_are_one_duplicate (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:c resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestBlankProperties/repeated_right_after_the_first (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 b:3 resourceType:Patient]
+            want: map[a:1 b:3 resourceType:Patient]
+    --- FAIL: TestBlankProperties/repeated_in_the_middle (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:3 b:2 c:4 resourceType:Patient]
+            want: map[a:1 b:2 c:4 resourceType:Patient]
+    --- FAIL: TestBlankProperties/repeated_last (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:1 b:3 resourceType:Patient]
+            want: map[a:1 b:2 resourceType:Patient]
+    --- FAIL: TestBlankProperties/resourceType_repeated (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:x resourceType:Observation]
+            want: map[id:x resourceType:Patient]
+    --- FAIL: TestBlankProperties/consecutive_removals (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:3 b:5 resourceType:Patient]
+            want: map[a:1 b:4 resourceType:Patient]
+    --- FAIL: TestBlankProperties/interleaved_names,_in_the_order_of_the_repeat (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:4 b:3 resourceType:Patient]
+            want: map[a:1 b:2 resourceType:Patient]
+    --- FAIL: TestBlankProperties/escaped_letter_in_the_repeat (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestBlankProperties/escaped_letter_in_the_first (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestBlankProperties/escaped_d (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[d:2 resourceType:Patient]
+            want: map[d:1 resourceType:Patient]
+    --- FAIL: TestBlankProperties/surrogate_pair_against_the_raw_character (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient 😀:2]
+            want: map[resourceType:Patient 😀:1]
+    --- FAIL: TestBlankProperties/surrogate_pair_in_upper_and_lower_case (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient 😀:2]
+            want: map[resourceType:Patient 😀:1]
+    --- FAIL: TestBlankProperties/escaped_quote_in_the_name (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a"b:2 resourceType:Patient]
+            want: map[a"b:1 resourceType:Patient]
+    --- FAIL: TestBlankProperties/quote_as_\u0022 (0.00s)
+        jsondup_test.go:174: the result is not valid JSON: "{\"resourceType\":\"Patient\",\"a\\\"b\":1,\"a\"b\":2}"
+    --- FAIL: TestBlankProperties/solidus_escaped_and_raw (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a/b:2 resourceType:Patient]
+            want: map[a/b:1 resourceType:Patient]
+    --- FAIL: TestBlankProperties/braces,_quotes_and_commas_inside_strings (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient t:x{}",[]: u:{,"}]
+            want: map[resourceType:Patient t:x{}",[]: u:}]
+    --- FAIL: TestBlankProperties/values_of_every_kind (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:1e999 b:<nil> c:map[] d:[] resourceType:Patient]
+            want: map[a:1.50 b:true c:[1 [2]] d:map[] resourceType:Patient]
+    --- FAIL: TestBlankProperties/whitespace_and_newlines_around_the_member (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: TestBlankProperties/carriage_returns_and_tabs (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: TestBlankProperties/array_item (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:A] map[family:C]] resourceType:Patient]
+            want: map[name:[map[family:A] map[family:B]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/nested_deeply (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:map[b:map[c:[map[d:[map[e:2]]]]]] resourceType:Patient]
+            want: map[a:map[b:map[c:[map[d:[map[e:1]]]]]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/duplicate_inside_a_removed_value_is_not_reported (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:y]] resourceType:Patient]
+            want: map[name:[map[family:A]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/duplicate_inside_the_third_occurrence_is_not_reported (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:map[x:2] resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: TestBlankProperties/duplicate_inside_the_kept_value_and_the_outer_one (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:C]] resourceType:Patient]
+            want: map[name:[map[family:A]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/companion__x_is_written_x (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[_gender:map[id:b] gender:male resourceType:Patient]
+            want: map[_gender:map[id:a] gender:male resourceType:Patient]
+    --- FAIL: TestBlankProperties/companion__given[1]_is_given[1] (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[_given:[<nil> map[id:b]] given:[A B]]] resourceType:Patient]
+            want: map[name:[map[_given:[<nil> map[id:a]] given:[A B]]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/companion_inside_a_contained_resource (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[contained:[map[_name:map[id:y] id:o name:A resourceType:Organization]] resourceType:Patient]
+            want: map[contained:[map[_name:map[id:x] id:o name:A resourceType:Organization]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/the_name__x_itself_keeps_its_underscore (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[_birthDate:map[id:b] resourceType:Patient]
+            want: map[_birthDate:map[id:a] resourceType:Patient]
+    --- FAIL: TestBlankProperties/contained_resource (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[contained:[map[id:p resourceType:Organization]] resourceType:Patient]
+            want: map[contained:[map[id:o resourceType:Organization]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/Bundle_entry_resource (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[entry:[map[resource:map[gender:female resourceType:Patient]]] resourceType:Bundle type:collection]
+            want: map[entry:[map[resource:map[gender:male resourceType:Patient]]] resourceType:Bundle type:collection]
+    --- FAIL: TestBlankProperties/Parameters_resource (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[parameter:[map[name:p resource:map[gender:female resourceType:Patient]]] resourceType:Parameters]
+            want: map[parameter:[map[name:p resource:map[gender:male resourceType:Patient]]] resourceType:Parameters]
+    --- FAIL: TestBlankProperties/root_name_is_the_first_resourceType,_wherever_it_is (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:y resourceType:Observation]
+            want: map[id:x resourceType:Observation]
+    --- FAIL: TestBlankProperties/root_name_is_the_first_of_two_resourceType (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:b resourceType:Observation]
+            want: map[id:a resourceType:Patient]
+    --- FAIL: TestBlankProperties/two_objects,_source_order (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[c:2 name:[map[a:2] map[b:2]] resourceType:Patient]
+            want: map[c:1 name:[map[a:1] map[b:1]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/empty_containers (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:[] b:[[]] resourceType:Patient]
+            want: map[a:map[] b:[[]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/dotted_name_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a.b:map[x:2] resourceType:Patient]
+            want: map[a.b:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/backtick_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a`b:map[x:2] resourceType:Patient]
+            want: map[a`b:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/backslash_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a\b:map[x:2] resourceType:Patient]
+            want: map[a\b:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/space_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a b:map[x:2] resourceType:Patient]
+            want: map[a b:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/leading_digit_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[1a:map[x:2] resourceType:Patient]
+            want: map[1a:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/hyphen_in_the_path,_in_an_array_item (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a-b:[map[x:2]] resourceType:Patient]
+            want: map[a-b:[map[x:1]] resourceType:Patient]
+    --- FAIL: TestBlankProperties/control_character_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[ab:map[x:2] resourceType:Patient]
+            want: map[ab:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/non-ASCII_letter_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient é:map[x:2]]
+            want: map[resourceType:Patient é:map[x:1]]
+    --- FAIL: TestBlankProperties/empty_name_in_the_path (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[:map[x:2] resourceType:Patient]
+            want: map[:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/simple_name_with_underscore_and_digits_is_not_quoted (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a_1:map[x:2] resourceType:Patient]
+            want: map[a_1:map[x:1] resourceType:Patient]
+    --- FAIL: TestBlankProperties/a_dotted_name_that_repeats (0.00s)
+        jsondup_test.go:174: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a.b:2 resourceType:Patient]
+            want: map[a.b:1 resourceType:Patient]
+--- FAIL: TestBlankRandomDocuments (0.00s)
+    jsondup_test.go:356: the decoded result is not the first-wins reading (err <nil>)
+         got: [map[a:s{,} a"b:map[😀:map[a:true 😀:true]] b:1 😀:map[a:<nil> 😀:s{,}]] 1 <nil>]
+        want: [map[a:s{,} a"b:map[😀:map[a:true 😀:true]] b:[] 😀:[<nil> map[a:1.50]]] 1 <nil>]
+--- FAIL: TestFindIgnoresWhitespace (0.00s)
+    --- FAIL: TestFindIgnoresWhitespace/second_occurrence (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/three_occurrences_are_one_duplicate (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:c resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/repeated_right_after_the_first (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 b:3 resourceType:Patient]
+            want: map[a:1 b:3 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/repeated_in_the_middle (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:3 b:2 c:4 resourceType:Patient]
+            want: map[a:1 b:2 c:4 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/repeated_last (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"b" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:1 b:3 resourceType:Patient]
+            want: map[a:1 b:2 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/resourceType_repeated (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"resourceType" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:x resourceType:Observation]
+            want: map[id:x resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/consecutive_removals (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"} {"b" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:3 b:5 resourceType:Patient]
+            want: map[a:1 b:4 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/interleaved_names,_in_the_order_of_the_repeat (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"b" "Patient"} {"a" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:4 b:3 resourceType:Patient]
+            want: map[a:1 b:2 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/escaped_letter_in_the_repeat (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/escaped_letter_in_the_first (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"gender" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/escaped_d (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"d" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[d:2 resourceType:Patient]
+            want: map[d:1 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/surrogate_pair_against_the_raw_character (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"😀" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient 😀:2]
+            want: map[resourceType:Patient 😀:1]
+    --- FAIL: TestFindIgnoresWhitespace/surrogate_pair_in_upper_and_lower_case (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"😀" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient 😀:2]
+            want: map[resourceType:Patient 😀:1]
+    --- FAIL: TestFindIgnoresWhitespace/escaped_quote_in_the_name (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a\"b" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a"b:2 resourceType:Patient]
+            want: map[a"b:1 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/quote_as_\u0022 (0.00s)
+        jsondup_test.go:370: respace broke the JSON:  
+            {	 "resourceType" 
+            :	 "Patient" 
+            ,	 "a\"b" 
+            :	 1 
+            ,	 "a"b":2}
+    --- FAIL: TestFindIgnoresWhitespace/backslash_as_\u005c (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a\\b" "Patient"}]
+    --- FAIL: TestFindIgnoresWhitespace/solidus_escaped_and_raw (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a/b" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a/b:2 resourceType:Patient]
+            want: map[a/b:1 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/braces,_quotes_and_commas_inside_strings (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"u" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient t:x{}",[]: u:{,"}]
+            want: map[resourceType:Patient t:x{}",[]: u:}]
+    --- FAIL: TestFindIgnoresWhitespace/values_of_every_kind (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"} {"b" "Patient"} {"c" "Patient"} {"d" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:1e999 b:<nil> c:map[] d:[] resourceType:Patient]
+            want: map[a:1.50 b:true c:[1 [2]] d:map[] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/whitespace_and_newlines_around_the_member (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/carriage_returns_and_tabs (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/array_item (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"family" "Patient.name[1]"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:A] map[family:C]] resourceType:Patient]
+            want: map[name:[map[family:A] map[family:B]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/nested_deeply (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"e" "Patient.a.b.c[0].d[0]"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:map[b:map[c:[map[d:[map[e:2]]]]]] resourceType:Patient]
+            want: map[a:map[b:map[c:[map[d:[map[e:1]]]]]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/duplicate_inside_a_removed_value_is_not_reported (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"name" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:y]] resourceType:Patient]
+            want: map[name:[map[family:A]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/duplicate_inside_the_third_occurrence_is_not_reported (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:map[x:2] resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/duplicate_inside_the_kept_value_and_the_outer_one (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"family" "Patient.name[0]"} {"name" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:C]] resourceType:Patient]
+            want: map[name:[map[family:A]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/companion__x_is_written_x (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"id" "Patient.gender"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[_gender:map[id:b] gender:male resourceType:Patient]
+            want: map[_gender:map[id:a] gender:male resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/companion__given[1]_is_given[1] (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"id" "Patient.name[0].given[1]"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[_given:[<nil> map[id:b]] given:[A B]]] resourceType:Patient]
+            want: map[name:[map[_given:[<nil> map[id:a]] given:[A B]]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/companion_inside_a_contained_resource (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"id" "Patient.contained[0].name"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[contained:[map[_name:map[id:y] id:o name:A resourceType:Organization]] resourceType:Patient]
+            want: map[contained:[map[_name:map[id:x] id:o name:A resourceType:Organization]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/the_name__x_itself_keeps_its_underscore (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"_birthDate" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[_birthDate:map[id:b] resourceType:Patient]
+            want: map[_birthDate:map[id:a] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/contained_resource (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"id" "Patient.contained[0]"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[contained:[map[id:p resourceType:Organization]] resourceType:Patient]
+            want: map[contained:[map[id:o resourceType:Organization]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/Bundle_entry_resource (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"gender" "Bundle.entry[0].resource"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[entry:[map[resource:map[gender:female resourceType:Patient]]] resourceType:Bundle type:collection]
+            want: map[entry:[map[resource:map[gender:male resourceType:Patient]]] resourceType:Bundle type:collection]
+    --- FAIL: TestFindIgnoresWhitespace/Parameters_resource (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"gender" "Parameters.parameter[0].resource"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[parameter:[map[name:p resource:map[gender:female resourceType:Patient]]] resourceType:Parameters]
+            want: map[parameter:[map[name:p resource:map[gender:male resourceType:Patient]]] resourceType:Parameters]
+    --- FAIL: TestFindIgnoresWhitespace/root_name_is_the_first_resourceType,_wherever_it_is (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"id" "Observation"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:y resourceType:Observation]
+            want: map[id:x resourceType:Observation]
+    --- FAIL: TestFindIgnoresWhitespace/root_name_is_the_first_of_two_resourceType (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"resourceType" "Patient"} {"id" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:b resourceType:Observation]
+            want: map[id:a resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/two_objects,_source_order (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient.name[0]"} {"b" "Patient.name[1]"} {"c" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[c:2 name:[map[a:2] map[b:2]] resourceType:Patient]
+            want: map[c:1 name:[map[a:1] map[b:1]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/empty_containers (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:[] b:[[]] resourceType:Patient]
+            want: map[a:map[] b:[[]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/dotted_name_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`a.b`"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a.b:map[x:2] resourceType:Patient]
+            want: map[a.b:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/backtick_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`a\\`b`"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a`b:map[x:2] resourceType:Patient]
+            want: map[a`b:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/backslash_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`a\\\\b`"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a\b:map[x:2] resourceType:Patient]
+            want: map[a\b:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/space_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`a b`"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a b:map[x:2] resourceType:Patient]
+            want: map[a b:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/leading_digit_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`1a`"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[1a:map[x:2] resourceType:Patient]
+            want: map[1a:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/hyphen_in_the_path,_in_an_array_item (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`a-b`[0]"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a-b:[map[x:2]] resourceType:Patient]
+            want: map[a-b:[map[x:1]] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/control_character_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`a\\u0001b`"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[ab:map[x:2] resourceType:Patient]
+            want: map[ab:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/non-ASCII_letter_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.`é`"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient é:map[x:2]]
+            want: map[resourceType:Patient é:map[x:1]]
+    --- FAIL: TestFindIgnoresWhitespace/empty_name_in_the_path (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.``"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[:map[x:2] resourceType:Patient]
+            want: map[:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/simple_name_with_underscore_and_digits_is_not_quoted (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"x" "Patient.a_1"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a_1:map[x:2] resourceType:Patient]
+            want: map[a_1:map[x:1] resourceType:Patient]
+    --- FAIL: TestFindIgnoresWhitespace/a_dotted_name_that_repeats (0.00s)
+        jsondup_test.go:377: duplicates
+             got: []
+            want: [{"a.b" "Patient"}]
+        jsondup_test.go:379: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a.b:2 resourceType:Patient]
+            want: map[a.b:1 resourceType:Patient]
+--- FAIL: TestFindWideObjects (0.00s)
+    --- FAIL: TestFindWideObjects/15 (0.00s)
+        jsondup_test.go:440: duplicates
+             got: []
+            want: [{"k0" "Patient"} {"k7" "Patient"} {"k14" "Patient"}]
+    --- FAIL: TestFindWideObjects/16 (0.00s)
+        jsondup_test.go:440: duplicates
+             got: []
+            want: [{"k0" "Patient"} {"k8" "Patient"} {"k15" "Patient"}]
+    --- FAIL: TestFindWideObjects/17 (0.00s)
+        jsondup_test.go:440: duplicates
+             got: []
+            want: [{"k0" "Patient"} {"k8" "Patient"} {"k16" "Patient"}]
+    --- FAIL: TestFindWideObjects/18 (0.00s)
+        jsondup_test.go:440: duplicates
+             got: []
+            want: [{"k0" "Patient"} {"k9" "Patient"} {"k17" "Patient"}]
+    --- FAIL: TestFindWideObjects/100 (0.00s)
+        jsondup_test.go:440: duplicates
+             got: []
+            want: [{"k0" "Patient"} {"k50" "Patient"} {"k99" "Patient"}]
+    --- FAIL: TestFindWideObjects/1000 (0.00s)
+        jsondup_test.go:440: duplicates
+             got: []
+            want: [{"k0" "Patient"} {"k500" "Patient"} {"k999" "Patient"}]
+--- FAIL: TestFindScalesLinearly (0.00s)
+    jsondup_test.go:471: n=1000: Find = [], want one duplicate of name0
+--- FAIL: FuzzBlank (0.00s)
+    --- FAIL: FuzzBlank/seed#0 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2]
+            want: map[a:1]
+    --- FAIL: FuzzBlank/seed#1 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:5 b:4]
+            want: map[a:1 b:2]
+    --- FAIL: FuzzBlank/seed#2 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:map[y:2]]
+            want: map[a:map[x:1]]
+    --- FAIL: FuzzBlank/seed#3 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:[] b:[map[x:1]]]
+            want: map[a:[map[x:1]] b:[map[x:1]]]
+    --- FAIL: FuzzBlank/seed#4 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[😀:2]
+            want: map[😀:1]
+    --- FAIL: FuzzBlank/seed#6 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:3]
+            want: map[a:1]
+    --- FAIL: FuzzBlank/seed#7 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:<nil>]
+            want: map[a:1]
+    --- FAIL: FuzzBlank/seed#8 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:}]
+            want: map[a:{,"}]
+    --- FAIL: FuzzBlank/seed#9 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: [map[a:2] map[a:1]]
+            want: [map[a:1] map[a:1]]
+    --- FAIL: FuzzBlank/seed#10 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[:2]
+            want: map[:1]
+    --- FAIL: FuzzBlank/seed#11 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:true]
+            want: map[a:1e999]
+    --- FAIL: FuzzBlank/seed#12 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:1e999]
+            want: map[a:true]
+    --- FAIL: FuzzBlank/seed#13 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[�:2]
+            want: map[�:1]
+    --- FAIL: FuzzBlank/seed#17 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:y resourceType:Observation]
+            want: map[id:x resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#18 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#19 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:c resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#20 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 b:3 resourceType:Patient]
+            want: map[a:1 b:3 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#21 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:3 b:2 c:4 resourceType:Patient]
+            want: map[a:1 b:2 c:4 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#22 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:1 b:3 resourceType:Patient]
+            want: map[a:1 b:2 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#23 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:x resourceType:Observation]
+            want: map[id:x resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#24 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:3 b:5 resourceType:Patient]
+            want: map[a:1 b:4 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#25 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:4 b:3 resourceType:Patient]
+            want: map[a:1 b:2 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#26 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#27 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[gender:b resourceType:Patient]
+            want: map[gender:a resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#28 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[d:2 resourceType:Patient]
+            want: map[d:1 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#29 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient 😀:2]
+            want: map[resourceType:Patient 😀:1]
+    --- FAIL: FuzzBlank/seed#30 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient 😀:2]
+            want: map[resourceType:Patient 😀:1]
+    --- FAIL: FuzzBlank/seed#31 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a"b:2 resourceType:Patient]
+            want: map[a"b:1 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#34 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a/b:2 resourceType:Patient]
+            want: map[a/b:1 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#37 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient t:x{}",[]: u:{,"}]
+            want: map[resourceType:Patient t:x{}",[]: u:}]
+    --- FAIL: FuzzBlank/seed#38 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:1e999 b:<nil> c:map[] d:[] resourceType:Patient]
+            want: map[a:1.50 b:true c:[1 [2]] d:map[] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#39 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#40 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:2 resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#41 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:A] map[family:C]] resourceType:Patient]
+            want: map[name:[map[family:A] map[family:B]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#42 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:map[b:map[c:[map[d:[map[e:2]]]]]] resourceType:Patient]
+            want: map[a:map[b:map[c:[map[d:[map[e:1]]]]]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#45 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:y]] resourceType:Patient]
+            want: map[name:[map[family:A]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#46 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:map[x:2] resourceType:Patient]
+            want: map[a:1 resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#47 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[family:C]] resourceType:Patient]
+            want: map[name:[map[family:A]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#48 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[_gender:map[id:b] gender:male resourceType:Patient]
+            want: map[_gender:map[id:a] gender:male resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#49 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[name:[map[_given:[<nil> map[id:b]] given:[A B]]] resourceType:Patient]
+            want: map[name:[map[_given:[<nil> map[id:a]] given:[A B]]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#50 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[contained:[map[_name:map[id:y] id:o name:A resourceType:Organization]] resourceType:Patient]
+            want: map[contained:[map[_name:map[id:x] id:o name:A resourceType:Organization]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#51 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[_birthDate:map[id:b] resourceType:Patient]
+            want: map[_birthDate:map[id:a] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#52 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[contained:[map[id:p resourceType:Organization]] resourceType:Patient]
+            want: map[contained:[map[id:o resourceType:Organization]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#53 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[entry:[map[resource:map[gender:female resourceType:Patient]]] resourceType:Bundle type:collection]
+            want: map[entry:[map[resource:map[gender:male resourceType:Patient]]] resourceType:Bundle type:collection]
+    --- FAIL: FuzzBlank/seed#54 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[parameter:[map[name:p resource:map[gender:female resourceType:Patient]]] resourceType:Parameters]
+            want: map[parameter:[map[name:p resource:map[gender:male resourceType:Patient]]] resourceType:Parameters]
+    --- FAIL: FuzzBlank/seed#55 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:y resourceType:Observation]
+            want: map[id:x resourceType:Observation]
+    --- FAIL: FuzzBlank/seed#56 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[id:b resourceType:Observation]
+            want: map[id:a resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#57 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[c:2 name:[map[a:2] map[b:2]] resourceType:Patient]
+            want: map[c:1 name:[map[a:1] map[b:1]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#58 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a:[] b:[[]] resourceType:Patient]
+            want: map[a:map[] b:[[]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#59 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a.b:map[x:2] resourceType:Patient]
+            want: map[a.b:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#60 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a`b:map[x:2] resourceType:Patient]
+            want: map[a`b:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#61 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a\b:map[x:2] resourceType:Patient]
+            want: map[a\b:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#62 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a b:map[x:2] resourceType:Patient]
+            want: map[a b:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#63 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[1a:map[x:2] resourceType:Patient]
+            want: map[1a:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#64 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a-b:[map[x:2]] resourceType:Patient]
+            want: map[a-b:[map[x:1]] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#65 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[ab:map[x:2] resourceType:Patient]
+            want: map[ab:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#66 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[resourceType:Patient é:map[x:2]]
+            want: map[resourceType:Patient é:map[x:1]]
+    --- FAIL: FuzzBlank/seed#67 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[:map[x:2] resourceType:Patient]
+            want: map[:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#68 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a_1:map[x:2] resourceType:Patient]
+            want: map[a_1:map[x:1] resourceType:Patient]
+    --- FAIL: FuzzBlank/seed#69 (0.00s)
+        jsondup_test.go:313: the decoded result is not the first-wins reading (err <nil>)
+             got: map[a.b:2 resourceType:Patient]
+            want: map[a.b:1 resourceType:Patient]
+FAIL
+FAIL	github.com/gofhir/validator/v2/internal/jsondup	0.280s
+--- FAIL: TestDuplicateKeysMatchHL7 (1.69s)
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/array-item-removed-then-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["shape @ Patient.name[0]"]
+            want: ["duplicate:family @ Patient.name[1]" "shape @ Patient.name[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/birthdate-bad-then-valid (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:birthDate @ Patient" "format @ Patient.birthDate"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/birthdate-valid-then-bad (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["format @ Patient.birthDate"]
+            want: ["duplicate:birthDate @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/bundle-entry-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Bundle.entry[0].resource.gender"]
+            want: ["duplicate:gender @ Bundle.entry[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/contained-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[0]" "constraint:ref-1 @ Patient.managingOrganization"]
+            want: ["constraint:dom-3 @ Patient" "constraint:ref-1 @ Patient.managingOrganization" "contained-unresolved @ Patient.managingOrganization" "duplicate:contained @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/contained-inner-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient.contained[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/contained-primitive-companion (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.contained[0].name"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/deceased-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:deceasedBoolean @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/dotted-unknown-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["unknown @ Patient"]
+            want: ["duplicate:a.b @ Patient" "unknown @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/dup-inside-ignored (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/dup-inside-kept (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:family @ Patient.name[0]" "duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/dup-separated (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/entry-fullurl-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:bdl-5 @ Bundle.entry[0]"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "duplicate:fullUrl @ Bundle.entry[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/escaped-same-name (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/ext-in-ignored (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:ext-1 @ Patient.extension[0]"]
+            want: ["duplicate:extension @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/ext-url-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:url @ Patient.extension[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/ext-value-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:valueString @ Patient.extension[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/family-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:family @ Patient.name[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/gender-bad-then-valid (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["binding @ Patient.gender" "duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/gender-same (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/gender-triple (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/gender-valid-then-bad (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/given-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.name[0].given[1]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/id-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/ignored-huge-number (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["invalid-json @ "]
+            want: ["duplicate:active @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/meta-profile-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:profile @ Patient.meta"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/multiline-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["binding @ Patient.gender" "duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/name-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/nested-object-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:code @ Patient.maritalStatus.coding[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/null-then-value (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:gender @ Patient" "null @ Patient.gender"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/parameters-resource-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Parameters.parameter[0].resource.gender"]
+            want: ["duplicate:gender @ Parameters.parameter[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/rt-dup-diff (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["card-min:0 @ Observation.code" "card-min:0 @ Observation.status"]
+            want: ["duplicate:resourceType @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/rt-dup-in-entry (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource.code" "card-min:0 @ Bundle.entry.resource.status"]
+            want: ["duplicate:resourceType @ Bundle.entry[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/rt-dup-same (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:resourceType @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/text-div-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:div @ Patient.text"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/underscore-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:_birthDate @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/underscore-obj-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.gender"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/unknown-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["unknown @ Patient"]
+            want: ["duplicate:foo @ Patient" "unknown @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.0.1/value-then-null (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["null @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/array-item-removed-then-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["shape @ Patient.name[0]"]
+            want: ["duplicate:family @ Patient.name[1]" "shape @ Patient.name[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/birthdate-bad-then-valid (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:birthDate @ Patient" "format @ Patient.birthDate"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/birthdate-valid-then-bad (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["format @ Patient.birthDate"]
+            want: ["duplicate:birthDate @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/bundle-entry-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Bundle.entry[0].resource.gender"]
+            want: ["duplicate:gender @ Bundle.entry[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/contained-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[0]" "constraint:ref-1 @ Patient.managingOrganization"]
+            want: ["constraint:dom-3 @ Patient" "constraint:ref-1 @ Patient.managingOrganization" "contained-unresolved @ Patient.managingOrganization" "duplicate:contained @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/contained-inner-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient.contained[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/contained-primitive-companion (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.contained[0].name"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/deceased-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:deceasedBoolean @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/dotted-unknown-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["unknown @ Patient"]
+            want: ["duplicate:a.b @ Patient" "unknown @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/dup-inside-ignored (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/dup-inside-kept (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:family @ Patient.name[0]" "duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/dup-separated (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/entry-fullurl-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:bdl-5 @ Bundle.entry[0]"]
+            want: ["constraint:bdl-5 @ Bundle.entry[0]" "duplicate:fullUrl @ Bundle.entry[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/escaped-same-name (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/ext-in-ignored (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:ext-1 @ Patient.extension[0]"]
+            want: ["duplicate:extension @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/ext-url-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:url @ Patient.extension[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/ext-value-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:valueString @ Patient.extension[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/family-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:family @ Patient.name[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/gender-bad-then-valid (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["binding @ Patient.gender" "duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/gender-same (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/gender-triple (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/gender-valid-then-bad (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/given-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.name[0].given[1]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/id-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/ignored-huge-number (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["invalid-json @ "]
+            want: ["duplicate:active @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/meta-profile-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:profile @ Patient.meta"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/multiline-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["binding @ Patient.gender" "duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/name-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/nested-object-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:code @ Patient.maritalStatus.coding[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/null-then-value (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:gender @ Patient" "null @ Patient.gender"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/parameters-resource-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Parameters.parameter[0].resource.gender"]
+            want: ["duplicate:gender @ Parameters.parameter[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/rt-dup-diff (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["card-min:0 @ Observation.code" "card-min:0 @ Observation.status"]
+            want: ["duplicate:resourceType @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/rt-dup-in-entry (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource.code" "card-min:0 @ Bundle.entry.resource.status"]
+            want: ["duplicate:resourceType @ Bundle.entry[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/rt-dup-same (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:resourceType @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/text-div-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:div @ Patient.text"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/underscore-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:_birthDate @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/underscore-obj-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.gender"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/unknown-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["unknown @ Patient"]
+            want: ["duplicate:foo @ Patient" "unknown @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/4.3.0/value-then-null (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["null @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/array-item-removed-then-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["shape @ Patient.name[0]"]
+            want: ["duplicate:family @ Patient.name[1]" "shape @ Patient.name[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/birthdate-bad-then-valid (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:birthDate @ Patient" "format @ Patient.birthDate"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/birthdate-valid-then-bad (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["format @ Patient.birthDate"]
+            want: ["duplicate:birthDate @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/bundle-entry-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Bundle.entry[0].resource.gender"]
+            want: ["duplicate:gender @ Bundle.entry[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/contained-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:dom-3 @ Patient" "constraint:org-1 @ Patient.contained[0]" "constraint:ref-1 @ Patient.managingOrganization"]
+            want: ["constraint:dom-3 @ Patient" "constraint:ref-1 @ Patient.managingOrganization" "contained-unresolved @ Patient.managingOrganization" "duplicate:contained @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/contained-inner-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient.contained[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/contained-primitive-companion (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.contained[0].name"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/deceased-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:deceasedBoolean @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/dotted-unknown-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["unknown @ Patient"]
+            want: ["duplicate:a.b @ Patient" "unknown @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/dup-inside-ignored (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/dup-inside-kept (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:family @ Patient.name[0]" "duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/dup-separated (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/entry-fullurl-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]"]
+            want: ["constraint:bdl-3a @ Bundle" "constraint:bdl-5 @ Bundle.entry[0]" "duplicate:fullUrl @ Bundle.entry[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/escaped-same-name (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/ext-in-ignored (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["constraint:ext-1 @ Patient.extension[0]"]
+            want: ["duplicate:extension @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/ext-url-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:url @ Patient.extension[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/ext-value-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:valueString @ Patient.extension[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/family-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:family @ Patient.name[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/gender-bad-then-valid (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["binding @ Patient.gender" "duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/gender-same (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/gender-triple (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/gender-valid-then-bad (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/given-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.name[0].given[1]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/id-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/ignored-huge-number (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["invalid-json @ "]
+            want: ["duplicate:active @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/meta-profile-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:profile @ Patient.meta"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/multiline-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Patient.gender"]
+            want: ["binding @ Patient.gender" "duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/name-array-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:name @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/nested-object-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:code @ Patient.maritalStatus.coding[0]"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/null-then-value (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:gender @ Patient" "null @ Patient.gender"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/parameters-resource-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["binding @ Parameters.parameter[0].resource.gender"]
+            want: ["duplicate:gender @ Parameters.parameter[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/rt-dup-diff (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["card-min:0 @ Observation.code" "card-min:0 @ Observation.status"]
+            want: ["duplicate:resourceType @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/rt-dup-in-entry (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["card-min:0 @ Bundle.entry.resource.code" "card-min:0 @ Bundle.entry.resource.status"]
+            want: ["duplicate:resourceType @ Bundle.entry[0].resource"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/rt-dup-same (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:resourceType @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/text-div-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:div @ Patient.text"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/underscore-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:_birthDate @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/underscore-obj-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: []
+            want: ["duplicate:id @ Patient.gender"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/unknown-dup (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["unknown @ Patient"]
+            want: ["duplicate:foo @ Patient" "unknown @ Patient"]
+    --- FAIL: TestDuplicateKeysMatchHL7/5.0.0/value-then-null (0.00s)
+        duplicate_keys_test.go:217: errors differ from HL7 7.0.4
+             got: ["null @ Patient.gender"]
+            want: ["duplicate:gender @ Patient"]
+--- FAIL: TestDuplicateKeysOrder (0.00s)
+    duplicate_keys_test.go:244: 4.0.1: order
+         got: ["shape @ Patient.name[0]"]
+        want: ["duplicate:id @ Patient" "duplicate:family @ Patient.name[1]" "duplicate:gender @ Patient" "shape @ Patient.name[0]"]
+    duplicate_keys_test.go:244: 4.3.0: order
+         got: ["shape @ Patient.name[0]"]
+        want: ["duplicate:id @ Patient" "duplicate:family @ Patient.name[1]" "duplicate:gender @ Patient" "shape @ Patient.name[0]"]
+    duplicate_keys_test.go:244: 5.0.0: order
+         got: ["shape @ Patient.name[0]"]
+        want: ["duplicate:id @ Patient" "duplicate:family @ Patient.name[1]" "duplicate:gender @ Patient" "shape @ Patient.name[0]"]
+--- FAIL: TestDuplicateKeysByteConsumers (0.01s)
+    --- FAIL: TestDuplicateKeysByteConsumers/decimal_1.50_first (0.00s)
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:value @ Observation.valueQuantity"]
+    --- FAIL: TestDuplicateKeysByteConsumers/decimal_1.5_first (0.00s)
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:value @ Observation.valueQuantity"]
+    --- FAIL: TestDuplicateKeysByteConsumers/decimal_1.50_first_of_three_spellings (0.00s)
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:value @ Observation.valueQuantity"]
+    --- FAIL: TestDuplicateKeysByteConsumers/decimal_1.50_in_a_Bundle_entry (0.00s)
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:value @ Bundle.entry[0].resource.valueQuantity"]
+    --- FAIL: TestDuplicateKeysByteConsumers/FHIRPath_over_the_first_of_two_strings (0.00s)
+        duplicate_keys_test.go:314: dk-a failed: true, want false
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:valueString @ Observation"]
+    --- FAIL: TestDuplicateKeysByteConsumers/FHIRPath_over_the_second_string_it_must_not_see (0.00s)
+        duplicate_keys_test.go:314: dk-a failed: false, want true
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:valueString @ Observation"]
+    --- FAIL: TestDuplicateKeysByteConsumers/FHIRPath_over_a_repeated_root_primitive (0.00s)
+        duplicate_keys_test.go:314: dk-final failed: true, want false
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:status @ Observation"]
+    --- FAIL: TestDuplicateKeysByteConsumers/FHIRPath_over_a_repeated_root_primitive,_first_is_the_bad_one (0.00s)
+        duplicate_keys_test.go:314: dk-final failed: false, want true
+        duplicate_keys_test.go:317: duplicates
+             got: []
+            want: ["duplicate:status @ Observation"]
+--- FAIL: TestDuplicateKeysLocations (0.00s)
+    duplicate_keys_test.go:380: 4.0.1: no located issue "duplicate:name @ Patient" (have map[])
+    duplicate_keys_test.go:380: 4.0.1: no located issue "duplicate:gender @ Patient" (have map[])
+    duplicate_keys_test.go:380: 4.0.1: no located issue "duplicate:family @ Patient.name[0]" (have map[])
+    duplicate_keys_test.go:394: 4.0.1: binding @ Patient.gender located at {line:0 col:0} (found false), want line 2
+    duplicate_keys_test.go:394: 4.0.1: binding @ Patient.name[0].use located at {line:0 col:0} (found false), want line 3
+    duplicate_keys_test.go:413: 4.0.1: binding @ Patient.name[0].use is at {line:0 col:0} with the duplicates and 3:16 without
+    duplicate_keys_test.go:413: 4.0.1: binding @ Patient.gender is at {line:0 col:0} with the duplicates and 2:10 without
+    duplicate_keys_test.go:380: 4.3.0: no located issue "duplicate:family @ Patient.name[0]" (have map[])
+    duplicate_keys_test.go:380: 4.3.0: no located issue "duplicate:name @ Patient" (have map[])
+    duplicate_keys_test.go:380: 4.3.0: no located issue "duplicate:gender @ Patient" (have map[])
+    duplicate_keys_test.go:394: 4.3.0: binding @ Patient.name[0].use located at {line:0 col:0} (found false), want line 3
+    duplicate_keys_test.go:394: 4.3.0: binding @ Patient.gender located at {line:0 col:0} (found false), want line 2
+    duplicate_keys_test.go:413: 4.3.0: binding @ Patient.name[0].use is at {line:0 col:0} with the duplicates and 3:16 without
+    duplicate_keys_test.go:413: 4.3.0: binding @ Patient.gender is at {line:0 col:0} with the duplicates and 2:10 without
+    duplicate_keys_test.go:380: 5.0.0: no located issue "duplicate:name @ Patient" (have map[])
+    duplicate_keys_test.go:380: 5.0.0: no located issue "duplicate:gender @ Patient" (have map[])
+    duplicate_keys_test.go:380: 5.0.0: no located issue "duplicate:family @ Patient.name[0]" (have map[])
+    duplicate_keys_test.go:394: 5.0.0: binding @ Patient.gender located at {line:0 col:0} (found false), want line 2
+    duplicate_keys_test.go:394: 5.0.0: binding @ Patient.name[0].use located at {line:0 col:0} (found false), want line 3
+    duplicate_keys_test.go:413: 5.0.0: binding @ Patient.name[0].use is at {line:0 col:0} with the duplicates and 3:16 without
+    duplicate_keys_test.go:413: 5.0.0: binding @ Patient.gender is at {line:0 col:0} with the duplicates and 2:10 without
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/validator	2.931s
+FAIL

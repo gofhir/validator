@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -24,7 +24,7 @@
+ }
+ 
+ // Hasta este número de nombres por objeto se busca en forma lineal; con más, con un índice por hash.
+-const linearMax = 16
++const linearMax = 1 << 30
+ 
+ // span es un nombre de la fuente: sus bytes crudos [a, b), si necesita desescapar, su hash (solo en objetos
+ // anchos) y el índice del Duplicate del nombre, o -1.

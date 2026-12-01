@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -233,7 +233,7 @@
+ // canon es el nombre como lo decodifica encoding/json: los bytes crudos o, si tiene escapes, desescapados
+ // en buf.
+ func (s *scanner) canon(k *span) []byte {
+-	if !k.esc {
++	if true {
+ 		return s.src[k.a:k.b]
+ 	}
+ 	return s.names[k.ca:k.cb]

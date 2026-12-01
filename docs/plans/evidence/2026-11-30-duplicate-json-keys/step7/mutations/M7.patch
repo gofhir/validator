@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -482,7 +482,7 @@
+ 	out := append([]byte(nil), src...)
+ 	for _, d := range dups {
+ 		for _, m := range d.Members {
+-			for i := m[0]; i < m[1] && i < len(out); i++ {
++			for i := m[0] + 1; i < m[1] && i < len(out); i++ {
+ 				if out[i] != '\n' {
+ 					out[i] = ' '
+ 				}

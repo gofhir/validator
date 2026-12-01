@@ -1,0 +1,11 @@
+--- a/pkg/validator/validator.go
++++ b/pkg/validator/validator.go
+@@ -860,7 +860,7 @@
+ 	kept = jsondup.Blank(resource, duplicates)
+ 	data = nil
+ 	err = json.Unmarshal(kept, &data)
+-	return data, kept, duplicates, err
++	return data, resource, duplicates, err
+ }
+ 
+ // reportDuplicates agrega un issue por nombre repetido, con la posición (línea y columna, desde 1) del objeto que lo contiene.

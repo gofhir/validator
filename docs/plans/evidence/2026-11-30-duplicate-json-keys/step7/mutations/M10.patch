@@ -1,0 +1,13 @@
+--- a/pkg/validator/testdata/duplicate_keys/expected.json
++++ b/pkg/validator/testdata/duplicate_keys/expected.json
+@@ -1,10 +1,6 @@
+ {
+  "array-item-removed-then-dup": {
+   "4.0.1": [
+-   {
+-    "expression": "Patient.name[1]",
+-    "kind": "duplicate:family"
+-   },
+    {
+     "expression": "Patient.name[0]",
+     "kind": "shape"

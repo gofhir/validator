@@ -215,6 +215,19 @@
       ]
     },
     {
+      "name": "duplicate-json-property",
+      "rule": "equal",
+      "gofhir": [
+        "STRUCTURE_DUPLICATE_PROPERTY"
+      ],
+      "hl7NoID": [
+        {
+          "code": "invalid",
+          "text": "^The JSON property '.*' is a duplicate and will be ignored$"
+        }
+      ]
+    },
+    {
       "name": "primitive-json-type",
       "rule": "equal",
       "gofhir": [

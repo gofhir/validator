@@ -1,0 +1,42 @@
+== birthdate-bad-then-valid
+== birthdate-valid-then-bad
+   Patient.birthDate | Value '2000-13-45' does not match expected format for type date
+== bundle-entry-dup
+   Bundle.entry[0].resource.gender | The value provided ('xx') is not in the value set 'http://hl7.org/fhir/ValueSet/administra
+== case-differs
+   Patient.Gender | Unknown element 'Gender'
+== choice-two-types
+   Patient.extension[0] | Only one variant of choice type 'value[x]' is allowed, but found: valueCode, valueString
+== contained-inner-dup
+== control
+== deceased-dup
+== dup-separated
+   Patient.gender | The value provided ('xx') is not in the value set 'http://hl7.org/fhir/ValueSet/administra
+== entry-fullurl-dup
+   Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+== escaped-same-name
+   Patient.gender | The value provided ('xx') is not in the value set 'http://hl7.org/fhir/ValueSet/administra
+== ext-url-dup
+== ext-value-dup
+== family-dup
+== gender-bad-then-valid
+== gender-same
+== gender-triple
+   Patient.gender | The value provided ('xx') is not in the value set 'http://hl7.org/fhir/ValueSet/administra
+== gender-valid-then-bad
+   Patient.gender | The value provided ('xx') is not in the value set 'http://hl7.org/fhir/ValueSet/administra
+== id-dup
+== meta-profile-dup
+== name-array-dup
+== nested-object-dup
+== null-then-value
+== rt-dup-diff
+   Observation.status | Minimum cardinality of 'Observation.status' is 1, but found 0
+   Observation.code | Minimum cardinality of 'Observation.code' is 1, but found 0
+== rt-dup-same
+== text-div-dup
+== underscore-dup
+== unknown-dup
+   Patient.foo | Unknown element 'foo'
+== value-then-null
+   Patient.gender | 'gender' is a primitive: it must be a simple value, not null

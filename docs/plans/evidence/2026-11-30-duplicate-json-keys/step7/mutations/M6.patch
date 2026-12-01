@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -246,7 +246,7 @@
+ 			}
+ 		}
+ 	}
+-	if found >= 0 {
++	if found >= 0 && string(nk) != "resourceType" {
+ 		s.repeated(f, found)
+ 		return
+ 	}

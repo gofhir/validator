@@ -1,0 +1,1152 @@
+{
+ "array-item-removed-then-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.name[1]",
+    "kind": "duplicate:family"
+   },
+   {
+    "expression": "Patient.name[0]",
+    "kind": "shape"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.name[1]",
+    "kind": "duplicate:family"
+   },
+   {
+    "expression": "Patient.name[0]",
+    "kind": "shape"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.name[1]",
+    "kind": "duplicate:family"
+   },
+   {
+    "expression": "Patient.name[0]",
+    "kind": "shape"
+   }
+  ]
+ },
+ "birthdate-bad-then-valid": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:birthDate"
+   },
+   {
+    "expression": "Patient.birthDate",
+    "kind": "format"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:birthDate"
+   },
+   {
+    "expression": "Patient.birthDate",
+    "kind": "format"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:birthDate"
+   },
+   {
+    "expression": "Patient.birthDate",
+    "kind": "format"
+   }
+  ]
+ },
+ "birthdate-valid-then-bad": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:birthDate"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:birthDate"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:birthDate"
+   }
+  ]
+ },
+ "bundle-entry-dup": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle.entry[0].resource",
+    "kind": "duplicate:gender"
+   }
+  ]
+ },
+ "case-differs": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ]
+ },
+ "choice-two-types": {
+  "4.0.1": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "unknown"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "unknown"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "unknown"
+   }
+  ]
+ },
+ "contained-array-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "constraint:dom-3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "contained-unresolved"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:contained"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "constraint:dom-3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "contained-unresolved"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:contained"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "constraint:dom-3"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "constraint:ref-1"
+   },
+   {
+    "expression": "Patient.managingOrganization",
+    "kind": "contained-unresolved"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:contained"
+   }
+  ]
+ },
+ "contained-inner-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "duplicate:name"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "duplicate:name"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0]",
+    "kind": "duplicate:name"
+   }
+  ]
+ },
+ "contained-primitive-companion": {
+  "4.0.1": [
+   {
+    "expression": "Patient.contained[0].name",
+    "kind": "duplicate:id"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.contained[0].name",
+    "kind": "duplicate:id"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.contained[0].name",
+    "kind": "duplicate:id"
+   }
+  ]
+ },
+ "control": {
+  "4.0.1": [],
+  "4.3.0": [],
+  "5.0.0": []
+ },
+ "deceased-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:deceasedBoolean"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:deceasedBoolean"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:deceasedBoolean"
+   }
+  ]
+ },
+ "dotted-unknown-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ]
+ },
+ "dup-inside-ignored": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ]
+ },
+ "dup-inside-kept": {
+  "4.0.1": [
+   {
+    "expression": "Patient.name[0]",
+    "kind": "duplicate:family"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.name[0]",
+    "kind": "duplicate:family"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.name[0]",
+    "kind": "duplicate:family"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ]
+ },
+ "dup-separated": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ]
+ },
+ "entry-fullurl-dup": {
+  "4.0.1": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "duplicate:fullUrl"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "duplicate:fullUrl"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Bundle",
+    "kind": "constraint:bdl-3a"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "constraint:bdl-5"
+   },
+   {
+    "expression": "Bundle.entry[0]",
+    "kind": "duplicate:fullUrl"
+   }
+  ]
+ },
+ "escaped-same-name": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ]
+ },
+ "ext-in-ignored": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:extension"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:extension"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:extension"
+   }
+  ]
+ },
+ "ext-url-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "duplicate:url"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "duplicate:url"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "duplicate:url"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ]
+ },
+ "ext-value-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "duplicate:valueString"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "duplicate:valueString"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "duplicate:valueString"
+   },
+   {
+    "expression": "Patient.extension[0]",
+    "kind": "other:Extension_EXT_Unknown_NotHere"
+   },
+   {
+    "expression": "Patient.extension[0].url",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ]
+ },
+ "family-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.name[0]",
+    "kind": "duplicate:family"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.name[0]",
+    "kind": "duplicate:family"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.name[0]",
+    "kind": "duplicate:family"
+   }
+  ]
+ },
+ "gender-bad-then-valid": {
+  "4.0.1": [
+   {
+    "expression": "Patient.gender",
+    "kind": "binding"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.gender",
+    "kind": "binding"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.gender",
+    "kind": "binding"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+   }
+  ]
+ },
+ "gender-same": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ]
+ },
+ "gender-triple": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ]
+ },
+ "gender-valid-then-bad": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ]
+ },
+ "given-array-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.name[0].given",
+    "kind": "duplicate:id"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.name[0].given",
+    "kind": "duplicate:id"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.name[0].given",
+    "kind": "duplicate:id"
+   }
+  ]
+ },
+ "id-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:id"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:id"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:id"
+   }
+  ]
+ },
+ "ignored-huge-number": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:active"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:active"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:active"
+   }
+  ]
+ },
+ "kept-huge-number": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:active"
+   },
+   {
+    "expression": "Patient.active",
+    "kind": "format"
+   },
+   {
+    "expression": "Patient.active",
+    "kind": "other:Error parsing JSON: the primitive value must be a boolean"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:active"
+   },
+   {
+    "expression": "Patient.active",
+    "kind": "format"
+   },
+   {
+    "expression": "Patient.active",
+    "kind": "other:Error parsing JSON: the primitive value must be a boolean"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:active"
+   },
+   {
+    "expression": "Patient.active",
+    "kind": "format"
+   },
+   {
+    "expression": "Patient.active",
+    "kind": "other:Error parsing JSON: the primitive value must be a boolean"
+   }
+  ]
+ },
+ "meta-profile-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.meta",
+    "kind": "duplicate:profile"
+   },
+   {
+    "expression": "Patient.meta.profile[0]",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.meta",
+    "kind": "duplicate:profile"
+   },
+   {
+    "expression": "Patient.meta.profile[0]",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.meta",
+    "kind": "duplicate:profile"
+   },
+   {
+    "expression": "Patient.meta.profile[0]",
+    "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+   }
+  ]
+ },
+ "multiline-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.gender",
+    "kind": "binding"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.gender",
+    "kind": "binding"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.gender",
+    "kind": "binding"
+   },
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+   }
+  ]
+ },
+ "name-array-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:name"
+   }
+  ]
+ },
+ "nested-object-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.maritalStatus.coding[0]",
+    "kind": "duplicate:code"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.maritalStatus.coding[0]",
+    "kind": "duplicate:code"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.maritalStatus.coding[0]",
+    "kind": "duplicate:code"
+   }
+  ]
+ },
+ "null-then-value": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "null"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "null"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   },
+   {
+    "expression": "Patient.gender",
+    "kind": "null"
+   }
+  ]
+ },
+ "parameters-resource-dup": {
+  "4.0.1": [
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Parameters.parameter[0].resource",
+    "kind": "duplicate:gender"
+   }
+  ]
+ },
+ "rt-dup-diff": {
+  "4.0.1": [
+   {
+    "expression": "Observation.code",
+    "kind": "card-min:0"
+   },
+   {
+    "expression": "Observation.status",
+    "kind": "card-min:0"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Observation.code",
+    "kind": "card-min:0"
+   },
+   {
+    "expression": "Observation.status",
+    "kind": "card-min:0"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Observation.code",
+    "kind": "card-min:0"
+   },
+   {
+    "expression": "Observation.status",
+    "kind": "card-min:0"
+   }
+  ]
+ },
+ "rt-dup-in-entry": {
+  "4.0.1": [
+   {
+    "expression": "Observation.code",
+    "kind": "card-min:0"
+   },
+   {
+    "expression": "Observation.status",
+    "kind": "card-min:0"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Observation.code",
+    "kind": "card-min:0"
+   },
+   {
+    "expression": "Observation.status",
+    "kind": "card-min:0"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Observation.code",
+    "kind": "card-min:0"
+   },
+   {
+    "expression": "Observation.status",
+    "kind": "card-min:0"
+   }
+  ]
+ },
+ "rt-dup-same": {
+  "4.0.1": [],
+  "4.3.0": [],
+  "5.0.0": []
+ },
+ "rt-missing-dup": {
+  "4.0.1": [
+   {
+    "expression": "$",
+    "kind": "other:Unable to find resourceType property"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "$",
+    "kind": "other:Unable to find resourceType property"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "$",
+    "kind": "other:Unable to find resourceType property"
+   }
+  ]
+ },
+ "rt-number-dup": {
+  "4.0.1": [
+   {
+    "expression": "$",
+    "kind": "other:The JSON element 'resourceType' has the wrong JSON type: Num"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "$",
+    "kind": "other:The JSON element 'resourceType' has the wrong JSON type: Num"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "$",
+    "kind": "other:The JSON element 'resourceType' has the wrong JSON type: Num"
+   }
+  ]
+ },
+ "text-div-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.text",
+    "kind": "duplicate:div"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.text",
+    "kind": "duplicate:div"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.text",
+    "kind": "duplicate:div"
+   }
+  ]
+ },
+ "underscore-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:_birthDate"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:_birthDate"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:_birthDate"
+   }
+  ]
+ },
+ "underscore-obj-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient.gender",
+    "kind": "duplicate:id"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient.gender",
+    "kind": "duplicate:id"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient.gender",
+    "kind": "duplicate:id"
+   }
+  ]
+ },
+ "unknown-dup": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "unknown"
+   }
+  ]
+ },
+ "value-then-null": {
+  "4.0.1": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "4.3.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ],
+  "5.0.0": [
+   {
+    "expression": "Patient",
+    "kind": "duplicate:gender"
+   }
+  ]
+ }
+}

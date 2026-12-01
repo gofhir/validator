@@ -1,0 +1,74 @@
+== birthdate-bad-then-valid (igual en las 3)
+    Patient |  | The JSON property 'birthDate' is a duplicate and will be ignored
+    Patient.birthDate | Type_Specific_Checks_DT_Date_Valid | Not a valid date format: '2000-13-45'
+== birthdate-valid-then-bad (igual en las 3)
+    Patient |  | The JSON property 'birthDate' is a duplicate and will be ignored
+== bundle-entry-dup (igual en las 3)
+    Bundle.entry[0].resource |  | The JSON property 'gender' is a duplicate and will be ignored
+== case-differs (igual en las 3)
+    Patient |  | Unrecognized property 'Gender'
+== choice-two-types (igual en las 3)
+    Patient.extension[0] |  | Unrecognized property 'valueCode'
+    Patient.extension[0] | Extension_EXT_Unknown_NotHere | The extension http://example.org/a could not be found so is not allowed here
+    Patient.extension[0].url | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Example URLs are not allowed in this context (http://example.org/a)
+== contained-inner-dup (igual en las 3)
+    Patient.contained[0] |  | The JSON property 'name' is a duplicate and will be ignored
+== control (igual en las 3)
+== deceased-dup (igual en las 3)
+    Patient |  | The JSON property 'deceasedBoolean' is a duplicate and will be ignored
+== dup-separated (igual en las 3)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
+== entry-fullurl-dup 
+   4.0.1 Bundle.entry[0] |  | The JSON property 'fullUrl' is a duplicate and will be ignored
+   4.0.1 Bundle.entry[0] | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+   4.3.0 Bundle.entry[0] |  | The JSON property 'fullUrl' is a duplicate and will be ignored
+   4.3.0 Bundle.entry[0] | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defin
+   5.0.0 Bundle.entry[0] |  | The JSON property 'fullUrl' is a duplicate and will be ignored
+   5.0.0 Bundle.entry[0] | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defin
+   5.0.0 Bundle | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collec
+== escaped-same-name (igual en las 3)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
+== ext-url-dup (igual en las 3)
+    Patient.extension[0] |  | The JSON property 'url' is a duplicate and will be ignored
+    Patient.extension[0] | Extension_EXT_Unknown_NotHere | The extension http://example.org/a could not be found so is not allowed here
+    Patient.extension[0].url | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Example URLs are not allowed in this context (http://example.org/a)
+== ext-value-dup (igual en las 3)
+    Patient.extension[0] |  | The JSON property 'valueString' is a duplicate and will be ignored
+    Patient.extension[0] | Extension_EXT_Unknown_NotHere | The extension http://example.org/a could not be found so is not allowed here
+    Patient.extension[0].url | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Example URLs are not allowed in this context (http://example.org/a)
+== family-dup (igual en las 3)
+    Patient.name[0] |  | The JSON property 'family' is a duplicate and will be ignored
+== gender-bad-then-valid (igual en las 3)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
+    Patient.gender | UNABLE_TO_INFER_CODESYSTEM | The System URI could not be determined for the code 'xx' in the ValueSet 'http://hl7.org/f
+    Patient.gender | Terminology_TX_NoValid_16 | The value provided ('xx') was not found in the value set 'AdministrativeGender' (http://hl
+== gender-same (igual en las 3)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
+== gender-triple (igual en las 3)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
+== gender-valid-then-bad (igual en las 3)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
+== id-dup (igual en las 3)
+    Patient |  | The JSON property 'id' is a duplicate and will be ignored
+== meta-profile-dup (igual en las 3)
+    Patient.meta |  | The JSON property 'profile' is a duplicate and will be ignored
+    Patient.meta.profile[0] | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Example URLs are not allowed in this context (http://example.org/x)
+== name-array-dup (igual en las 3)
+    Patient |  | The JSON property 'name' is a duplicate and will be ignored
+== nested-object-dup (igual en las 3)
+    Patient.maritalStatus.coding[0] |  | The JSON property 'code' is a duplicate and will be ignored
+== null-then-value (igual en las 3)
+    Patient.gender |  | This property must be a simple value, not a Null (gender at Patient.gender)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
+== rt-dup-diff (igual en las 3)
+    Observation | Validation_VAL_Profile_Minimum | Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/Struc
+    Observation | Validation_VAL_Profile_Minimum | Observation.code: minimum required = 1, but only found 0 (from http://hl7.org/fhir/Structu
+== rt-dup-same (igual en las 3)
+== text-div-dup (igual en las 3)
+    Patient.text |  | The JSON property 'div' is a duplicate and will be ignored
+== underscore-dup (igual en las 3)
+    Patient |  | The JSON property '_birthDate' is a duplicate and will be ignored
+== unknown-dup (igual en las 3)
+    Patient |  | Unrecognized property 'foo'
+== value-then-null (igual en las 3)
+    Patient |  | The JSON property 'gender' is a duplicate and will be ignored
