@@ -35,6 +35,9 @@ const (
 	// Un elemento que se repite escrito como array vacío: json.html dice que una propiedad sin valores
 	// se omite (los releases que lo dicen del array de un primitivo están en pkg/structural).
 	DiagStructureArrayEmpty DiagnosticID = "STRUCTURE_ARRAY_EMPTY"
+	// DiagStructureDuplicateProperty: un objeto JSON repite un nombre (json.html: «Property names SHALL be
+	// unique»); vale el primer valor.
+	DiagStructureDuplicateProperty DiagnosticID = "STRUCTURE_DUPLICATE_PROPERTY"
 )
 
 // Diagnostic IDs for cardinality validation (M2).
@@ -325,6 +328,12 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeStructure,
 		Template: "'{element}' is an empty array: a property with no values must be omitted",
+	},
+
+	DiagStructureDuplicateProperty: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "The JSON property '{name}' is a duplicate and will be ignored",
 	},
 
 	// Cardinality (M2)

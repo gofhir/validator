@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -189,7 +189,7 @@
+ 		return j + 1
+ 	}
+ 	f.expectKey, f.rtKey = false, false
+-	if s.suppressAt >= 0 && len(s.stack) > s.suppressAt {
++	if false {
+ 		return j + 1 // dentro de un valor que se va a quitar
+ 	}
+ 	k := span{a: (i + 1), b: (j), dup: -1, esc: escaped || (high && !utf8.Valid(src[i+1:j]))}

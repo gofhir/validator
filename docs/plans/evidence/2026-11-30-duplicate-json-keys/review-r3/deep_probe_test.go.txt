@@ -1,0 +1,31 @@
+package jsondup
+
+import (
+	"fmt"
+	"runtime"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestZZDeep(t *testing.T) {
+	for _, n := range []int{1000, 2000, 4000} {
+		src := "{}"
+		for i := 0; i < n; i++ {
+			src = `{"a":` + src + `,"x":0,"x":1}`
+		}
+		src = `{"resourceType":"Patient","a":` + src + `}`
+		var m0, m1 runtime.MemStats
+		runtime.GC()
+		runtime.ReadMemStats(&m0)
+		start := time.Now()
+		d := Find([]byte(src))
+		el := time.Since(start)
+		runtime.ReadMemStats(&m1)
+		total := 0
+		for _, x := range d {
+			total += len(x.Expression)
+		}
+		fmt.Println(n, len(src), len(d), el, (m1.TotalAlloc-m0.TotalAlloc)>>20, "MiB alloc;", total>>20, "MiB of expressions", strings.Count(d[0].Expression, "."))
+	}
+}

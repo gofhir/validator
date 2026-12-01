@@ -6,10 +6,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"runtime"
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/gofhir/validator/v2/internal/bundleref"
+	"github.com/gofhir/validator/v2/internal/jsondup"
 	"github.com/gofhir/validator/v2/internal/scopeindex"
 	"github.com/gofhir/validator/v2/internal/slicerecord"
 	"github.com/gofhir/validator/v2/pkg/binding"
@@ -664,8 +666,10 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	}
 
 	// Parse JSON once - this parsed data will be shared across all validation phases
-	var data map[string]any
-	if err := json.Unmarshal(resource, &data); err != nil {
+	// Un nombre repetido en un objeto vale su primer valor (json.html): lo que sigue lee la entrada sin los
+	// miembros repetidos, del mismo largo.
+	data, resource, duplicates, err := readResource(resource)
+	if err != nil {
 		result.AddError(issue.CodeStructure, fmt.Sprintf("Invalid JSON: %v", err))
 		result.Stats.Duration = time.Since(startTime).Nanoseconds()
 		return result, nil
@@ -680,6 +684,10 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 		result.Stats.Duration = time.Since(startTime).Nanoseconds()
 		return result, nil
 	}
+
+	// Los nombres repetidos van primero, en el orden de la fuente.
+	reportDuplicates(result, duplicates, resource)
+	nDuplicates := len(result.Issues)
 
 	// Mode-specific validation: delete returns early, update checks id.
 	if earlyReturn := v.validateMode(vc.mode, data, resourceType, result); earlyReturn {
@@ -703,7 +711,7 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	// included), and the items after it are renumbered.
 	written := resource
 	var locate, express func(i int, path string) string
-	ctx, resource, locate, express = v.normalize(ctx, data, resource, coreSD, result)
+	ctx, resource, locate, express = v.normalize(ctx, data, resource, coreSD, result, result.Issues[:nDuplicates])
 
 	// Extract meta.profile if present
 	metaProfiles := extractMetaProfiles(data)
@@ -837,15 +845,66 @@ func resultOrAbort(result *issue.Result, failure error) (*issue.Result, error) {
 	return result, nil
 }
 
+// readResource decodes resource. Si un objeto repite un nombre, devuelve la entrada sin los miembros repetidos
+// (del mismo largo: mismos offsets, líneas y cols), decodificada, y los duplicados. Un valor que se quita
+// y que float64 no representa no impide validar, así que se busca también si json.Unmarshal falla pero la
+// entrada es JSON válido.
+func readResource(resource []byte) (data map[string]any, kept []byte, duplicates []jsondup.Duplicate, err error) {
+	err = json.Unmarshal(resource, &data)
+	if err != nil && !json.Valid(resource) {
+		return nil, resource, nil, err
+	}
+	if duplicates = jsondup.Find(resource); len(duplicates) == 0 {
+		return data, resource, nil, err
+	}
+	kept = jsondup.Blank(resource, duplicates)
+	data = nil
+	err = json.Unmarshal(kept, &data)
+	return data, kept, duplicates, err
+}
+
+// reportDuplicates agrega un issue por nombre repetido, con la posición (línea y columna, desde 1) del objeto que lo contiene.
+// Sin resourceType de la raíz no se informan (como HL7: la entrada no es un recurso).
+func reportDuplicates(result *issue.Result, duplicates []jsondup.Duplicate, resource []byte) {
+	if len(duplicates) == 0 {
+		return
+	}
+	// La posición se calcula en una pasada, en el orden de los offsets.
+	order := make([]int, len(duplicates))
+	for i := range order {
+		order[i] = i
+	}
+	slices.SortFunc(order, func(a, b int) int { return duplicates[a].Object - duplicates[b].Object })
+	locations := make([]*issue.Location, len(duplicates))
+	line, lineStart, at := 1, 0, 0
+	for _, i := range order {
+		for ; at < duplicates[i].Object; at++ {
+			if resource[at] == '\n' {
+				line, lineStart = line+1, at+1
+			}
+		}
+		locations[i] = &issue.Location{Line: line, Column: at - lineStart + 1}
+	}
+	for i, d := range duplicates {
+		result.AddErrorWithID(issue.DiagStructureDuplicateProperty, map[string]any{"name": d.Name}, d.Expression)
+		result.Issues[len(result.Issues)-1].Location = locations[i]
+	}
+}
+
 // normalize checks the shape of every value of data, parsed from raw, against coreSD, the
 // resource's type, once, as the HL7 validator's parser reads it: a value written otherwise than its
 // element says is reported (at its path as written) and dropped, so that no phase reads it (an
 // invariant of the element that holds it included), and the items after it are renumbered. It
 // returns the context holding the resource as left, its JSON, and how to locate an issue in raw:
 // the shape issues by their paths, the others by theirs as written.
-func (v *Validator) normalize(ctx context.Context, data map[string]any, raw []byte, coreSD *registry.StructureDefinition, result *issue.Result) (left context.Context, leftRaw []byte, locate, express func(i int, path string) string) {
+func (v *Validator) normalize(ctx context.Context, data map[string]any, raw []byte, coreSD *registry.StructureDefinition, result *issue.Result, written []issue.Issue) (left context.Context, leftRaw []byte, locate, express func(i int, path string) string) {
 	n := v.structValidator.Normalize(data, raw, coreSD)
 	asWritten := &writtenIssues{keys: map[string]bool{}}
+	for _, is := range written {
+		// Los nombres repetidos ya van con la ruta de la fuente. express la volvería a leer como una ruta de
+		// FHIRPath simple y cambiaría un nombre delimitado, como `a.b[01].c` (code review, ronda 1, hallazgo 2).
+		asWritten.add(is)
+	}
 	for _, is := range n.Issues.Issues {
 		asWritten.add(is)
 	}

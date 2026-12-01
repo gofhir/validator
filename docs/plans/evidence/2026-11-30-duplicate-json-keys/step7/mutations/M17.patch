@@ -1,0 +1,10 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -236,6 +236,7 @@
+ 	if !k.esc {
+ 		return s.src[k.a:k.b]
+ 	}
++	s.sc1 = unquote(s.sc1[:0], s.src[k.a:k.b])
+ 	return s.names[k.ca:k.cb]
+ }
+ 

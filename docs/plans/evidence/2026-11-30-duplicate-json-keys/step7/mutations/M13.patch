@@ -1,0 +1,11 @@
+--- a/pkg/validator/validator.go
++++ b/pkg/validator/validator.go
+@@ -851,7 +851,7 @@
+ // entrada es JSON válido.
+ func readResource(resource []byte) (data map[string]any, kept []byte, duplicates []jsondup.Duplicate, err error) {
+ 	err = json.Unmarshal(resource, &data)
+-	if err != nil && !json.Valid(resource) {
++	if err != nil {
+ 		return nil, resource, nil, err
+ 	}
+ 	if duplicates = jsondup.Find(resource); len(duplicates) == 0 {

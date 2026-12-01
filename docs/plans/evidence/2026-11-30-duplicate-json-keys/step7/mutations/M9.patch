@@ -1,0 +1,11 @@
+--- a/pkg/validator/validator.go
++++ b/pkg/validator/validator.go
+@@ -900,7 +900,7 @@
+ func (v *Validator) normalize(ctx context.Context, data map[string]any, raw []byte, coreSD *registry.StructureDefinition, result *issue.Result, written []issue.Issue) (left context.Context, leftRaw []byte, locate, express func(i int, path string) string) {
+ 	n := v.structValidator.Normalize(data, raw, coreSD)
+ 	asWritten := &writtenIssues{keys: map[string]bool{}}
+-	for _, is := range written {
++	for _, is := range written[:0] {
+ 		// Los nombres repetidos ya van con la ruta de la fuente. express la volvería a leer como una ruta de
+ 		// FHIRPath simple y cambiaría un nombre delimitado, como `a.b[01].c` (code review, ronda 1, hallazgo 2).
+ 		asWritten.add(is)

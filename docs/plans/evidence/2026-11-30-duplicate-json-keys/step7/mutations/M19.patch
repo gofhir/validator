@@ -1,0 +1,11 @@
+--- a/b/internal/jsondup/jsondup.go	2026-11-30 20:56:50
++++ b/internal/jsondup/jsondup.go	2026-11-30 20:56:54
+@@ -225,7 +225,7 @@
+ 		return j + 1 // dentro de un valor que se va a quitar
+ 	}
+ 	k := span{a: (i + 1), b: (j), dup: -1, esc: escaped || (high && !utf8.Valid(src[i+1:j]))}
+-	f.ka, f.kb, f.kesc, f.node = k.a, k.b, k.esc, 0
++	f.ka, f.kb, f.kesc = k.a, k.b, k.esc
+ 	s.addKey(f, k)
+ 	return j + 1
+ }

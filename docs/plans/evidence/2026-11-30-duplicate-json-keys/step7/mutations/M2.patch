@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -304,7 +304,7 @@
+ // repeated registra una aparición repetida del nombre que está en keys[found].
+ func (s *scanner) repeated(f *frame, found int) {
+ 	o := &s.keys[found]
+-	if o.dup < 0 {
++	if true {
+ 		o.dup = (len(s.dups))
+ 		s.dups = append(s.dups, Duplicate{Name: string(s.canon(o, &s.sc2)), Object: f.open})
+ 		from := (len(s.segs))

@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -400,7 +400,7 @@
+ 	b = append(b, '`')
+ 	for _, c := range name {
+ 		switch {
+-		case c == '`' || c == '\\':
++		case c == 0x5c:
+ 			b = append(b, '\\', c)
+ 		case c < 0x20:
+ 			b = append(b, '\\', 'u', '0', '0', hex[c>>4], hex[c&15])

@@ -1,0 +1,50 @@
+== array-item-removed-then-dup (igual en las 3)
+    Patient.name[0] | The property name must be an Array, not a Primitive property (at Patient.name[0])
+    Patient.name[1] | The JSON property 'family' is a duplicate and will be ignored
+== contained-array-dup 
+   4.0.1 Patient | The JSON property 'contained' is a duplicate and will be ignored
+   4.0.1 Patient.managingOrganization | Unable to resolve resource with reference '#o2'
+   4.0.1 Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (u
+   4.0.1 Patient.contained[0] | The contained resource 'o' is not referenced to from elsewhere in the containing resource nor d
+   4.3.0 Patient | The JSON property 'contained' is a duplicate and will be ignored
+   4.3.0 Patient.managingOrganization | Unable to resolve resource with reference '#o2'
+   4.3.0 Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (d
+   4.3.0 Patient.contained[0] | The contained resource 'o' is not referenced to from elsewhere in the containing resource nor d
+   5.0.0 Patient | The JSON property 'contained' is a duplicate and will be ignored
+   5.0.0 Patient.managingOrganization | Unable to resolve resource with reference '#o2'
+   5.0.0 Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (d
+   5.0.0 Patient.contained[0] | The contained resource 'o' is not referenced to from elsewhere in the containing resource nor d
+== contained-primitive-companion (igual en las 3)
+    Patient.contained[0].name | The JSON property 'id' is a duplicate and will be ignored
+== dotted-unknown-dup (igual en las 3)
+    Patient | Unrecognized property 'a.b'
+== dup-inside-ignored (igual en las 3)
+    Patient | The JSON property 'name' is a duplicate and will be ignored
+== dup-inside-kept (igual en las 3)
+    Patient.name[0] | The JSON property 'family' is a duplicate and will be ignored
+    Patient | The JSON property 'name' is a duplicate and will be ignored
+== ext-in-ignored (igual en las 3)
+    Patient | The JSON property 'extension' is a duplicate and will be ignored
+== given-array-dup (igual en las 3)
+    Patient.name[0].given | The JSON property 'id' is a duplicate and will be ignored
+== ignored-huge-number (igual en las 3)
+    Patient | The JSON property 'active' is a duplicate and will be ignored
+== kept-huge-number (igual en las 3)
+    Patient.active | Error parsing JSON: the primitive value must be a boolean
+    Patient | The JSON property 'active' is a duplicate and will be ignored
+    Patient.active | Boolean values must be 'true' or 'false'
+== multiline-dup (igual en las 3)
+    Patient | The JSON property 'name' is a duplicate and will be ignored
+    Patient.gender | The System URI could not be determined for the code 'xx' in the ValueSet 'http://hl7.org/fhir/V
+    Patient.gender | The value provided ('xx') was not found in the value set 'AdministrativeGender' (http://hl7.org
+== parameters-resource-dup (igual en las 3)
+    Parameters.parameter[0].resource | The JSON property 'gender' is a duplicate and will be ignored
+== rt-dup-in-entry (igual en las 3)
+    Bundle.entry[0].resource/*Observation/x*/ | Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureD
+    Bundle.entry[0].resource/*Observation/x*/ | Observation.code: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDef
+== rt-missing-dup (igual en las 3)
+    $ | Unable to find resourceType property
+== rt-number-dup (igual en las 3)
+    $ | The JSON element 'resourceType' has the wrong JSON type: Number
+== underscore-obj-dup (igual en las 3)
+    Patient.gender | The JSON property 'id' is a duplicate and will be ignored

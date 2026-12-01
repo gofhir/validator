@@ -1,0 +1,11 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -356,7 +356,7 @@
+ 			name := unquoteIf(s.sc1[:0], s.src[g.a:g.b], g.kind == 1)
+ 			s.sc1 = name[:0]
+ 			// json.html: «_x» lleva el id y las extension del primitivo «x».
+-			if len(name) > 1 && name[0] == '_' {
++			if false {
+ 				name = name[1:]
+ 			}
+ 			if len(e) > 0 {

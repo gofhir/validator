@@ -1,0 +1,13 @@
+--- a/internal/jsondup/jsondup.go
++++ b/internal/jsondup/jsondup.go
+@@ -483,9 +483,7 @@
+ 	for _, d := range dups {
+ 		for _, m := range d.Members {
+ 			for i := m[0]; i < m[1] && i < len(out); i++ {
+-				if out[i] != '\n' {
+-					out[i] = ' '
+-				}
++				out[i] = 0x20
+ 			}
+ 		}
+ 	}
