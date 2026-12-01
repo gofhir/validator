@@ -44,6 +44,11 @@ func TestBundleFullURL(t *testing.T) {
 		{"b_transaction_rel", nil},
 		{"b4_transaction_post_rel", nil},
 		{"b_batch_rel", nil},
+		// Una referencia absoluta desde un POST sin fullUrl: se resuelve buscando el fullUrl que nombra, no desde el de su
+		// entry (bundle.html#references). HL7 7.0.4 da Bundle_BUNDLE_Entry_NoFullUrl, y en un slice por perfil también
+		// NotSlice (puerta de mhd, grupos 03 y 08; docs/plans/evidence/2026-11-30-entry-fullurl/).
+		{"b_transaction_abs", nil},
+		{"b_batch_abs", nil},
 		{"b_transaction-response_rel", nil},
 		{"b_history_none", nil},
 		// A history PUT entry.

@@ -1,0 +1,283 @@
+{
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:f7238581-eafd-4c10-a7c0-b6d31ce099e3",
+   "request": {
+    "method": "POST",
+    "url": "List"
+   },
+   "resource": {
+    "code": {
+     "coding": [
+      {
+       "code": "submissionset",
+       "system": "https://profiles.ihe.net/ITI/MHD/CodeSystem/MHDlistTypes"
+      }
+     ]
+    },
+    "contained": [
+     {
+      "deviceName": [
+       {
+        "name": "MHD node test-node-1",
+        "type": "user-friendly-name"
+       }
+      ],
+      "id": "node",
+      "identifier": [
+       {
+        "system": "urn:mhd:node",
+        "value": "test-node-1"
+       }
+      ],
+      "resourceType": "Device"
+     }
+    ],
+    "date": "2026-11-24T12:00:00Z",
+    "entry": [
+     {
+      "item": {
+       "reference": "urn:uuid:93d13682-a2ae-4da1-accd-8f84d85de954"
+      }
+     }
+    ],
+    "extension": [
+     {
+      "url": "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-designationType",
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "code": "node-publication",
+         "display": "node-publication",
+         "system": "urn:mhd:node"
+        }
+       ]
+      }
+     },
+     {
+      "url": "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-sourceId",
+      "valueIdentifier": {
+       "system": "urn:ietf:rfc:3986",
+       "value": "urn:oid:2.25.11431292645993004611280794893990708036"
+      }
+     }
+    ],
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "type": {
+       "coding": [
+        {
+         "code": "uniqueId",
+         "system": "https://profiles.ihe.net/ITI/MHD/CodeSystem/IHE.MHD.MHDIdentifierType"
+        }
+       ]
+      },
+      "use": "usual",
+      "value": "urn:oid:2.25.161131945361227703772984656344243295132"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Comprehensive.SubmissionSet"
+     ]
+    },
+    "mode": "working",
+    "resourceType": "List",
+    "source": {
+     "reference": "#node"
+    },
+    "status": "current",
+    "subject": {
+     "reference": "https://mpi.test/fhir/Patient/12345"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "url": "DocumentReference"
+   },
+   "resource": {
+    "authenticator": {
+     "reference": "#dt"
+    },
+    "author": [
+     {
+      "reference": "#lab"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratorio",
+        "system": "urn:mhd:node:document-category"
+       }
+      ]
+     }
+    ],
+    "contained": [
+     {
+      "id": "lab",
+      "identifier": [
+       {
+        "system": "urn:mhd:node:deis",
+        "value": "deis-4-8"
+       },
+       {
+        "system": "urn:mhd:node:lab-msh4",
+        "value": "LAB-1096"
+       }
+      ],
+      "name": "Lab. Cl\u00ednico \u00d1u\u00f1oa",
+      "resourceType": "Organization"
+     },
+     {
+      "id": "pat",
+      "identifier": [
+       {
+        "system": "urn:oid:2.16.152.1.1.1",
+        "value": "21104872-4"
+       }
+      ],
+      "resourceType": "Patient"
+     },
+     {
+      "id": "dt",
+      "identifier": [
+       {
+        "system": "urn:oid:2.16.152.1.1.1",
+        "value": "4074212-8"
+       }
+      ],
+      "name": [
+       {
+        "family": "Director",
+        "given": [
+         "T\u00e9cnico"
+        ]
+       }
+      ],
+      "resourceType": "Practitioner"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "application/pdf",
+       "creation": "2026-11-06T19:35:25Z",
+       "hash": "wz3g2+45wpTKe1z/NjW0oRhnJZ8=",
+       "language": "es-CL",
+       "size": 8098000,
+       "url": "https://red.test/nodos/test-node-1/documentos/9dc79bf7-a052-4685-b788-4cbacc2b0f1c"
+      },
+      "format": {
+       "code": "urn:ihe:iti:xds:2017:mimeTypeSufficient",
+       "display": "mimeType Sufficient",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "facilityType": {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratorio clinico",
+        "system": "urn:mhd:node:facility-type"
+       }
+      ]
+     },
+     "period": {
+      "start": "2026-11-06T13:46:25Z"
+     },
+     "practiceSetting": {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratorio clinico",
+        "system": "urn:mhd:node:practice-setting"
+       }
+      ]
+     },
+     "sourcePatientInfo": {
+      "reference": "#pat"
+     }
+    },
+    "custodian": {
+     "identifier": {
+      "system": "urn:mhd:node:deis",
+      "value": "deis-4-8"
+     }
+    },
+    "date": "2026-11-06T19:35:25Z",
+    "description": "Hemograma",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "type": {
+       "coding": [
+        {
+         "code": "entryUUID",
+         "system": "https://profiles.ihe.net/ITI/MHD/CodeSystem/IHE.MHD.MHDIdentifierType"
+        }
+       ]
+      },
+      "value": "urn:uuid:8b363bfb-ab86-4330-9e98-cc3f4a607d53"
+     }
+    ],
+    "masterIdentifier": {
+     "system": "urn:ietf:rfc:3986",
+     "type": {
+      "coding": [
+       {
+        "code": "uniqueId",
+        "system": "https://profiles.ihe.net/ITI/MHD/CodeSystem/IHE.MHD.MHDIdentifierType"
+       }
+      ]
+     },
+     "value": "urn:oid:2.25.209725225805541996297101652600606625564"
+    },
+    "meta": {
+     "profile": [
+      "https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Comprehensive.DocumentReference"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "securityLabel": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality"
+       }
+      ]
+     }
+    ],
+    "status": "current",
+    "subject": {
+     "reference": "https://mpi.test/fhir/Patient/12345"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "11502-2",
+       "display": "Laboratory report",
+       "system": "http://loinc.org"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "meta": {
+  "profile": [
+   "https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Comprehensive.ProvideBundle"
+  ]
+ },
+ "resourceType": "Bundle",
+ "type": "transaction"
+}
