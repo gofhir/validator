@@ -1,6 +1,6 @@
-// Package jsondup encuentra los nombres repetidos de un objeto JSON (json.html: «Property names SHALL be
+// Package jsonsource encuentra los nombres repetidos de un objeto JSON (json.html: «Property names SHALL be
 // unique») y deja la entrada sin ellos, quedándose con el primer valor. Plan: docs/plans/2026-11-30-duplicate-json-keys.md.
-package jsondup
+package jsonsource
 
 import (
 	"bytes"
@@ -92,9 +92,9 @@ type scanner struct {
 
 var pool = sync.Pool{New: func() any { return new(scanner) }}
 
-// Find devuelve los nombres repetidos de src, que es JSON válido, en el orden de la fuente. Sin duplicados
+// Duplicates devuelve los nombres repetidos de src, que es JSON válido, en el orden de la fuente. Sin duplicados
 // devuelve nil y no asigna memoria (con el pool caliente).
-func Find(src []byte) []Duplicate {
+func Duplicates(src []byte) []Duplicate {
 	s, ok := pool.Get().(*scanner)
 	if !ok {
 		s = new(scanner)

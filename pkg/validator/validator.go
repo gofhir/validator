@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/gofhir/validator/v2/internal/bundleref"
-	"github.com/gofhir/validator/v2/internal/jsondup"
+	"github.com/gofhir/validator/v2/internal/jsonsource"
 	"github.com/gofhir/validator/v2/internal/scopeindex"
 	"github.com/gofhir/validator/v2/internal/slicerecord"
 	"github.com/gofhir/validator/v2/pkg/binding"
@@ -849,15 +849,15 @@ func resultOrAbort(result *issue.Result, failure error) (*issue.Result, error) {
 // (del mismo largo: mismos offsets, líneas y cols), decodificada, y los duplicados. Un valor que se quita
 // y que float64 no representa no impide validar, así que se busca también si json.Unmarshal falla pero la
 // entrada es JSON válido.
-func readResource(resource []byte) (data map[string]any, kept []byte, duplicates []jsondup.Duplicate, err error) {
+func readResource(resource []byte) (data map[string]any, kept []byte, duplicates []jsonsource.Duplicate, err error) {
 	err = json.Unmarshal(resource, &data)
 	if err != nil && !json.Valid(resource) {
 		return nil, resource, nil, err
 	}
-	if duplicates = jsondup.Find(resource); len(duplicates) == 0 {
+	if duplicates = jsonsource.Duplicates(resource); len(duplicates) == 0 {
 		return data, resource, nil, err
 	}
-	kept = jsondup.Blank(resource, duplicates)
+	kept = jsonsource.Blank(resource, duplicates)
 	data = nil
 	err = json.Unmarshal(kept, &data)
 	return data, kept, duplicates, err
@@ -865,7 +865,7 @@ func readResource(resource []byte) (data map[string]any, kept []byte, duplicates
 
 // reportDuplicates agrega un issue por nombre repetido, con la posición (línea y columna, desde 1) del objeto que lo contiene.
 // Sin resourceType de la raíz no se informan (como HL7: la entrada no es un recurso).
-func reportDuplicates(result *issue.Result, duplicates []jsondup.Duplicate, resource []byte) {
+func reportDuplicates(result *issue.Result, duplicates []jsonsource.Duplicate, resource []byte) {
 	if len(duplicates) == 0 {
 		return
 	}

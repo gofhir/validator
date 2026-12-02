@@ -1,4 +1,4 @@
-package jsondup
+package jsonsource
 
 import (
 	"bytes"
@@ -133,7 +133,7 @@ func TestFind(t *testing.T) {
 			if !json.Valid([]byte(src)) {
 				t.Fatalf("the case is not valid JSON: %s", src)
 			}
-			dups := Find([]byte(src))
+			dups := Duplicates([]byte(src))
 			got := make([]wantDup, 0, len(dups))
 			for _, d := range dups {
 				got = append(got, wantDup{d.Name, d.Expression})
@@ -161,7 +161,7 @@ func TestBlank(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			src, _, want := unmark(tt.marked)
 			in := []byte(src)
-			got := Blank(in, Find(in))
+			got := Blank(in, Duplicates(in))
 			if string(got) != want {
 				t.Errorf("Blank\n got: %q\nwant: %q", got, want)
 			}
@@ -184,7 +184,7 @@ func TestBlankProperties(t *testing.T) {
 
 func checkBlankProperties(t *testing.T, src []byte) {
 	t.Helper()
-	dups := Find(src)
+	dups := Duplicates(src)
 	out := Blank(src, dups)
 	if len(out) != len(src) {
 		t.Fatalf("length %d, want %d", len(out), len(src))
@@ -210,10 +210,10 @@ func checkBlankProperties(t *testing.T, src []byte) {
 	if !json.Valid(out) {
 		t.Fatalf("the result is not valid JSON: %q", out)
 	}
-	if again := Find(out); len(again) != 0 {
+	if again := Duplicates(out); len(again) != 0 {
 		t.Fatalf("the result still has duplicates: %v", again)
 	}
-	if twice := Blank(out, Find(out)); !bytes.Equal(twice, out) {
+	if twice := Blank(out, Duplicates(out)); !bytes.Equal(twice, out) {
 		t.Fatalf("Blank is not idempotent: %q -> %q", out, twice)
 	}
 	if len(dups) == 0 && !bytes.Equal(out, src) {
@@ -319,7 +319,7 @@ func FuzzBlank(f *testing.F) {
 		checkBlankProperties(t, src)
 		// Los rangos están ordenados, no se cruzan y caen dentro de la entrada.
 		prev := 0
-		for _, m := range flatten(Find(src)) {
+		for _, m := range flatten(Duplicates(src)) {
 			if m[0] < prev || m[1] > len(src) || m[1] <= m[0] {
 				t.Fatalf("ranges overlap or fall outside: %v", m)
 			}
@@ -356,7 +356,7 @@ func TestBlankRandomDocuments(t *testing.T) {
 	withDups := 0
 	for i := 0; i < 1500; i++ {
 		src := []byte(gen(0))
-		if len(Find(src)) > 0 {
+		if len(Duplicates(src)) > 0 {
 			withDups++
 		}
 		checkBlankProperties(t, src)
@@ -376,7 +376,7 @@ func TestFindIgnoresWhitespace(t *testing.T) {
 				t.Fatalf("respace broke the JSON: %s", spaced)
 			}
 			var got []wantDup
-			for _, d := range Find(spaced) {
+			for _, d := range Duplicates(spaced) {
 				got = append(got, wantDup{d.Name, d.Expression})
 			}
 			if !slices.Equal(got, tt.want) {
@@ -437,7 +437,7 @@ func TestFindWideObjects(t *testing.T) {
 			}
 			b.WriteString("}")
 			src, ranges, wantBlank := unmark(b.String())
-			dups := Find([]byte(src))
+			dups := Duplicates([]byte(src))
 			got := make([]wantDup, 0, len(dups))
 			for _, d := range dups {
 				got = append(got, wantDup{d.Name, d.Expression})
@@ -472,9 +472,9 @@ func TestFindScalesLinearly(t *testing.T) {
 	}
 	// Con un duplicado al final, la salida es comprobable: un esqueleto que devuelve nil no pasa por rápido.
 	for _, n := range []int{1000, 10000} {
-		dups := Find(build(n, true))
+		dups := Duplicates(build(n, true))
 		if len(dups) != 1 || dups[0].Name != "name0" || dups[0].Expression != "Patient" {
-			t.Fatalf("n=%d: Find = %+v, want one duplicate of name0", n, dups)
+			t.Fatalf("n=%d: Duplicates = %+v, want one duplicate of name0", n, dups)
 		}
 	}
 	best := func(src []byte) time.Duration {
@@ -482,7 +482,7 @@ func TestFindScalesLinearly(t *testing.T) {
 		for i := 0; i < 7; i++ {
 			start := time.Now()
 			for j := 0; j < 5; j++ {
-				Find(src)
+				Duplicates(src)
 			}
 			if d := time.Since(start); d < fastest {
 				fastest = d
@@ -496,7 +496,7 @@ func TestFindScalesLinearly(t *testing.T) {
 	}
 	// Y la entrada sin duplicados se lee entera: el costo no puede ser cero.
 	if large == 0 {
-		t.Error("Find did not take any time on 10 000 names: it does not read its input")
+		t.Error("Duplicates did not take any time on 10 000 names: it does not read its input")
 	}
 }
 
@@ -523,7 +523,7 @@ func TestFindCollidingNamesScaleLinearly(t *testing.T) {
 		fastest := time.Duration(1 << 62)
 		for i := 0; i < 7; i++ {
 			start := time.Now()
-			Find(src)
+			Duplicates(src)
 			if d := time.Since(start); d < fastest {
 				fastest = d
 			}
@@ -552,15 +552,15 @@ func TestFindRepeatedNameAfterLongEscapedName(t *testing.T) {
 	}
 	escaped, raw := strings.Repeat(`\u0061`, 20000), strings.Repeat("a", 20000)
 	for _, n := range []int{1, 50} {
-		if d := Find(build(escaped, n)); len(d) != 1 || d[0].Name != "x" || len(d[0].Members) != n {
-			t.Fatalf("n=%d: Find = %d duplicates, want x repeated %d times", n, len(d), n)
+		if d := Duplicates(build(escaped, n)); len(d) != 1 || d[0].Name != "x" || len(d[0].Members) != n {
+			t.Fatalf("n=%d: Duplicates = %d duplicates, want x repeated %d times", n, len(d), n)
 		}
 	}
 	best := func(src []byte) time.Duration {
 		fastest := time.Duration(1 << 62)
 		for i := 0; i < 7; i++ {
 			start := time.Now()
-			Find(src)
+			Duplicates(src)
 			if d := time.Since(start); d < fastest {
 				fastest = d
 			}

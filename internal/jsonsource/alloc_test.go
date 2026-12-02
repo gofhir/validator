@@ -1,6 +1,6 @@
 //go:build !race
 
-package jsondup
+package jsonsource
 
 import (
 	"runtime"
@@ -28,18 +28,18 @@ func TestFindDoesNotAllocateWithoutDuplicates(t *testing.T) {
 	for name, in := range inputs {
 		t.Run(name, func(t *testing.T) {
 			src := []byte(in)
-			if Find(src) != nil {
+			if Duplicates(src) != nil {
 				t.Fatal("the input has duplicates")
 			}
-			if n := testing.AllocsPerRun(100, func() { Find(src) }); n != 0 {
-				t.Errorf("Find allocates %v times per call", n)
+			if n := testing.AllocsPerRun(100, func() { Duplicates(src) }); n != 0 {
+				t.Errorf("Duplicates allocates %v times per call", n)
 			}
 		})
 	}
 }
 
 // Duplicados anidados a gran profundidad (code review, ronda 3): cada duplicado copiaba los tramos de ruta de todos
-// sus ancestros, y con 4 000 niveles Find asignaba 1 065 MiB para 15 MiB de expresiones. Las expresiones son la
+// sus ancestros, y con 4 000 niveles Duplicates asignaba 1 065 MiB para 15 MiB de expresiones. Las expresiones son la
 // salida y suman n² caracteres; lo demás tiene que ser a lo más proporcional a ellas más la entrada.
 func TestFindDeepDuplicatesAllocateLikeTheirOutput(t *testing.T) {
 	const n = 2000
@@ -48,14 +48,14 @@ func TestFindDeepDuplicatesAllocateLikeTheirOutput(t *testing.T) {
 		src = `{"a":` + src + `,"x":0,"x":1}`
 	}
 	in := []byte(`{"resourceType":"Patient","a":` + src + `}`)
-	Find(in) // pool caliente
+	Duplicates(in) // pool caliente
 	var m0, m1 runtime.MemStats
 	runtime.GC()
 	runtime.ReadMemStats(&m0)
-	dups := Find(in)
+	dups := Duplicates(in)
 	runtime.ReadMemStats(&m1)
 	if len(dups) != n {
-		t.Fatalf("Find = %d duplicates, want %d", len(dups), n)
+		t.Fatalf("Duplicates = %d duplicates, want %d", len(dups), n)
 	}
 	out := 0
 	for i, d := range dups {
@@ -66,7 +66,7 @@ func TestFindDeepDuplicatesAllocateLikeTheirOutput(t *testing.T) {
 		out += len(d.Expression)
 	}
 	if alloc := m1.TotalAlloc - m0.TotalAlloc; alloc > uint64(4*(out+len(in))) {
-		t.Errorf("Find allocates %d KiB for %d KiB of expressions and a %d KiB input, want at most 4 times their sum",
+		t.Errorf("Duplicates allocates %d KiB for %d KiB of expressions and a %d KiB input, want at most 4 times their sum",
 			alloc>>10, out>>10, len(in)>>10)
 	}
 }
