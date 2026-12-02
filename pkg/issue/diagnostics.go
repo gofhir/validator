@@ -38,6 +38,13 @@ const (
 	// DiagStructureDuplicateProperty: un objeto JSON repite un nombre (json.html: «Property names SHALL be
 	// unique»); vale el primer valor.
 	DiagStructureDuplicateProperty DiagnosticID = "STRUCTURE_DUPLICATE_PROPERTY"
+	// DiagStructureInvalidUTF8: un string JSON, nombre o valor, trae bytes que no son UTF-8 (json.html: «The
+	// character encoding is always UTF-8»; RFC 3629 §3). Se lee cada secuencia mala como U+FFFD.
+	DiagStructureInvalidUTF8 DiagnosticID = "STRUCTURE_INVALID_UTF8"
+	// DiagStructureLoneSurrogate: un string JSON trae un escape \uD800-\uDFFF que no forma un par. Según
+	// datatypes.html, un string es «A sequence of Unicode characters», y un surrogate no es un escalar Unicode (inferencia;
+	// la severidad es decisión del usuario). Se lee como U+FFFD.
+	DiagStructureLoneSurrogate DiagnosticID = "STRUCTURE_LONE_SURROGATE"
 )
 
 // Diagnostic IDs for cardinality validation (M2).
@@ -334,6 +341,16 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeInvalid,
 		Template: "The JSON property '{name}' is a duplicate and will be ignored",
+	},
+	DiagStructureInvalidUTF8: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "The JSON {kind} '{value}' is not valid UTF-8; its invalid bytes are read as U+FFFD",
+	},
+	DiagStructureLoneSurrogate: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "The JSON {kind} '{value}' contains an unpaired surrogate escape; it is read as U+FFFD",
 	},
 
 	// Cardinality (M2)

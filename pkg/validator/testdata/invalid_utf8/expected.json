@@ -1,0 +1,3016 @@
+{
+ "above-10ffff-f4908080": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D����e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D����e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D����e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "aligned-underscore-given": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 75,
+     "expression": "Patient.name[0].given[1].id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'i�d' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 81,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'ex�t' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.name[0].given",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 75,
+     "expression": "Patient.name[0].given[1].id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'i�d' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 81,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'ex�t' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.name[0].given",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 75,
+     "expression": "Patient.name[0].given[1].id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'i�d' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 81,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'ex�t' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.name[0].given",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "backtick-ancestor": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 39,
+     "expression": "Patient.`a\\`b`.c[0]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 39,
+     "expression": "Patient.`a\\`b`.c[0]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 39,
+     "expression": "Patient.`a\\`b`.c[0]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "bom-inside-string": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "both-defects": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "bundle-entry": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 169,
+     "expression": "Bundle.entry[0].resource.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 169,
+     "expression": "Bundle.entry[0].resource.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 169,
+     "expression": "Bundle.entry[0].resource.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "bundle-entry-contained": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 212,
+     "expression": "Bundle.entry[0].resource.contained[0].name",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'O�rg' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Bundle.entry[0].resource",
+     "kind": "constraint:dom-3"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 212,
+     "expression": "Bundle.entry[0].resource.contained[0].name",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'O�rg' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Bundle.entry[0].resource",
+     "kind": "constraint:dom-3"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 212,
+     "expression": "Bundle.entry[0].resource.contained[0].name",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'O�rg' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Bundle.entry[0].resource",
+     "kind": "constraint:dom-3"
+    }
+   ]
+  }
+ },
+ "bundle-entry-lone-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 169,
+     "expression": "Bundle.entry[0].resource.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 169,
+     "expression": "Bundle.entry[0].resource.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 169,
+     "expression": "Bundle.entry[0].resource.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "byte-80-lone-continuation": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "byte-ff": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "cesu-surrogate-eda080": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D���e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D���e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D���e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "colliding-names-escape-first": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "colliding-names-ff-first": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name '�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name '�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name '�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "colliding-names-raw-first": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 35,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 35,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 35,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "contained-resource": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 88,
+     "expression": "Patient.contained[0].name",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'O�rg' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "constraint:dom-3"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 88,
+     "expression": "Patient.contained[0].name",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'O�rg' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "constraint:dom-3"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 88,
+     "expression": "Patient.contained[0].name",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'O�rg' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "constraint:dom-3"
+    }
+   ]
+  }
+ },
+ "control": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "defect-in-duplicate-array": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 51,
+     "expression": "Patient.x[1].k",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'v�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 51,
+     "expression": "Patient.x[1].k",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'v�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 51,
+     "expression": "Patient.x[1].k",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'v�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "defect-in-duplicate-name": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 38,
+     "expression": "Patient.x",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'b�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 38,
+     "expression": "Patient.x",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'b�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 38,
+     "expression": "Patient.x",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'b�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "defect-in-duplicate-nested": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 48,
+     "expression": "Patient.x.a.b",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 48,
+     "expression": "Patient.x.a.b",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 48,
+     "expression": "Patient.x.a.b",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "defect-in-duplicate-value": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 52,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'fe�male' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 52,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'fe�male' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 52,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'fe�male' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    }
+   ]
+  }
+ },
+ "defect-in-removed-overflow": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 67,
+     "expression": "Patient.gender.b",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 67,
+     "expression": "Patient.gender.b",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 67,
+     "expression": "Patient.gender.b",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    }
+   ]
+  }
+ },
+ "dotted-ancestor": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 38,
+     "expression": "Patient.`a.b`.c",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 38,
+     "expression": "Patient.`a.b`.c",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 38,
+     "expression": "Patient.`a.b`.c",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "empty-root-type": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "escaped-replacement": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "given-removed-item": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 47,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.name[0].given",
+     "kind": "other:Error parsing JSON: the primitive value must be a string"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 47,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.name[0].given",
+     "kind": "other:Error parsing JSON: the primitive value must be a string"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 47,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.name[0].given",
+     "kind": "other:Error parsing JSON: the primitive value must be a string"
+    }
+   ]
+  }
+ },
+ "high-at-end-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "in-code": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 46,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'ma�le' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.gender",
+     "kind": "binding"
+    },
+    {
+     "expression": "Patient.gender",
+     "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 46,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'ma�le' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.gender",
+     "kind": "binding"
+    },
+    {
+     "expression": "Patient.gender",
+     "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 46,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'ma�le' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.gender",
+     "kind": "binding"
+    },
+    {
+     "expression": "Patient.gender",
+     "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+    }
+   ]
+  }
+ },
+ "in-div": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 72,
+     "expression": "Patient.text.div",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value '<div xmlns=\"http://www.w3.org/1999/xhtml\">a�b</div>' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 72,
+     "expression": "Patient.text.div",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value '<div xmlns=\"http://www.w3.org/1999/xhtml\">a�b</div>' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 72,
+     "expression": "Patient.text.div",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value '<div xmlns=\"http://www.w3.org/1999/xhtml\">a�b</div>' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "in-div-lone-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 72,
+     "expression": "Patient.text.div",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '<div xmlns=\"http://www.w3.org/1999/xhtml\">a�b</div>' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 72,
+     "expression": "Patient.text.div",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '<div xmlns=\"http://www.w3.org/1999/xhtml\">a�b</div>' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 72,
+     "expression": "Patient.text.div",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value '<div xmlns=\"http://www.w3.org/1999/xhtml\">a�b</div>' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "in-extension-string": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 94,
+     "expression": "Patient.extension[0].valueString",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.extension[0]",
+     "kind": "other:Extension_EXT_Unknown_NotHere"
+    },
+    {
+     "expression": "Patient.extension[0].url",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 94,
+     "expression": "Patient.extension[0].valueString",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.extension[0]",
+     "kind": "other:Extension_EXT_Unknown_NotHere"
+    },
+    {
+     "expression": "Patient.extension[0].url",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 94,
+     "expression": "Patient.extension[0].valueString",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.extension[0]",
+     "kind": "other:Extension_EXT_Unknown_NotHere"
+    },
+    {
+     "expression": "Patient.extension[0].url",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  }
+ },
+ "in-id": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  }
+ },
+ "in-identifier-value": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 94,
+     "expression": "Patient.identifier[0].value",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value '12�3' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.identifier[0].system",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 94,
+     "expression": "Patient.identifier[0].value",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value '12�3' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.identifier[0].system",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 94,
+     "expression": "Patient.identifier[0].value",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value '12�3' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.identifier[0].system",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  }
+ },
+ "in-property-name": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 37,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'na�me' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 37,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'na�me' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 37,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'na�me' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "in-property-name-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 37,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name 'na�me' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 37,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name 'na�me' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 37,
+     "expression": "Patient",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON property name 'na�me' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "in-resource-type": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 17,
+     "expression": "`Pat�ient`",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Pat�ient' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 17,
+     "expression": "`Pat�ient`",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Pat�ient' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 17,
+     "expression": "`Pat�ient`",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Pat�ient' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "in-unknown-property": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 43,
+     "expression": "Patient.foo",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 43,
+     "expression": "Patient.foo",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 43,
+     "expression": "Patient.foo",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "in-uri": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 61,
+     "expression": "Patient.identifier[0].system",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'http://example.org/�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.identifier[0].system",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 61,
+     "expression": "Patient.identifier[0].system",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'http://example.org/�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.identifier[0].system",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 61,
+     "expression": "Patient.identifier[0].system",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'http://example.org/�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.identifier[0].system",
+     "kind": "other:TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE"
+    }
+   ]
+  }
+ },
+ "in-whitespace": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "invalid-json"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "invalid-json"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "invalid-json"
+    }
+   ]
+  }
+ },
+ "invalid-ancestor-name": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 38,
+     "expression": "Patient.`a�b`.c",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 38,
+     "expression": "Patient.`a�b`.c",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 27,
+     "expression": "Patient",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON property name 'a�b' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 38,
+     "expression": "Patient.`a�b`.c",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'x�y' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "latin1-text": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Mu�oz' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Mu�oz' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Mu�oz' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "lone-high-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "lone-low-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D�e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "many-in-order": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 56,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'A�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 70,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'B�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    },
+    {
+     "column": 92,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'ma�le' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.gender",
+     "kind": "binding"
+    },
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    },
+    {
+     "expression": "Patient.gender",
+     "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 56,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'A�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 70,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'B�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    },
+    {
+     "column": 92,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'ma�le' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.gender",
+     "kind": "binding"
+    },
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    },
+    {
+     "expression": "Patient.gender",
+     "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 56,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'A�' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 70,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'B�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    },
+    {
+     "column": 92,
+     "expression": "Patient.gender",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'ma�le' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.gender",
+     "kind": "binding"
+    },
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    },
+    {
+     "expression": "Patient.gender",
+     "kind": "other:UNABLE_TO_INFER_CODESYSTEM"
+    }
+   ]
+  }
+ },
+ "nested-resource-type": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 56,
+     "expression": "Patient.contained[0].resourceType",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Organi�zation' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "constraint:dom-3"
+    },
+    {
+     "expression": "Patient.contained[0]",
+     "kind": "other:Resource_RES_ID_Missing"
+    },
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 56,
+     "expression": "Patient.contained[0].resourceType",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Organi�zation' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "constraint:dom-3"
+    },
+    {
+     "expression": "Patient.contained[0]",
+     "kind": "other:Resource_RES_ID_Missing"
+    },
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 56,
+     "expression": "Patient.contained[0].resourceType",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'Organi�zation' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "constraint:dom-3"
+    },
+    {
+     "expression": "Patient.contained[0]",
+     "kind": "other:Resource_RES_ID_Missing"
+    },
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "no-root-type": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "noncharacter-uffff": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "number-overflow-removed": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    },
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    },
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient",
+     "kind": "duplicate:gender"
+    },
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  }
+ },
+ "number-overflow-retained": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 32,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    },
+    {
+     "expression": "Patient",
+     "kind": "unknown"
+    }
+   ]
+  }
+ },
+ "overlong-c0af": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "overlong-e080af": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D���e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D���e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D���e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "parity-escaped-backslash": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "parity-odd-backslashes": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'A\\�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    },
+    {
+     "column": 67,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'B�\\udc00' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'A\\�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    },
+    {
+     "column": 67,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'B�\\udc00' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'A\\�' contains an unpaired surrogate escape; it is read as U+FFFD"
+    },
+    {
+     "column": 67,
+     "expression": "Patient.name[0].given[1]",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'B�\\udc00' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "raw-replacement": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "reversed-pair-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D��e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D��e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D��e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "root-type-late": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 7,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 7,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 7,
+     "expression": "Patient.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "Patient.id",
+     "kind": "format"
+    }
+   ]
+  }
+ },
+ "root-type-lone-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 17,
+     "expression": "`Pat�ient`",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'Pat�ient' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 17,
+     "expression": "`Pat�ient`",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'Pat�ient' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 17,
+     "expression": "`Pat�ient`",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'Pat�ient' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "root-type-number": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "root-with-dot": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 33,
+     "expression": "`Pa.tient`.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 33,
+     "expression": "`Pa.tient`.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 33,
+     "expression": "`Pa.tient`.id",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'p�1' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "root-with-dot-and-duplicate": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": [
+    {
+     "expression": "",
+     "kind": "resource-type"
+    }
+   ]
+  }
+ },
+ "truncated-2of3": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "truncated-at-end": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D��' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "two-highs-escape": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D��e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D��e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_LONE_SURROGATE",
+     "line": 1,
+     "message": "The JSON string value 'D��e' contains an unpaired surrogate escape; it is read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "two-invalid-strings": {
+  "4.0.1": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 70,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'J�o' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 70,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'J�o' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [
+    {
+     "column": 55,
+     "expression": "Patient.name[0].family",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'D�e' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    },
+    {
+     "column": 70,
+     "expression": "Patient.name[0].given[0]",
+     "id": "STRUCTURE_INVALID_UTF8",
+     "line": 1,
+     "message": "The JSON string value 'J�o' is not valid UTF-8; its invalid bytes are read as U+FFFD"
+    }
+   ],
+   "issues": []
+  }
+ },
+ "valid-2byte": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "valid-4byte": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "valid-boundaries": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ },
+ "valid-pair-escape": {
+  "4.0.1": {
+   "encoding": [],
+   "issues": []
+  },
+  "4.3.0": {
+   "encoding": [],
+   "issues": []
+  },
+  "5.0.0": {
+   "encoding": [],
+   "issues": []
+  }
+ }
+}

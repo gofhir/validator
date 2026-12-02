@@ -114,6 +114,10 @@ var findCases = []struct {
 	{"non-ASCII letter in the path", `{"resourceType":"Patient","é":{"x":1⟦,"x":2⟧}}`, []wantDup{{"x", "Patient.`é`"}}},
 	{"empty name in the path", `{"resourceType":"Patient","":{"x":1⟦,"x":2⟧}}`, []wantDup{{"x", "Patient.``"}}},
 	{"simple name with underscore and digits is not quoted", `{"resourceType":"Patient","a_1":{"x":1⟦,"x":2⟧}}`, []wantDup{{"x", "Patient.a_1"}}},
+	// La raíz también va delimitada si no es un identificador simple (plan 2026-12-01-invalid-utf8 §2.3, ronda 1, hallazgo 9).
+	{"root name that is not a simple identifier", `{"resourceType":"Pat.ient","a":1⟦,"a":2⟧}`, []wantDup{{"a", "`Pat.ient`"}}},
+	{"root name that is not a simple identifier, in a nested object", `{"resourceType":"Pat.ient","b":[{"x":1⟦,"x":2⟧}]}`, []wantDup{{"x", "`Pat.ient`.b[0]"}}},
+	{"root name with a hyphen", `{"resourceType":"Pat-ient","a":1⟦,"a":2⟧}`, []wantDup{{"a", "`Pat-ient`"}}},
 	{"a dotted name that repeats", `{"resourceType":"Patient","a.b":1⟦,"a.b":2⟧}`, []wantDup{{"a.b", "Patient"}}},
 }
 

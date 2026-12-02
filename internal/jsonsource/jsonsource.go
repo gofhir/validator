@@ -1,5 +1,6 @@
-// Package jsonsource encuentra los nombres repetidos de un objeto JSON (json.html: «Property names SHALL be
-// unique») y deja la entrada sin ellos, quedándose con el primer valor. Plan: docs/plans/2026-11-30-duplicate-json-keys.md.
+// Package jsonsource revisa en la fuente de un JSON lo que encoding/json no deja ver. Duplicates encuentra los nombres
+// repetidos de un objeto (json.html: «Property names SHALL be unique») y Blank deja la entrada sin ellos, quedándose
+// con el primer valor. Planes: docs/plans/2026-11-30-duplicate-json-keys.md y docs/plans/2026-12-01-invalid-utf8.md.
 package jsonsource
 
 import (
@@ -11,6 +12,9 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 )
+
+// resourceTypeName es el nombre que da el tipo del recurso (ADR-005).
+const resourceTypeName = "resourceType"
 
 // Duplicate es un nombre repetido en un objeto.
 type Duplicate struct {
@@ -84,22 +88,39 @@ type scanner struct {
 	pending    int // Duplicate al que pertenece ese miembro
 	pendStart  int
 
+	strs bool        // pasada de Strings: no busca duplicados, solo mantiene la ruta
+	bad  []badRecord // los strings con defecto, en el orden de la fuente
+
 	rtDone   bool // ya se vio el primer resourceType de la raíz
 	haveRT   bool // y su valor es un string
 	rtA, rtB int
 	rtEsc    bool
 }
 
+// badRecord es un string con defecto, a medio armar: la expresión y el valor se escriben al terminar, cuando ya se
+// conoce la raíz.
+type badRecord struct {
+	defect Defect
+	isName bool
+	a, b   int // contenido crudo, sin comillas
+	node   int // nodo (índice+1 en nodes) de su ruta; 0 es la raíz
+}
+
 var pool = sync.Pool{New: func() any { return new(scanner) }}
 
-// Duplicates devuelve los nombres repetidos de src, que es JSON válido, en el orden de la fuente. Sin duplicados
-// devuelve nil y no asigna memoria (con el pool caliente).
-func Duplicates(src []byte) []Duplicate {
+func getScanner() *scanner {
 	s, ok := pool.Get().(*scanner)
 	if !ok {
 		s = new(scanner)
 	}
-	s.scan(src)
+	return s
+}
+
+// Duplicates devuelve los nombres repetidos de src, que es JSON válido, en el orden de la fuente. Sin duplicados
+// devuelve nil y no asigna memoria (con el pool caliente).
+func Duplicates(src []byte) []Duplicate {
+	s := getScanner()
+	s.scan(src, false)
 	dups := s.finish()
 	s.release()
 	pool.Put(s)
@@ -108,6 +129,10 @@ func Duplicates(src []byte) []Duplicate {
 
 func (s *scanner) release() {
 	s.src, s.dups = nil, nil
+	s.bad = s.bad[:0]
+	if cap(s.bad) > 1<<12 {
+		s.bad = nil
+	}
 	s.keys, s.stack, s.tab = s.keys[:0], s.stack[:0], s.tab[:0]
 	s.nodes, s.paths, s.ord, s.sc2 = s.nodes[:0], s.paths[:0], s.ord[:0], s.sc2[:0]
 	s.names = s.names[:0]
@@ -143,8 +168,8 @@ func (s *scanner) release() {
 
 func isSpace(c byte) bool { return c == ' ' || c == '\n' || c == '\r' || c == '\t' }
 
-func (s *scanner) scan(src []byte) {
-	s.src = src
+func (s *scanner) scan(src []byte, strs bool) {
+	s.src, s.strs = src, strs
 	s.suppressAt, s.pending = -1, -1
 	s.haveRT, s.rtDone = false, false
 	for i := 0; i < len(src); {
@@ -205,6 +230,10 @@ func (s *scanner) str(i int) int {
 	}
 	if j >= len(src) {
 		return len(src)
+	}
+	if s.strs {
+		s.strStrings(i, j, escaped, high)
+		return j + 1
 	}
 	top := len(s.stack) - 1
 	if top < 0 || !s.stack[top].isObj {
@@ -284,7 +313,7 @@ func (s *scanner) addKey(f *frame, k span) {
 		return
 	}
 	// El primer resourceType de la raíz: su valor, si es un string, da el nombre del recurso.
-	if len(s.stack) == 1 && !s.rtDone && string(nk) == "resourceType" {
+	if len(s.stack) == 1 && !s.rtDone && string(nk) == resourceTypeName {
 		f.rtKey, s.rtDone = true, true
 	}
 	k.h = h
@@ -340,35 +369,41 @@ func (s *scanner) repeated(f *frame, found int) {
 	if o.dup < 0 {
 		o.dup = (len(s.dups))
 		s.dups = append(s.dups, Duplicate{Name: string(s.canon(o)), Object: f.open})
-		// Los ancestros son stack[0:len-1]. Los frames con nodo vigente son un prefijo de la pila (el miembro de
-		// un frame solo cambia cuando los más hondos ya se cerraron): se sube hasta el más hondo con nodo y se
-		// crean los que faltan hacia arriba, cada uno con el de abajo como parent (code review, ronda 3).
-		x := len(s.stack) - 2
-		for x >= 0 && s.stack[x].node == 0 {
-			x--
-		}
-		parent := 0
-		if x >= 0 {
-			parent = s.stack[x].node
-		}
-		for x++; x < len(s.stack)-1; x++ {
-			g := &s.stack[x]
-			n := node{parent: parent}
-			switch {
-			case !g.isObj:
-				n.a, n.kind = g.idx, 2
-			case g.kesc:
-				n.a, n.b, n.kind = g.ka, g.kb, 1
-			default:
-				n.a, n.b = g.ka, g.kb
-			}
-			s.nodes = append(s.nodes, n)
-			parent = len(s.nodes)
-			g.node = parent
-		}
-		s.paths = append(s.paths, parent)
+		// Los ancestros son stack[0:len-1].
+		s.paths = append(s.paths, s.pathTo(len(s.stack)-1))
 	}
 	s.suppressAt, s.pending, s.pendStart = len(s.stack), o.dup, f.comma
+}
+
+// pathTo devuelve el nodo del miembro vigente de stack[depth-1], que es la ruta de stack[0:depth] (0 si depth es 0).
+// Los frames con nodo vigente son un prefijo de la pila (el miembro de un frame solo cambia cuando los más hondos ya
+// se cerraron): se sube hasta el más hondo con nodo y se crean los que faltan hacia arriba, cada uno con el de abajo
+// como parent (code review, ronda 3).
+func (s *scanner) pathTo(depth int) int {
+	x := depth - 1
+	for x >= 0 && s.stack[x].node == 0 {
+		x--
+	}
+	parent := 0
+	if x >= 0 {
+		parent = s.stack[x].node
+	}
+	for x++; x < depth; x++ {
+		g := &s.stack[x]
+		n := node{parent: parent}
+		switch {
+		case !g.isObj:
+			n.a, n.kind = g.idx, 2
+		case g.kesc:
+			n.a, n.b, n.kind = g.ka, g.kb, 1
+		default:
+			n.a, n.b = g.ka, g.kb
+		}
+		s.nodes = append(s.nodes, n)
+		parent = len(s.nodes)
+		g.node = parent
+	}
+	return parent
 }
 
 // endMember cierra el miembro repetido en curso: su valor termina antes del espacio que precede a at.
@@ -387,40 +422,52 @@ func (s *scanner) finish() []Duplicate {
 	if len(s.dups) == 0 {
 		return nil
 	}
-	var root []byte
-	if s.haveRT {
-		root = unquoteIf(nil, s.src[s.rtA:s.rtB], s.rtEsc)
-	}
+	root := s.rootName()
 	for i := range s.dups {
-		// De la hoja a la raíz, y se escribe hacia adelante en un buffer reusado: sin crecimientos de más.
-		s.ord = s.ord[:0]
-		for n := s.paths[i]; n != 0; n = s.nodes[n-1].parent {
-			s.ord = append(s.ord, n-1)
-		}
-		e := s.sc2[:0]
-		e = append(e, root...)
-		for k := len(s.ord) - 1; k >= 0; k-- {
-			g := &s.nodes[s.ord[k]]
-			if g.kind == 2 {
-				e = appendInt(append(e, '['), g.a)
-				e = append(e, ']')
-				continue
-			}
-			name := unquoteIf(s.sc1[:0], s.src[g.a:g.b], g.kind == 1)
-			s.sc1 = name[:0]
-			// json.html: «_x» lleva el id y las extension del primitivo «x».
-			if len(name) > 1 && name[0] == '_' {
-				name = name[1:]
-			}
-			if len(e) > 0 {
-				e = append(e, '.')
-			}
-			e = appendIdentifier(e, name)
-		}
-		s.sc2 = e[:0]
-		s.dups[i].Expression = string(e)
+		s.dups[i].Expression = s.expression(root, s.paths[i])
 	}
 	return s.dups
+}
+
+// rootName es el valor, desescapado, del primer resourceType de la raíz, o nil si no es un string.
+func (s *scanner) rootName() []byte {
+	if !s.haveRT {
+		return nil
+	}
+	return unquoteIf(nil, s.src[s.rtA:s.rtB], s.rtEsc)
+}
+
+// expression escribe la ruta del nodo n (0 es la raíz) bajo la raíz root. De la hoja a la raíz, y se escribe hacia
+// adelante en un buffer reusado: sin crecimientos de más.
+func (s *scanner) expression(root []byte, n int) string {
+	s.ord = s.ord[:0]
+	for ; n != 0; n = s.nodes[n-1].parent {
+		s.ord = append(s.ord, n-1)
+	}
+	e := s.sc2[:0]
+	if len(root) > 0 {
+		e = appendIdentifier(e, root) // la raíz también va delimitada si no es un identificador simple
+	}
+	for k := len(s.ord) - 1; k >= 0; k-- {
+		g := &s.nodes[s.ord[k]]
+		if g.kind == 2 {
+			e = appendInt(append(e, '['), g.a)
+			e = append(e, ']')
+			continue
+		}
+		name := unquoteIf(s.sc1[:0], s.src[g.a:g.b], g.kind == 1)
+		s.sc1 = name[:0]
+		// json.html: «_x» lleva el id y las extension del primitivo «x».
+		if len(name) > 1 && name[0] == '_' {
+			name = name[1:]
+		}
+		if len(e) > 0 {
+			e = append(e, '.')
+		}
+		e = appendIdentifier(e, name)
+	}
+	s.sc2 = e[:0]
+	return string(e)
 }
 
 func unquoteIf(dst, raw []byte, esc bool) []byte {
@@ -542,6 +589,123 @@ func Blank(src []byte, dups []Duplicate) []byte {
 				}
 			}
 		}
+	}
+	return out
+}
+
+// strStrings lee el string [i, j] de la pasada de Strings: mantiene el nombre y el índice vigentes de cada frame,
+// también dentro de un miembro repetido (los duplicados no se buscan aquí), y registra sus fallas.
+func (s *scanner) strStrings(i, j int, escaped, high bool) {
+	src := s.src
+	raw := src[i+1 : j]
+	badBytes := high && !utf8.Valid(raw)
+	top := len(s.stack) - 1
+	if top < 0 {
+		return // un string suelto no es un recurso
+	}
+	f := &s.stack[top]
+	isName := f.isObj && f.expectKey
+	s.trackKey(f, isName, i, j, escaped || badBytes)
+	lone := escaped && loneSurrogate(raw)
+	if !badBytes && !lone {
+		return
+	}
+	// Un nombre va en la ruta del objeto que lo contiene; un valor, en la de su elemento. El valor del propio
+	// resourceType de la raíz es la raíz.
+	depth := top + 1
+	switch {
+	case isName:
+		depth = top
+	case top == 0 && f.isObj && s.haveRT && s.rtA == i+1:
+		depth = 0
+	}
+	n := s.pathTo(depth)
+	rec := badRecord{isName: isName, a: i + 1, b: j, node: n}
+	if badBytes {
+		rec.defect = InvalidUTF8
+		s.bad = append(s.bad, rec)
+	}
+	if lone {
+		rec.defect = LoneSurrogate
+		s.bad = append(s.bad, rec)
+	}
+}
+
+// trackKey actualiza el nombre vigente de f (si el string es un nombre) o toma el valor del primer resourceType de la
+// raíz (si es un valor).
+func (s *scanner) trackKey(f *frame, isName bool, i, j int, esc bool) {
+	switch {
+	case isName:
+		f.expectKey, f.rtKey = false, false
+		f.ka, f.kb, f.kesc, f.node = i+1, j, esc, 0
+		if len(s.stack) == 1 && !s.rtDone && s.isResourceType(s.src[i+1:j], esc) {
+			f.rtKey, s.rtDone = true, true
+		}
+	case f.isObj && f.rtKey:
+		f.rtKey = false
+		s.haveRT, s.rtA, s.rtB = true, i+1, j
+		s.rtEsc = esc
+	}
+}
+
+// isResourceType dice si el nombre crudo es resourceType, una vez desescapado.
+func (s *scanner) isResourceType(raw []byte, esc bool) bool {
+	if !esc {
+		return string(raw) == resourceTypeName
+	}
+	name := unquote(s.sc1[:0], raw)
+	s.sc1 = name[:0]
+	return string(name) == resourceTypeName
+}
+
+// loneSurrogate dice si el contenido crudo de un string tiene un escape \uD800-\uDFFF que no forma un par alto+bajo.
+// Las barras se cuentan de a pares: en \\ud800 la segunda barra no abre un escape.
+func loneSurrogate(raw []byte) bool {
+	for k := 0; k < len(raw); {
+		if raw[k] != '\\' {
+			k++
+			continue
+		}
+		if k+1 >= len(raw) || raw[k+1] != 'u' {
+			k += 2
+			continue
+		}
+		r := hex4(raw[k+2:])
+		k += 6
+		switch {
+		case r >= 0xD800 && r < 0xDC00:
+			if len(raw)-k >= 6 && raw[k] == '\\' && raw[k+1] == 'u' {
+				if lo := hex4(raw[k+2:]); lo >= 0xDC00 && lo < 0xE000 {
+					k += 6
+					continue
+				}
+			}
+			return true
+		case r >= 0xDC00 && r < 0xE000:
+			return true
+		}
+	}
+	return false
+}
+
+// finishStrings arma los resultados de la pasada de Strings. Sin resourceType de la raíz (o vacío) no hay nada.
+func (s *scanner) finishStrings() []BadString {
+	if len(s.bad) == 0 || !s.haveRT {
+		return nil
+	}
+	root := s.rootName()
+	if len(root) == 0 {
+		return nil
+	}
+	out := make([]BadString, 0, len(s.bad))
+	for _, b := range s.bad {
+		out = append(out, BadString{
+			Defect:     b.defect,
+			IsName:     b.isName,
+			Value:      string(unquote(nil, s.src[b.a:b.b])),
+			Expression: s.expression(root, b.node),
+			Offset:     b.a - 1,
+		})
 	}
 	return out
 }
