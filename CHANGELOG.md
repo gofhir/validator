@@ -1,5 +1,32 @@
 # Changelog
 
+## [2.2.1](https://github.com/gofhir/validator/compare/v2.2.0...v2.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **binding:** a coding with no system is not a member of a bound value set ([#204](https://github.com/gofhir/validator/issues/204)) ([700d1c3](https://github.com/gofhir/validator/commit/700d1c38ac7ff5917ac01fffa64b50f232350622))
+* **issue:** report a code its code system does not define, and an invalid UCUM code, as code-invalid ([#203](https://github.com/gofhir/validator/issues/203)) ([dd3ea6c](https://github.com/gofhir/validator/commit/dd3ea6c98ffc56383836a2f5d60d5523409cbdc5))
+* **loader:** load a conformance resource with a leading BOM, and report the ones it cannot read ([#234](https://github.com/gofhir/validator/issues/234)) ([1494228](https://github.com/gofhir/validator/commit/149422807a64b2218762d59cfaebe758105a31f7))
+* **narrative:** read the narrative as strict XHTML and derive its HTML rules from HTML 4.0 ([#185](https://github.com/gofhir/validator/issues/185)) ([970e2c1](https://github.com/gofhir/validator/commit/970e2c1b1e1a9657b55de9bbab56c7889b643650))
+* **primitive:** validate primitive values under an element defined by contentReference ([#198](https://github.com/gofhir/validator/issues/198)) ([68589e6](https://github.com/gofhir/validator/commit/68589e6e98f91798dbfd0d7c50fbf0fb23d7e5e6)), closes [#189](https://github.com/gofhir/validator/issues/189)
+* **reference:** keep a Bundle entry whose resource is not a resource as an empty reference target, as HL7 does ([#228](https://github.com/gofhir/validator/issues/228)) ([546bd00](https://github.com/gofhir/validator/commit/546bd00f849b2f921b8c260fd11141dcfc702f00))
+* **registry:** correct each definition's errata with its own FHIR version ([#224](https://github.com/gofhir/validator/issues/224)) ([18cd7a2](https://github.com/gofhir/validator/commit/18cd7a275dee59d87536c176effd546e9e13d494))
+* **registry:** find a choice element's base through contentReferences and typeless slices ([#194](https://github.com/gofhir/validator/issues/194)) ([9929825](https://github.com/gofhir/validator/commit/9929825fd2be710a736c8435eefd9eba122b01a4)), closes [#183](https://github.com/gofhir/validator/issues/183)
+* **registry:** take a value's type profile from its slice chain, and keep validating under one that does not resolve ([#209](https://github.com/gofhir/validator/issues/209)) ([580ec8d](https://github.com/gofhir/validator/commit/580ec8dbc07fe6c866ffa6795470b65529f56137))
+* **registry:** validate a primitive value against its type profiles ([#219](https://github.com/gofhir/validator/issues/219)) ([ba63bba](https://github.com/gofhir/validator/commit/ba63bba47043c1ac6479fd27f00cda543d59b4b3)), closes [#193](https://github.com/gofhir/validator/issues/193)
+* **registry:** validate a value against each of its type profiles, and report one that conforms to none ([#218](https://github.com/gofhir/validator/issues/218)) ([0fbaf27](https://github.com/gofhir/validator/commit/0fbaf27b2d8b12cb237b223c23513891975f0172)), closes [#193](https://github.com/gofhir/validator/issues/193)
+* **scope:** give each resource its canonical scope from a per-validation position index ([#215](https://github.com/gofhir/validator/issues/215)) ([16bc506](https://github.com/gofhir/validator/commit/16bc50662c2aa4bfa829d77680e1f09b95c4d82f))
+* **scope:** report a resourceType that is not a string instead of aborting with an internal error ([#225](https://github.com/gofhir/validator/issues/225)) ([3ebeed1](https://github.com/gofhir/validator/commit/3ebeed1b79606d22f127837fffb4d73de47a34dc))
+* **slicing:** check a choice element's type against every slice that restricts it ([#195](https://github.com/gofhir/validator/issues/195)) ([e22324e](https://github.com/gofhir/validator/commit/e22324e6c0e913d84e889f5b52c1b63d00784c96)), closes [#187](https://github.com/gofhir/validator/issues/187)
+* **structural:** drop an object that is not a resource from a resource's position, as HL7's parser does ([#227](https://github.com/gofhir/validator/issues/227)) ([1c075a5](https://github.com/gofhir/validator/commit/1c075a58f25b0b6ac83aec2721511aa99fe993bb))
+* **structural:** keep a broken resource's position as an empty node, and correct R4's dom-3 from R4B, as HL7 does ([#229](https://github.com/gofhir/validator/issues/229)) ([53e9c30](https://github.com/gofhir/validator/commit/53e9c30f28ad057f845a2ec9c35fd021c3ec5c46))
+* **structural:** report an empty JSON array, by the release's json.html for a primitive's ([#201](https://github.com/gofhir/validator/issues/201)) ([169de67](https://github.com/gofhir/validator/commit/169de6718ef9396d78a7e841ef6228b58d55fb00))
+* **structural:** report two variants of a choice element once, the same at the root and in a held resource ([#197](https://github.com/gofhir/validator/issues/197)) ([8730fc4](https://github.com/gofhir/validator/commit/8730fc485acbc48612d30f3d6e09267a53bf1cc1)), closes [#196](https://github.com/gofhir/validator/issues/196)
+* **validator:** ignore a UTF-8 byte order mark at the start of a JSON resource, as HL7 does ([#233](https://github.com/gofhir/validator/issues/233)) ([f0efbaa](https://github.com/gofhir/validator/commit/f0efbaa1bef3b6104713477a00b183f468aa3967))
+* **validator:** report a JSON string that is not valid UTF-8 or has an unpaired surrogate escape ([#232](https://github.com/gofhir/validator/issues/232)) ([207b532](https://github.com/gofhir/validator/commit/207b5326d6be458fb4c80580cbd2e4cc61aa3096))
+* **validator:** report a repeated JSON property name and keep its first value, as HL7 does ([#230](https://github.com/gofhir/validator/issues/230)) ([be14d00](https://github.com/gofhir/validator/commit/be14d006eb58083e30ff5865bfc0f2ff07d92c3c))
+
 ## [2.2.0](https://github.com/gofhir/validator/compare/v2.1.0...v2.2.0) (2026-10-29)
 
 
