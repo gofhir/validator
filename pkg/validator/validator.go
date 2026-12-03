@@ -665,6 +665,10 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 		ResourceSize: len(resource),
 	}
 
+	// Un BOM de UTF-8 al inicio no es parte del documento (RFC 8259 §8.1): se quita antes de leer, así duplicados,
+	// codificación, decodificación y ubicaciones usan los mismos bytes. ResourceSize conserva el tamaño recibido.
+	resource = jsonsource.TrimBOM(resource)
+
 	// Parse JSON once - this parsed data will be shared across all validation phases
 	// Un nombre repetido en un objeto vale su primer valor (json.html): lo que sigue lee la entrada sin los
 	// miembros repetidos, del mismo largo.
