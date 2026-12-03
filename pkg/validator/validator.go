@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/gofhir/validator/v2/internal/bundleref"
-	"github.com/gofhir/validator/v2/internal/jsondup"
+	"github.com/gofhir/validator/v2/internal/jsonsource"
 	"github.com/gofhir/validator/v2/internal/scopeindex"
 	"github.com/gofhir/validator/v2/internal/slicerecord"
 	"github.com/gofhir/validator/v2/pkg/binding"
@@ -668,8 +668,11 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	// Parse JSON once - this parsed data will be shared across all validation phases
 	// Un nombre repetido en un objeto vale su primer valor (json.html): lo que sigue lee la entrada sin los
 	// miembros repetidos, del mismo largo.
-	data, resource, duplicates, err := readResource(resource)
+	data, resource, duplicates, badStrings, err := readResource(resource)
 	if err != nil {
+		// Las fallas de codificación van antes que todo lo demás, también si json.Unmarshal falla con JSON válido
+		// (un número que se desborda).
+		reportBadStrings(result, badStrings, resource)
 		result.AddError(issue.CodeStructure, fmt.Sprintf("Invalid JSON: %v", err))
 		result.Stats.Duration = time.Since(startTime).Nanoseconds()
 		return result, nil
@@ -687,7 +690,9 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 
 	// Los nombres repetidos van primero, en el orden de la fuente.
 	reportDuplicates(result, duplicates, resource)
-	nDuplicates := len(result.Issues)
+	// Luego las fallas de codificación (json.html: UTF-8), de la fuente original.
+	reportBadStrings(result, badStrings, resource)
+	nDuplicates := len(result.Issues) // los duplicados y los de codificación van con la ruta de la fuente
 
 	// Mode-specific validation: delete returns early, update checks id.
 	if earlyReturn := v.validateMode(vc.mode, data, resourceType, result); earlyReturn {
@@ -849,23 +854,49 @@ func resultOrAbort(result *issue.Result, failure error) (*issue.Result, error) {
 // (del mismo largo: mismos offsets, líneas y cols), decodificada, y los duplicados. Un valor que se quita
 // y que float64 no representa no impide validar, así que se busca también si json.Unmarshal falla pero la
 // entrada es JSON válido.
-func readResource(resource []byte) (data map[string]any, kept []byte, duplicates []jsondup.Duplicate, err error) {
+// También devuelve los strings con falla de codificación de la fuente original, miembros repetidos incluidos
+// (la regla es sobre los bytes del documento), aunque json.Unmarshal falle con JSON válido.
+func readResource(resource []byte) (data map[string]any, kept []byte, duplicates []jsonsource.Duplicate, bad []jsonsource.BadString, err error) {
 	err = json.Unmarshal(resource, &data)
 	if err != nil && !json.Valid(resource) {
-		return nil, resource, nil, err
+		return nil, resource, nil, nil, err
 	}
-	if duplicates = jsondup.Find(resource); len(duplicates) == 0 {
-		return data, resource, nil, err
+	bad = jsonsource.Strings(resource)
+	if duplicates = jsonsource.Duplicates(resource); len(duplicates) == 0 {
+		return data, resource, nil, bad, err
 	}
-	kept = jsondup.Blank(resource, duplicates)
+	kept = jsonsource.Blank(resource, duplicates)
 	data = nil
 	err = json.Unmarshal(kept, &data)
-	return data, kept, duplicates, err
+	return data, kept, duplicates, bad, err
+}
+
+// reportBadStrings agrega un issue por string con falla, con la posición (línea y columna en bytes, desde 1) de su
+// comilla de apertura. Vienen en el orden de la fuente.
+func reportBadStrings(result *issue.Result, bad []jsonsource.BadString, resource []byte) {
+	line, lineStart, at := 1, 0, 0
+	for _, b := range bad {
+		for ; at < b.Offset; at++ {
+			if resource[at] == '\n' {
+				line, lineStart = line+1, at+1
+			}
+		}
+		id := issue.DiagStructureInvalidUTF8
+		if b.Defect == jsonsource.LoneSurrogate {
+			id = issue.DiagStructureLoneSurrogate
+		}
+		kind := "string value"
+		if b.IsName {
+			kind = "property name"
+		}
+		result.AddErrorWithID(id, map[string]any{"kind": kind, "value": b.Value}, b.Expression)
+		result.Issues[len(result.Issues)-1].Location = &issue.Location{Line: line, Column: at - lineStart + 1}
+	}
 }
 
 // reportDuplicates agrega un issue por nombre repetido, con la posición (línea y columna, desde 1) del objeto que lo contiene.
 // Sin resourceType de la raíz no se informan (como HL7: la entrada no es un recurso).
-func reportDuplicates(result *issue.Result, duplicates []jsondup.Duplicate, resource []byte) {
+func reportDuplicates(result *issue.Result, duplicates []jsonsource.Duplicate, resource []byte) {
 	if len(duplicates) == 0 {
 		return
 	}
