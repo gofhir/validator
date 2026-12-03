@@ -17,7 +17,12 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/gofhir/validator/v2/internal/jsonsource"
 )
+
+// manifestFile es el manifiesto de la carpeta del paquete.
+const manifestFile = "package.json"
 
 // DefaultPackagePath returns the default FHIR package cache path.
 func DefaultPackagePath() string {
@@ -52,6 +57,16 @@ type Package struct {
 	Resources    map[string]json.RawMessage // URL or resourceType/id, or example/resourceType/id for the example folder's -> raw JSON (see EachResource)
 	// Deferred are resources read only when needed (see OpenPackage).
 	Deferred []DeferredResource
+	// Unreadable son los archivos del paquete que el loader no pudo leer o que no son un recurso FHIR
+	// (JSON roto, un U+FEFF fuera del inicio, un nombre repetido, sin resourceType...), en el orden en que
+	// se leyeron. No incluye los diferidos.
+	Unreadable []UnreadableResource
+}
+
+// UnreadableResource es un archivo de un paquete que el loader no pudo leer como un recurso FHIR.
+type UnreadableResource struct {
+	Name string // el archivo dentro del paquete ("package/..."), o "resource[i]" para recursos dados en memoria
+	Err  error  // la causa del rechazo; nunca nula
 }
 
 // PackageManifest represents the package.json of a FHIR NPM package.
@@ -170,35 +185,17 @@ func (l *Loader) LoadPackage(name, version string) (*Package, error) {
 		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
 			continue
 		}
-		if entry.Name() == "package.json" || entry.Name() == indexFile {
+		if entry.Name() == manifestFile || entry.Name() == indexFile {
 			continue
 		}
 
-		filePath := filepath.Join(packageDir, entry.Name())
-		data, err := os.ReadFile(filePath)
+		name := "package/" + entry.Name()
+		data, err := os.ReadFile(filepath.Join(packageDir, entry.Name())) //nolint:gosec // G304: un archivo de la carpeta del paquete
 		if err != nil {
-			continue // Skip files we can't read
-		}
-
-		// Extract resourceType and id for indexing
-		var resource struct {
-			ResourceType string `json:"resourceType"`
-			ID           string `json:"id"`
-			URL          string `json:"url"`
-		}
-		if err := json.Unmarshal(data, &resource); err != nil {
+			pkg.Unreadable = append(pkg.Unreadable, UnreadableResource{Name: name, Err: err})
 			continue
 		}
-
-		// Index by URL for StructureDefinitions and other conformance resources
-		if resource.URL != "" {
-			pkg.Resources[resource.URL] = data
-		}
-		// Also index by resourceType/id
-		if resource.ResourceType != "" && resource.ID != "" {
-			key := fmt.Sprintf("%s/%s", resource.ResourceType, resource.ID)
-			pkg.Resources[key] = data
-		}
+		pkg.addResource(name, data)
 	}
 	pkg.loadExamples(filepath.Join(packageDir, exampleFolder))
 
@@ -354,11 +351,14 @@ func (l *Loader) loadFromTgzReader(reader io.Reader, source string) (*Package, e
 		// Read file content
 		data, err := io.ReadAll(tarReader)
 		if err != nil {
+			if name != manifestFile && name != indexFile {
+				pkg.Unreadable = append(pkg.Unreadable, UnreadableResource{Name: "package/" + name, Err: err})
+			}
 			continue
 		}
 
 		// Handle package.json specially
-		if name == "package.json" {
+		if name == manifestFile {
 			manifestData = data
 			continue
 		}
@@ -393,28 +393,14 @@ func (l *Loader) loadFromTgzReader(reader io.Reader, source string) (*Package, e
 func (p *Package) addTgzFile(name string, data []byte) {
 	if dir, file := path.Split(name); dir != "" {
 		if dir == exampleFolder+"/" && file != indexFile {
-			p.addExample(data)
+			p.addExample("package/"+name, data)
 		}
 		return
 	}
 	if name == indexFile {
 		return
 	}
-	var resource struct {
-		ResourceType string `json:"resourceType"`
-		ID           string `json:"id"`
-		URL          string `json:"url"`
-	}
-	if err := json.Unmarshal(data, &resource); err != nil {
-		return
-	}
-	// Index by URL for StructureDefinitions and other conformance resources, and by resourceType/id
-	if resource.URL != "" {
-		p.Resources[resource.URL] = data
-	}
-	if resource.ResourceType != "" && resource.ID != "" {
-		p.Resources[fmt.Sprintf("%s/%s", resource.ResourceType, resource.ID)] = data
-	}
+	p.addResource("package/"+name, data)
 }
 
 // LoadFromTgzData loads a FHIR package from .tgz bytes in memory.
@@ -458,24 +444,63 @@ func (l *Loader) LoadFromResourcesWithMeta(name, version string, resources [][]b
 		Resources: make(map[string]json.RawMessage, len(resources)),
 	}
 
-	for _, data := range resources {
-		var resource struct {
-			ResourceType string `json:"resourceType"`
-			ID           string `json:"id"`
-			URL          string `json:"url"`
-		}
-		if err := json.Unmarshal(data, &resource); err != nil {
-			continue
-		}
-
-		if resource.URL != "" {
-			pkg.Resources[resource.URL] = data
-		}
-		if resource.ResourceType != "" && resource.ID != "" {
-			key := fmt.Sprintf("%s/%s", resource.ResourceType, resource.ID)
-			pkg.Resources[key] = data
-		}
+	for i, data := range resources {
+		pkg.addResource(fmt.Sprintf("resource[%d]", i), data)
 	}
 
 	return pkg, nil
+}
+
+// read decide si data, el archivo name del paquete, es un recurso FHIR legible: JSON válido, un objeto,
+// sin nombres repetidos (json.html: «Property names SHALL be unique»), con id y url, si están, strings
+// (json.html: «properties never have null values») y con un resourceType string no vacío; es lo que HL7
+// no ignora al cargar. Devuelve su identidad y sus bytes sin el BOM inicial (RFC 8259 §8.1), que son los
+// que se guardan. Si no es legible, lo agrega a Unreadable.
+func (p *Package) read(name string, data []byte) (jsonsource.Identity, []byte, bool) {
+	data = jsonsource.TrimBOM(data)
+	var id jsonsource.Identity
+	var err error
+	switch {
+	case !json.Valid(data):
+		// El error es el de Unmarshal, no el de un Decoder, que lee solo el primer valor y no ve lo que sigue.
+		err = json.Unmarshal(data, new(json.RawMessage))
+	case !isObject(data):
+		err = errors.New("not a JSON object")
+	default:
+		id = jsonsource.Identify(data)
+		switch {
+		case id.HasDuplicate:
+			err = fmt.Errorf("duplicate property name %q", id.Duplicate)
+		case id.BadMember != "":
+			err = fmt.Errorf("%s is not a JSON string", id.BadMember)
+		case id.ResourceType == "":
+			err = errors.New("no resourceType")
+		}
+	}
+	if err != nil {
+		p.Unreadable = append(p.Unreadable, UnreadableResource{Name: name, Err: err})
+		return id, nil, false
+	}
+	return id, data, true
+}
+
+// isObject dice si el primer valor de data, que es JSON válido, es un objeto.
+func isObject(data []byte) bool {
+	data = bytes.TrimLeft(data, " \t\r\n")
+	return len(data) > 0 && data[0] == '{'
+}
+
+// addResource lee data, el archivo name del paquete, y lo guarda por su URL y por «tipo/id»; los dos
+// comparten los mismos bytes, que EachResource visita una vez.
+func (p *Package) addResource(name string, data []byte) {
+	id, data, ok := p.read(name, data)
+	if !ok {
+		return
+	}
+	if id.URL != "" {
+		p.Resources[id.URL] = data
+	}
+	if id.ID != "" {
+		p.Resources[id.ResourceType+"/"+id.ID] = data
+	}
 }

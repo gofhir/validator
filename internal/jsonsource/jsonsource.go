@@ -60,6 +60,7 @@ type frame struct {
 	tabCap    int  // tamaño de la tabla vigente (potencia de 2), 0 si el objeto no es ancho
 	tabN      int
 	node      int // nodo (índice+1 en scanner.nodes) de su miembro actual, 0 si aún no se creó
+	idKey     int // pasada de Identify: el miembro de identidad actual de la raíz (idRT, idID, idURL), o 0
 }
 
 // node es un tramo de una ruta: un nombre (a, b crudos; kind 1 si tiene escapes) o un índice (a, kind 2), con su
@@ -95,6 +96,9 @@ type scanner struct {
 	haveRT   bool // y su valor es un string
 	rtA, rtB int
 	rtEsc    bool
+
+	ident bool // pasada de Identify: ver identify.go
+	id    identState
 }
 
 // badRecord es un string con defecto, a medio armar: la expresión y el valor se escriben al terminar, cuando ya se
@@ -168,16 +172,22 @@ func (s *scanner) release() {
 
 func isSpace(c byte) bool { return c == ' ' || c == '\n' || c == '\r' || c == '\t' }
 
-func (s *scanner) scan(src []byte, strs bool) {
-	s.src, s.strs = src, strs
+func (s *scanner) scan(src []byte, strs bool) { s.run(src, strs, false) }
+
+// run es la pasada: strs es la de Strings (rutas, sin duplicados) e ident la de Identify (sin rutas ni expresiones).
+func (s *scanner) run(src []byte, strs, ident bool) {
+	s.src, s.strs, s.ident = src, strs, ident
+	s.id = identState{}
 	s.suppressAt, s.pending = -1, -1
 	s.haveRT, s.rtDone = false, false
 	for i := 0; i < len(src); {
 		switch c := src[i]; c {
 		case '{':
+			s.identNonString()
 			s.stack = append(s.stack, frame{isObj: true, expectKey: true, keysStart: (len(s.keys)), open: (i), tabBase: -1})
 			i++
 		case '[':
+			s.identNonString()
 			s.stack = append(s.stack, frame{open: (i), tabBase: -1})
 			i++
 		case '}', ']':
@@ -210,6 +220,7 @@ func (s *scanner) scan(src []byte, strs bool) {
 		case '"':
 			i = s.str(i)
 		default:
+			s.identByte(c)
 			i++
 		}
 	}
@@ -241,12 +252,7 @@ func (s *scanner) str(i int) int {
 	}
 	f := &s.stack[top]
 	if !f.expectKey {
-		// Valor: solo importa el del primer resourceType de la raíz.
-		if f.rtKey {
-			f.rtKey = false
-			s.haveRT, s.rtA, s.rtB = true, (i + 1), (j)
-			s.rtEsc = escaped || (high && !utf8.Valid(src[i+1:j]))
-		}
+		s.value(f, i, j, escaped, high)
 		return j + 1
 	}
 	f.expectKey, f.rtKey = false, false
@@ -257,6 +263,22 @@ func (s *scanner) str(i int) int {
 	f.ka, f.kb, f.kesc, f.node = k.a, k.b, k.esc, 0
 	s.addKey(f, k)
 	return j + 1
+}
+
+// value lee el string [i, j] que es el valor de un miembro del objeto f: en la pasada de Identify, el de un miembro
+// de identidad de la raíz; en las otras, solo importa el del primer resourceType de la raíz.
+func (s *scanner) value(f *frame, i, j int, escaped, high bool) {
+	if s.ident {
+		if len(s.stack) == 1 && f.idKey != 0 {
+			s.identString(f.idKey, i+1, j, escaped || (high && !utf8.Valid(s.src[i+1:j])))
+		}
+		return
+	}
+	if f.rtKey {
+		f.rtKey = false
+		s.haveRT, s.rtA, s.rtB = true, i+1, j
+		s.rtEsc = escaped || (high && !utf8.Valid(s.src[i+1:j]))
+	}
 }
 
 // canon es el nombre como lo decodifica encoding/json: los bytes crudos o, si tiene escapes, desescapados
@@ -284,6 +306,9 @@ func (s *scanner) addKey(f *frame, k span) {
 		k.cb = len(s.names)
 	}
 	nk := s.canon(&k)
+	if s.ident && len(s.stack) == 1 {
+		f.idKey = identCode(nk)
+	}
 	found := (-1)
 	var h int
 	if f.tabCap > 0 {
@@ -366,6 +391,14 @@ func (s *scanner) growTab(f *frame) {
 // repeated registra una aparición repetida del nombre que está en keys[found].
 func (s *scanner) repeated(f *frame, found int) {
 	o := &s.keys[found]
+	if s.ident {
+		// Identify solo necesita el primer nombre repetido: ni rutas ni miembros a quitar, y el valor se lee como
+		// cualquier otro (un miembro de identidad repetido puede traer un valor que no es string).
+		if !s.id.hasDup {
+			s.id.hasDup, s.id.dup = true, string(s.canon(o))
+		}
+		return
+	}
 	if o.dup < 0 {
 		o.dup = (len(s.dups))
 		s.dups = append(s.dups, Duplicate{Name: string(s.canon(o)), Object: f.open})

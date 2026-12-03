@@ -42,9 +42,10 @@ download_and_filter() {
         esac
     done
 
-    # Repackage
+    # Reempaquetar, sin metadatos de macOS: el tar de macOS agrega una entrada AppleDouble (._archivo) por cada
+    # archivo y sus xattrs, que el loader informa como recursos ilegibles (COPYFILE_DISABLE y --no-xattrs).
     mkdir -p "$(dirname "$output")"
-    tar -czf "$output" -C "${tmp}/filtered" package
+    COPYFILE_DISABLE=1 tar --no-xattrs -czf "$output" -C "${tmp}/filtered" package
 
     local orig_size new_size
     orig_size=$(wc -c < "${tmp}/original.tgz" | tr -d ' ')

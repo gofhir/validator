@@ -515,6 +515,9 @@ func New(opts ...Option) (*Validator, error) {
 	for _, pkg := range packages {
 		logger.Info("  Loaded %s#%s (%d resources, %d read when needed)", pkg.Name, pkg.Version, len(pkg.Resources), len(pkg.Deferred))
 		totalResources += len(pkg.Resources) + len(pkg.Deferred)
+		for _, u := range pkg.Unreadable {
+			logger.Warn("  Ignored %s in %s#%s: %v", u.Name, pkg.Name, pkg.Version, u.Err)
+		}
 	}
 	afterLoadMem := getMemUsage()
 	logger.Info("  Total: %d resources from %d packages in %v", totalResources, len(packages), loadDuration.Round(time.Millisecond))
