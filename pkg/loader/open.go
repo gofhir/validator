@@ -2,11 +2,12 @@ package loader
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/gofhir/validator/v2/internal/jsonsource"
 )
 
 // DeferredResource is a resource of a package that is read only when it is needed: its
@@ -104,9 +105,7 @@ func (l *Loader) OpenPackage(name, version string) (*Package, error) {
 		Dependencies: manifest.Dependencies,
 		Resources:    make(map[string]json.RawMessage),
 	}
-	if err := pkg.openIndexed(dir, index, ""); err != nil {
-		return nil, err
-	}
+	pkg.openIndexed(dir, index, "")
 	// The examples are the package's content too (packages.html: "example resources in
 	// /package/example", indexed as the package folder is): their definitions are opened as the
 	// package's are, as the HL7 validator loads them.
@@ -114,9 +113,7 @@ func (l *Loader) OpenPackage(name, version string) (*Package, error) {
 	if data, err := os.ReadFile(filepath.Join(exampleDir, indexFile)); err == nil {
 		var exampleIndex packageIndex
 		if json.Unmarshal(data, &exampleIndex) == nil && exampleIndex.IndexVersion == 2 {
-			if err := pkg.openIndexed(exampleDir, exampleIndex, exampleFolder+"/"); err != nil {
-				return nil, err
-			}
+			pkg.openIndexed(exampleDir, exampleIndex, exampleFolder+"/")
 			return pkg, nil
 		}
 	}
@@ -133,7 +130,7 @@ const (
 
 // openIndexed opens the files of dir that index names: StructureDefinitions read at once, ValueSets,
 // CodeSystems and NamingSystems deferred. Prefix keys the StructureDefinitions apart from another folder's.
-func (p *Package) openIndexed(dir string, index packageIndex, prefix string) error {
+func (p *Package) openIndexed(dir string, index packageIndex, prefix string) {
 	for _, f := range index.Files {
 		if f.Filename == "" || filepath.Base(f.Filename) != f.Filename {
 			continue // the index names a file outside the folder
@@ -141,19 +138,32 @@ func (p *Package) openIndexed(dir string, index packageIndex, prefix string) err
 		path := filepath.Join(dir, f.Filename)
 		switch {
 		case f.ResourceType == "StructureDefinition":
+			name := "package/" + prefix + f.Filename
 			data, err := os.ReadFile(path) //nolint:gosec // G304: a file of the package directory, named by its index
 			if err != nil {
-				return fmt.Errorf("package %s#%s: %w", p.Name, p.Version, err)
+				p.Unreadable = append(p.Unreadable, UnreadableResource{Name: name, Err: err})
+				continue
 			}
-			p.Resources[prefix+f.ResourceType+"/"+f.ID] = data
+			id, data, ok := p.read(name, data)
+			switch {
+			case !ok:
+			case f.ID != "":
+				p.Resources[prefix+f.ResourceType+"/"+f.ID] = data
+			case id.URL != "":
+				// Sin id en el índice, por su archivo, como en addExample (plan §14.1, punto 6): dos ediciones de
+				// una url no se pisan.
+				p.Resources[prefix+name] = data
+			}
 		case deferredTypes[f.ResourceType]:
 			p.Deferred = append(p.Deferred, DeferredResource{
 				ResourceType: f.ResourceType, ID: f.ID, URL: f.URL, Version: f.Version,
-				Read: func() ([]byte, error) { return os.ReadFile(path) }, //nolint:gosec // G304: as above
+				Read: func() ([]byte, error) { //nolint:gosec // G304: como arriba
+					data, err := os.ReadFile(path)
+					return jsonsource.TrimBOM(data), err
+				},
 			})
 		}
 	}
-	return nil
 }
 
 // loadExamples reads the definitions of a package's example folder that has no usable index: its
@@ -168,11 +178,13 @@ func (p *Package) loadExamples(dir string) {
 		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") || entry.Name() == indexFile {
 			continue
 		}
+		name := "package/" + exampleFolder + "/" + entry.Name()
 		data, err := os.ReadFile(filepath.Join(dir, entry.Name())) //nolint:gosec // G304: a file of the package's example folder
 		if err != nil {
+			p.Unreadable = append(p.Unreadable, UnreadableResource{Name: name, Err: err})
 			continue
 		}
-		p.addExample(data)
+		p.addExample(name, data)
 	}
 }
 
@@ -180,15 +192,19 @@ func (p *Package) loadExamples(dir string) {
 // validator reads from the package folder (OpenPackage).
 var exampleTypes = map[string]bool{"StructureDefinition": true, "ValueSet": true, "CodeSystem": true, "NamingSystem": true}
 
-// addExample adds data, a resource of the example folder, when it is one of exampleTypes, keyed
-// apart from the package folder's resources.
-func (p *Package) addExample(data []byte) {
-	var resource struct {
-		ResourceType string `json:"resourceType"`
-		ID           string `json:"id"`
-	}
-	if json.Unmarshal(data, &resource) != nil || !exampleTypes[resource.ResourceType] || resource.ID == "" {
+// addExample agrega data, el archivo name de la carpeta de ejemplos («package/example/x.json»), si es un
+// recurso legible de exampleTypes, con una clave aparte de la de los recursos de la carpeta del paquete. Uno
+// sin id pero con url se guarda por el nombre de su archivo, que es único en el paquete (dos ediciones de una
+// url no se pisan); sin ninguno de los dos no tiene identidad y se descarta.
+func (p *Package) addExample(name string, data []byte) {
+	id, data, ok := p.read(name, data)
+	if !ok || !exampleTypes[id.ResourceType] {
 		return
 	}
-	p.Resources[exampleFolder+"/"+resource.ResourceType+"/"+resource.ID] = data
+	switch {
+	case id.ID != "":
+		p.Resources[exampleFolder+"/"+id.ResourceType+"/"+id.ID] = data
+	case id.URL != "":
+		p.Resources[exampleFolder+"/"+name] = data
+	}
 }

@@ -11,6 +11,7 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"github.com/gofhir/validator/v2/internal/jsonsource"
 	"github.com/gofhir/validator/v2/internal/versionorder"
 	"github.com/gofhir/validator/v2/pkg/loader"
 )
@@ -660,6 +661,8 @@ func (r *Registry) ResolveByCanonical(ctx context.Context, url, version string) 
 	}
 
 	// 4. Parse the resolved SD, which must be the one asked for
+	// Un BOM de UTF-8 al inicio se ignora (RFC 8259 §8.1).
+	data = jsonsource.TrimBOM(data)
 	var sd StructureDefinition
 	if err := json.Unmarshal(data, &sd); err != nil {
 		return nil
