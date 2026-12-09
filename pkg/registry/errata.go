@@ -59,6 +59,25 @@ var typeErrata = []typeErratum{{
 	source: "hl7.fhir.core 6.0.0-snapshot1 StructureDefinition/ElementDefinition, ElementDefinition.id",
 }}
 
+// regexErratum corrects the regex a primitive type publishes on its value element (the extension
+// regex of ElementDefinition.type), for the element at path and every element derived from it.
+type regexErratum struct {
+	fhirVersion string // StructureDefinition.fhirVersion the defect is published in
+	path        string // the element's path, or ElementDefinition.base.path of the elements derived from it
+	published   string // the defective regex, corrected only if this is what is published
+	corrected   string
+	source      string // the official definition that corrects it
+}
+
+var regexErrata = []regexErratum{{
+	// R5's regex for decimal has a } too many in its exponent group, which RE2 reads as a literal,
+	// so no exponent matches ("1e2"). R4 and R4B do not have it; R6 publishes it corrected.
+	fhirVersion: fhirR5, path: "decimal.value",
+	published: `-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9}})?`,
+	corrected: `-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9})?`,
+	source:    "hl7.fhir.r6.core#6.0.0-snapshot1 StructureDefinition/decimal, decimal.value type: extension regex",
+}}
+
 // constraintErratum corrects a constraint expression that is wrong as published. The constraint is
 // named by its Constraint.source (from) or, where the version does not publish sources, by the
 // element it is defined on (path), which names every element derived from it too (base.path).
@@ -332,7 +351,7 @@ func correctPlaced(fhirVersion string, placed, base *ElementDefinition) {
 }
 
 // patchRaw escribe en el JSON raw de e las hojas que una errata corrigió en sus campos: la expresión de cada constraint
-// y el valueUrl de la extensión fhir-type de cada tipo, y nada más, así que todo miembro que el modelo no conoce
+// el valueUrl de la extensión fhir-type de cada tipo y el valueString de su extensión regex, y nada más, así que todo miembro que el modelo no conoce
 // conserva su valor. Los elementos copiados de e (mezcla, despliegue, clon) se arman desde su raw y heredan la
 // corrección. Las constraints que una errata agrega no se escriben: viven solo en los campos (ver addConstraints).
 func (e *ElementDefinition) patchRaw() {
@@ -364,7 +383,11 @@ func (e *ElementDefinition) patchRaw() {
 		}
 		patched := false
 		for k := range min(len(e.Type[i].Extension), len(exts)) {
-			if x := e.Type[i].Extension[k]; x.URL == fhirTypeExtension && setString(exts[k], "valueUrl", x.ValueURL) {
+			x := e.Type[i].Extension[k]
+			if x.URL == fhirTypeExtension && setString(exts[k], "valueUrl", x.ValueURL) {
+				patched = true
+			}
+			if x.URL == regexExtension && x.ValueString != "" && setString(exts[k], "valueString", x.ValueString) {
 				patched = true
 			}
 		}
@@ -507,6 +530,20 @@ func correctElement(fhirVersion string, e *ElementDefinition) bool {
 				ext := &e.Type[t].Extension[x]
 				if ext.URL == fhirTypeExtension && ext.ValueURL == er.published {
 					ext.ValueURL = er.corrected
+					changed = true
+				}
+			}
+		}
+	}
+	for _, er := range regexErrata {
+		if !inRelease(er.fhirVersion, fhirVersion) || !elementAt(e, er.path) {
+			continue
+		}
+		for t := range e.Type {
+			for x := range e.Type[t].Extension {
+				ext := &e.Type[t].Extension[x]
+				if ext.URL == regexExtension && ext.ValueString == er.published {
+					ext.ValueString = er.corrected
 					changed = true
 				}
 			}

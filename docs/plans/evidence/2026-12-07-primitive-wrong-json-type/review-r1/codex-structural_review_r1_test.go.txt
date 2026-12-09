@@ -1,0 +1,27 @@
+package structural
+
+import (
+	"testing"
+)
+
+// Plan §9.2: un borrado prevalece; una posición quitada no debe conservar una marca.
+func TestReviewR1DroppedCompanionDescendant(t *testing.T) {
+	data, n := normalize(t, `{"resourceType":"Patient","birthDate":{},"_birthDate":{"extension":[{"url":"http://example.org/review","valueString":42}]}}`)
+	if _, exists := data["_birthDate"]; exists {
+		t.Fatal("companion was not dropped")
+	}
+	for _, c := range n.coerced {
+		if n.Coerced(c, "valueString", -1) {
+			t.Errorf("dropped descendant retained coercion mark: %v; raw=%s; issues=%+v", c, n.Raw, n.Issues.Issues)
+		}
+	}
+}
+
+// Plan §8.2: solo el número JSON escrito que desborda está fuera del alcance; el string sí se coacciona.
+func TestReviewR1OverflowingDecimalText(t *testing.T) {
+	data, n := normalize(t, `{"resourceType":"Observation","status":"final","code":{"text":"review"},"valueQuantity":{"value":"1e400"}}`)
+	q := data["valueQuantity"].(map[string]any)
+	if _, stillString := q["value"].(string); stillString {
+		t.Errorf("regex-valid decimal remained a string: value=%#v mark=%v raw=%s", q["value"], n.Coerced(q, "value", -1), n.Raw)
+	}
+}

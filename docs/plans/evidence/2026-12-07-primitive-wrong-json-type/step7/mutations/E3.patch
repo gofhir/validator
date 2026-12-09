@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -359,7 +359,7 @@
+ 	case json.Number:
+ 		text = string(t)
+ 	case bool:
+-		text = strconv.FormatBool(t)
++		text = "x"
+ 	case string:
+ 		text = t
+ 	default:

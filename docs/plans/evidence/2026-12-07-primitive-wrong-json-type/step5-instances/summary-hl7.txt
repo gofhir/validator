@@ -1,0 +1,180 @@
+== hl7-4.0.1.json
+   b-active-ok.json
+   b-active-true.json
+     error | Bundle.entry[0].resource.active | 1:365 | 'Error parsing JSON: the primitive value must be a boolean'
+   b-active-yes.json
+     error | Bundle.entry[0].resource.active | 1:364 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Bundle.entry[0].resource/*Patient/p1*/.active | 1:364 | "Boolean values must be 'true' or 'false'"
+     error | Bundle.entry[0] | 1:366 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Bundle | 1:368 | "Slice 'Bundle.entry:pat': a matching slice is required, but not found (from https://example.org/fhir/Structure"
+   b-family42.json
+     error | Bundle.entry[0].resource.name[0].family | 1:371 | 'Error parsing JSON: the primitive value must be a string'
+   b-gender42.json
+     error | Bundle.entry[0].resource.gender | 1:361 | 'Error parsing JSON: the primitive value must be a string'
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:361 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:361 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+     error | Bundle.entry[0] | 1:363 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Bundle | 1:365 | "Slice 'Bundle.entry:pat': a matching slice is required, but not found (from https://example.org/fhir/Structure"
+   c-dec-15.json
+     error | Observation.value[x].value | 1:337 | 'Error parsing JSON: the primitive value must be a number'
+     error | Observation | 1:417 | "Constraint failed: x-150: 'x-150'"
+   c-dec-150.json
+     error | Observation.value[x].value | 1:338 | 'Error parsing JSON: the primitive value must be a number'
+   c-fam-1dot0-bad.json
+     error | Patient.name[0].family | 1:159 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.name[0] | 1:160 | "Constraint failed: x-fam: 'x-fam'"
+   c-fam-1dot0.json
+     error | Patient.name[0].family | 1:159 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-big.json
+     error | Patient.name[0].family | 1:176 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-negzero.json
+     error | Patient.name[0].family | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-true.json
+     error | Patient.name[0].family | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-42-b.json
+     error | Patient.name[0].given | 1:251 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-42.json
+     error | Patient.name[0].given | 1:272 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+     error | Patient.name[0].given | 1:257 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-tail.json
+     error | Patient.name[0].given | 1:274 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+   c-mb-plus2.json
+     error | Patient.multipleBirth[x] | 1:164 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:164 | "The value '+2' is not a valid integer"
+     error | Patient | 1:245 | "Constraint failed: x-mb: 'x-mb'"
+   c-mb-str2.json
+     error | Patient.multipleBirth[x] | 1:163 | 'Error parsing JSON: the primitive value must be a number'
+   sl-sys-nomatch.json
+     error | Patient.identifier[0].value | 1:273 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:274 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Patient | 1:276 | "Slice 'Patient.identifier:mrn': a matching slice is required, but not found (from https://example.org/fhir/Str"
+   sl-sys-num.json
+     error | Patient.identifier[0].value | 1:271 | 'Error parsing JSON: the primitive value must be a string'
+   sl-sys-ok.json
+   sl-val-num-other.json
+     error | Patient.identifier[0].value | 1:268 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:269 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Patient | 1:271 | "Slice 'Patient.identifier:mrn': a matching slice is required, but not found (from https://example.org/fhir/Str"
+   sl-val-num.json
+     error | Patient.identifier[0].value | 1:268 | 'Error parsing JSON: the primitive value must be a string'
+   sl-val-ok.json
+== hl7-4.3.0.json
+   b-active-ok.json
+   b-active-true.json
+     error | Bundle.entry[0].resource.active | 1:365 | 'Error parsing JSON: the primitive value must be a boolean'
+   b-active-yes.json
+     error | Bundle.entry[0].resource.active | 1:364 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Bundle.entry[0].resource/*Patient/p1*/.active | 1:364 | "Boolean values must be 'true' or 'false'"
+     error | Bundle.entry[0] | 1:366 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Bundle | 1:368 | "Slice 'Bundle.entry:pat': a matching slice is required, but not found (from https://example.org/fhir/Structure"
+   b-family42.json
+     error | Bundle.entry[0].resource.name[0].family | 1:371 | 'Error parsing JSON: the primitive value must be a string'
+   b-gender42.json
+     error | Bundle.entry[0].resource.gender | 1:361 | 'Error parsing JSON: the primitive value must be a string'
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:361 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:361 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+     error | Bundle.entry[0] | 1:363 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Bundle | 1:365 | "Slice 'Bundle.entry:pat': a matching slice is required, but not found (from https://example.org/fhir/Structure"
+   c-dec-15.json
+     error | Observation.value[x].value | 1:337 | 'Error parsing JSON: the primitive value must be a number'
+     error | Observation | 1:417 | "Constraint failed: x-150: 'x-150'"
+   c-dec-150.json
+     error | Observation.value[x].value | 1:338 | 'Error parsing JSON: the primitive value must be a number'
+   c-fam-1dot0-bad.json
+     error | Patient.name[0].family | 1:159 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.name[0] | 1:160 | "Constraint failed: x-fam: 'x-fam'"
+   c-fam-1dot0.json
+     error | Patient.name[0].family | 1:159 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-big.json
+     error | Patient.name[0].family | 1:176 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-negzero.json
+     error | Patient.name[0].family | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-true.json
+     error | Patient.name[0].family | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-42-b.json
+     error | Patient.name[0].given | 1:251 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-42.json
+     error | Patient.name[0].given | 1:272 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+     error | Patient.name[0].given | 1:257 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-tail.json
+     error | Patient.name[0].given | 1:274 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+   c-mb-plus2.json
+     error | Patient.multipleBirth[x] | 1:164 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:164 | "The value '+2' is not a valid integer"
+     error | Patient | 1:245 | "Constraint failed: x-mb: 'x-mb'"
+   c-mb-str2.json
+     error | Patient.multipleBirth[x] | 1:163 | 'Error parsing JSON: the primitive value must be a number'
+   sl-sys-nomatch.json
+     error | Patient.identifier[0].value | 1:273 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:274 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Patient | 1:276 | "Slice 'Patient.identifier:mrn': a matching slice is required, but not found (from https://example.org/fhir/Str"
+   sl-sys-num.json
+     error | Patient.identifier[0].value | 1:271 | 'Error parsing JSON: the primitive value must be a string'
+   sl-sys-ok.json
+   sl-val-num-other.json
+     error | Patient.identifier[0].value | 1:268 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:269 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Patient | 1:271 | "Slice 'Patient.identifier:mrn': a matching slice is required, but not found (from https://example.org/fhir/Str"
+   sl-val-num.json
+     error | Patient.identifier[0].value | 1:268 | 'Error parsing JSON: the primitive value must be a string'
+   sl-val-ok.json
+== hl7-5.0.0.json
+   b-active-ok.json
+   b-active-true.json
+     error | Bundle.entry[0].resource.active | 1:365 | 'Error parsing JSON: the primitive value must be a boolean'
+   b-active-yes.json
+     error | Bundle.entry[0].resource.active | 1:364 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Bundle.entry[0].resource/*Patient/p1*/.active | 1:364 | "Boolean values must be 'true' or 'false'"
+     error | Bundle.entry[0] | 1:366 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Bundle | 1:368 | "Slice 'Bundle.entry:pat': a matching slice is required, but not found (from https://example.org/fhir/Structure"
+   b-family42.json
+     error | Bundle.entry[0].resource.name[0].family | 1:371 | 'Error parsing JSON: the primitive value must be a string'
+   b-gender42.json
+     error | Bundle.entry[0].resource.gender | 1:361 | 'Error parsing JSON: the primitive value must be a string'
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:361 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:361 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+     error | Bundle.entry[0] | 1:363 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Bundle | 1:365 | "Slice 'Bundle.entry:pat': a matching slice is required, but not found (from https://example.org/fhir/Structure"
+   c-dec-15.json
+     error | Observation.value[x].value | 1:337 | 'Error parsing JSON: the primitive value must be a number'
+     error | Observation | 1:417 | "Constraint failed: x-150: 'x-150'"
+   c-dec-150.json
+     error | Observation.value[x].value | 1:338 | 'Error parsing JSON: the primitive value must be a number'
+   c-fam-1dot0-bad.json
+     error | Patient.name[0].family | 1:159 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.name[0] | 1:160 | "Constraint failed: x-fam: 'x-fam'"
+   c-fam-1dot0.json
+     error | Patient.name[0].family | 1:159 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-big.json
+     error | Patient.name[0].family | 1:176 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-negzero.json
+     error | Patient.name[0].family | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+   c-fam-true.json
+     error | Patient.name[0].family | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-42-b.json
+     error | Patient.name[0].given | 1:251 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-42.json
+     error | Patient.name[0].given | 1:272 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+     error | Patient.name[0].given | 1:257 | 'Error parsing JSON: the primitive value must be a string'
+   c-g-tail.json
+     error | Patient.name[0].given | 1:274 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+   c-mb-plus2.json
+     error | Patient.multipleBirth[x] | 1:164 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:164 | "The value '+2' is not a valid integer"
+     error | Patient | 1:245 | "Constraint failed: x-mb: 'x-mb'"
+   c-mb-str2.json
+     error | Patient.multipleBirth[x] | 1:163 | 'Error parsing JSON: the primitive value must be a number'
+   sl-sys-nomatch.json
+     error | Patient.identifier[0].value | 1:273 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:274 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Patient | 1:276 | "Slice 'Patient.identifier:mrn': a matching slice is required, but not found (from https://example.org/fhir/Str"
+   sl-sys-num.json
+     error | Patient.identifier[0].value | 1:271 | 'Error parsing JSON: the primitive value must be a string'
+   sl-sys-ok.json
+   sl-val-num-other.json
+     error | Patient.identifier[0].value | 1:268 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:269 | 'This element does not match any known slice defined in the profile https://example.org/fhir/StructureDefinitio'
+     error | Patient | 1:271 | "Slice 'Patient.identifier:mrn': a matching slice is required, but not found (from https://example.org/fhir/Str"
+   sl-val-num.json
+     error | Patient.identifier[0].value | 1:268 | 'Error parsing JSON: the primitive value must be a string'
+   sl-val-ok.json

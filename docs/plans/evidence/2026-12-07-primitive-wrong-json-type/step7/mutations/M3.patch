@@ -1,0 +1,12 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -357,7 +357,8 @@
+ 	var text string
+ 	switch t := item.(type) {
+ 	case json.Number:
+-		text = string(t)
++		f, _ := t.Float64()
++		text = strconv.FormatFloat(f, 'g', -1, 64)
+ 	case bool:
+ 		text = strconv.FormatBool(t)
+ 	case string:

@@ -127,7 +127,8 @@ func crProbes() []crProbe {
 			[]string{crFormat + " Observation.component[0].referenceRange[0].text"}},
 		{"rr-comp-ok", fmt.Sprintf(obs, `{"low":{"value":1.5},"text":"t"}`), nil},
 		{"q-req-str", fmt.Sprintf(q, `{"linkId":"b","type":"string","required":"yes"}`),
-			[]string{crWrong + " Questionnaire.item[0].item[0].required"}},
+			// HL7 valida además el texto «yes» como boolean (probe/hl7.txt: «Boolean values must be 'true' or 'false'»).
+			[]string{crWrong + " Questionnaire.item[0].item[0].required", crFormat + " Questionnaire.item[0].item[0].required"}},
 		{"q-req-ok", fmt.Sprintf(q, `{"linkId":"b","type":"string","required":true}`), nil},
 		{"q-def-space", fmt.Sprintf(q, `{"linkId":"b","type":"string","definition":"has space"}`),
 			[]string{crFormat + " Questionnaire.item[0].item[0].definition"}},
@@ -146,7 +147,9 @@ func TestContentReferencePrimitivesProbes(t *testing.T) {
 		v := crValidator(t, version)
 		for _, p := range crProbes() {
 			t.Run(version+"/"+p.name, func(t *testing.T) {
-				if got := crValidateRaw(t, v, p.json); !slices.Equal(got, p.want) {
+				// El orden de los issues no se compara: HL7 informa primero el error del parser.
+				got := slices.Sorted(slices.Values(crValidateRaw(t, v, p.json)))
+				if !slices.Equal(got, slices.Sorted(slices.Values(p.want))) {
 					t.Errorf("primitive issues = %q, HL7 reports %q", got, p.want)
 				}
 			})

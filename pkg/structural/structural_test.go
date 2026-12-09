@@ -17,7 +17,7 @@ var (
 	errSharedLoad  error
 )
 
-func setupTestRegistry(t *testing.T) *registry.Registry {
+func setupTestRegistry(t testing.TB) *registry.Registry {
 	t.Helper()
 
 	sharedOnce.Do(func() {

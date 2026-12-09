@@ -687,7 +687,7 @@ func ecvDiffs(path string, a, b any, out *[]string) {
 	}
 }
 
-var ecvLeaf = regexp.MustCompile(`\.(constraint\[\d+\]\.expression|type\[\d+\]\.extension\[\d+\]\.valueUrl)$`)
+var ecvLeaf = regexp.MustCompile(`\.(constraint\[\d+\]\.expression|type\[\d+\]\.extension\[\d+\]\.(valueUrl|valueString))$`)
 
 // Un perfil que escribe una constraint con miembros que el modelo no conoce (xpath, extension, _expression, source) y
 // un tipo con otras claves de extensión, y un elemento con fixed[x]: al cargarlo, la errata cambia el miembro expression y el

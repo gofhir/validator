@@ -1,0 +1,10 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -205,6 +205,7 @@
+ 			}
+ 			// Un valor coaccionado se informa en su ruta escrita, una vez, y queda marcado con su índice final
+ 			for _, c := range survivors {
++				n.Issues.AddErrorWithID(issue.DiagTypeWrongJSONType, map[string]any{"expected": c.kind}, c.path)
+ 				n.Issues.AddErrorWithID(issue.DiagTypeWrongJSONType, map[string]any{"expected": c.kind}, c.path)
+ 				if n.coerced == nil {
+ 					n.coerced = map[coerceKey]map[string]any{}

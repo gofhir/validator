@@ -6,6 +6,7 @@ import (
 
 	"github.com/gofhir/validator/v2/internal/exactjson"
 	"github.com/gofhir/validator/v2/pkg/issue"
+	"github.com/gofhir/validator/v2/pkg/primitive"
 	"github.com/gofhir/validator/v2/pkg/structural"
 )
 
@@ -37,7 +38,9 @@ type normalizedKey struct{}
 // withNormalized returns a context holding the resource validated as the shape check leaves it
 // (structural.Normalize): how its paths are written, and which of its objects lost values.
 func withNormalized(ctx context.Context, n *structural.Normalized) context.Context {
-	return context.WithValue(ctx, normalizedKey{}, n)
+	// La fase de primitivos pregunta por las posiciones coaccionadas (ADR-006): también la revalidación del conformer,
+	// que lee la misma instancia editada
+	return primitive.WithCoercions(context.WithValue(ctx, normalizedKey{}, n), n)
 }
 
 // normalizedIn is the resource as the shape check left it, or nil when the context holds none.

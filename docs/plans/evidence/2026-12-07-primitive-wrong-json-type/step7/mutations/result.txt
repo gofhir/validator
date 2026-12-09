@@ -1,0 +1,18 @@
+M1 KILLED targeted by TestPrimitiveWrongJSONTypeMatchesHL7 | no coaccionar: el valor queda como estaba
+M2 KILLED targeted by TestPrimitiveWrongJSONTypeMatchesHL7 | coaccionar e informar el error de tipo dos veces
+M3 KILLED targeted by TestPrimitiveWrongJSONTypeKeepsTheSourceText | el texto de un número pasa por float64 (1.50 -> "1.5", un número grande en notación e)
+M4 KILLED targeted by TestPrimitiveWrongJSONTypeKeepsTheSourceText | "true" en un boolean sin pasar a booleano
+M5 KILLED targeted by TestPrimitiveWrongJSONTypeMatchesHL7 | el error de formato se reemplaza por el de tipo JSON
+M6 KILLED targeted by TestPrimitiveWrongJSONTypeMatchesHL7 | Coerced siempre falsa
+M7 KILLED targeted by TestPrimitiveWrongJSONTypeDecidesTheSliceByTheText | el conformer cuenta el error de tipo (un subárbol con valores coaccionados no calza)
+M8 KILLED targeted by TestPrimitiveWrongJSONTypeMatchesHL7 | un borrado no gana sobre la coerción (§9.2)
+M9 KILLED targeted by TestNormalizeWrongJSONTypeMarksTheFinalIndex | el índice del sobreviviente es el original y no el final
+M10 KILLED targeted by TestPrimitiveWrongJSONTypeKeepsTheSourceText | "+2" no se escribe en su forma canónica (§10)
+M11 KILLED targeted by TestPrimitiveWrongJSONTypeKeepsTheDecimalScale | el gemelo exacto pierde la escala de decimal (§9.1)
+M12 KILLED targeted by TestADR006JSONKindCoversEveryPrimitiveOfTheCorePackage | JSONKind con integer64 -> number
+M13 KILLED targeted by TestPrimitiveWrongJSONTypeMatchesHL7 | quitar la errata de regex (§11)
+M14 KILLED targeted by TestNormalizeWrongJSONTypeWhenEditsFail | informar TYPE_WRONG_JSON_TYPE aun si apply falla
+M15 KILLED targeted by TestPrimitiveWrongJSONTypeDroppedCompanionHasNoTypeError | settle no mira los ancestros del padre de la coerción (§12, R1-1)
+E1 KILLED targeted by TestNormalizeWrongJSONTypeMarksTheFinalIndex | la marca de coerción ignora el índice (siempre -1)
+E2 KILLED targeted by TestPrimitiveWrongJSONTypeMatchesHL7 | los ítems de un arreglo primitivo no se anotan
+E3 KILLED targeted by TestPrimitiveWrongJSONTypeMetamorphic | un booleano escrito donde va un string no se coacciona a "true"/"false"

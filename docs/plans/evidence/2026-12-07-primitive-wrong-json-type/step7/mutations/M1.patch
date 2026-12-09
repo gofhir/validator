@@ -1,0 +1,11 @@
+--- a/pkg/structural/shape.go
++++ b/pkg/structural/shape.go
+@@ -172,7 +172,7 @@
+ 	if kind == fhirprim.KindNumber {
+ 		c.format = v.formatOf(typeName)
+ 	}
+-	ctx.edits.pending = append(ctx.edits.pending, c)
++	_ = c
+ }
+ 
+ // fhirPathTypes es el prefijo de los códigos de tipo de FHIRPath que algunos elementos declaran (el id de un recurso).

@@ -1,0 +1,11 @@
+--- a/pkg/registry/errata.go
++++ b/pkg/registry/errata.go
+@@ -535,7 +535,7 @@
+ 			}
+ 		}
+ 	}
+-	for _, er := range regexErrata {
++	for _, er := range []regexErratum(nil) {
+ 		if !inRelease(er.fhirVersion, fhirVersion) || !elementAt(e, er.path) {
+ 			continue
+ 		}

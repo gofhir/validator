@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -281,7 +281,7 @@
+ 	// coerciones en un arreglo, ordenarlos por cada una sería cuadrático
+ 	dropped := map[*edit][]int{}
+ 	for _, c := range e.pending {
+-		if reached != nil && !reached[reflect.ValueOf(c.parent).Pointer()] {
++		if false && reached != nil && !reached[reflect.ValueOf(c.parent).Pointer()] {
+ 			continue
+ 		}
+ 		x := e.byElement[elementKey{reflect.ValueOf(c.parent).Pointer(), c.key}]

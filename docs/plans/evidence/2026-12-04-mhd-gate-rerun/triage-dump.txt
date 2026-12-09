@@ -1,0 +1,205 @@
+##### FIXED_VALUE_MISSING 11 gofhir-only
+    5 dropall: quitar .entry[i].resource.code.coding
+    5 dropall: quitar .entry[i].resource.masterIdentifier.type.coding
+    1 type: cambiar tipo .entry[i].resource.code.coding[i]
+  file mut-dropall-0008.json | dropall: quitar .entry[0].resource.code.coding | key profile|Bundle.entry[0].resource.code.coding
+  G:
+      STRUCTURE_EMPTY_OBJECT Bundle.entry[0].resource.code | 'code' is an empty object: an element must have a value or children
+      FIXED_VALUE_MISSING Bundle.entry[0].resource.code.coding | Missing element 'coding', which the profile requires to be [{"code":"submissionset","system":"https://profiles
+      SLICING_NO_MATCH Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_CARDINALITY_MIN Bundle.entry:SubmissionSet | Minimum cardinality of 'Bundle.entry:SubmissionSet' is 1, but found 0
+      BINDING_REQUIRED_NO_CODE Bundle.entry[0].resource.code | No code provided, and a code is required from the value set 'https://profiles.ihe.net/ITI/MHD/ValueSet/MHDlist
+  H:
+       Bundle.entry[0].resource.code | Object must have some content
+      http://hl7.org/fhir/StructureDefinition/Element#ele-1 Bundle.entry[0].resource.code | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S
+      Terminology_TX_Coding_Count Bundle.entry[0].resource.code | Expected 1 but found 0 coding elements
+      Terminology_TX_Code_ValueSet Bundle.entry[0].resource.code | No code provided, and a code is required from the value set 'MHD List Types ValueSet' (https://profiles.ihe.ne
+      Validation_VAL_Profile_NotSlice Bundle.entry[0] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_Minimum_SLICE Bundle | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+##### PATTERN_ITEM_UNMATCHED 12 gofhir-only
+    5 dropall: quitar .entry[i].resource.code.coding[i]
+    5 dropall: quitar .entry[i].resource.masterIdentifier.type.coding[i]
+    1 drop: quitar .entry[i].resource.code.coding[i]
+    1 drop: quitar .entry[i].resource.masterIdentifier.type.coding[i]
+  file mut-drop-036.json | drop: quitar .entry[0].resource.code.coding[0] | key profile|Bundle.entry[0].resource.code
+  G:
+      STRUCTURE_ARRAY_EMPTY Bundle.entry[0].resource.code.coding | 'coding' is an empty array: a property with no values must be omitted
+      CONSTRAINT_FAILED Bundle.entry[0].resource.code | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S
+      PATTERN_ITEM_UNMATCHED Bundle.entry[0].resource.code | No item of 'coding' matches {"code":"submissionset","system":"https://profiles.ihe.net/ITI/MHD/CodeSystem/MHDl
+      SLICING_NO_MATCH Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_CARDINALITY_MIN Bundle.entry:SubmissionSet | Minimum cardinality of 'Bundle.entry:SubmissionSet' is 1, but found 0
+      BINDING_REQUIRED_NO_CODE Bundle.entry[0].resource.code | No code provided, and a code is required from the value set 'https://profiles.ihe.net/ITI/MHD/ValueSet/MHDlist
+  H:
+       Bundle.entry[0].resource.code.coding | Array cannot be empty - the property should not be present if it has no values
+      http://hl7.org/fhir/StructureDefinition/Element#ele-1 Bundle.entry[0].resource.code | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S
+      Terminology_TX_Coding_Count Bundle.entry[0].resource.code | Expected 1 but found 0 coding elements
+      Terminology_TX_Code_ValueSet Bundle.entry[0].resource.code | No code provided, and a code is required from the value set 'MHD List Types ValueSet' (https://profiles.ihe.ne
+      Validation_VAL_Profile_NotSlice Bundle.entry[0] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_Minimum_SLICE Bundle | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+##### SLICING_CARDINALITY_MIN 3 gofhir-only
+    1 type: cambiar tipo .entry[i].resource.contained[i].identifier[i].value
+    1 type: cambiar tipo .entry[i].resource.extension[i].valueCodeableConcept.coding[i].code
+    1 type: cambiar tipo .entry[i].resource.identifier[i].type.coding[i].system
+  file mut-type-004.json | type: cambiar tipo .entry[0].resource.contained[0].identifier[0].value | key cardinality|Bundle.entry:SubmissionSet
+  G:
+      TYPE_WRONG_JSON_TYPE Bundle.entry[0].resource.contained[0].identifier[0].value | Error parsing JSON: the primitive value must be a string
+      SLICING_NO_MATCH Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_CARDINALITY_MIN Bundle.entry:SubmissionSet | Minimum cardinality of 'Bundle.entry:SubmissionSet' is 1, but found 0
+  H:
+       Bundle.entry[0].resource.contained[0].identifier[0].value | Error parsing JSON: the primitive value must be a string
+##### SLICING_NO_MATCH 9 gofhir-only
+    2 type: cambiar tipo .entry[i].resource.identifier[i].type.coding[i].system
+    1 type: cambiar tipo .entry[i].resource.contained[i].identifier[i].value
+    1 type: cambiar tipo .entry[i].resource.context.facilityType.coding[i].code
+    1 type: cambiar tipo .entry[i].resource.extension[i].valueCodeableConcept.coding[i].code
+    1 type: cambiar tipo .entry[i].resource.context.practiceSetting.coding[i].display
+    1 type: cambiar tipo .entry[i].resource.category[i].coding[i].system
+    1 type: cambiar tipo .entry[i].resource.securityLabel[i].coding[i].system
+    1 type: cambiar tipo .entry[i].resource.content[i].attachment.url
+  file mut-type-000.json | type: cambiar tipo .entry[1].resource.identifier[0].type.coding[0].system | key profile|Bundle.entry[1]
+  G:
+      TYPE_WRONG_JSON_TYPE Bundle.entry[1].resource.identifier[0].type.coding[0].system | Error parsing JSON: the primitive value must be a string
+      SLICING_NO_MATCH Bundle.entry[1] | Element does not match any defined slice (slicing rules are 'closed')
+  H:
+       Bundle.entry[1].resource.identifier[0].type.coding[0].system | Error parsing JSON: the primitive value must be a string
+##### STRUCTURE_ARRAY_EMPTY 1 gofhir-only
+    1 dropall: quitar .entry[i].resource.contained[i].name[i].given[i]
+  file mut-dropall-0292.json | dropall: quitar .entry[1].resource.contained[2].name[0].given[0] | key structure|empty|Bundle.entry[1]
+  G:
+      STRUCTURE_ARRAY_EMPTY Bundle.entry[1].resource.contained[2].name[0].given | 'given' is an empty array: a property with no values must be omitted
+  H:
+##### BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED 2 oracle-only
+    2 dropall: quitar .type
+  file mut-dropall-0744.json | dropall: quitar .type | key reference|Bundle.entry[2]
+  G:
+      CARDINALITY_MIN Bundle.type | Minimum cardinality of 'Bundle.type' is 1, but found 0
+      CONSTRAINT_FAILED Bundle | Constraint failed: bdl-3: 'entry.request mandatory for batch/transaction/history, otherwise prohibited'
+      CONSTRAINT_FAILED Bundle | Constraint failed: bdl-4: 'entry.response mandatory for batch-response/transaction-response/history, otherwise
+      CONSTRAINT_FAILED Bundle | Constraint failed: bdl-9: 'A document must have an identifier with a system and a value'
+      CONSTRAINT_FAILED Bundle | Constraint failed: bdl-10: 'A document must have a date'
+      CONSTRAINT_FAILED Bundle | Constraint failed: bdl-11: 'A document must have a Composition as the first resource'
+      CONSTRAINT_FAILED Bundle | Constraint failed: bdl-12: 'A message must have a MessageHeader as the first resource'
+      CONSTRAINT_FAILED Bundle | Constraint failed: bdl-15: 'Bundle resources where type is not transaction, transaction-response, batch, or ba
+      SLICING_NO_MATCH Bundle.entry[2] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[1].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:type.value[x]': valueCode, valueSt
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[2].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:value.value[x]': valueCode, valueS
+  H:
+      Validation_VAL_Profile_Minimum Bundle | Bundle.type: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Bundle|4.0.1
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[1].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[2].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3 Bundle | Constraint failed: bdl-3: 'entry.request mandatory for batch/transaction/history, otherwise prohibited'
+      http://hl7.org/fhir/StructureDefinition/Bundle#bdl-4 Bundle | Constraint failed: bdl-4: 'entry.response mandatory for batch-response/transaction-response/history, otherwise
+      http://hl7.org/fhir/StructureDefinition/Bundle#bdl-9 Bundle | Constraint failed: bdl-9: 'A document must have an identifier with a system and a value'
+      http://hl7.org/fhir/StructureDefinition/Bundle#bdl-10 Bundle | Constraint failed: bdl-10: 'A document must have a date'
+      http://hl7.org/fhir/StructureDefinition/Bundle#bdl-11 Bundle | Constraint failed: bdl-11: 'A document must have a Composition as the first resource'
+      http://hl7.org/fhir/StructureDefinition/Bundle#bdl-12 Bundle | Constraint failed: bdl-12: 'A message must have a MessageHeader as the first resource'
+      BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED Bundle.entry[2] | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the r
+      Validation_VAL_Profile_NotSlice Bundle.entry[2] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_Minimum Bundle | Bundle.type: minimum required = 1, but only found 0 (from https://profiles.ihe.net/ITI/MHD/StructureDefinition
+##### Bundle_BUNDLE_Entry_NoFullUrl 12 oracle-only
+    10 dropall: quitar .entry[i].fullUrl
+    2 drop: quitar .entry[i].fullUrl
+  file mut-drop-060.json | drop: quitar .entry[1].fullUrl | key reference|Bundle.entry[1]
+  G:
+  H:
+      Bundle_BUNDLE_Entry_NoFullUrl Bundle.entry[1] | Bundle entry missing fullUrl
+      Validation_VAL_Profile_NotSlice Bundle.entry[1] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+##### Bundle_BUNDLE_FullUrl_Missing 2 oracle-only
+    2 dropall: quitar .entry[i].fullUrl
+  file mut-dropall-0607.json | dropall: quitar .entry[1].fullUrl | key reference|Bundle.entry[1].resource.relatesTo[0].target
+  G:
+      SLICING_NO_MATCH Bundle.entry[2] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[1].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:type.value[x]': valueCode, valueSt
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[2].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:value.value[x]': valueCode, valueS
+  H:
+      Bundle_BUNDLE_Entry_NoFullUrl Bundle.entry[1] | Bundle entry missing fullUrl
+      Bundle_BUNDLE_FullUrl_Missing Bundle.entry[1].resource.relatesTo[0].target | Relative Reference appears inside Bundle whose entry is missing a fullUrl
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[1].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[2].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      Validation_VAL_Profile_NotSlice Bundle.entry[1] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_NotSlice Bundle.entry[2] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+##### Extension_EXT_Unknown_NotHere 1 oracle-only
+    1 break: romper .entry[i].resource.extension[i].url
+  file mut-break-020.json | break: romper .entry[0].resource.extension[0].url | key profile|Bundle.entry[0].resource.extension[0]
+  G:
+      SLICING_NO_MATCH Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_NO_MATCH Bundle.entry[2] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_CARDINALITY_MIN Bundle.entry:SubmissionSet | Minimum cardinality of 'Bundle.entry:SubmissionSet' is 1, but found 0
+      SLICING_CARDINALITY_MIN Bundle.entry[0].resource.extension:designationType | Minimum cardinality of 'Bundle.entry[0].resource.extension:designationType' is 1, but found 0
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[1].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:type.value[x]': valueCode, valueSt
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[2].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:value.value[x]': valueCode, valueS
+  H:
+      Extension_EXT_Unknown_NotHere Bundle.entry[0].resource.extension[0] | The extension https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-designationType-roto could not be found
+      Validation_VAL_Profile_Minimum_SLICE_EXT Bundle.entry[0].resource | Slice 'List.extension:designationType' for extension 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[1].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[2].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      Validation_VAL_Profile_NotSlice Bundle.entry[0] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_NotSlice Bundle.entry[2] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_Minimum_SLICE Bundle | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+##### Type_Specific_Checks_DT_Identifier_System 5 oracle-only
+    2 type: cambiar tipo .entry[i].resource.contained[i].identifier[i].system
+    1 type: cambiar tipo .entry[i].resource.extension[i].valueIdentifier.system
+    1 type: cambiar tipo .entry[i].resource.identifier[i].system
+    1 type: cambiar tipo .entry[i].resource.custodian.identifier.system
+  file mut-type-013.json | type: cambiar tipo .entry[0].resource.extension[1].valueIdentifier.system | key structure|Bundle.entry[0].resource.extension[1].value[x]
+  G:
+      TYPE_WRONG_JSON_TYPE Bundle.entry[0].resource.extension[1].valueIdentifier.system | Error parsing JSON: the primitive value must be a string
+      SLICING_NO_MATCH Bundle.entry[0] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_CARDINALITY_MIN Bundle.entry:SubmissionSet | Minimum cardinality of 'Bundle.entry:SubmissionSet' is 1, but found 0
+  H:
+       Bundle.entry[0].resource.extension[1].value[x].system | Error parsing JSON: the primitive value must be a string
+      Type_Specific_Checks_DT_Identifier_System Bundle.entry[0].resource.extension[1].valueIdentifier | Identifier.system must be an absolute reference, not a local reference
+      Validation_VAL_Profile_NotSlice Bundle.entry[0] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_Minimum_SLICE Bundle | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+##### Type_Specific_Checks_DT_UUID_Valid 1 oracle-only
+    1 break: romper .entry[i].fullUrl
+  file mut-break-016.json | break: romper .entry[0].fullUrl | key structure|Bundle.entry[0].fullUrl
+  G:
+      SLICING_NO_MATCH Bundle.entry[2] | Element does not match any defined slice (slicing rules are 'closed')
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[1].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:type.value[x]': valueCode, valueSt
+      SLICING_MULTIPLE_MATCH Bundle.entry[2].resource.parameter[0].part[2].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:value.value[x]': valueCode, valueS
+  H:
+      Type_Specific_Checks_DT_UUID_Valid Bundle.entry[0].fullUrl | UUIDs must be valid and lowercase (049bbc96-c34a-4d2e-9364-fc324dede0f7-roto)
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[1].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      Extension_PROF_Type Bundle.entry[2].resource.parameter[0].part[2].valueCode | The Profile 'https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Patch.Parameters|4.2.5' definition a
+      Validation_VAL_Profile_NotSlice Bundle.entry[2] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+##### Validation_VAL_Profile_Minimum_SLICE 5 oracle-only
+    5 dropall: quitar .entry[i].fullUrl
+  file mut-dropall-0002.json | dropall: quitar .entry[0].fullUrl | key cardinality|Bundle.entry:SubmissionSet
+  G:
+  H:
+      Bundle_BUNDLE_Entry_NoFullUrl Bundle.entry[0] | Bundle entry missing fullUrl
+      Validation_VAL_Profile_NotSlice Bundle.entry[0] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+      Validation_VAL_Profile_Minimum_SLICE Bundle | Slice 'Bundle.entry:SubmissionSet': a matching slice is required, but not found (from https://profiles.ihe.net
+##### Validation_VAL_Profile_NotSlice 17 oracle-only
+    10 dropall: quitar .entry[i].fullUrl
+    2 drop: quitar .entry[i].fullUrl
+    2 type: cambiar tipo .entry[i].resource.securityLabel[i].coding[i]
+    2 type: cambiar tipo .entry[i].resource.category[i].coding[i]
+    1 type: cambiar tipo .entry[i].resource.identifier[i].type.coding[i]
+  file mut-drop-060.json | drop: quitar .entry[1].fullUrl | key profile|Bundle.entry[1]
+  G:
+  H:
+      Bundle_BUNDLE_Entry_NoFullUrl Bundle.entry[1] | Bundle entry missing fullUrl
+      Validation_VAL_Profile_NotSlice Bundle.entry[1] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD
+##### http://hl7.org/fhir/StructureDefinition/Element#ele-1 16 oracle-only
+    3 type: cambiar tipo .entry[i].resource.contained[i].identifier
+    2 type: cambiar tipo .entry[i].resource.context.facilityType.coding
+    2 type: cambiar tipo .entry[i].resource.identifier
+    2 type: cambiar tipo .entry[i].resource.securityLabel[i].coding[i]
+    2 type: cambiar tipo .entry[i].resource.category[i].coding[i]
+    1 type: cambiar tipo .entry[i].resource.identifier[i].type.coding[i]
+    1 type: cambiar tipo .entry[i].resource.identifier[i].type.coding
+    1 type: cambiar tipo .entry[i].resource.category
+    1 type: cambiar tipo .entry[i].resource.code.coding[i]
+    1 type: cambiar tipo .entry[i].resource.meta.profile
+  file mut-type-011.json | type: cambiar tipo .entry[1].resource.context.facilityType.coding | key structure|empty|Bundle.entry[1]
+  G:
+      STRUCTURE_ARRAY_EXPECTED Bundle.entry[1].resource.context.facilityType.coding | 'coding' repeats: it must be a JSON array, not an object
+      STRUCTURE_UNKNOWN_ELEMENT Bundle.entry[1].resource.context.facilityType.coding.x | Unknown element 'x'
+      SLICING_NO_MATCH Bundle.entry[1] | Element does not match any defined slice (slicing rules are 'closed')
+  H:
+       Bundle.entry[1].resource.context.facilityType.coding | The property coding must be a JSON Array, not an Object (at Bundle.entry[1].resource.context.facilityType)
+       Bundle.entry[1].resource.context.facilityType.coding | Unrecognized property 'x'
+      http://hl7.org/fhir/StructureDefinition/Element#ele-1 Bundle.entry[1].resource.context.facilityType.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S
+      Validation_VAL_Profile_NotSlice Bundle.entry[1] | This element does not match any known slice defined in the profile https://profiles.ihe.net/ITI/MHD/StructureD

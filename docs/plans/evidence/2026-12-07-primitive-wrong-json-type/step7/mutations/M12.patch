@@ -1,0 +1,14 @@
+--- a/pkg/primitive/jsonkind.go
++++ b/pkg/primitive/jsonkind.go
+@@ -23,9 +23,9 @@
+ 	switch typeName {
+ 	case "boolean":
+ 		return KindBoolean, true
+-	case typeInteger, typeDecimal, typePositiveInt, typeUnsignedInt:
++	case typeInteger, typeDecimal, typePositiveInt, typeUnsignedInt, "integer64":
+ 		return KindNumber, true
+-	case "base64Binary", "canonical", "code", "date", "dateTime", "id", "instant", "integer64", "markdown", "oid",
++	case "base64Binary", "canonical", "code", "date", "dateTime", "id", "instant", "markdown", "oid",
+ 		"string", "time", "uri", "url", "uuid", "xhtml":
+ 		return KindString, true
+ 	}

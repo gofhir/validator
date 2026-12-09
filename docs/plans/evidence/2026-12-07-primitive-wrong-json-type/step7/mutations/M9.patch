@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -299,7 +299,7 @@
+ 		}
+ 		c.final = c.index
+ 		if sorted != nil {
+-			c.final -= at
++			c.final -= at * 0
+ 		}
+ 		x = e.at(c.parent, c.key)
+ 		x.coerce = append(x.coerce, c)

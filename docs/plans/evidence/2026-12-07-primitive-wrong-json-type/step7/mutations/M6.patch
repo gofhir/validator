@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -53,7 +53,7 @@
+ // (ADR-006). La fase de primitivos no informa el tipo otra vez y valida el formato del texto. Es seguro sobre un
+ // *Normalized nil.
+ func (n *Normalized) Coerced(parent map[string]any, key string, index int) bool {
+-	if n == nil || parent == nil || len(n.coerced) == 0 {
++	if true {
+ 		return false
+ 	}
+ 	_, ok := n.coerced[coerceKey{reflect.ValueOf(parent).Pointer(), key, index}]

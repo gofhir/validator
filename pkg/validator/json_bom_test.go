@@ -60,12 +60,9 @@ func bjDeliberate(name string, want []irIssue) []irIssue {
 }
 
 // bjKnown son divergencias previas con HL7 que no tienen que ver con el BOM, una por entrada.
-var bjKnown = map[string][]struct{ item, reason string }{
-	"bom-shape":    {{"binding @ Patient.gender", bjShapeReason}},
-	"no-bom-shape": {{"binding @ Patient.gender", bjShapeReason}},
-}
-
-const bjShapeReason = "HL7 valida además el binding del número 1 como código; gofhir descarta el valor mal formado (previa, igual con y sin BOM)"
+// Hoy no queda ninguna: el binding del número 1 como código de Patient.gender se valida como HL7 desde
+// docs/plans/2026-12-07-primitive-wrong-json-type.md.
+var bjKnown = map[string][]struct{ item, reason string }{}
 
 // bjErrors son los errores de gofhir que se comparan con HL7: las mismas clases que #221 y #222. El texto de un
 // «Invalid JSON» no tiene expresión.

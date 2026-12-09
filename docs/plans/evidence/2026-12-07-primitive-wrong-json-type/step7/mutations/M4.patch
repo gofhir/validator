@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -371,7 +371,7 @@
+ 	switch c.kind {
+ 	case "boolean":
+ 		// Solo «true» y «false» tal cual: ParseBool acepta además «1», «t» o «TRUE».
+-		if b, err := strconv.ParseBool(text); wasString && err == nil && text == strconv.FormatBool(b) {
++		if b, err := strconv.ParseBool(text); false && wasString && err == nil && text == strconv.FormatBool(b) {
+ 			c.parsedValue, c.exactValue = b, b
+ 		}
+ 	case "number":

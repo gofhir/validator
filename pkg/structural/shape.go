@@ -2,10 +2,13 @@ package structural
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
+	"strings"
 
 	"github.com/gofhir/validator/v2/internal/versionorder"
 	"github.com/gofhir/validator/v2/pkg/issue"
+	fhirprim "github.com/gofhir/validator/v2/pkg/primitive"
 )
 
 // emptyPrimitiveArrayReleases son los releases de FHIR cuyo json.html dice que un array nunca está
@@ -92,7 +95,7 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 		ctx.edits.drop(data, key, primitive)
 		return nil, false
 	case isArray:
-		v.checkItems(data, key, items, primitive, v.registry.HoldsResource(resolved.elemDef), resolved.resolvedType, path, ctx, result)
+		v.checkItems(data, key, items, primitive, v.registry.HoldsResource(resolved.elemDef), resolved, path, ctx, result)
 		return value, true
 	case repeats(resolved):
 		result.AddErrorWithID(issue.DiagStructureArrayExpected,
@@ -132,8 +135,58 @@ func (v *Validator) checkShape(data map[string]any, key string, value any, resol
 	} else if m, ok := value.(map[string]any); ok && v.holdsNoResource(resolved, m) {
 		ctx.edits.replaceValue(data, key, resolved.resolvedType)
 		ctx.edits.lose(data, key, resolved.resolvedType)
+	} else if primitive {
+		v.noteJSONKind(data, key, -1, value, resolved, path, ctx)
 	}
 	return value, true
+}
+
+// noteJSONKind anota, para coaccionarlo, el valor de key en data (en el índice index de su arreglo, -1 si no lo es,
+// en path como está escrito) si su tipo JSON no es el que json.html pide para el primitivo del elemento (ADR-006).
+// Solo con ctx.edits (Normalize). No informa nada todavía: un borrado del mismo valor, que otra propiedad puede
+// registrar después, prevalece (edits.settle).
+func (v *Validator) noteJSONKind(data map[string]any, key string, index int, value any, resolved *resolvedElement, path string, ctx *validationContext) {
+	if ctx.edits == nil {
+		return
+	}
+	var actual string
+	switch value.(type) {
+	case bool:
+		actual = fhirprim.KindBoolean
+	case float64:
+		actual = fhirprim.KindNumber
+	case string:
+		actual = fhirprim.KindString
+	default:
+		return
+	}
+	typeName := resolved.resolvedType
+	if strings.HasPrefix(typeName, fhirPathTypes) && resolved.elemDef != nil && len(resolved.elemDef.Type) == 1 {
+		typeName = fhirprim.FHIRTypeOf(&resolved.elemDef.Type[0])
+	}
+	kind, ok := fhirprim.JSONKind(typeName)
+	if !ok || kind == actual {
+		return
+	}
+	c := &coercion{parent: data, key: key, index: index, kind: kind, path: path}
+	if kind == fhirprim.KindNumber {
+		c.format = v.formatOf(typeName)
+	}
+	ctx.edits.pending = append(ctx.edits.pending, c)
+}
+
+// fhirPathTypes es el prefijo de los códigos de tipo de FHIRPath que algunos elementos declaran (el id de un recurso).
+const fhirPathTypes = "http://hl7.org/fhirpath/"
+
+// formatOf es la regex del texto del primitivo numérico typeName (la extensión regex de su definición), o nil.
+func (v *Validator) formatOf(typeName string) *regexp.Regexp {
+	if cached, ok := v.formats.Load(typeName); ok {
+		re, _ := cached.(*regexp.Regexp)
+		return re
+	}
+	re := fhirprim.FormatRegex(v.registry, typeName)
+	v.formats.Store(typeName, re)
+	return re
 }
 
 // isResource dice si m, un objeto en posición de recurso, es un recurso como lo lee el validador de HL7
@@ -152,7 +205,8 @@ func (v *Validator) holdsNoResource(resolved *resolvedElement, m map[string]any)
 // que declara su posición), y reporta
 // los que están escritos de otro modo que como dice el elemento; con ctx.edits, registra cómo los deja
 // el parser de HL7.
-func (v *Validator) checkItems(data map[string]any, key string, items []any, primitive, holdsResource bool, declared, path string, ctx *validationContext, result *issue.Result) {
+func (v *Validator) checkItems(data map[string]any, key string, items []any, primitive, holdsResource bool, resolved *resolvedElement, path string, ctx *validationContext, result *issue.Result) {
+	declared := resolved.resolvedType
 	siblings, _ := data["_"+key].([]any)
 	var reported map[string]bool // a primitive array's items are reported at the array: once per shape
 	for i, item := range items {
@@ -174,6 +228,9 @@ func (v *Validator) checkItems(data map[string]any, key string, items []any, pri
 			continue
 		}
 		if !misshapenItem(primitive, item, sibling) {
+			if primitive {
+				v.noteJSONKind(data, key, i, item, resolved, fmt.Sprintf("%s[%d]", path, i), ctx)
+			}
 			continue
 		}
 		ctx.edits.dropItem(data, key, i, primitive, path)

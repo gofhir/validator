@@ -1,0 +1,11 @@
+--- a/pkg/structural/shape.go
++++ b/pkg/structural/shape.go
+@@ -228,7 +228,7 @@
+ 			continue
+ 		}
+ 		if !misshapenItem(primitive, item, sibling) {
+-			if primitive {
++			if false && primitive {
+ 				v.noteJSONKind(data, key, i, item, resolved, fmt.Sprintf("%s[%d]", path, i), ctx)
+ 			}
+ 			continue

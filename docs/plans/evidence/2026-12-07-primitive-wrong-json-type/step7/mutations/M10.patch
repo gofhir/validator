@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -378,7 +378,7 @@
+ 		if !wasString || c.format == nil || !c.format.MatchString(text) {
+ 			return
+ 		}
+-		lit := strings.TrimPrefix(text, "+")
++		lit := text
+ 		if lit == "" || (lit[0] != '-' && (lit[0] < '0' || lit[0] > '9')) || !json.Valid([]byte(lit)) {
+ 			return
+ 		}

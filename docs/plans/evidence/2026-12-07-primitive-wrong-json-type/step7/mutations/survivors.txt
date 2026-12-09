@@ -1,0 +1,13 @@
+Mutaciones que sobrevivieron a los tests dirigidos en la primera corrida y el test que se endureció (esperados del plan
+§1, §8.1 y §9.2, no de correr gofhir; los -before-hardening-full.log son la corrida de los paquetes completos que tampoco
+las mató):
+M4  "true" sin pasar a booleano: pkg/validator/primitive_wrong_json_type_test.go, TestPrimitiveWrongJSONTypeKeepsTheSourceText,
+    caso nuevo c-bool-true (instances/c-bool-true.json, profiles/prof-bool-true-*.json): la invariante `active = true` se cumple
+    con "active": "true" (plan §1: "true" -> true; b-active-true de HL7 fija que la entry calza). No hay corrida de HL7 de esa
+    invariante.
+M9  índice original en vez del final: pkg/structural/normalize_test.go, TestNormalizeWrongJSONTypeMarksTheFinalIndex.
+E1  marca sin índice: el mismo test.
+M14 informar aunque apply falle: pkg/structural/normalize_test.go, TestNormalizeWrongJSONTypeWhenEditsFail.
+Por qué sobrevivían M9 y E1: el valor coaccionado de un tipo string siempre es compatible con el tipo, así que una marca de
+más o de menos no cambia ningún issue; solo se vería en un primitivo booleano o numérico que se repite (no se midió si el core
+tiene alguno) o preguntando a Normalized.Coerced, que es lo que hace el test nuevo.

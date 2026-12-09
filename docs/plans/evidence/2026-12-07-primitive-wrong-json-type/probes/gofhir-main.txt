@@ -1,0 +1,141 @@
+##### 4.0.1
+== arr-in-single-string.json
+     error | Patient.name[0].family | 'family' is a primitive: it must be a simple value, not an array
+== bool-in-code-bad.json
+     error | Patient.gender | Error parsing JSON: the primitive value must be a string
+== bool-in-string.json
+     error | Patient.name[0].family | Error parsing JSON: the primitive value must be a string
+== control.json
+== float-in-date.json
+     error | Patient.birthDate | Error parsing JSON: the primitive value must be a string
+== num-float-in-integer.json
+     error | Patient.multipleBirthInteger | Value '2.5' does not match expected format for type integer
+== num-in-boolean.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== num-in-code-bad.json
+     error | Patient.gender | Error parsing JSON: the primitive value must be a string
+== num-in-contact-name.json
+     error | Patient.contact[0].name.family | Error parsing JSON: the primitive value must be a string
+== num-in-date.json
+     error | Patient.birthDate | Error parsing JSON: the primitive value must be a string
+== num-in-dateTime-bad.json
+     error | Patient.deceasedDateTime | Error parsing JSON: the primitive value must be a string
+== num-in-ext-valueString.json
+     error | Patient.extension[0].valueString | Error parsing JSON: the primitive value must be a string
+     warning | Patient.extension[0] | Unknown extension 'http://example.org/x'
+== num-in-id-ok.json
+     error | Patient.id | Error parsing JSON: the primitive value must be a string
+== num-in-reference.json
+     error | Patient.generalPractitioner[0].reference | Error parsing JSON: the primitive value must be a string
+     error | Patient.generalPractitioner[0] | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (could not be eva
+== num-in-string.json
+     error | Patient.name[0].family | Error parsing JSON: the primitive value must be a string
+== num-in-uri-relative.json
+     error | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+== num-negative-in-positiveInt.json
+     error | Observation.valueInteger | Error parsing JSON: the primitive value must be a number
+     warning | Observation | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/
+== obj-in-string.json
+     error | Patient.name[0].family | 'family' is a primitive: it must be a simple value, not an object
+== str-in-boolean-bad.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== str-in-boolean-ok.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== str-in-integer-bad.json
+     error | Patient.multipleBirthInteger | Error parsing JSON: the primitive value must be a number
+== str-in-integer-ok.json
+     error | Patient.multipleBirthInteger | Error parsing JSON: the primitive value must be a number
+##### 4.3.0
+== arr-in-single-string.json
+     error | Patient.name[0].family | 'family' is a primitive: it must be a simple value, not an array
+== bool-in-code-bad.json
+     error | Patient.gender | Error parsing JSON: the primitive value must be a string
+== bool-in-string.json
+     error | Patient.name[0].family | Error parsing JSON: the primitive value must be a string
+== control.json
+== float-in-date.json
+     error | Patient.birthDate | Error parsing JSON: the primitive value must be a string
+== num-float-in-integer.json
+     error | Patient.multipleBirthInteger | Value '2.5' does not match expected format for type integer
+== num-in-boolean.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== num-in-code-bad.json
+     error | Patient.gender | Error parsing JSON: the primitive value must be a string
+== num-in-contact-name.json
+     error | Patient.contact[0].name.family | Error parsing JSON: the primitive value must be a string
+== num-in-date.json
+     error | Patient.birthDate | Error parsing JSON: the primitive value must be a string
+== num-in-dateTime-bad.json
+     error | Patient.deceasedDateTime | Error parsing JSON: the primitive value must be a string
+== num-in-ext-valueString.json
+     error | Patient.extension[0].valueString | Error parsing JSON: the primitive value must be a string
+     warning | Patient.extension[0] | Unknown extension 'http://example.org/x'
+== num-in-id-ok.json
+     error | Patient.id | Error parsing JSON: the primitive value must be a string
+== num-in-reference.json
+     error | Patient.generalPractitioner[0].reference | Error parsing JSON: the primitive value must be a string
+     error | Patient.generalPractitioner[0] | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+== num-in-string.json
+     error | Patient.name[0].family | Error parsing JSON: the primitive value must be a string
+== num-in-uri-relative.json
+     error | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+== num-negative-in-positiveInt.json
+     error | Observation.valueInteger | Error parsing JSON: the primitive value must be a number
+     warning | Observation | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/
+== obj-in-string.json
+     error | Patient.name[0].family | 'family' is a primitive: it must be a simple value, not an object
+== str-in-boolean-bad.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== str-in-boolean-ok.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== str-in-integer-bad.json
+     error | Patient.multipleBirthInteger | Error parsing JSON: the primitive value must be a number
+== str-in-integer-ok.json
+     error | Patient.multipleBirthInteger | Error parsing JSON: the primitive value must be a number
+##### 5.0.0
+== arr-in-single-string.json
+     error | Patient.name[0].family | 'family' is a primitive: it must be a simple value, not an array
+== bool-in-code-bad.json
+     error | Patient.gender | Error parsing JSON: the primitive value must be a string
+== bool-in-string.json
+     error | Patient.name[0].family | Error parsing JSON: the primitive value must be a string
+== control.json
+== float-in-date.json
+     error | Patient.birthDate | Error parsing JSON: the primitive value must be a string
+== num-float-in-integer.json
+     error | Patient.multipleBirthInteger | Value '2.5' does not match expected format for type integer
+== num-in-boolean.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== num-in-code-bad.json
+     error | Patient.gender | Error parsing JSON: the primitive value must be a string
+== num-in-contact-name.json
+     error | Patient.contact[0].name.family | Error parsing JSON: the primitive value must be a string
+== num-in-date.json
+     error | Patient.birthDate | Error parsing JSON: the primitive value must be a string
+== num-in-dateTime-bad.json
+     error | Patient.deceasedDateTime | Error parsing JSON: the primitive value must be a string
+== num-in-ext-valueString.json
+     error | Patient.extension[0].valueString | Error parsing JSON: the primitive value must be a string
+     warning | Patient.extension[0] | Unknown extension 'http://example.org/x'
+== num-in-id-ok.json
+     error | Patient.id | Error parsing JSON: the primitive value must be a string
+== num-in-reference.json
+     error | Patient.generalPractitioner[0].reference | Error parsing JSON: the primitive value must be a string
+     error | Patient.generalPractitioner[0] | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http:
+== num-in-string.json
+     error | Patient.name[0].family | Error parsing JSON: the primitive value must be a string
+== num-in-uri-relative.json
+     error | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+== num-negative-in-positiveInt.json
+     error | Observation.valueInteger | Error parsing JSON: the primitive value must be a number
+     warning | Observation | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/
+== obj-in-string.json
+     error | Patient.name[0].family | 'family' is a primitive: it must be a simple value, not an object
+== str-in-boolean-bad.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== str-in-boolean-ok.json
+     error | Patient.active | Error parsing JSON: the primitive value must be a boolean
+== str-in-integer-bad.json
+     error | Patient.multipleBirthInteger | Error parsing JSON: the primitive value must be a number
+== str-in-integer-ok.json
+     error | Patient.multipleBirthInteger | Error parsing JSON: the primitive value must be a number

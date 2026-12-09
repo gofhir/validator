@@ -59,6 +59,13 @@ const (
 type validationContext struct {
 	rootSD  *registry.StructureDefinition
 	rootIdx *elementIndex
+	// coercions dice qué valores Normalize coaccionó a su tipo JSON (ya informó el tipo), o es nil
+	coercions Coercions
+}
+
+// coerced dice si at es una posición que Normalize coaccionó.
+func (c *validationContext) coerced(at valuePosition) bool {
+	return c != nil && c.coercions != nil && c.coercions.Coerced(at.parent, at.key, at.index)
 }
 
 // elementIndex holds pre-processed element lookups for a StructureDefinition.
@@ -119,9 +126,11 @@ func (v *Validator) ValidateDataContext(ctx context.Context, data map[string]any
 	}
 
 	idx := v.getOrBuildIndex(sd)
+	coercions := coercionsIn(ctx)
 	vctx := &validationContext{
-		rootSD:  sd,
-		rootIdx: idx,
+		rootSD:    sd,
+		rootIdx:   idx,
+		coercions: coercions,
 	}
 
 	v.validateElement(data, rootType, rootType, idx, vctx, result)
@@ -137,8 +146,9 @@ func (v *Validator) ValidateDataContext(ctx context.Context, data map[string]any
 		// Build index and context for the nested resource (cached)
 		nestedIdx := v.getOrBuildIndex(wctx.SD)
 		nestedCtx := &validationContext{
-			rootSD:  wctx.SD,
-			rootIdx: nestedIdx,
+			rootSD:    wctx.SD,
+			rootIdx:   nestedIdx,
+			coercions: coercions,
 		}
 
 		// Validate primitive types in the nested resource
@@ -235,7 +245,7 @@ func (v *Validator) validateElement(
 			continue
 		}
 
-		v.validateValue(value, resolved, elementSDPath, elementFHIRPath, idx, ctx, result)
+		v.validateValue(value, resolved, elementSDPath, elementFHIRPath, valuePosition{data, key, -1}, idx, ctx, result)
 	}
 }
 
@@ -303,12 +313,21 @@ func extractFHIRType(t *registry.Type) string {
 	return t.Code
 }
 
+// valuePosition es dónde está un valor en la instancia: el objeto que lo tiene, su clave y su índice en el arreglo
+// (-1 si el elemento no es un arreglo). Es la identidad de la marca de coerción (Coercions).
+type valuePosition struct {
+	parent map[string]any
+	key    string
+	index  int
+}
+
 // validateValue validates a value against its expected type.
 func (v *Validator) validateValue(
 	value any,
 	resolved *resolvedElement,
 	sdPath string,
 	fhirPath string,
+	at valuePosition,
 	idx *elementIndex,
 	ctx *validationContext,
 	result *issue.Result,
@@ -331,12 +350,12 @@ func (v *Validator) validateValue(
 		// Array - validate each element
 		for i, item := range val {
 			arrayFHIRPath := fmt.Sprintf("%s[%d]", fhirPath, i)
-			v.validateValue(item, resolved, sdPath, arrayFHIRPath, idx, ctx, result)
+			v.validateValue(item, resolved, sdPath, arrayFHIRPath, valuePosition{at.parent, at.key, i}, idx, ctx, result)
 		}
 
 	default:
 		// Primitive value - validate type
-		v.validatePrimitiveValue(val, resolved, fhirPath, result)
+		v.validatePrimitiveValue(val, resolved, fhirPath, ctx.coerced(at), result)
 	}
 }
 
@@ -446,10 +465,14 @@ func (v *Validator) resolveContentTarget(idx *elementIndex, elemDef *registry.El
 }
 
 // validatePrimitiveValue validates a primitive value against its expected type.
+//
+// Con coerced, Normalize ya informó el tipo JSON equivocado de este valor y lo dejó como el tipo lo pide, o como
+// el texto que escribió la fuente si no parsea (ADR-006): no se informa otra vez, y se valida el formato del texto.
 func (v *Validator) validatePrimitiveValue(
 	value any,
 	resolved *resolvedElement,
 	fhirPath string,
+	coerced bool,
 	result *issue.Result,
 ) {
 	typeName := resolved.resolvedType
@@ -466,7 +489,7 @@ func (v *Validator) validatePrimitiveValue(
 	expectedType := getExpectedJSONType(typeName)
 
 	// Validate JSON type matches
-	if !isTypeCompatible(actualType, expectedType, typeName) {
+	if !coerced && !isTypeCompatible(actualType, expectedType, typeName) {
 		result.AddErrorWithID(
 			issue.DiagTypeWrongJSONType,
 			map[string]any{"expected": jsonTypeName(expectedType)},
@@ -554,15 +577,16 @@ func getJSONType(value any) jsonType {
 	}
 }
 
-// getExpectedJSONType returns the expected JSON type for a FHIR primitive type.
+// getExpectedJSONType returns the expected JSON type for a FHIR primitive type (JSONKind, ADR-006). A name the
+// table does not know is a string, as every primitive that is not boolean or numeric.
 func getExpectedJSONType(typeName string) jsonType {
-	switch typeName {
-	case "boolean":
+	kind, _ := JSONKind(typeName)
+	switch kind {
+	case KindBoolean:
 		return jsonTypeBoolean
-	case typeInteger, typeDecimal, typePositiveInt, typeUnsignedInt:
+	case KindNumber:
 		return jsonTypeNumber
 	default:
-		// All other primitives are strings in JSON
 		return jsonTypeString
 	}
 }
@@ -629,22 +653,8 @@ func (v *Validator) getRegexForType(typeName string) *regexp.Regexp {
 	}
 	v.regexCacheMu.RUnlock()
 
-	// Get the StructureDefinition for the primitive type
-	typeSD := v.registry.GetByType(typeName)
-	if typeSD == nil || typeSD.Kind != "primitive-type" {
-		return nil
-	}
-
-	// Find the regex from the .value element
-	regexPattern := extractRegexFromSD(typeSD)
-	if regexPattern == "" {
-		return nil
-	}
-
-	// Compile the regex (anchored to match entire string).
-	// Wrap in a non-capturing group so alternations (|) are fully anchored.
-	compiled, err := regexp.Compile("^(?:" + regexPattern + ")$")
-	if err != nil {
+	compiled := FormatRegex(v.registry, typeName)
+	if compiled == nil {
 		return nil
 	}
 
@@ -720,6 +730,8 @@ func truncateValue(value string) string {
 
 // ValidateSinglePrimitive validates a single primitive value against its expected FHIR type.
 // This is used by the extension validator to validate value[x] elements.
+// It does not coerce: a value whose JSON type is not the one json.html asks for (JSONKind) is reported as
+// TYPE_WRONG_JSON_TYPE and nothing of its text is validated. Only structural.Normalize coerces, on the resource.
 // TypeName is the FHIR primitive type (e.g., "string", "boolean", "integer").
 // Returns true if valid, false if invalid (and issues are added to result).
 func (v *Validator) ValidateSinglePrimitive(value any, typeName, fhirPath string, result *issue.Result) bool {

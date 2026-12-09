@@ -53,6 +53,8 @@ type Validator struct {
 	registry *registry.Registry
 	// idxCache caches element indexes by SD URL for faster repeated lookups
 	idxCache sync.Map // map[string]*elementIndex
+	// formats guarda la regex del texto de cada primitivo numérico, por nombre del tipo (*regexp.Regexp, o nil)
+	formats sync.Map
 }
 
 // New creates a new structural Validator.

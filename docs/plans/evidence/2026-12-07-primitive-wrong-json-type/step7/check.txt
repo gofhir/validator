@@ -1,0 +1,10 @@
+go vet ./...
+GOTOOLCHAIN=go1.25.13 go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.11.3 run
+pkg/structural/normalize.go:323:28: string `true` has 3 occurrences, make it a constant (goconst)
+		if wasString && (text == "true" || text == "false") {
+		                         ^
+1 issues:
+* goconst: 1
+exit status 1
+make: *** [check] Error 1
+make check exit=2
