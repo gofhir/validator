@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -209,7 +209,7 @@
+ 				if n.coerced == nil {
+ 					n.coerced = map[coerceKey]map[string]any{}
+ 				}
+-				n.coerced[coerceKey{reflect.ValueOf(c.parent).Pointer(), c.key, c.final}] = c.parent
++				n.coerced[coerceKey{reflect.ValueOf(c.parent).Pointer(), c.key, -1}] = c.parent
+ 			}
+ 		}
+ 	}

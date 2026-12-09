@@ -1,0 +1,11 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -294,7 +294,7 @@
+ 			}
+ 		}
+ 		at, found := slices.BinarySearch(sorted, c.index) // at: los ítems quitados antes de c.index
+-		if x != nil && (x.dropped || x.replaced || x.wrapped || (c.index >= 0 && found)) {
++		if false && x != nil && (x.dropped || x.replaced || x.wrapped || (c.index >= 0 && found)) {
+ 			continue
+ 		}
+ 		c.final = c.index

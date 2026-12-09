@@ -1,0 +1,42 @@
+=== RUN   TestReviewR1DroppedCompanionDescendant
+    review_r1_test.go:15: dropped descendant retained coercion mark: map[url:http://example.org/review valueString:42]; raw={"resourceType":"Patient"}; issues=[{Severity:error Code:value Diagnostics:Error parsing JSON: the primitive value must be a string Expression:[Patient._birthDate.extension[0].valueString] Location:<nil> Source: MessageID:TYPE_WRONG_JSON_TYPE} {Severity:error Code:structure Diagnostics:'birthDate' is a primitive: it must be a simple value, not an object Expression:[Patient.birthDate] Location:<nil> Source: MessageID:STRUCTURE_VALUE_EXPECTED}]
+--- FAIL: TestReviewR1DroppedCompanionDescendant (1.41s)
+=== RUN   TestReviewR1OverflowingDecimalText
+    review_r1_test.go:25: regex-valid decimal remained a string: value="1e400" mark=true raw={"code":{"text":"review"},"resourceType":"Observation","status":"final","valueQuantity":{"value":"1e400"}}
+--- FAIL: TestReviewR1OverflowingDecimalText (0.00s)
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/structural	1.743s
+=== RUN   TestReviewR1DroppedCompanionAcrossVersions
+=== RUN   TestReviewR1DroppedCompanionAcrossVersions/4.0.1
+    review_r1_test.go:22: deleted companion retained descendant mark; raw={"resourceType":"Patient"}
+=== RUN   TestReviewR1DroppedCompanionAcrossVersions/4.3.0
+    review_r1_test.go:22: deleted companion retained descendant mark; raw={"resourceType":"Patient"}
+=== RUN   TestReviewR1DroppedCompanionAcrossVersions/5.0.0
+    review_r1_test.go:22: deleted companion retained descendant mark; raw={"resourceType":"Patient"}
+--- FAIL: TestReviewR1DroppedCompanionAcrossVersions (2.46s)
+    --- FAIL: TestReviewR1DroppedCompanionAcrossVersions/4.0.1 (0.72s)
+    --- FAIL: TestReviewR1DroppedCompanionAcrossVersions/4.3.0 (0.80s)
+    --- FAIL: TestReviewR1DroppedCompanionAcrossVersions/5.0.0 (0.93s)
+=== RUN   TestReviewR1OverflowingDecimalInvariant
+=== RUN   TestReviewR1OverflowingDecimalInvariant/4.0.1
+    review_r1_test.go:40: positive decimal 1e400 failed numeric invariant: 
+          error TYPE_WRONG_JSON_TYPE Observation.valueQuantity.value @1:175 Error parsing JSON: the primitive value must be a number
+          warning CONSTRAINT_FAILED Observation @1:2 Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+          error CONSTRAINT_FAILED Observation.valueQuantity @1:166 Constraint failed: review-positive: 'review-positive' (could not be evaluated: type error in comparison: expected String, got Integer)
+=== RUN   TestReviewR1OverflowingDecimalInvariant/4.3.0
+    review_r1_test.go:40: positive decimal 1e400 failed numeric invariant: 
+          error TYPE_WRONG_JSON_TYPE Observation.valueQuantity.value @1:175 Error parsing JSON: the primitive value must be a number
+          warning CONSTRAINT_FAILED Observation @1:2 Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+          error CONSTRAINT_FAILED Observation.valueQuantity @1:166 Constraint failed: review-positive: 'review-positive' (could not be evaluated: type error in comparison: expected String, got Integer)
+=== RUN   TestReviewR1OverflowingDecimalInvariant/5.0.0
+    review_r1_test.go:40: positive decimal 1e400 failed numeric invariant: 
+          error TYPE_WRONG_JSON_TYPE Observation.valueQuantity.value @1:175 Error parsing JSON: the primitive value must be a number
+          warning CONSTRAINT_FAILED Observation @1:2 Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+          error CONSTRAINT_FAILED Observation.valueQuantity @1:166 Constraint failed: review-positive: 'review-positive' (could not be evaluated: type error in comparison: expected String, got Integer)
+--- FAIL: TestReviewR1OverflowingDecimalInvariant (0.03s)
+    --- FAIL: TestReviewR1OverflowingDecimalInvariant/4.0.1 (0.02s)
+    --- FAIL: TestReviewR1OverflowingDecimalInvariant/4.3.0 (0.01s)
+    --- FAIL: TestReviewR1OverflowingDecimalInvariant/5.0.0 (0.01s)
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/validator	3.083s
+FAIL

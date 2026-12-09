@@ -1,0 +1,13 @@
+--- a/pkg/primitive/primitive.go
++++ b/pkg/primitive/primitive.go
+@@ -498,6 +498,10 @@
+ 		return
+ 	}
+ 
++	if coerced && actualType != expectedType {
++		result.AddErrorWithID(issue.DiagTypeWrongJSONType, map[string]any{"expected": jsonTypeName(expectedType)}, fhirPath)
++		return
++	}
+ 	// For string-based types, validate regex pattern
+ 	if actualType == jsonTypeString {
+ 		strVal, ok := value.(string)

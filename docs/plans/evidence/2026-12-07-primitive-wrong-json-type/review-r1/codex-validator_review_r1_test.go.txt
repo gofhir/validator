@@ -1,0 +1,45 @@
+package validator
+
+import (
+	"bytes"
+	"encoding/json"
+	"testing"
+)
+
+// Plan §9.2: ninguna marca debe sobrevivir al borrado del subárbol que la contiene, en ningún release.
+func TestReviewR1DroppedCompanionAcrossVersions(t *testing.T) {
+	const body = `{"resourceType":"Patient","birthDate":{},"_birthDate":{"extension":[{"url":"http://example.org/review","valueString":42}]}}`
+	for _, version := range crVersions {
+		t.Run(version, func(t *testing.T) {
+			v := crValidator(t, version)
+			var data map[string]any
+			if err := json.Unmarshal([]byte(body), &data); err != nil {
+				t.Fatal(err)
+			}
+			ext := data["_birthDate"].(map[string]any)["extension"].([]any)[0].(map[string]any)
+			n := v.structValidator.Normalize(data, []byte(body), v.registry.GetByType("Patient"))
+			if n.Coerced(ext, "valueString", -1) {
+				t.Errorf("deleted companion retained descendant mark; raw=%s", n.Raw)
+			}
+		})
+	}
+}
+
+// Plan §2.3: FHIRPath debe comparar un decimal como número después de coaccionarlo.
+func TestReviewR1OverflowingDecimalInvariant(t *testing.T) {
+	const url = "http://example.org/StructureDefinition/review-positive"
+	for _, version := range crVersions {
+		t.Run(version, func(t *testing.T) {
+			def := constraintProfile(url, "review-positive", "$this.ofType(Quantity).value > 0")
+			def = bytes.ReplaceAll(def, []byte("4.0.1"), []byte(version))
+			v := crValidator(t, version, def)
+			for _, literal := range []string{"1e300", "1e400"} {
+				body := []byte(`{"resourceType":"Observation","meta":{"profile":["` + url + `"]},"status":"final","code":{"text":"review"},"valueQuantity":{"value":"` + literal + `"}}`)
+				res := pwValidate(t, v, body)
+				if failed(res, "review-positive") {
+					t.Errorf("positive decimal %s failed numeric invariant: %s", literal, bjDump(res))
+				}
+			}
+		})
+	}
+}

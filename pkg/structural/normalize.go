@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"reflect"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -33,6 +34,30 @@ type Normalized struct {
 	// emptyResources son los objetos vacíos escritos en la fuente en la posición de un recurso: no son un nodo de
 	// Normalize (se informan y se validan como escritos), pero su posición declara un tipo
 	emptyResources placeholders
+	// coerced son las posiciones cuyo valor, de otro tipo JSON que el de su primitivo, Normalize informó y coaccionó
+	// (ADR-006), por identidad del padre, clave e índice
+	coerced map[coerceKey]map[string]any
+}
+
+// coerceKey es la identidad de una posición coaccionada: el objeto que tiene el valor (su dirección), su clave y su
+// índice en el arreglo (-1 si el elemento no es un arreglo), el que queda en la instancia ya editada.
+type coerceKey struct {
+	parent uintptr
+	key    string
+	index  int
+}
+
+// Coerced dice si el valor de key en parent, un objeto de la instancia ya editada, en el índice index de su arreglo
+// (-1 si el elemento no es un arreglo), tenía el tipo JSON equivocado para su primitivo: Normalize lo informó (con su
+// ruta como está escrita) y lo dejó como el tipo lo pide, o, si su texto no parsea, como el string escrito
+// (ADR-006). La fase de primitivos no informa el tipo otra vez y valida el formato del texto. Es seguro sobre un
+// *Normalized nil.
+func (n *Normalized) Coerced(parent map[string]any, key string, index int) bool {
+	if n == nil || parent == nil || len(n.coerced) == 0 {
+		return false
+	}
+	_, ok := n.coerced[coerceKey{reflect.ValueOf(parent).Pointer(), key, index}]
+	return ok
 }
 
 // placeholders son los nodos vacíos puestos en lugar de un objeto que no es un recurso, por dirección: cada uno retiene
@@ -167,15 +192,24 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 	v.validateElement(data, sd.Type, sd.Type, idx, ctx, all)
 	n.empty, n.hadContent = ctx.edits.empties, ctx.edits.holders
 	n.lost = ctx.edits.lost
+	survivors := ctx.edits.settle(data)
 	applied := len(ctx.edits.byElement) == 0
 	if !applied {
 		var left []byte
 		if left, applied = ctx.edits.apply(data, raw); applied {
 			n.Raw, n.edits = left, ctx.edits
 			for _, x := range ctx.edits.byElement {
-				if !x.wrapped {
+				if !x.wrapped && !x.onlyCoerces() {
 					n.hadContent.add(x.parent)
 				}
+			}
+			// Un valor coaccionado se informa en su ruta escrita, una vez, y queda marcado con su índice final
+			for _, c := range survivors {
+				n.Issues.AddErrorWithID(issue.DiagTypeWrongJSONType, map[string]any{"expected": c.kind}, c.path)
+				if n.coerced == nil {
+					n.coerced = map[coerceKey]map[string]any{}
+				}
+				n.coerced[coerceKey{reflect.ValueOf(c.parent).Pointer(), c.key, c.final}] = c.parent
 			}
 		}
 	}
@@ -211,6 +245,147 @@ type edits struct {
 	placeholders placeholders
 	// emptyResources son los objetos vacíos escritos en la posición de un recurso (Normalized.PositionType)
 	emptyResources placeholders
+	// pending son los valores de otro tipo JSON que el de su primitivo, anotados al recorrer: un borrado de
+	// cualquier otra propiedad del mismo valor prevalece (settle)
+	pending []*coercion
+}
+
+// coercion es un valor, de otro tipo JSON que el de su primitivo, que Normalize informa y coacciona (ADR-006).
+type coercion struct {
+	parent map[string]any
+	key    string
+	index  int    // el índice escrito en la fuente; -1 si el elemento no es un arreglo
+	final  int    // el índice que queda tras los borrados del arreglo (settle)
+	kind   string // el tipo JSON que pide el primitivo (primitive.JSONKind)
+	path   string // la ruta del valor como está escrita
+	// format es la regex del texto de un primitivo numérico, o nil
+	format *regexp.Regexp
+	// parsedValue y exactValue son el valor coaccionado en la instancia y en su gemelo exacto (apply)
+	parsedValue, exactValue any
+}
+
+// settle descarta las coerciones cuyo valor otra edición borra (un borrado prevalece, no hay valor ni marca), o cuyo
+// objeto padre deja de estar en la instancia porque se borra o se reemplaza un ancestro (plan §12, R1-1), registra
+// las demás en su elemento y devuelve esas, con su índice final: el de la fuente menos los ítems quitados antes.
+// La alcanzabilidad desde root, la raíz de la instancia, solo se calcula si hay coerciones pendientes.
+func (e *edits) settle(root map[string]any) []*coercion {
+	if len(e.pending) == 0 {
+		return nil
+	}
+	var reached map[uintptr]bool
+	if len(e.byElement) > 0 { // sin ediciones, nada se quita y todo padre sigue en la instancia
+		reached = e.reachable(root)
+	}
+	var survivors []*coercion
+	// los índices borrados de cada elemento, ordenados y sin repetir, una sola vez por elemento: con muchas
+	// coerciones en un arreglo, ordenarlos por cada una sería cuadrático
+	dropped := map[*edit][]int{}
+	for _, c := range e.pending {
+		if reached != nil && !reached[reflect.ValueOf(c.parent).Pointer()] {
+			continue
+		}
+		x := e.byElement[elementKey{reflect.ValueOf(c.parent).Pointer(), c.key}]
+		var sorted []int
+		if x != nil && c.index >= 0 && len(x.drop) > 0 {
+			var ok bool
+			if sorted, ok = dropped[x]; !ok {
+				sorted = slices.Compact(slices.Sorted(slices.Values(x.drop)))
+				dropped[x] = sorted
+			}
+		}
+		at, found := slices.BinarySearch(sorted, c.index) // at: los ítems quitados antes de c.index
+		if x != nil && (x.dropped || x.replaced || x.wrapped || (c.index >= 0 && found)) {
+			continue
+		}
+		c.final = c.index
+		if sorted != nil {
+			c.final -= at
+		}
+		x = e.at(c.parent, c.key)
+		x.coerce = append(x.coerce, c)
+		survivors = append(survivors, c)
+	}
+	return survivors
+}
+
+// reachable son los objetos que quedan en la instancia bajo root una vez aplicados los borrados y reemplazos
+// registrados: un valor o un ítem borrado o reemplazado se lleva todo lo que cuelga de él.
+func (e *edits) reachable(root map[string]any) map[uintptr]bool {
+	seen := map[uintptr]bool{}
+	var walk func(m map[string]any)
+	walk = func(m map[string]any) {
+		p := reflect.ValueOf(m).Pointer()
+		seen[p] = true
+		for k, v := range m {
+			x := e.byElement[elementKey{p, k}]
+			if x != nil && (x.dropped || x.replaced) {
+				continue
+			}
+			switch t := v.(type) {
+			case map[string]any:
+				walk(t)
+			case []any:
+				// hasDrop y hasReplace consultan un conjunto: slices.Contains por ítem sería cuadrático
+				for i, item := range t {
+					if o, ok := item.(map[string]any); ok && (x == nil || (!x.hasDrop(i) && !x.hasReplace(i))) {
+						walk(o)
+					}
+				}
+			}
+		}
+	}
+	walk(root)
+	return seen
+}
+
+// value es el valor coaccionado de c en la instancia o, con twin, en su gemelo exacto.
+func (c *coercion) value(twin bool) any {
+	if twin {
+		return c.exactValue
+	}
+	return c.parsedValue
+}
+
+// convert decide el valor coaccionado de item, el valor del gemelo exacto (números con su literal): lo deja con el
+// tipo JSON que pide el primitivo si su texto lo permite, o como el string escrito, que la fase de primitivos valida
+// contra el formato del tipo.
+//   - un string pide un número o un booleano escrito: su literal de la fuente (1.0 es "1.0", sin pasar por float64);
+//   - un número pide un string de texto que cumple la regex del tipo y es un número JSON: el mismo literal, y en la
+//     instancia el float64 que daría; si la regex lo acepta pero no es JSON ("+2" en integer de R5), su forma canónica;
+//   - un boolean pide "true" o "false".
+func (c *coercion) convert(item any) {
+	var text string
+	switch t := item.(type) {
+	case json.Number:
+		text = string(t)
+	case bool:
+		text = strconv.FormatBool(t)
+	case string:
+		text = t
+	default:
+		c.parsedValue, c.exactValue = item, item
+		return
+	}
+	c.parsedValue, c.exactValue = text, text
+	_, wasString := item.(string)
+	switch c.kind {
+	case "boolean":
+		// Solo «true» y «false» tal cual: ParseBool acepta además «1», «t» o «TRUE».
+		if b, err := strconv.ParseBool(text); wasString && err == nil && text == strconv.FormatBool(b) {
+			c.parsedValue, c.exactValue = b, b
+		}
+	case "number":
+		if !wasString || c.format == nil || !c.format.MatchString(text) {
+			return
+		}
+		lit := strings.TrimPrefix(text, "+")
+		if lit == "" || (lit[0] != '-' && (lit[0] < '0' || lit[0] > '9')) || !json.Valid([]byte(lit)) {
+			return
+		}
+		if f, err := strconv.ParseFloat(lit, 64); err == nil {
+			c.parsedValue, c.exactValue = f, json.Number(lit)
+		}
+	}
 }
 
 // lostResource es la posición en que un nodo vacío reemplazó a un objeto que no es un recurso: el objeto que la tenía, que
@@ -233,11 +408,39 @@ type edit struct {
 	dropped bool
 	wrapped bool
 	drop    []int
+	dropSet map[int]struct{} // los mismos índices de drop, para consultarlos en O(1)
+	// coerce son los valores que se dejan con el tipo JSON de su primitivo (settle)
+	coerce []*coercion
 	// replace son los ítems (por índice) y replaced el valor, de objetos que no son un recurso: un nodo vacío propio
 	// los reemplaza, no se quitan
-	replace  []int
-	replaced bool
-	declared string // el tipo que declara la posición, de los nodos que reemplazan
+	replace    []int
+	replaceSet map[int]struct{} // los mismos índices de replace, para consultarlos en O(1)
+	replaced   bool
+	declared   string // el tipo que declara la posición, de los nodos que reemplazan
+}
+
+// hasDrop dice si el ítem i ya está borrado; addDrop lo borra.
+func (x *edit) hasDrop(i int) bool {
+	_, ok := x.dropSet[i]
+	return ok
+}
+
+func (x *edit) hasReplace(i int) bool {
+	_, ok := x.replaceSet[i]
+	return ok
+}
+
+func (x *edit) addDrop(i int) {
+	if x.dropSet == nil {
+		x.dropSet = map[int]struct{}{}
+	}
+	x.dropSet[i] = struct{}{}
+	x.drop = append(x.drop, i)
+}
+
+// onlyCoerces dice si x no hace más que coaccionar valores: el elemento no pierde contenido.
+func (x *edit) onlyCoerces() bool {
+	return len(x.coerce) > 0 && !x.dropped && !x.replaced && !x.wrapped && len(x.drop) == 0 && len(x.replace) == 0
 }
 
 // arrayEdit es cómo están escritos los ítems de un arreglo de la instancia editada: los índices quitados, o
@@ -292,15 +495,15 @@ func (e *edits) dropItem(parent map[string]any, key string, i int, primitive boo
 		return
 	}
 	x := e.at(parent, key)
-	if slices.Contains(x.drop, i) {
+	if x.hasDrop(i) {
 		return
 	}
-	x.drop = append(x.drop, i)
+	x.addDrop(i)
 	a := e.array(path)
 	a.dropped = append(a.dropped, i)
 	if siblings, ok := parent["_"+key].([]any); primitive && ok && i < len(siblings) {
 		y := e.at(parent, "_"+key)
-		y.drop = append(y.drop, i)
+		y.addDrop(i)
 		s := e.array(path[:strings.LastIndex(path, ".")+1] + "_" + key)
 		s.dropped = append(s.dropped, i)
 	}
@@ -316,7 +519,11 @@ func (e *edits) replaceItem(parent map[string]any, key string, i int, declared s
 	}
 	x := e.at(parent, key)
 	x.declared = declared
-	if !slices.Contains(x.replace, i) {
+	if _, ok := x.replaceSet[i]; !ok {
+		if x.replaceSet == nil {
+			x.replaceSet = map[int]struct{}{}
+		}
+		x.replaceSet[i] = struct{}{}
 		x.replace = append(x.replace, i)
 	}
 }
@@ -388,8 +595,21 @@ func (e *edits) apply(data map[string]any, raw []byte) ([]byte, bool) {
 	}
 	for i, k := range e.order {
 		x := e.byElement[k]
-		x.on(targets[i].parsed, e.placeholders.add)
-		x.on(targets[i].exact, nil)
+		for _, c := range x.coerce { // del gemelo exacto, que tiene los literales, antes de editar nada
+			item := targets[i].exact[x.key]
+			if items, ok := item.([]any); ok {
+				if c.index < 0 || c.index >= len(items) {
+					return raw, false
+				}
+				item = items[c.index]
+			}
+			c.convert(item)
+		}
+	}
+	for i, k := range e.order {
+		x := e.byElement[k]
+		x.on(targets[i].parsed, e.placeholders.add, false)
+		x.on(targets[i].exact, nil, true)
 	}
 	var out bytes.Buffer
 	enc := json.NewEncoder(&out)
@@ -403,7 +623,7 @@ func (e *edits) apply(data map[string]any, raw []byte) ([]byte, bool) {
 // on makes the edit on parent, the parsed object or its exact twin. An array left with no item is
 // dropped: an empty array is no value (json.html). A value that is no resource is replaced by an empty node of its
 // own; register, when set, receives it (the parsed one: Normalized.Placeholder).
-func (x *edit) on(parent map[string]any, register func(map[string]any, string)) {
+func (x *edit) on(parent map[string]any, register func(map[string]any, string), twin bool) {
 	node := func() map[string]any {
 		m := map[string]any{}
 		if register != nil {
@@ -424,20 +644,24 @@ func (x *edit) on(parent map[string]any, register func(map[string]any, string)) 
 	default:
 		items, ok := value.([]any)
 		if !ok {
+			for _, c := range x.coerce {
+				parent[x.key] = c.value(twin)
+			}
 			return
 		}
 		items = slices.Clone(items)
+		for _, c := range x.coerce {
+			if c.index >= 0 && c.index < len(items) {
+				items[c.index] = c.value(twin)
+			}
+		}
 		for _, i := range x.replace {
 			if i < len(items) {
 				items[i] = node()
 			}
 		}
 		drop := slices.Compact(slices.Sorted(slices.Values(x.drop)))
-		for _, i := range slices.Backward(drop) {
-			if i < len(items) {
-				items = slices.Delete(items, i, i+1)
-			}
-		}
+		items = removeSorted(items, drop)
 		if len(items) == 0 {
 			delete(parent, x.key)
 			return
@@ -496,4 +720,23 @@ func splitIndex(seg string) (name string, index int, indexed bool) {
 		return seg, 0, false
 	}
 	return seg[:open], i, true
+}
+
+// removeSorted quita de items, en una sola pasada y en su lugar, los índices de drop (ordenados, sin repetir): un
+// slices.Delete por índice movería la cola cada vez (cuadrático).
+func removeSorted(items []any, drop []int) []any {
+	if len(drop) == 0 {
+		return items
+	}
+	kept, next := items[:0], 0
+	for i, item := range items {
+		if next < len(drop) && drop[next] == i {
+			next++
+			continue
+		}
+		kept = append(kept, item)
+	}
+	// Como slices.Delete: la cola sobrante queda en cero y no retiene los valores quitados.
+	clear(items[len(kept):])
+	return kept
 }

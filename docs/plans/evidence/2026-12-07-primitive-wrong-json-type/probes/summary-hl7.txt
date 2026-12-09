@@ -1,0 +1,188 @@
+== hl7-4.0.1.json
+   arr-in-single-string.json
+     error | Patient.name[0].family | 1:161 | 'This property must be a simple value, not an Array (family at Patient.name[0].family)'
+     error | Patient.name[0] | 1:162 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S"
+   bool-in-code-bad.json
+     error | Patient.gender | 1:150 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.gender | 1:150 | "The System URI could not be determined for the code 'true' in the ValueSet 'http://hl7.org/fhir/ValueSet/admin"
+     error | Patient.gender | 1:150 | "The value provided ('true') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSe"
+   bool-in-string.json
+     error | Patient.name[0].family | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   control.json
+   float-in-date.json
+     error | Patient.birthDate | 1:155 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.birthDate | 1:155 | "Not a valid date format: '2020.5'"
+   num-float-in-integer.json
+     error | Patient.multipleBirth.ofType(integer) | 1:163 | "The value '2.5' is not a valid integer"
+   num-in-boolean.json
+     error | Patient.active | 1:147 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.active | 1:147 | "Boolean values must be 'true' or 'false'"
+   num-in-code-bad.json
+     error | Patient.gender | 1:148 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.gender | 1:148 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Patient.gender | 1:148 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   num-in-contact-name.json
+     error | Patient.contact[0].name.family | 1:170 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-date.json
+     error | Patient.birthDate | 1:153 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-dateTime-bad.json
+     error | Patient.deceased[x] | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.deceased.ofType(dateTime) | 1:158 | "Not a valid date/time format: '12'"
+   num-in-ext-valueString.json
+     error | Patient.extension[0].value[x] | 1:199 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.extension[0] | 1:200 | 'The extension http://example.org/x could not be found so is not allowed here'
+     error | Patient.extension[0].url | 1:180 | 'Example URLs are not allowed in this context (http://example.org/x)'
+   num-in-id-ok.json
+     error | Patient.id | 1:37 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-reference.json
+     error | Patient.generalPractitioner[0].reference | 1:176 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-string.json
+     error | Patient.name[0].family | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-uri-relative.json
+     error | Patient.identifier[0].system | 1:164 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:179 | 'Identifier.system must be an absolute reference, not a local reference'
+   num-negative-in-positiveInt.json
+     error | Observation.value[x] | 1:107 | 'Error parsing JSON: the primitive value must be a number'
+     warning | Observation | 1:108 | "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/"
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have a subject'
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have a performer'
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have an effective[x] ()'
+   obj-in-string.json
+     error | Patient.name[0].family | 1:166 | 'This property must be a simple value, not an Object (family at Patient.name[0].family)'
+     error | Patient.name[0] | 1:167 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S"
+   str-in-boolean-bad.json
+     error | Patient.active | 1:151 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.active | 1:151 | "Boolean values must be 'true' or 'false'"
+   str-in-boolean-ok.json
+     error | Patient.active | 1:152 | 'Error parsing JSON: the primitive value must be a boolean'
+   str-in-integer-bad.json
+     error | Patient.multipleBirth[x] | 1:165 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:165 | "The value 'dos' is not a valid integer"
+   str-in-integer-ok.json
+     error | Patient.multipleBirth[x] | 1:163 | 'Error parsing JSON: the primitive value must be a number'
+== hl7-4.3.0.json
+   arr-in-single-string.json
+     error | Patient.name[0].family | 1:161 | 'This property must be a simple value, not an Array (family at Patient.name[0].family)'
+     error | Patient.name[0] | 1:162 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S"
+     error | Patient.name[0] | 1:162 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resourc"
+   bool-in-code-bad.json
+     error | Patient.gender | 1:150 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.gender | 1:150 | "The System URI could not be determined for the code 'true' in the ValueSet 'http://hl7.org/fhir/ValueSet/admin"
+     error | Patient.gender | 1:150 | "The value provided ('true') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSe"
+   bool-in-string.json
+     error | Patient.name[0].family | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   control.json
+   float-in-date.json
+     error | Patient.birthDate | 1:155 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.birthDate | 1:155 | "Not a valid date format: '2020.5'"
+   num-float-in-integer.json
+     error | Patient.multipleBirth.ofType(integer) | 1:163 | "The value '2.5' is not a valid integer"
+   num-in-boolean.json
+     error | Patient.active | 1:147 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.active | 1:147 | "Boolean values must be 'true' or 'false'"
+   num-in-code-bad.json
+     error | Patient.gender | 1:148 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.gender | 1:148 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Patient.gender | 1:148 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   num-in-contact-name.json
+     error | Patient.contact[0].name.family | 1:170 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-date.json
+     error | Patient.birthDate | 1:153 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-dateTime-bad.json
+     error | Patient.deceased[x] | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.deceased.ofType(dateTime) | 1:158 | "Not a valid date/time format: '12'"
+   num-in-ext-valueString.json
+     error | Patient.extension[0].value[x] | 1:199 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.extension[0] | 1:200 | 'The extension http://example.org/x could not be found so is not allowed here'
+     error | Patient.extension[0].url | 1:180 | 'Example URLs are not allowed in this context (http://example.org/x)'
+   num-in-id-ok.json
+     error | Patient.id | 1:37 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-reference.json
+     error | Patient.generalPractitioner[0].reference | 1:176 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-string.json
+     error | Patient.name[0].family | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-uri-relative.json
+     error | Patient.identifier[0].system | 1:164 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:179 | 'Identifier.system must be an absolute reference, not a local reference'
+   num-negative-in-positiveInt.json
+     error | Observation.value[x] | 1:107 | 'Error parsing JSON: the primitive value must be a number'
+     warning | Observation | 1:108 | "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/"
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have a subject'
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have a performer'
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have an effective[x] ()'
+   obj-in-string.json
+     error | Patient.name[0].family | 1:166 | 'This property must be a simple value, not an Object (family at Patient.name[0].family)'
+     error | Patient.name[0] | 1:167 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S"
+     error | Patient.name[0] | 1:167 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resourc"
+   str-in-boolean-bad.json
+     error | Patient.active | 1:151 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.active | 1:151 | "Boolean values must be 'true' or 'false'"
+   str-in-boolean-ok.json
+     error | Patient.active | 1:152 | 'Error parsing JSON: the primitive value must be a boolean'
+   str-in-integer-bad.json
+     error | Patient.multipleBirth[x] | 1:165 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:165 | "The value 'dos' is not a valid integer"
+   str-in-integer-ok.json
+     error | Patient.multipleBirth[x] | 1:163 | 'Error parsing JSON: the primitive value must be a number'
+== hl7-5.0.0.json
+   arr-in-single-string.json
+     error | Patient.name[0].family | 1:161 | 'This property must be a simple value, not an Array (family at Patient.name[0].family)'
+     error | Patient.name[0] | 1:162 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S"
+   bool-in-code-bad.json
+     error | Patient.gender | 1:150 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.gender | 1:150 | "The System URI could not be determined for the code 'true' in the ValueSet 'http://hl7.org/fhir/ValueSet/admin"
+     error | Patient.gender | 1:150 | "The value provided ('true') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSe"
+   bool-in-string.json
+     error | Patient.name[0].family | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   control.json
+   float-in-date.json
+     error | Patient.birthDate | 1:155 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.birthDate | 1:155 | "Not a valid date format: '2020.5'"
+   num-float-in-integer.json
+     error | Patient.multipleBirth.ofType(integer) | 1:163 | "The value '2.5' is not a valid integer"
+   num-in-boolean.json
+     error | Patient.active | 1:147 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.active | 1:147 | "Boolean values must be 'true' or 'false'"
+   num-in-code-bad.json
+     error | Patient.gender | 1:148 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.gender | 1:148 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Patient.gender | 1:148 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   num-in-contact-name.json
+     error | Patient.contact[0].name.family | 1:170 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-date.json
+     error | Patient.birthDate | 1:153 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-dateTime-bad.json
+     error | Patient.deceased[x] | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.deceased.ofType(dateTime) | 1:158 | "Not a valid date/time format: '12'"
+   num-in-ext-valueString.json
+     error | Patient.extension[0].value[x] | 1:199 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.extension[0] | 1:200 | 'The extension http://example.org/x could not be found so is not allowed here'
+     error | Patient.extension[0].url | 1:180 | 'Example URLs are not allowed in this context (http://example.org/x)'
+   num-in-id-ok.json
+     error | Patient.id | 1:37 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-reference.json
+     error | Patient.generalPractitioner[0].reference | 1:176 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-string.json
+     error | Patient.name[0].family | 1:158 | 'Error parsing JSON: the primitive value must be a string'
+   num-in-uri-relative.json
+     error | Patient.identifier[0].system | 1:164 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.identifier[0] | 1:179 | 'Identifier.system must be an absolute reference, not a local reference'
+   num-negative-in-positiveInt.json
+     error | Observation.value[x] | 1:107 | 'Error parsing JSON: the primitive value must be a number'
+     warning | Observation | 1:108 | "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/"
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have a subject'
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have a performer'
+     warning | Observation | 1:108 | 'Best Practice Recommendation: In general, all observations should have an effective[x] ()'
+   obj-in-string.json
+     error | Patient.name[0].family | 1:166 | 'This property must be a simple value, not an Object (family at Patient.name[0].family)'
+     error | Patient.name[0] | 1:167 | "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/S"
+   str-in-boolean-bad.json
+     error | Patient.active | 1:151 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.active | 1:151 | "Boolean values must be 'true' or 'false'"
+   str-in-boolean-ok.json
+     error | Patient.active | 1:152 | 'Error parsing JSON: the primitive value must be a boolean'
+   str-in-integer-bad.json
+     error | Patient.multipleBirth[x] | 1:165 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:165 | "The value 'dos' is not a valid integer"
+   str-in-integer-ok.json
+     error | Patient.multipleBirth[x] | 1:163 | 'Error parsing JSON: the primitive value must be a number'

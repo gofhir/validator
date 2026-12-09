@@ -1,0 +1,219 @@
+== hl7-4.0.1.json
+   dec-num-150.json
+   dec-str-150.json
+     error | Observation.value[x].value | 1:314 | 'Error parsing JSON: the primitive value must be a number'
+   dec-str-abc.json
+     error | Observation.value[x].value | 1:313 | 'Error parsing JSON: the primitive value must be a number'
+     error | Observation.value.ofType(Quantity).value | 1:313 | "The value 'abc' is not a valid decimal"
+   dec-str-exp.json
+     error | Observation.value[x].value | 1:313 | 'Error parsing JSON: the primitive value must be a number'
+   int-num-exp.json
+     error | Patient.multipleBirth.ofType(integer) | 1:153 | "The value '1e2' is not a valid integer"
+   int-str-1dot0.json
+     error | Patient.multipleBirth[x] | 1:155 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:155 | "The value '1.0' is not a valid integer"
+   int-str-plus2.json
+     error | Patient.multipleBirth[x] | 1:154 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:154 | "The value '+2' is not a valid integer"
+   int-str-space.json
+     error | Patient.multipleBirth[x] | 1:154 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:154 | "The value ' 2' is not a valid integer"
+   pos-array-bad-x-2.json
+     error | Patient.name[0].given | 1:180 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+     error | Patient.name[0].given | 1:167 | 'Error parsing JSON: the primitive value must be a string'
+   pos-array-bad-x.json
+     error | Patient.name[0].given | 1:180 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+   pos-array-item.json
+     error | Patient.name[0].given | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   pos-array-x.json
+     error | Patient.name[0].given | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   pos-bundle.json
+     error | Bundle.entry[0].resource.gender | 1:262 | 'Error parsing JSON: the primitive value must be a string'
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:262 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:262 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   pos-choice-bool-bad.json
+     error | Patient.deceased[x] | 1:149 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.deceased.ofType(boolean) | 1:149 | "Boolean values must be 'true' or 'false'"
+   pos-choice-bool.json
+     error | Patient.deceased[x] | 1:152 | 'Error parsing JSON: the primitive value must be a boolean'
+   pos-contained.json
+     error | Patient.contained[0].gender | 1:186 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.contained[0]/*Patient/c*/.gender | 1:186 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Patient.contained[0]/*Patient/c*/.gender | 1:186 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   pos-ext-bool.json
+     error | Patient.active | 1:261 | 'Error parsing JSON: the primitive value must be a boolean'
+   pos-ext-known.json
+     error | Patient.extension[0].value[x] | 1:231 | 'Error parsing JSON: the primitive value must be a string'
+   pos-num-0.json
+     error | Coverage.order | 1:237 | 'value is less than permitted minimum value of 1'
+   pos-prim-x.json
+     error | Patient.birthDate | 1:143 | 'Error parsing JSON: the primitive value must be a string'
+   pos-str-0.json
+     error | Coverage.order | 1:239 | 'Error parsing JSON: the primitive value must be a number'
+     error | Coverage.order | 1:239 | 'value is less than permitted minimum value of 1'
+   pos-str-2.json
+     error | Coverage.order | 1:239 | 'Error parsing JSON: the primitive value must be a number'
+   pos-str-neg.json
+     error | Coverage.order | 1:240 | 'Error parsing JSON: the primitive value must be a number'
+     error | Coverage.order | 1:240 | 'value is less than permitted minimum value of 1'
+   size-num-100.json
+   size-str-100.json
+     error | Patient.photo[0].size | 1:175 | 'Error parsing JSON: the primitive value must be a number'
+   size-str-neg.json
+     error | Patient.photo[0].size | 1:174 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.photo[0] | 1:175 | 'Stated Attachment Size -1 is not valid'
+     error | Patient.photo[0].size | 1:174 | 'value is less than permitted minimum value of 0'
+   str-num-1dot0.json
+     error | Patient.name[0].family | 1:148 | 'Error parsing JSON: the primitive value must be a string'
+   str-num-big.json
+     error | Patient.name[0].family | 1:165 | 'Error parsing JSON: the primitive value must be a string'
+   str-num-negzero.json
+     error | Patient.name[0].family | 1:147 | 'Error parsing JSON: the primitive value must be a string'
+== hl7-4.3.0.json
+   dec-num-150.json
+   dec-str-150.json
+     error | Observation.value[x].value | 1:314 | 'Error parsing JSON: the primitive value must be a number'
+   dec-str-abc.json
+     error | Observation.value[x].value | 1:313 | 'Error parsing JSON: the primitive value must be a number'
+     error | Observation.value.ofType(Quantity).value | 1:313 | "The value 'abc' is not a valid decimal"
+   dec-str-exp.json
+     error | Observation.value[x].value | 1:313 | 'Error parsing JSON: the primitive value must be a number'
+   int-num-exp.json
+     error | Patient.multipleBirth.ofType(integer) | 1:153 | "The value '1e2' is not a valid integer"
+   int-str-1dot0.json
+     error | Patient.multipleBirth[x] | 1:155 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:155 | "The value '1.0' is not a valid integer"
+   int-str-plus2.json
+     error | Patient.multipleBirth[x] | 1:154 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:154 | "The value '+2' is not a valid integer"
+   int-str-space.json
+     error | Patient.multipleBirth[x] | 1:154 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:154 | "The value ' 2' is not a valid integer"
+   pos-array-bad-x-2.json
+     error | Patient.name[0].given | 1:180 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+     error | Patient.name[0].given | 1:167 | 'Error parsing JSON: the primitive value must be a string'
+   pos-array-bad-x.json
+     error | Patient.name[0].given | 1:180 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+   pos-array-item.json
+     error | Patient.name[0].given | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   pos-array-x.json
+     error | Patient.name[0].given | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   pos-bundle.json
+     error | Bundle.entry[0].resource.gender | 1:262 | 'Error parsing JSON: the primitive value must be a string'
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:262 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:262 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   pos-choice-bool-bad.json
+     error | Patient.deceased[x] | 1:149 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.deceased.ofType(boolean) | 1:149 | "Boolean values must be 'true' or 'false'"
+   pos-choice-bool.json
+     error | Patient.deceased[x] | 1:152 | 'Error parsing JSON: the primitive value must be a boolean'
+   pos-contained.json
+     error | Patient.contained[0].gender | 1:186 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.contained[0]/*Patient/c*/.gender | 1:186 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Patient.contained[0]/*Patient/c*/.gender | 1:186 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   pos-ext-bool.json
+     error | Patient.active | 1:261 | 'Error parsing JSON: the primitive value must be a boolean'
+   pos-ext-known.json
+     error | Patient.extension[0].value[x] | 1:231 | 'Error parsing JSON: the primitive value must be a string'
+   pos-num-0.json
+     error | Coverage.order | 1:237 | 'value is less than permitted minimum value of 1'
+   pos-prim-x.json
+     error | Patient.birthDate | 1:143 | 'Error parsing JSON: the primitive value must be a string'
+   pos-str-0.json
+     error | Coverage.order | 1:239 | 'Error parsing JSON: the primitive value must be a number'
+     error | Coverage.order | 1:239 | 'value is less than permitted minimum value of 1'
+   pos-str-2.json
+     error | Coverage.order | 1:239 | 'Error parsing JSON: the primitive value must be a number'
+   pos-str-neg.json
+     error | Coverage.order | 1:240 | 'Error parsing JSON: the primitive value must be a number'
+     error | Coverage.order | 1:240 | 'value is less than permitted minimum value of 1'
+   size-num-100.json
+   size-str-100.json
+     error | Patient.photo[0].size | 1:175 | 'Error parsing JSON: the primitive value must be a number'
+   size-str-neg.json
+     error | Patient.photo[0].size | 1:174 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.photo[0] | 1:175 | 'Stated Attachment Size -1 is not valid'
+     error | Patient.photo[0].size | 1:174 | 'value is less than permitted minimum value of 0'
+   str-num-1dot0.json
+     error | Patient.name[0].family | 1:148 | 'Error parsing JSON: the primitive value must be a string'
+   str-num-big.json
+     error | Patient.name[0].family | 1:165 | 'Error parsing JSON: the primitive value must be a string'
+   str-num-negzero.json
+     error | Patient.name[0].family | 1:147 | 'Error parsing JSON: the primitive value must be a string'
+== hl7-5.0.0.json
+   dec-num-150.json
+   dec-str-150.json
+     error | Observation.value[x].value | 1:314 | 'Error parsing JSON: the primitive value must be a number'
+   dec-str-abc.json
+     error | Observation.value[x].value | 1:313 | 'Error parsing JSON: the primitive value must be a number'
+     error | Observation.value.ofType(Quantity).value | 1:313 | "The value 'abc' is not a valid decimal"
+   dec-str-exp.json
+     error | Observation.value[x].value | 1:313 | 'Error parsing JSON: the primitive value must be a number'
+   int-num-exp.json
+     error | Patient.multipleBirth.ofType(integer) | 1:153 | "The value '1e2' is not a valid integer"
+   int-str-1dot0.json
+     error | Patient.multipleBirth[x] | 1:155 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:155 | "The value '1.0' is not a valid integer"
+   int-str-plus2.json
+     error | Patient.multipleBirth[x] | 1:154 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:154 | "The value '+2' is not a valid integer"
+   int-str-space.json
+     error | Patient.multipleBirth[x] | 1:154 | 'Error parsing JSON: the primitive value must be a number'
+     error | Patient.multipleBirth.ofType(integer) | 1:154 | "The value ' 2' is not a valid integer"
+   pos-array-bad-x-2.json
+     error | Patient.name[0].given | 1:180 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+     error | Patient.name[0].given | 1:167 | 'Error parsing JSON: the primitive value must be a string'
+   pos-array-bad-x.json
+     error | Patient.name[0].given | 1:180 | 'This property must be an object, not a Primitive property (given at Patient.name[0].given)'
+   pos-array-item.json
+     error | Patient.name[0].given | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   pos-array-x.json
+     error | Patient.name[0].given | 1:160 | 'Error parsing JSON: the primitive value must be a string'
+   pos-bundle.json
+     error | Bundle.entry[0].resource.gender | 1:262 | 'Error parsing JSON: the primitive value must be a string'
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:262 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Bundle.entry[0].resource/*Patient/p1*/.gender | 1:262 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   pos-choice-bool-bad.json
+     error | Patient.deceased[x] | 1:149 | 'Error parsing JSON: the primitive value must be a boolean'
+     error | Patient.deceased.ofType(boolean) | 1:149 | "Boolean values must be 'true' or 'false'"
+   pos-choice-bool.json
+     error | Patient.deceased[x] | 1:152 | 'Error parsing JSON: the primitive value must be a boolean'
+   pos-contained.json
+     error | Patient.contained[0].gender | 1:186 | 'Error parsing JSON: the primitive value must be a string'
+     error | Patient.contained[0]/*Patient/c*/.gender | 1:186 | "The System URI could not be determined for the code '42' in the ValueSet 'http://hl7.org/fhir/ValueSet/adminis"
+     error | Patient.contained[0]/*Patient/c*/.gender | 1:186 | "The value provided ('42') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/"
+   pos-ext-bool.json
+     error | Patient.active | 1:261 | 'Error parsing JSON: the primitive value must be a boolean'
+   pos-ext-known.json
+     error | Patient.extension[0].value[x] | 1:231 | 'Error parsing JSON: the primitive value must be a string'
+   pos-num-0.json
+     error | Coverage | 1:227 | "Unrecognized property 'payor'"
+     error | Coverage | 1:238 | 'Coverage.kind: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|5'
+     error | Coverage.order | 1:237 | 'value is less than permitted minimum value of 1'
+   pos-prim-x.json
+     error | Patient.birthDate | 1:143 | 'Error parsing JSON: the primitive value must be a string'
+   pos-str-0.json
+     error | Coverage.order | 1:239 | 'Error parsing JSON: the primitive value must be a number'
+     error | Coverage | 1:227 | "Unrecognized property 'payor'"
+     error | Coverage | 1:240 | 'Coverage.kind: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|5'
+     error | Coverage.order | 1:239 | 'value is less than permitted minimum value of 1'
+   pos-str-2.json
+     error | Coverage.order | 1:239 | 'Error parsing JSON: the primitive value must be a number'
+     error | Coverage | 1:227 | "Unrecognized property 'payor'"
+     error | Coverage | 1:240 | 'Coverage.kind: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|5'
+   pos-str-neg.json
+     error | Coverage.order | 1:240 | 'Error parsing JSON: the primitive value must be a number'
+     error | Coverage | 1:227 | "Unrecognized property 'payor'"
+     error | Coverage | 1:241 | 'Coverage.kind: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|5'
+     error | Coverage.order | 1:240 | 'value is less than permitted minimum value of 1'
+   size-num-100.json
+     error | Patient.photo[0].size | 1:173 | 'Error parsing JSON: the primitive value must be a string'
+   size-str-100.json
+   size-str-neg.json
+     error | Patient.photo[0] | 1:175 | 'Stated Attachment Size -1 is not valid'
+   str-num-1dot0.json
+     error | Patient.name[0].family | 1:148 | 'Error parsing JSON: the primitive value must be a string'
+   str-num-big.json
+     error | Patient.name[0].family | 1:165 | 'Error parsing JSON: the primitive value must be a string'
+   str-num-negzero.json
+     error | Patient.name[0].family | 1:147 | 'Error parsing JSON: the primitive value must be a string'

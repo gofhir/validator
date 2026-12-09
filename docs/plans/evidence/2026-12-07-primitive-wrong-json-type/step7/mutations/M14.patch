@@ -1,0 +1,14 @@
+--- a/pkg/structural/normalize.go
++++ b/pkg/structural/normalize.go
+@@ -211,6 +211,11 @@
+ 				}
+ 				n.coerced[coerceKey{reflect.ValueOf(c.parent).Pointer(), c.key, c.final}] = c.parent
+ 			}
++		}
++	}
++	if !applied {
++		for _, c := range survivors {
++			n.Issues.AddErrorWithID(issue.DiagTypeWrongJSONType, map[string]any{"expected": c.kind}, c.path)
+ 		}
+ 	}
+ 	n.placeholders = ctx.edits.placeholders // apply los pone

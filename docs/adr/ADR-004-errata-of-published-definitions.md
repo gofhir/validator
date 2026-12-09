@@ -66,11 +66,12 @@ el árbol del package (los SHA-256 de cada archivo, ordenados por ruta, con el S
 | Package | Erratas | Archivo | SHA-256 del archivo | SHA-256 del árbol |
 |---|---|---|---|---|
 | `hl7.fhir.r6.core#6.0.0-snapshot1` | `eld-11`; tipo de `ElementDefinition.id` (R4B y R5) | `StructureDefinition-ElementDefinition.json` | `69f34f73a7d098ad9069841f5df43370a25c9367354fe8628f110434ed280d45` | `5c66c565aa862ac61146eaedd855d811e4239222665c909935b0ea87645255a0` |
+| `hl7.fhir.r6.core#6.0.0-snapshot1` | `regex` de `decimal.value` (R5; 07-12-2026) | `StructureDefinition-decimal.json` | `428cf4c8246472ef470efc35818aa3fa53cb47eb395faa85c236b6603efa5194` | `5c66c565aa862ac61146eaedd855d811e4239222665c909935b0ea87645255a0` |
 | `hl7.fhir.us.core#9.0.0` | `pd-1`, `us-core-13` | `StructureDefinition-us-core-practitionerrole.json` | `79eaec8c7c40e12508681366c05adb863b68c157bda07558696617ba943c0b18` | `8c1878d5ce7fc184d39a1446676d441c3acc389e9a5b72dd8fbc13b73d7cca21` |
 | `hl7.fhir.us.core#9.0.0` | `vs-1` (R4, R4B, R5) | `StructureDefinition-us-core-vital-signs.json` | `9d24c08f9a9061c103674ac3a69cd092114c3155510406ec6b9b757ebbb4493e` | (el mismo) |
 
 Verificado en esos archivos: `eld-11` con `':'`; `ElementDefinition.id` con `fhir-type` `string`; `pd-1` y `us-core-13`
-con `.exists()`; `vs-1` con `$this is dateTime implies ...` y `source` `vitalsigns`.
+con `.exists()`; la `regex` de `decimal.value` sin la `}` sobrante de R5 5.0.0; `vs-1` con `$this is dateTime implies ...` y `source` `vitalsigns`.
 
 **Divergencia con HL7 en `vs-1` con R5.** HL7 7.0.4 informa `vs-1` en `Observation.effectivePeriod` validando con R5; gofhir
 no, porque corrige `vs-1` en R4, R4B y R5 con la corrección ya publicada (PR #142, `docs/content/docs/error-reference/

@@ -1,0 +1,40 @@
+--- a/pkg/validator/slicematch.go
++++ b/pkg/validator/slicematch.go
+@@ -431,7 +431,7 @@
+ 	// (holderGroups).
+ 	ctx = withoutHolderGroups(ctx)
+ 	c.v.validateAgainstProfile(withExtensionScope(constraint.WithReportScope(ctx)), data, raw, profile, &valueScope{scope: scope, state: st, profileOnly: c.profileOnly, at: c.at, declared: lostTypeOf(ctx, data, scope)}, result)
+-	return result.ErrorCount() == 0
++	return result.ErrorCount() == 0 && !coercedIn(normalizedIn(ctx), data)
+ }
+ 
+ // lostTypeOf es el tipo que declara la posición de data si es el nodo vacío que Normalize puso en lugar de un
+@@ -609,3 +609,28 @@
+ func sameMap(a, b map[string]any) bool {
+ 	return reflect.ValueOf(a).Pointer() == reflect.ValueOf(b).Pointer()
+ }
++
++
++// coercedIn dice si algún valor del subárbol v fue coaccionado (mutación M7: el conformer cuenta el error de tipo).
++func coercedIn(n interface {
++	Coerced(map[string]any, string, int) bool
++}, v any) bool {
++	m, ok := v.(map[string]any)
++	if !ok {
++		return false
++	}
++	for k, x := range m {
++		if arr, ok := x.([]any); ok {
++			for i, it := range arr {
++				if n.Coerced(m, k, i) || coercedIn(n, it) {
++					return true
++				}
++			}
++			continue
++		}
++		if n.Coerced(m, k, -1) || coercedIn(n, x) {
++			return true
++		}
++	}
++	return false
++}
