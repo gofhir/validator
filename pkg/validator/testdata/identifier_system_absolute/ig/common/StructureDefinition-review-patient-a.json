@@ -1,0 +1,25 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "review-patient-a",
+  "url": "http://example.org/StructureDefinition/review-patient-a",
+  "name": "ReviewPatientA",
+  "status": "draft",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "min": 1
+      }
+    ]
+  }
+}

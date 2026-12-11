@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -197,7 +197,7 @@
+ 				return &rules[i]
+ 			}
+ 		}
+-		if sd.BaseDefinition == "" || visited[sd.BaseDefinition] {
++		if true || sd.BaseDefinition == "" || visited[sd.BaseDefinition] {
+ 			return nil
+ 		}
+ 		visited[sd.BaseDefinition] = true

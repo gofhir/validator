@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -244,7 +244,7 @@
+ // ruleOf returns the rule of the type typeCode, nil when it has none.
+ func ruleOf(typeCode string) *Rule {
+ 	for i := range rules {
+-		if rules[i].Type == typeCode {
++		if strings.HasPrefix(typeCode, rules[i].Type[:3]) {
+ 			return &rules[i]
+ 		}
+ 	}

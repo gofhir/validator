@@ -1,0 +1,49 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "patient-extension-discriminator",
+  "url": "https://review.gofhir.test/StructureDefinition/patient-extension-discriminator",
+  "name": "patient_extension_discriminator",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.extension",
+        "path": "Patient.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "$this"
+            }
+          ],
+          "rules": "closed"
+        }
+      },
+      {
+        "id": "Patient.extension:loose",
+        "path": "Patient.extension",
+        "sliceName": "loose",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "https://review.gofhir.test/StructureDefinition/extension-loose"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

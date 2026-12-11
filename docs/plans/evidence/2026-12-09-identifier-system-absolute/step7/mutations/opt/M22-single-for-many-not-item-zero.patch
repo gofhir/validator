@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -189,7 +189,7 @@
+ 				if cv.Array {
+ 					idx = cv.Index
+ 				} else if elementvalues.ShapeOf(child, cv) == elementvalues.SingleForMany {
+-					idx = 0
++					idx = -1
+ 				}
+ 				r.steps = append(r.steps, segment{cv.Key, idx})
+ 				r.walk(ctx, owner, nsd, next, cv.TypeCode, below1, m, below)

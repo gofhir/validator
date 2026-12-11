@@ -1,0 +1,34 @@
+FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (13 days old)
+  Java:   24 from /Library/Java/JavaVirtualMachines/jdk-24.jdk/Contents/Home on aarch64 (64bit). 6144MB available
+  Paths:  Current = /Users/robertoaraneda/projects/personal/opensource/go-validator, Package Cache = /Users/robertoaraneda/.fhir/packages
+  Params: /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/in/gate-entry-absolute.json /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/in/gate-entry-local.json -version 5.0.0 -tx n/a -no-http-access -ig /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/ig-5.0.0 -output /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/hl7-5.0.0.json
+  Locale: Chile/CL
+  Jurisdiction: Chile
+Loading
+  Loading FHIR v5.0.0 from hl7.fhir.r5.core#5.0.0
+  Load hl7.terminology.r5#6.2.0 - 4288 resources (00:02.993)
+  Load hl7.fhir.uv.extensions.r5#5.2.0 - 759 resources (00:00.098)
+  Loaded FHIR - 8001 resources (00:00.000)
+  Terminology Cache at /var/folders/vn/vm1c7h_15klg57rqv7zft7300000gn/T/default-tx-cache/r5
+  Terminology server null - Version n/a: No Terminology Server (00:00.022)
+Error fetching https://packages2.fhir.org/packages/hl7.terminology: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.terminology from server: https://packages2.fhir.org/packages
+Error fetching https://packages.fhir.org/hl7.terminology: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.terminology from server: https://packages.fhir.org
+Failed to determine latest version of package hl7.terminology from server: build.fhir.org
+Latest version of package hl7.terminology found locally is 7.5.0 - using that
+  Load hl7.terminology#7.5.0 - 4190 resources (00:01.300)
+  Load /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/ig-5.0.0 - 2 resources (00:00.006)
+  Package Summary: [hl7.fhir.r5.core#5.0.0, hl7.fhir.xver-extensions#0.1.0, hl7.terminology.r5#6.2.0, hl7.fhir.uv.extensions.r5#5.2.0, hl7.terminology#7.5.0]
+  Get set... 
+  ...go! (00:00.469)
+Cached new session. Cache size = 1
+Sources to validate: /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/in/gate-entry-absolute.json/Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/in/gate-entry-local.json
+Validating
+  Validate /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/in/gate-entry-absolute.json
+ 00:00.495
+  Validate /Users/robertoaraneda/projects/personal/opensource/go-validator-wt-registry/docs/plans/evidence/2026-12-09-identifier-system-absolute/probes-gate/in/gate-entry-local.json
+ 00:00.047
+Done. Times: Loading: 00:04.935, validation: 00:00.543 (#2). Memory = 390Mb
+
+Done. Times: Loading: 00:04.935, validation: 00:00.543 (#2). Max Memory = 6Gb

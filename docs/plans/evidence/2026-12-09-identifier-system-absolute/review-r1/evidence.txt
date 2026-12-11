@@ -1,0 +1,13 @@
+LOW: ADR-007:26-27 promises rule inheritance via baseDefinition.
+  ADR claim present: True
+  ruleOf exact-name match present: True
+  ruleOf baseDefinition lookup present: False
+  Plan section 18 explicitly authorizes removing deriveRule.
+LOW: New comments are in English, contrary to the requested Spanish convention.
+  pkg/typerules/typerules.go:22: // Rule is a rule on one property of a datatype: Violated judges the text the property holds, and a
+  pkg/typerules/typerules.go:65: // New creates a Validator over reg.
+Checks: directed rule tests PASS; added traversal tests PASS in R4/R4B/R5;
+R5 CodeableReference tests PASS; shared validator race test PASS.
+The broad run initially failed on sandbox-denied httptest port binding.
+Broad verification: pkg/validator PASS (61.595s), excluding only TestMissingPackagesAreDownloaded and TestDependenciesOnLoadedPackages, which require sandbox-denied local ports.
+pkg/typerules, pkg/issue, internal/tools/hl7diff PASS.

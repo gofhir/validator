@@ -1,0 +1,16 @@
+--- a/pkg/validator/validator.go
++++ b/pkg/validator/validator.go
+@@ -1014,13 +1014,6 @@
+ 	if v.typeRules == nil || skip {
+ 		return
+ 	}
+-	if vs == nil {
+-		if rt, _ := data[resourceTypeKey].(string); rt != "" {
+-			if core := v.registry.GetByType(rt); core != nil {
+-				sd = core
+-			}
+-		}
+-	}
+ 	v.typeRules.ValidateDataContext(ctx, data, sd, result)
+ }
+ 

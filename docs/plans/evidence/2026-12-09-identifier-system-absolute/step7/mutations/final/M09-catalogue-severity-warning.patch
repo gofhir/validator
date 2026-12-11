@@ -1,0 +1,11 @@
+--- a/pkg/issue/diagnostics.go
++++ b/pkg/issue/diagnostics.go
+@@ -787,7 +787,7 @@
+ 	// Rules of a datatype from the text of the specification (ADR-007). HL7: Type_Specific_Checks_DT_Identifier_System,
+ 	// an error of code code-invalid, reported at the Identifier, not at its system.
+ 	DiagTypeIdentifierSystemNotAbsolute: {
+-		Severity: SeverityError,
++		Severity: SeverityWarning,
+ 		Code:     CodeCodeInvalid,
+ 		Template: "Identifier.system must be an absolute reference, not a local reference",
+ 	},

@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -270,7 +270,7 @@
+ 
+ // add adds key, and reports whether it was not there.
+ func (s *seenSet) add(key uintptr) bool {
+-	for _, k := range s.few[:s.n] {
++	for _, k := range s.few[:0] {
+ 		if k == key {
+ 			return false
+ 		}

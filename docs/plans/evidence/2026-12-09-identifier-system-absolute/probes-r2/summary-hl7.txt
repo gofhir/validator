@@ -1,0 +1,54 @@
+===== 4.0.1
+== escaped-prefix.json
+== nbsp-leading.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' http://review.gofhir.test')
+== newline-after-prefix.json
+    error | invalid | Type_Specific_Checks_DT_Primitive_Regex_Type | Patient.identifier[0].system | Element value 'http:
+foo' does not meet uri regex '\S*'
+== profile-discriminator-absolute.json
+== profile-discriminator-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== reference-layers.json
+    error | structure | Validation_VAL_Profile_NoMatch | Patient.extension[0].value.ofType(Reference) | Unable to find a match for the specified profile among choices: https://review.gofhir.test/StructureDefinition/reference-a, https://review.gofhir.test/StructureDefinition/reference-b
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference (validating against https://review.gofhir.test/StructureDefinition/reference-b [reference_b])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference (validating against https://review.gofhir.test/StructureDefinition/reference-a [reference_a])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference
+== zero-width-in-scheme.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+===== 4.3.0
+== escaped-prefix.json
+== nbsp-leading.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' http://review.gofhir.test')
+== newline-after-prefix.json
+    error | invalid | Type_Specific_Checks_DT_Primitive_Regex_Type | Patient.identifier[0].system | Element value 'http:
+foo' does not meet uri regex '\S*'
+== profile-discriminator-absolute.json
+== profile-discriminator-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== reference-layers.json
+    error | structure | Validation_VAL_Profile_NoMatch | Patient.extension[0].value.ofType(Reference) | Unable to find a match for the specified profile among choices: https://review.gofhir.test/StructureDefinition/reference-a, https://review.gofhir.test/StructureDefinition/reference-b
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference (validating against https://review.gofhir.test/StructureDefinition/reference-b [reference_b])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference (validating against https://review.gofhir.test/StructureDefinition/reference-a [reference_a])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference
+== zero-width-in-scheme.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+===== 5.0.0
+== escaped-prefix.json
+== nbsp-leading.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' http://review.gofhir.test')
+== newline-after-prefix.json
+    error | invalid | Type_Specific_Checks_DT_Primitive_Regex_Type | Patient.identifier[0].system | Element value 'http:
+foo' does not meet uri regex '\S*'
+== profile-discriminator-absolute.json
+== profile-discriminator-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== reference-layers.json
+    error | structure | Validation_VAL_Profile_NoMatch | Patient.extension[0].value.ofType(Reference) | Unable to find a match for the specified profile among choices: https://review.gofhir.test/StructureDefinition/reference-a, https://review.gofhir.test/StructureDefinition/reference-b
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference (validating against https://review.gofhir.test/StructureDefinition/reference-b [reference_b])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference (validating against https://review.gofhir.test/StructureDefinition/reference-a [reference_a])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.extension[0].value.ofType(Reference).identifier | Identifier.system must be an absolute reference, not a local reference
+== zero-width-in-scheme.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference

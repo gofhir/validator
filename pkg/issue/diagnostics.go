@@ -199,6 +199,11 @@ const (
 	DiagUCUMInvalidCode DiagnosticID = "UCUM_INVALID_CODE"
 )
 
+// IDs de diagnóstico de las reglas de un tipo de dato que salen del texto de la especificación (ADR-007).
+const (
+	DiagTypeIdentifierSystemNotAbsolute DiagnosticID = "TYPE_IDENTIFIER_SYSTEM_NOT_ABSOLUTE"
+)
+
 // Diagnostic IDs for primitive type validation (M3).
 const (
 	DiagTypeInvalidBoolean     DiagnosticID = "TYPE_INVALID_BOOLEAN"
@@ -777,6 +782,14 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeCodeInvalid,
 		Template: "Invalid UCUM code '{code}': {error}",
+	},
+
+	// Reglas de un tipo de dato del texto de la especificación (ADR-007). HL7: Type_Specific_Checks_DT_Identifier_System,
+	// un error de code code-invalid, informado en el Identifier, no en su system.
+	DiagTypeIdentifierSystemNotAbsolute: {
+		Severity: SeverityError,
+		Code:     CodeCodeInvalid,
+		Template: "Identifier.system must be an absolute reference, not a local reference",
 	},
 }
 

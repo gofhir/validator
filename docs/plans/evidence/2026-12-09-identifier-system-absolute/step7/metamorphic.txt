@@ -1,0 +1,6 @@
+SUMMARY r4 files=250 with_rule=161 key_order_same=250 unknown_extension_same=250
+SUMMARY r4b files=250 with_rule=177 key_order_same=250 unknown_extension_same=250
+SUMMARY r5 files=250 with_rule=175 key_order_same=250 unknown_extension_same=250
+--- same input in R4, R4B, R5 (the 80 probe cases)
+DIFF pos-r5-coverage.json r4=[] r4b=[] r5=[Coverage.class[0].value|error Coverage.subscriberId[0]|error]
+SUMMARY files=80 same_in_r4_r4b_r5=79

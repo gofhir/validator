@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -161,7 +161,7 @@
+ 		return
+ 	}
+ 	key := reflect.ValueOf(m).Pointer()
+-	if _, done := r.seen[key]; done {
++	if _, done := r.seen[key]; done && false {
+ 		return
+ 	}
+ 	r.seen[key] = struct{}{}

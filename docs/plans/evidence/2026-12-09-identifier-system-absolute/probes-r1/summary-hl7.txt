@@ -1,0 +1,244 @@
+===== 4.0.1
+== normalize-drop-contained.json
+    fatal | invalid |  | Patient.contained[0] | Unable to find resourceType property
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== normalize-reindex.json
+    error | invalid |  | Patient.identifier[0] | The property identifier must be an Array, not a Primitive property (at Patient.identifier[0])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== normalize-wrap.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-modifier-extension.json
+    error | structure | Extension_EXT_Modifier_Y | Patient.modifierExtension[0][url='http://example.org/StructureDefinition/review-identifier'] | The Extension 'http://example.org/StructureDefinition/review-identifier' must not be used as a modifierExtension (it's a regular extension)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.modifierExtension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-nested-assigner.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0].assigner.identifier | Identifier.system must be an absolute reference, not a local reference
+== pos-parameters-part.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Parameters.parameter[0].part[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-parameters-resource.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Parameters.parameter[0].resource/*Patient/null*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-primitive-extension-with-value.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.birthDate.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-primitive-extension.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.birthDate.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-r5-coverage.json
+    error | invalid |  | Coverage.subscriberId | This property must be a simple value, not an Array (subscriberId at Coverage.subscriberId)
+    error | invalid |  | Coverage.class[0].value | This property must be a simple value, not an Object (value at Coverage.class[0].value)
+    error | structure |  | Coverage | Unrecognized property 'kind'
+    error | structure | Validation_VAL_Profile_Minimum | Coverage | Coverage.payor: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|4.0.1)
+    error | structure | Validation_VAL_Profile_Minimum | Coverage.class[0] | Coverage.class.value: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|4.0.1)
+    warning | invalid | Coding_has_no_system__cannot_validate | Coverage.class[0].type.coding[0] | Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+    warning | code-invalid | Terminology_TX_NoValid_2_CC | Coverage.class[0].type | None of the codings provided are in the value set 'Coverage Class Codes' (http://hl7.org/fhir/ValueSet/coverage-class|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = null#group)
+== pos-system-extension-identifier.json
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.identifier[0].system | Example URLs are not allowed in this context (http://example.org)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0].system.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-two-profiles.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-array.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not an Array (system at Patient.identifier[0].system)
+== s-bool.json
+    error | invalid |  | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-empty.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0].system | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Primitive_NotEmpty | Patient.identifier[0].system | value cannot be empty
+== s-http-only.json
+== s-https-only.json
+== s-https-slashes.json
+== s-leading-space-http.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' http://example.org')
+== s-leading-space-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' local')
+== s-null.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not a Null (system at Patient.identifier[0].system)
+== s-object.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not an Object (system at Patient.identifier[0].system)
+== s-space-only.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-system-with-extension.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-tab-http.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('	http://example.org')
+== s-trailing-space-http.json
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('http://example.org ')
+    warning | invalid | Type_Specific_Checks_DT_URL_Resolve | Patient.identifier[0].system | No definition could be found for URL value 'http://example.org '
+== s-trailing-space-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('local ')
+== s-upper-https.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-upper-urn-oid.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-urn-oid-no-colon.json
+== s-urn-only.json
+== s-urn-space.json
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('urn: bad')
+== s-urn-uuid-no-colon.json
+===== 4.3.0
+== normalize-drop-contained.json
+    fatal | invalid |  | Patient.contained[0] | Unable to find resourceType property
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== normalize-reindex.json
+    error | invalid |  | Patient.identifier[0] | The property identifier must be an Array, not a Primitive property (at Patient.identifier[0])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== normalize-wrap.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-modifier-extension.json
+    error | structure | Extension_EXT_Modifier_Y | Patient.modifierExtension[0][url='http://example.org/StructureDefinition/review-identifier'] | The Extension 'http://example.org/StructureDefinition/review-identifier' must not be used as a modifierExtension (it's a regular extension)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.modifierExtension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-nested-assigner.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0].assigner.identifier | Identifier.system must be an absolute reference, not a local reference
+== pos-parameters-part.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Parameters.parameter[0].part[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-parameters-resource.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Parameters.parameter[0].resource/*Patient/null*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-primitive-extension-with-value.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.birthDate.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-primitive-extension.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.birthDate.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-r5-coverage.json
+    error | invalid |  | Coverage.subscriberId | This property must be a simple value, not an Array (subscriberId at Coverage.subscriberId)
+    error | invalid |  | Coverage.class[0].value | This property must be a simple value, not an Object (value at Coverage.class[0].value)
+    error | structure |  | Coverage | Unrecognized property 'kind'
+    error | structure | Validation_VAL_Profile_Minimum | Coverage | Coverage.payor: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|4.3.0)
+    error | structure | Validation_VAL_Profile_Minimum | Coverage.class[0] | Coverage.class.value: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Coverage|4.3.0)
+    warning | invalid | Coding_has_no_system__cannot_validate | Coverage.class[0].type.coding[0] | Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+    warning | code-invalid | Terminology_TX_NoValid_2_CC | Coverage.class[0].type | None of the codings provided are in the value set 'Coverage Class Codes' (http://hl7.org/fhir/ValueSet/coverage-class|4.3.0), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = null#group)
+== pos-system-extension-identifier.json
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.identifier[0].system | Example URLs are not allowed in this context (http://example.org)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0].system.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-two-profiles.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-array.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not an Array (system at Patient.identifier[0].system)
+== s-bool.json
+    error | invalid |  | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-empty.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0].system | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Primitive_NotEmpty | Patient.identifier[0].system | value cannot be empty
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0].system | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== s-http-only.json
+== s-https-only.json
+== s-https-slashes.json
+== s-leading-space-http.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' http://example.org')
+== s-leading-space-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' local')
+== s-null.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not a Null (system at Patient.identifier[0].system)
+== s-object.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not an Object (system at Patient.identifier[0].system)
+== s-space-only.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-system-with-extension.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-tab-http.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('	http://example.org')
+== s-trailing-space-http.json
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('http://example.org ')
+    warning | invalid | Type_Specific_Checks_DT_URL_Resolve | Patient.identifier[0].system | No definition could be found for URL value 'http://example.org '
+== s-trailing-space-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('local ')
+== s-upper-https.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-upper-urn-oid.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-urn-oid-no-colon.json
+== s-urn-only.json
+== s-urn-space.json
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('urn: bad')
+== s-urn-uuid-no-colon.json
+===== 5.0.0
+== normalize-drop-contained.json
+    fatal | invalid |  | Patient.contained[0] | Unable to find resourceType property
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== normalize-reindex.json
+    error | invalid |  | Patient.identifier[0] | The property identifier must be an Array, not a Primitive property (at Patient.identifier[0])
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== normalize-wrap.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-modifier-extension.json
+    error | structure | Extension_EXT_Modifier_Y | Patient.modifierExtension[0][url='http://example.org/StructureDefinition/review-identifier'] | The Extension 'http://example.org/StructureDefinition/review-identifier' must not be used as a modifierExtension (it's a regular extension)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.modifierExtension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-nested-assigner.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0].assigner.identifier | Identifier.system must be an absolute reference, not a local reference
+== pos-parameters-part.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Parameters.parameter[0].part[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-parameters-resource.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Parameters.parameter[0].resource/*Patient/null*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-primitive-extension-with-value.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.birthDate.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-primitive-extension.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.birthDate.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-r5-coverage.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Coverage.subscriberId[0] | Identifier.system must be an absolute reference, not a local reference
+    warning | invalid | Coding_has_no_system__cannot_validate | Coverage.class[0].type.coding[0] | Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+    warning | code-invalid | Terminology_TX_NoValid_2_CC | Coverage.class[0].type | None of the codings provided are in the value set 'Coverage Class Codes' (http://hl7.org/fhir/ValueSet/coverage-class|5.0.0), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = null#group)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Coverage.class[0].value | Identifier.system must be an absolute reference, not a local reference
+== pos-system-extension-identifier.json
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.identifier[0].system | Example URLs are not allowed in this context (http://example.org)
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0].system.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-two-profiles.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-array.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not an Array (system at Patient.identifier[0].system)
+== s-bool.json
+    error | invalid |  | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-empty.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0].system | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Primitive_NotEmpty | Patient.identifier[0].system | value cannot be empty
+== s-http-only.json
+== s-https-only.json
+== s-https-slashes.json
+== s-leading-space-http.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' http://example.org')
+== s-leading-space-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace(' local')
+== s-null.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not a Null (system at Patient.identifier[0].system)
+== s-object.json
+    error | invalid |  | Patient.identifier[0].system | This property must be a simple value, not an Object (system at Patient.identifier[0].system)
+== s-space-only.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-system-with-extension.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-tab-http.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('	http://example.org')
+== s-trailing-space-http.json
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('http://example.org ')
+    warning | invalid | Type_Specific_Checks_DT_URL_Resolve | Patient.identifier[0].system | No definition could be found for URL value 'http://example.org '
+== s-trailing-space-local.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('local ')
+== s-upper-https.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-upper-urn-oid.json
+    error | code-invalid | Type_Specific_Checks_DT_Identifier_System | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-urn-oid-no-colon.json
+== s-urn-only.json
+== s-urn-space.json
+    error | invalid | Type_Specific_Checks_DT_URI_WS | Patient.identifier[0].system | URI values cannot have whitespace('urn: bad')
+== s-urn-uuid-no-colon.json

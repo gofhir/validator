@@ -1,0 +1,10 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -216,6 +216,7 @@
+ 		return false
+ 	}
+ 	_, hasSibling := inst["_"+name]
++	hasSibling = false
+ 	return !hasSibling
+ }
+ 

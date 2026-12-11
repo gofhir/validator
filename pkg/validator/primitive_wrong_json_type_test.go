@@ -42,8 +42,8 @@ import (
 //     dando la forma y ningún error de tipo.
 //   - Reglas de URL de una Extension desconocida o de ejemplo (num-in-ext-valueString): HL7 da «could not be found» y
 //     «Example URLs are not allowed»; gofhir da un warning, que no se compara.
-//   - Identifier.system «must be an absolute reference» (num-in-uri-relative): gofhir no tiene la regla ni con el
-//     valor bien tipado ("system":"42" no da nada; medido), así que no se compara.
+//   - Identifier.system «must be an absolute reference» (num-in-uri-relative): la regla es de otro incremento
+//     (ADR-007, TestIdentifierSystemAbsolute*, que fija que el "42" coaccionado la da, como HL7); aquí no se compara.
 //   - Attachment.size «Stated Attachment Size -1 is not valid» (size-str-neg): gofhir no tiene la regla.
 //   - Los casos de Coverage (pos-num-0, pos-str-*) solo en R4 y R4B: Coverage cambió en R5 (payor, kind) y su ruido no
 //     es de este incremento.
@@ -182,7 +182,8 @@ var pwCases = []pwCase{
 	{file: "num-in-dateTime-bad", src: "probes num-in-dateTime-bad: «Not a valid date/time format: '12'»",
 		want: []irIssue{pwType("Patient.deceasedDateTime"), pwFormat("Patient.deceasedDateTime")}},
 	{file: "num-in-uri-relative", src: "probes num-in-uri-relative: solo el tipo (ver diferencias: Identifier.system)",
-		want: []irIssue{pwType("Patient.identifier[0].system")}},
+		want: []irIssue{pwType("Patient.identifier[0].system")},
+		drop: []string{string(issue.DiagTypeIdentifierSystemNotAbsolute)}},
 	{file: "num-in-reference", src: "probes num-in-reference: solo el tipo, sin el falso ref-1 (ver diferencias)",
 		want: []irIssue{pwType("Patient.generalPractitioner[0].reference")},
 		drop: []string{string(issue.DiagReferenceInvalidFormat)}},

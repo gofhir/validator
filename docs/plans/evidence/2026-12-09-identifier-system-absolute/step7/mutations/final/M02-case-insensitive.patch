@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -36,7 +36,7 @@
+ // localSystem reports whether text, an Identifier.system, is not an absolute reference.
+ func localSystem(text string) bool {
+ 	for _, p := range absolutePrefixes {
+-		if strings.HasPrefix(text, p) {
++		if strings.HasPrefix(strings.ToLower(text), p) {
+ 			return false
+ 		}
+ 	}

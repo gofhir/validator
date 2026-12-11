@@ -1,0 +1,50 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "reference-layers",
+  "url": "https://review.gofhir.test/StructureDefinition/reference-layers",
+  "name": "reference_layers",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension"
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://review.gofhir.test/StructureDefinition/reference-layers"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "type": [
+          {
+            "code": "Reference",
+            "profile": [
+              "https://review.gofhir.test/StructureDefinition/reference-a",
+              "https://review.gofhir.test/StructureDefinition/reference-b"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "context": [
+    {
+      "type": "element",
+      "expression": "Element"
+    }
+  ]
+}

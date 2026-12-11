@@ -1,0 +1,9 @@
+Review-only tests; the original change was not edited.
+
+To rerun from the checkout root:
+cp probes-proposed-cr1/cr1_review_test.go.txt pkg/validator/cr1_review_test.go
+env GOFLAGS=-mod=mod GOPROXY=off GOTMPDIR=/private/tmp GOCACHE=/private/tmp/cr1-go-cache go test ./pkg/validator -run TestCR1 -count=1
+env GOFLAGS=-mod=mod GOPROXY=off GOTMPDIR=/private/tmp GOCACHE=/private/tmp/cr1-go-cache go test -race ./pkg/validator -run TestCR1Concurrent -count=1
+rm pkg/validator/cr1_review_test.go
+
+These tests check local traversal and path contracts, not independently measured new HL7 results. Neither finding depends on a new HL7 claim.

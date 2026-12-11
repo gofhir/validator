@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -170,7 +170,7 @@
+ 	}
+ 	// A property that is not a string (null, array, object) is the shape check's, not this rule's.
+ 	if text, ok := m[rule.Property].(string); ok && rule.Violated(text) {
+-		r.result.AddErrorWithID(rule.ID, map[string]any{}, path)
++		r.result.AddErrorWithID(rule.ID, map[string]any{}, path+"."+rule.Property)
+ 	}
+ }
+ 

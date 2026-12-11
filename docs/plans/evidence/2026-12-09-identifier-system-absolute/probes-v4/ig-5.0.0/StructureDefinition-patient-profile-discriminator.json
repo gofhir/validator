@@ -1,0 +1,49 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "patient-profile-discriminator",
+  "url": "https://review.gofhir.test/StructureDefinition/patient-profile-discriminator",
+  "name": "patient_profile_discriminator",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "$this"
+            }
+          ],
+          "rules": "closed"
+        }
+      },
+      {
+        "id": "Patient.identifier:loose",
+        "path": "Patient.identifier",
+        "sliceName": "loose",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "Identifier",
+            "profile": [
+              "https://review.gofhir.test/StructureDefinition/identifier-loose"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
