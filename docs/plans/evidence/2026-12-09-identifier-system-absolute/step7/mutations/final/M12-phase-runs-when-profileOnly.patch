@@ -1,0 +1,11 @@
+--- a/pkg/validator/validator.go
++++ b/pkg/validator/validator.go
+@@ -1011,7 +1011,7 @@
+ // resource's type, whatever profile was asked for: what a position's type is does not depend on a
+ // profile (section 13); a conformance check walks from the definition it checks.
+ func (v *Validator) typeRulesPhase(ctx context.Context, data map[string]any, sd *registry.StructureDefinition, vs *valueScope, result *issue.Result, skip bool) {
+-	if v.typeRules == nil || skip {
++	if v.typeRules == nil {
+ 		return
+ 	}
+ 	if vs == nil {

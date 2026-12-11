@@ -1,0 +1,10 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -85,6 +85,7 @@
+ 		return
+ 	}
+ 	r := &run{v: v, result: result}
++	r.check(elementvalues.Value{TypeCode: sd.Type, Value: data}, nil)
+ 	r.steps = r.stack[:0]
+ 	r.resource(ctx, data, sd, resourceType)
+ 	if !r.holdsResource {

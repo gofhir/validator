@@ -1,0 +1,21 @@
+{
+  "resourceType": "StructureDefinition",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "abstract": false,
+  "derivation": "constraint",
+  "id": "patient-gate",
+  "url": "https://review.gofhir.test/StructureDefinition/patient-gate",
+  "name": "patient_gate",
+  "kind": "resource",
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      }
+    ]
+  }
+}

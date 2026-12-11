@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -199,7 +199,7 @@
+ 	case cv.Array:
+ 		return cv.Index
+ 	case elementvalues.ShapeOf(child, cv) == elementvalues.SingleForMany:
+-		return 0
++		return -1
+ 	}
+ 	return -1
+ }

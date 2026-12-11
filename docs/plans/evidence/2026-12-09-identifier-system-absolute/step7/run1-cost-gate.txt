@@ -1,0 +1,10 @@
+workload | metric | n | main mean | branch mean | ratio | 95% CI of the ratio | gate (upper <= 1.01)
+patient-small | ns | 10/10 | 59146.6 | 60376.1 | 1.0208 | [0.9617, 1.0775] | FAIL
+patient-small | allocs | 10/10 | 899.0 | 928.0 | 1.0323 | [1.0323, 1.0323] | FAIL
+observation-no-identifier | ns | 10/10 | 85226.7 | 86697.3 | 1.0173 | [0.9775, 1.0552] | FAIL
+observation-no-identifier | allocs | 10/10 | 1297.0 | 1335.0 | 1.0293 | [1.0293, 1.0293] | FAIL
+bundle-100-entries | ns | 10/10 | 16285769.4 | 17127471.7 | 1.0517 | [1.0043, 1.0979] | FAIL
+bundle-100-entries | allocs | 10/10 | 284479.2 | 289199.2 | 1.0166 | [1.0166, 1.0166] | FAIL
+two-profiles | ns | 10/10 | 87829.8 | 95992.7 | 1.0929 | [1.0353, 1.1661] | FAIL
+two-profiles | allocs | 10/10 | 1203.0 | 1245.0 | 1.0349 | [1.0349, 1.0349] | FAIL
+GATE FAIL

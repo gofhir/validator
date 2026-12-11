@@ -1,0 +1,12 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -170,6 +170,9 @@
+ 				}
+ 				gov := matched.Of(child, inst, cv.Key, cv.Index)
+ 				r.check(cv, child)
++				if ruleOf(cv.TypeCode) != nil {
++					continue
++				}
+ 				if v.registry.HoldsResource(child.Def) {
+ 					r.holdsResource = true
+ 					continue

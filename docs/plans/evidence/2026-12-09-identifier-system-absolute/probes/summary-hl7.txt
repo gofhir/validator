@@ -1,0 +1,196 @@
+===== 4.0.1
+== pos-array.json
+   HL7   error | Patient.identifier[1] | Identifier.system must be an absolute reference, not a local reference
+   HL7   error | Patient.identifier[2] | Identifier.system must be an absolute reference, not a local reference
+   HL7   warning | Patient.identifier[2].system | The URL value '#b' might be wrong because it appears to point to an internal target, but there is no matching 
+== pos-bundle.json
+   HL7   error | Bundle.entry[0].resource/*Patient/p*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-contained.json
+   HL7   error | Patient.contained[0]/*Organization/o*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-extension.json
+   HL7   error | Patient.extension[0] | The extension http://example.org/ext could not be found so is not allowed here
+   HL7   error | Patient.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-reference.json
+   HL7   error | Patient.generalPractitioner[0].identifier | Identifier.system must be an absolute reference, not a local reference
+== s-abs-path.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-bad-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-digits.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-dotted.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-empty-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-ext-only.json
+== s-ftp.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-hash.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+   HL7   warning | Patient.identifier[0].system | The URL value '#local' might be wrong because it appears to point to an internal target, but there is no match
+== s-http-noslash.json
+== s-http.json
+== s-https.json
+== s-local-novalue.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-local-word.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-mailto.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-netpath.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-none.json
+== s-num42.json
+   HL7   error | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-oid-bare.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-rel-path.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-scheme-only.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-space.json
+   HL7   error | Patient.identifier[0].system | URI values cannot have whitespace('http://exa mple.org')
+   HL7   warning | Patient.identifier[0].system | No definition could be found for URL value 'http://exa mple.org'
+== s-trailing-colon.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-upper-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-urn-ietf.json
+   HL7   error | Patient.identifier[0] | if identifier.system is 'urn:ietf:rfc:3986', then the identifier.value must be a full URI (e.g. start with a s
+== s-urn-oid.json
+== s-urn-other.json
+== s-urn-uuid.json
+== s-uuid-bare.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+===== 4.3.0
+== pos-array.json
+   HL7   error | Patient.identifier[1] | Identifier.system must be an absolute reference, not a local reference
+   HL7   error | Patient.identifier[2] | Identifier.system must be an absolute reference, not a local reference
+   HL7   warning | Patient.identifier[2].system | The URL value '#b' might be wrong because it appears to point to an internal target, but there is no matching 
+== pos-bundle.json
+   HL7   error | Bundle.entry[0].resource/*Patient/p*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-contained.json
+   HL7   error | Patient.contained[0]/*Organization/o*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-extension.json
+   HL7   error | Patient.extension[0] | The extension http://example.org/ext could not be found so is not allowed here
+   HL7   error | Patient.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-reference.json
+   HL7   error | Patient.generalPractitioner[0].identifier | Identifier.system must be an absolute reference, not a local reference
+== s-abs-path.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-bad-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-digits.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-dotted.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-empty-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-ext-only.json
+== s-ftp.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-hash.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+   HL7   warning | Patient.identifier[0].system | The URL value '#local' might be wrong because it appears to point to an internal target, but there is no match
+== s-http-noslash.json
+== s-http.json
+== s-https.json
+== s-local-novalue.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-local-word.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-mailto.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-netpath.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-none.json
+== s-num42.json
+   HL7   error | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-oid-bare.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-rel-path.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-scheme-only.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-space.json
+   HL7   error | Patient.identifier[0].system | URI values cannot have whitespace('http://exa mple.org')
+   HL7   warning | Patient.identifier[0].system | No definition could be found for URL value 'http://exa mple.org'
+== s-trailing-colon.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-upper-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-urn-ietf.json
+   HL7   error | Patient.identifier[0] | if identifier.system is 'urn:ietf:rfc:3986', then the identifier.value must be a full URI (e.g. start with a s
+== s-urn-oid.json
+== s-urn-other.json
+== s-urn-uuid.json
+== s-uuid-bare.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+===== 5.0.0
+== pos-array.json
+   HL7   error | Patient.identifier[1] | Identifier.system must be an absolute reference, not a local reference
+   HL7   error | Patient.identifier[2] | Identifier.system must be an absolute reference, not a local reference
+   HL7   warning | Patient.identifier[2].system | The URL value '#b' might be wrong because it appears to point to an internal target, but there is no matching 
+== pos-bundle.json
+   HL7   error | Bundle.entry[0].resource/*Patient/p*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-contained.json
+   HL7   error | Patient.contained[0]/*Organization/o*/.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== pos-extension.json
+   HL7   error | Patient.extension[0] | The extension http://example.org/ext could not be found so is not allowed here
+   HL7   error | Patient.extension[0].value.ofType(Identifier) | Identifier.system must be an absolute reference, not a local reference
+== pos-reference.json
+   HL7   error | Patient.generalPractitioner[0].identifier | Identifier.system must be an absolute reference, not a local reference
+== s-abs-path.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-bad-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-digits.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-dotted.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-empty-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-ext-only.json
+== s-ftp.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-hash.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+   HL7   warning | Patient.identifier[0].system | The URL value '#local' might be wrong because it appears to point to an internal target, but there is no match
+== s-http-noslash.json
+== s-http.json
+== s-https.json
+== s-local-novalue.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+   HL7   warning | Patient.identifier[0] | Constraint failed: ident-1: 'Identifier with no value has limited utility.  If communicating that an identifie
+== s-local-word.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-mailto.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-netpath.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-none.json
+== s-num42.json
+   HL7   error | Patient.identifier[0].system | Error parsing JSON: the primitive value must be a string
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-oid-bare.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-rel-path.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-scheme-only.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-space.json
+   HL7   error | Patient.identifier[0].system | URI values cannot have whitespace('http://exa mple.org')
+   HL7   warning | Patient.identifier[0].system | No definition could be found for URL value 'http://exa mple.org'
+== s-trailing-colon.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-upper-scheme.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference
+== s-urn-ietf.json
+   HL7   error | Patient.identifier[0] | if identifier.system is 'urn:ietf:rfc:3986', then the identifier.value must be a full URI (e.g. start with a s
+== s-urn-oid.json
+== s-urn-other.json
+== s-urn-uuid.json
+== s-uuid-bare.json
+   HL7   error | Patient.identifier[0] | Identifier.system must be an absolute reference, not a local reference

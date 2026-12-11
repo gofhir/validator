@@ -1,0 +1,14 @@
+# interleaved runs main/branch, R4 official examples; ns = time to validate them all after the warm-up
+main run=1 ns=27695646042 rss_bytes=613859328 cpu_s=27.24 issues=61086
+branch run=1 ns=37141400209 rss_bytes=581468160 cpu_s=30.13 issues=61086
+main run=2 ns=29338166583 rss_bytes=649969664 cpu_s=27.1 issues=61086
+branch run=2 ns=30141552166 rss_bytes=624967680 cpu_s=28.58 issues=61086
+main run=3 ns=23350367000 rss_bytes=709902336 cpu_s=25.79 issues=61086
+branch run=3 ns=28086566916 rss_bytes=728891392 cpu_s=27.18 issues=61086
+main run=4 ns=23698892417 rss_bytes=669974528 cpu_s=26 issues=61086
+branch run=4 ns=24054957500 rss_bytes=652034048 cpu_s=26.45 issues=61086
+main run=5 ns=23066929084 rss_bytes=770801664 cpu_s=25.7 issues=61086
+branch run=5 ns=24107941417 rss_bytes=750059520 cpu_s=26.77 issues=61086
+main: runs=5 ns_median=23698892417 ns_min=23066929084 rss_median_MiB=638.9 rss_max_MiB=735.1 cpu_user+sys_s_median=26.0 cpu_min=25.7 issues=['61086']
+branch: runs=5 ns_median=28086566916 ns_min=24054957500 rss_median_MiB=621.8 rss_max_MiB=715.3 cpu_user+sys_s_median=27.2 cpu_min=26.4 issues=['61086']
+branch/main: ns_median 1.185  ns_min 1.043  rss_median 0.973  cpu_median 1.045  cpu_min 1.029

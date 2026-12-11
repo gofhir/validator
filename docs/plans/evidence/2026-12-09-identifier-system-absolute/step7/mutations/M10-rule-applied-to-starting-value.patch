@@ -1,0 +1,10 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -85,6 +85,7 @@
+ 		return
+ 	}
+ 	r := &run{v: v, seen: map[uintptr]struct{}{}, result: result}
++	r.check(elementvalues.Value{TypeCode: sd.Type, Value: data}, resourceType)
+ 	r.resource(ctx, data, sd, resourceType)
+ 	// Every resource it holds, at any depth: the walk stops at the elements that hold them.
+ 	v.walker.WalkAllContext(ctx, data, resourceType, resourceType, func(rc *walker.ResourceContext) bool {

@@ -1,0 +1,36 @@
+MODE: baseline
+=== RUN   TestV4ReviewGuard
+    slicematch_test.go:410: profile-discriminator-local: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: profile-discriminator-absolute: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: reference-layers: EXTENSION_INVALID_CONTEXT [Patient]
+    slicematch_test.go:410: reference-layers: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: reference-layers: PROFILE_MULTIPLE_MATCHES [Patient.extension[0].valueReference]
+--- PASS: TestV4ReviewGuard (0.78s)
+PASS
+ok  	github.com/gofhir/validator/v2/pkg/validator	1.271s
+MODE: v4
+=== RUN   TestV4ReviewGuard
+    slicematch_test.go:410: profile-discriminator-local: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: profile-discriminator-local: SLICING_NO_MATCH [Patient.identifier[0]]
+    slicematch_test.go:410: profile-discriminator-local: SLICING_CARDINALITY_MIN [Patient.identifier:loose]
+    slicematch_test.go:410: profile-discriminator-local: V4_REVIEW_RULE [Patient.identifier]
+    slicematch_test.go:410: profile-discriminator-absolute: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: reference-layers: EXTENSION_INVALID_CONTEXT [Patient]
+    slicematch_test.go:410: reference-layers: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: reference-layers: PROFILE_MULTIPLE_MATCHES [Patient.extension[0].valueReference]
+    slicematch_test.go:410: reference-layers: V4_REVIEW_RULE [Patient.extension.valueReference.identifier]
+--- PASS: TestV4ReviewGuard (0.77s)
+PASS
+ok  	github.com/gofhir/validator/v2/pkg/validator	1.260s
+MODE: fixed
+=== RUN   TestV4ReviewGuard
+    slicematch_test.go:410: profile-discriminator-local: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: profile-discriminator-local: V4_REVIEW_RULE [Patient.identifier]
+    slicematch_test.go:410: profile-discriminator-absolute: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: reference-layers: EXTENSION_INVALID_CONTEXT [Patient]
+    slicematch_test.go:410: reference-layers: CONSTRAINT_FAILED [Patient]
+    slicematch_test.go:410: reference-layers: PROFILE_MULTIPLE_MATCHES [Patient.extension[0].valueReference]
+    slicematch_test.go:410: reference-layers: V4_REVIEW_RULE [Patient.extension.valueReference.identifier]
+--- PASS: TestV4ReviewGuard (0.81s)
+PASS
+ok  	github.com/gofhir/validator/v2/pkg/validator	1.329s

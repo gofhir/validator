@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -178,7 +178,7 @@
+ 				var below1 registry.PrimitiveValue
+ 				if !ok {
+ 					// A primitive's id and extensions are its "_key" sibling (json.html#primitive).
+-					if m = cv.Ext; m == nil {
++					if m = cv.Ext; m == nil || true {
+ 						continue
+ 					}
+ 					below1 = cv.Primitive(inst)

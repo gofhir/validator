@@ -1,0 +1,11 @@
+--- a/pkg/validator/validator.go
++++ b/pkg/validator/validator.go
+@@ -828,7 +828,7 @@
+ 		// cardinality a root profile sets, which HL7 reports with each profile (HL7: "(from X)").
+ 		// An issue cannot name the profile it comes from, so one in a resource the resource holds,
+ 		// whose own profiles are the same whatever root profile holds it, is reported once.
+-		result.Issues = dropReported(result.Issues, from, reported, nested)
++		_, _, _, _ = from, reported, nested, dropReported
+ 	}
+ 
+ 	// La misma invariante que falla con el mismo texto en una ubicación, como error y como advertencia, queda como error

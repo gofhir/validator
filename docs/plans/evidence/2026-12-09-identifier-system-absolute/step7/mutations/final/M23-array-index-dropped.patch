@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -197,7 +197,7 @@
+ func itemIndex(child *registry.ElementNode, cv elementvalues.Value) int {
+ 	switch {
+ 	case cv.Array:
+-		return cv.Index
++		return -1
+ 	case elementvalues.ShapeOf(child, cv) == elementvalues.SingleForMany:
+ 		return 0
+ 	}

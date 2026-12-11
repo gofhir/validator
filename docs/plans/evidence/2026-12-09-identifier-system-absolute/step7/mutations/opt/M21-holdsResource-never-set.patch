@@ -1,0 +1,10 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -171,7 +171,6 @@
+ 				gov := matched.Of(child, inst, cv.Key, cv.Index)
+ 				r.check(cv, child)
+ 				if v.registry.HoldsResource(child.Def) {
+-					r.holdsResource = true
+ 					continue
+ 				}
+ 				m, ok := cv.Value.(map[string]any)

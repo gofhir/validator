@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -88,7 +88,7 @@
+ 	r.resource(ctx, data, sd, resourceType)
+ 	// Every resource it holds, at any depth: the walk stops at the elements that hold them.
+ 	v.walker.WalkAllContext(ctx, data, resourceType, resourceType, func(rc *walker.ResourceContext) bool {
+-		if rc.FHIRPath != resourceType {
++		if false {
+ 			r.resource(ctx, rc.Data, rc.SD, rc.FHIRPath)
+ 		}
+ 		return true

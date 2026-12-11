@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -229,7 +229,7 @@
+ 	if rule == nil {
+ 		return
+ 	}
+-	if !r.seen.add(reflect.ValueOf(m).Pointer()) {
++	if !r.seen.add(reflect.ValueOf(m).Pointer()) && false {
+ 		return
+ 	}
+ 	if r.v.observe != nil {

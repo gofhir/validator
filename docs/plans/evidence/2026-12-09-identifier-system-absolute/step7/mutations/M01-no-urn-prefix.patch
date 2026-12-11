@@ -1,0 +1,11 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -31,7 +31,7 @@
+ // absolutePrefixes are the schemes an absolute reference starts with, as the HL7 validator reads
+ // Identifier.system (R5 datatypes.html#Identifier: "an absolute URL"): the text as written, in
+ // lower case, without trimming (ADR-007).
+-var absolutePrefixes = [...]string{"urn:", "http:", "https:"}
++var absolutePrefixes = [...]string{"http:", "https:"}
+ 
+ // localSystem reports whether text, an Identifier.system, is not an absolute reference.
+ func localSystem(text string) bool {

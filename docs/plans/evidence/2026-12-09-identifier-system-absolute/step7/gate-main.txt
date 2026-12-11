@@ -1,0 +1,28 @@
+== mut-type-000-as-string.json
+   errors=0 warnings=14
+== mut-type-000.json
+   Bundle.entry[1].resource.identifier[0].type.coding[0].system | Error parsing JSON: the primitive value must be a string
+   errors=1 warnings=14
+== mut-type-004.json
+   Bundle.entry[0].resource.contained[0].identifier[0].value | Error parsing JSON: the primitive value must be a string
+   errors=1 warnings=13
+== mut-type-013.json
+   Bundle.entry[0].resource.extension[1].valueIdentifier.system | Error parsing JSON: the primitive value must be a string
+   errors=1 warnings=12
+== mut-type-032.json
+   Bundle.entry[1].resource.contained[0].identifier[1].system | Error parsing JSON: the primitive value must be a string
+   Bundle.entry[2].resource.parameter[0].part[1].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:type.value[x]': valueCode, valueSt
+   Bundle.entry[2].resource.parameter[0].part[2].valueCode | Element matches more than one slice of 'Parameters.parameter:operation.part:value.value[x]': valueCode, valueS
+   Bundle.entry[2] | Element does not match any defined slice (slicing rules are 'closed')
+   errors=4 warnings=13
+== mut-type-043.json
+   Bundle.entry[1].resource.identifier[0].system | Error parsing JSON: the primitive value must be a string
+   Bundle.entry[1].resource.identifier[0].system | Value is "42", but the profile requires "urn:ietf:rfc:3986"
+   Bundle.entry[1] | Element does not match any defined slice (slicing rules are 'closed')
+   errors=3 warnings=12
+== mut-type-046.json
+   Bundle.entry[0].resource.contained[0].identifier[0].system | Error parsing JSON: the primitive value must be a string
+   errors=1 warnings=13
+== mut-type-068.json
+   Bundle.entry[1].resource.custodian.identifier.system | Error parsing JSON: the primitive value must be a string
+   errors=1 warnings=13

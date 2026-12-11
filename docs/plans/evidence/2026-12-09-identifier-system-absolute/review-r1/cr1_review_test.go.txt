@@ -1,0 +1,54 @@
+package validator
+
+import (
+ "encoding/json"
+ "slices"
+ "strings"
+ "sync"
+ "testing"
+)
+
+func TestCR1Traversal(t *testing.T) {
+ cases := []struct {name, body string; want []string}{
+  {"primitive-nested-extension", `{"resourceType":"Patient","_birthDate":{"extension":[{"url":"https://review.gofhir.test/outer","extension":[{"url":"inner","valueIdentifier":{"system":"local"}}]}]}}`, []string{"Patient.birthDate.extension[0].extension[0].valueIdentifier"}},
+  {"primitive-array-tail", `{"resourceType":"Patient","name":[{"given":["A"],"_given":[null,{"extension":[{"url":"https://review.gofhir.test/id","valueIdentifier":{"system":"local"}}]}]}]}`, []string{"Patient.name[0].given[1].extension[0].valueIdentifier"}},
+  {"contained-contained", `{"resourceType":"Patient","contained":[{"resourceType":"Patient","id":"a","contained":[{"resourceType":"Patient","id":"b","identifier":[{"system":"local"}]}]}]}`, []string{"Patient.contained[0].contained[0].identifier[0]"}},
+  {"nested-bundle", `{"resourceType":"Bundle","type":"collection","entry":[{"resource":{"resourceType":"Bundle","type":"collection","entry":[{"resource":{"resourceType":"Patient","identifier":[{"system":"local"}]}}]}}]}`, []string{"Bundle.entry[0].resource.entry[0].resource.identifier[0]"}},
+  {"parameters-part", `{"resourceType":"Parameters","parameter":[{"name":"p","part":[{"name":"q","part":[{"name":"r","valueIdentifier":{"system":"local"}},{"name":"s","resource":{"resourceType":"Patient","identifier":[{"system":"local"}]}}]}]}]}`, []string{"Parameters.parameter[0].part[0].part[0].valueIdentifier","Parameters.parameter[0].part[0].part[1].resource.identifier[0]"}},
+  {"task-input-choice", `{"resourceType":"Task","status":"draft","intent":"order","input":[{"type":{"text":"id"},"valueIdentifier":{"system":"local"}}]}`, []string{"Task.input[0].valueIdentifier"}},
+  {"single-many-nested", `{"resourceType":"Parameters","parameter":{"name":"p","part":{"name":"q","resource":{"resourceType":"Patient","identifier":{"system":"local"}}}}}`, []string{"Parameters.parameter[0].part[0].resource.identifier[0]"}},
+  {"normalization", `{"resourceType":"Patient","identifier":[null,3,{"system":42},{"system":"local"}]}`, []string{"Patient.identifier[0]","Patient.identifier[1]"}},
+ }
+ for _, version := range isaVersions {
+  v := isaValidator(t, version)
+  for _, c := range cases { t.Run(version+"/"+c.name, func(t *testing.T) {
+   got := isaRule(t, isaRun(t, v, []byte(c.body)))
+   if !slices.Equal(got,c.want) { t.Errorf("got %q, want %q",got,c.want) }
+  }) }
+  t.Run(version+"/deep-stack",func(t *testing.T){
+   leaf := `{"url":"leaf","valueIdentifier":{"system":"local","assigner":{"identifier":{"system":"also-local"}}}}`
+   for range 12 { leaf = `{"url":"outer","extension":[`+leaf+`]}` }
+   body := `{"resourceType":"Patient","extension":[`+leaf+`,{"url":"sibling","valueIdentifier":{"system":"local"}}]}`
+   path := "Patient"+strings.Repeat(".extension[0]",13)+".valueIdentifier"
+   want := []string{path,path+".assigner.identifier","Patient.extension[1].valueIdentifier"}
+   slices.Sort(want)
+   if got:=isaRule(t,isaRun(t,v,[]byte(body))); !slices.Equal(got,want){t.Errorf("got %q want %q",got,want)}
+  })
+ }
+}
+
+func TestCR1Concurrent(t *testing.T) {
+ v := isaValidator(t,"4.0.1")
+ body := isaRead(t,"reference-layers")
+ var wg sync.WaitGroup
+ for range 8 { wg.Add(1); go func(){defer wg.Done(); for range 3 {res:=isaRun(t,v,body); if len(isaRule(t,res))!=1 {b,_:=json.Marshal(res); t.Errorf("result %s",b)}}}() }
+ wg.Wait()
+}
+
+func TestCR1R5CodeableReference(t *testing.T) {
+ v := isaValidator(t,"5.0.0")
+ for _, c := range []struct{body,path string}{
+  {`{"resourceType":"MedicationRequest","status":"draft","intent":"order","medication":{"reference":{"identifier":{"system":"local"}}}}`,"MedicationRequest.medication.reference.identifier"},
+  {`{"resourceType":"Immunization","status":"completed","manufacturer":{"reference":{"identifier":{"system":"local"}}}}`,"Immunization.manufacturer.reference.identifier"},
+ } { if got:=isaRule(t,isaRun(t,v,[]byte(c.body))); !slices.Equal(got,[]string{c.path}) { t.Errorf("got %q want %q",got,c.path) } }
+}

@@ -1,0 +1,13 @@
+--- a/pkg/typerules/typerules.go
++++ b/pkg/typerules/typerules.go
+@@ -115,10 +115,6 @@
+ 	v := r.v
+ 	c := v.registry.ChildrenOf(ctx, sd, node, typeCode, v.instance(owner, prim, inst))
+ 	// A value two layers of its holder declare is walked once, under the union of the layers.
+-	c, ok := done.Fresh(inst, c)
+-	if !ok {
+-		return
+-	}
+ 	below := done.Below(c)
+ 	matched := slicerecord.In(ctx)
+ 	for i := range c.NumLayers() {

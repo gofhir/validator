@@ -31,6 +31,7 @@ import (
 	"github.com/gofhir/validator/v2/pkg/specs"
 	"github.com/gofhir/validator/v2/pkg/structural"
 	"github.com/gofhir/validator/v2/pkg/terminology"
+	"github.com/gofhir/validator/v2/pkg/typerules"
 	"github.com/gofhir/validator/v2/pkg/ucumvalidator"
 	"github.com/gofhir/validator/v2/pkg/walker"
 
@@ -56,6 +57,7 @@ type Validator struct {
 	// matcher tells the slice a value belongs to, for the phases and the holders' profiles.
 	matcher       *slicematch.Matcher
 	ucumValidator *ucumvalidator.Validator
+	typeRules     *typerules.Validator
 	// positions reemplaza cómo una validación indexa las posiciones de sus recursos; solo lo fijan los tests.
 	positions func(data map[string]any) *scopeindex.Index
 }
@@ -605,6 +607,8 @@ func New(opts ...Option) (*Validator, error) {
 	v.matcher = matcher
 
 	v.ucumValidator = initUCUMValidator(reg)
+	v.typeRules = typerules.New(reg)
+	v.typeRules.SetDefinitions(v.extValidator)
 
 	return v, nil
 }
@@ -1001,6 +1005,25 @@ func (v *Validator) ucumPhase(ctx context.Context, data map[string]any, sd *regi
 	}
 }
 
+// typeRulesPhase comprueba las reglas de un tipo de dato que salen del texto de la especificación (typerules,
+// ADR-007), salvo que skip: sobre los valores debajo del comprobado, nunca sobre ese valor mismo (plan
+// 2026-12-09, sección 12). La validación que informa (vs nil) parte de la definición core del tipo del
+// recurso, sea cual sea el perfil pedido: el tipo de una posición no depende de un perfil (sección 13); una
+// comprobación de conformidad parte de la definición que comprueba.
+func (v *Validator) typeRulesPhase(ctx context.Context, data map[string]any, sd *registry.StructureDefinition, vs *valueScope, result *issue.Result, skip bool) {
+	if v.typeRules == nil || skip {
+		return
+	}
+	if vs == nil {
+		if rt, _ := data[resourceTypeKey].(string); rt != "" {
+			if core := v.registry.GetByType(rt); core != nil {
+				sd = core
+			}
+		}
+	}
+	v.typeRules.ValidateDataContext(ctx, data, sd, result)
+}
+
 // contentJudged tells the objects whose content the shape check judged, which the invariant that an
 // element have content is not to judge again (nil-safe: none judged); a value checked for
 // conformance (vs) is judged on its content as written: an empty one has none.
@@ -1115,6 +1138,10 @@ func (v *Validator) validateAgainstProfile(ctx context.Context, data map[string]
 
 	// Phase 9: UCUM validation (Quantity.code syntax)
 	v.ucumPhase(ctx, data, sd, result, profileOnly)
+	result.Stats.PhasesRun++
+
+	// Reglas de un tipo de dato del texto de la especificación (Identifier.system es absoluto).
+	v.typeRulesPhase(ctx, data, sd, vs, result, profileOnly)
 	result.Stats.PhasesRun++
 }
 

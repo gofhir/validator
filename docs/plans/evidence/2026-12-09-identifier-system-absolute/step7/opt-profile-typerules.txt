@@ -1,0 +1,26 @@
+File: bench-branch
+Type: alloc_objects
+Time: 2026-12-10 17:25:45 -03
+Active filters:
+   focus=typerules
+Showing nodes accounting for 10675, 0.27% of 3993713 total
+Dropped 4 nodes (cum <= 19968)
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      10697  0.27%  testing.(*B).run1.func1
+         0     0%     0%      10697  0.27%  testing.(*B).runN
+      2025 0.051% 0.051%      10695  0.27%  github.com/gofhir/validator/v2/pkg/typerules.(*Validator).ValidateDataContext
+         0     0% 0.051%      10695  0.27%  github.com/gofhir/validator/v2/pkg/validator.(*Validator).Validate
+         0     0% 0.051%      10695  0.27%  github.com/gofhir/validator/v2/pkg/validator.(*Validator).typeRulesPhase
+         0     0% 0.051%      10695  0.27%  github.com/gofhir/validator/v2/pkg/validator.(*Validator).validateAgainstProfile
+         0     0% 0.051%       7665  0.19%  github.com/gofhir/validator/v2/pkg/typerules.(*run).resource
+         0     0% 0.051%       7665  0.19%  github.com/gofhir/validator/v2/pkg/typerules.(*run).walk
+        10 0.00025% 0.051%       7590  0.19%  github.com/gofhir/validator/v2/internal/elementvalues.Of
+      7560  0.19%  0.24%       7560  0.19%  github.com/gofhir/validator/v2/internal/elementvalues.valuesOf
+         0     0%  0.24%       6000  0.15%  github.com/gofhir/validator/v2/zbench.BenchmarkValidate.func1
+         0     0%  0.24%       4697  0.12%  github.com/gofhir/validator/v2/zbench.BenchmarkValidate
+         0     0%  0.24%       4080   0.1%  github.com/gofhir/validator/v2/pkg/walker.(*Walker).WalkAllContext (inline)
+         5 0.00013%  0.24%       4080   0.1%  github.com/gofhir/validator/v2/pkg/walker.(*Walker).walk
+         0     0%  0.24%       3075 0.077%  github.com/gofhir/validator/v2/pkg/typerules.(*Validator).ValidateDataContext.func1
+      1000 0.025%  0.27%       1000 0.025%  github.com/gofhir/validator/v2/pkg/walker.resourceContext
+         0     0%  0.27%         75 0.0019%  github.com/gofhir/validator/v2/pkg/typerules.(*run).check
+        75 0.0019%  0.27%         75 0.0019%  github.com/gofhir/validator/v2/pkg/typerules.(*seenSet).add (inline)
