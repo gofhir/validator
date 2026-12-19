@@ -219,7 +219,7 @@ next:
 		}
 		g := bGo.sample[k]
 		for _, r := range replacements {
-			if nearbyGo(fam, g, r) {
+			if replaces(fam, g, r) {
 				continue next
 			}
 		}
@@ -261,6 +261,20 @@ func newlyPaired(fam *Families, base, head []GoIssue) []GoIssue {
 		}
 	}
 	return out
+}
+
+// replaces dice si r reemplaza a la baja g: relacionados como nearbyGo y, si g es una desconocida, r es una
+// desconocida con la misma clave literal y el mismo dueño. Una desconocida nueva no excusa la baja de otra clave.
+func replaces(fam *Families, g, r GoIssue) bool {
+	if !nearbyGo(fam, g, r) {
+		return false
+	}
+	gk, gowner, gok := unknownKeyOwner(g)
+	if !gok {
+		return true
+	}
+	rk, ro, rok := unknownKeyOwner(r)
+	return rok && gk == rk && gowner == ro
 }
 
 // nearbyGo is nearby between two gofhir errors: a shared family and related locations.

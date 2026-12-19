@@ -261,7 +261,8 @@ func (v *Validator) resolveElementDefinition(
 	elementName string,
 	idx *elementIndex,
 ) *resolvedElement {
-	if elemDef := idx.byPath[elementPath]; elemDef != nil {
+	// La clave nombra al elemento mismo, no es una ruta ("contact.name") ni un choice por su ruta ("value[x]")
+	if elemDef := idx.byPath[elementPath]; registry.MatchesExactly(elementName, elemDef) {
 		typeName := ""
 		if len(elemDef.Type) == 1 {
 			typeName = extractFHIRType(&elemDef.Type[0])
@@ -270,6 +271,10 @@ func (v *Validator) resolveElementDefinition(
 			elemDef:      elemDef,
 			resolvedType: typeName,
 		}
+	}
+
+	if !registry.IsElementName(elementName) {
+		return nil
 	}
 
 	// Un elemento de elección del mismo padre, como lo resuelve la fase estructural (#59), cuyo tipo en

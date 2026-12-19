@@ -174,9 +174,13 @@ func (v *Validator) validateElement(
 // resolveElementDef finds the ElementDefinition for a path, handling choice types. The snapshot's
 // element tree gives ChoiceType the node of a choice element.
 func (v *Validator) resolveElementDef(path, key string, elemIndex map[string]*registry.ElementDefinition, tree *registry.ElementTree) *registry.ElementDefinition {
-	// Try exact match first
-	if ed := elemIndex[path]; ed != nil {
+	// Primero la coincidencia exacta: la clave nombra al elemento mismo, no es una ruta ("contact.name")
+	// ni un choice por su ruta ("value[x]")
+	if ed := elemIndex[path]; registry.MatchesExactly(key, ed) {
 		return ed
+	}
+	if !registry.IsElementName(key) {
+		return nil
 	}
 
 	// Un elemento de elección del mismo padre cuyo tipo, con la inicial en mayúscula, nombra la clave

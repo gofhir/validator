@@ -979,13 +979,29 @@ func (v *Validator) structuralPhase(ctx context.Context, data map[string]any, sd
 		asWritten := writtenIssuesIn(ctx)
 		for i := range structResult.Issues {
 			for j, e := range structResult.Issues[i].Expression {
-				structResult.Issues[i].Expression[j] = n.Written(e)
+				structResult.Issues[i].Expression[j] = writtenExpression(n, structResult.Issues[i], e)
 			}
 			asWritten.add(structResult.Issues[i]) // located by its path as it is
 		}
 	}
 	result.Merge(structResult)
 	issue.ReleaseResult(structResult)
+}
+
+// writtenExpression es la expresión e de iss tal como la escribe la fuente. En una desconocida con la expresión padre +
+// clave, la clave es literal: solo se traduce el dueño y se le agrega la clave tal cual (una clave `contact[0]` no es
+// el índice del arreglo que la normalización le dio a `contact`).
+func writtenExpression(n *structural.Normalized, iss issue.Issue, e string) string {
+	if iss.MessageID == string(issue.DiagStructureUnknownElement) {
+		if key, ok := strings.CutPrefix(iss.Diagnostics, "Unknown element '"); ok {
+			if key, ok = strings.CutSuffix(key, "'"); ok {
+				if owner, ok := strings.CutSuffix(e, "."+key); ok {
+					return n.Written(owner) + "." + key
+				}
+			}
+		}
+	}
+	return n.Written(e)
 }
 
 // primitivePhase checks data's primitive values against sd, unless skip.

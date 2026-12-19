@@ -1,0 +1,17 @@
+M1 | IsElementName ignores . | CAUGHT unit: --- FAIL: TestIsElementName (0.00s) | restored-identical=True
+M2 | MatchesExactly ignores [x] | CAUGHT unit: --- FAIL: TestUnknownExpression (0.00s) | restored-identical=True
+M3a | guard removed in primitive | CAUGHT unit: --- FAIL: TestResolveElementDefinitionRejectsKeysThatAreNotNames (0.00s) | restored-identical=True
+M3b | guard removed in fixedpattern | CAUGHT unit: --- FAIL: TestValidateUnknownKeyNotCompared (0.00s) | restored-identical=True
+M4 | shadow _ not stripped | CAUGHT unit: --- FAIL: TestIsElementName (0.00s) | restored-identical=True
+M5 | non-name unknowns at parent+key | CAUGHT unit: --- FAIL: TestUnknownExpression (0.00s) | restored-identical=True
+M6 | hl7diff owner comparison skipped | CAUGHT unit: --- FAIL: TestUnknownKeyOwnerOfDottedKey (0.00s) | restored-identical=True
+M7 | GoIdentity omits key | CAUGHT unit: --- FAIL: TestUnknownKeyIdentityIncludesKey (0.00s) | restored-identical=True
+M8 | hl7 regex stops at first apostrophe | CAUGHT unit: --- FAIL: TestUnknownKeyWithApostrophe (0.00s) | restored-identical=True
+M9 | hl7diff trims HL7 key | CAUGHT unit: --- FAIL: TestUnknownKeyLiteralComparison (0.00s) | restored-identical=True
+M10 | mutual exclusion falls through | CAUGHT unit: --- FAIL: TestUnknownKeyMutualExclusionDoesNotFallThrough (0.00s) | restored-identical=True
+M11 | "" and "_" to parent | CAUGHT unit: --- FAIL: TestUnknownExpression (0.00s) | restored-identical=True
+M12 | owner = expression always | CAUGHT unit: --- FAIL: TestUnknownKeyNameReportedAtParentPlusKey (0.00s) | restored-identical=True
+M13 | unknown severity warning | CAUGHT unit: --- FAIL: TestValidateUnknownElement (0.00s) | restored-identical=True
+M14 | dotted keys suffix stripped (old) | CAUGHT unit: --- FAIL: TestUnknownKeyOwnerOfDottedKey (0.00s) | restored-identical=True
+M15 | unknown severity fatal (all versions) | CAUGHT integ: --- FAIL: TestUnknownKeyResolver (2.40s) | restored-identical=True
+M16 | CARDINALITY_MIN at parent | CAUGHT integ: --- FAIL: TestUnknownKeyResolver (2.41s) | restored-identical=True
