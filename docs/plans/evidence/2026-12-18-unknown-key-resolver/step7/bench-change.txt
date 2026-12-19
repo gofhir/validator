@@ -1,0 +1,30 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateMinimalPatient-12     	   55370	     21376 ns/op	   19586 B/op	     243 allocs/op
+BenchmarkValidateMinimalPatient-12     	   59348	     22624 ns/op	   19583 B/op	     243 allocs/op
+BenchmarkValidateMinimalPatient-12     	   59602	     20006 ns/op	   19582 B/op	     243 allocs/op
+BenchmarkValidateMinimalPatient-12     	   57019	     21011 ns/op	   19585 B/op	     243 allocs/op
+BenchmarkValidateMinimalPatient-12     	   54723	     22489 ns/op	   19586 B/op	     243 allocs/op
+BenchmarkValidateMinimalPatient-12     	   57022	     19965 ns/op	   19585 B/op	     243 allocs/op
+BenchmarkValidateMinimalPatient-12     	   54866	     20341 ns/op	   19587 B/op	     243 allocs/op
+BenchmarkValidateMinimalPatient-12     	   60723	     20142 ns/op	   19583 B/op	     243 allocs/op
+BenchmarkValidatePatientWithData-12    	    9074	    111649 ns/op	   89336 B/op	    1779 allocs/op
+BenchmarkValidatePatientWithData-12    	   10756	    121117 ns/op	   89311 B/op	    1779 allocs/op
+BenchmarkValidatePatientWithData-12    	    9775	    111680 ns/op	   89321 B/op	    1779 allocs/op
+BenchmarkValidatePatientWithData-12    	    9133	    110418 ns/op	   89356 B/op	    1779 allocs/op
+BenchmarkValidatePatientWithData-12    	    9367	    115459 ns/op	   89336 B/op	    1779 allocs/op
+BenchmarkValidatePatientWithData-12    	   11180	    117013 ns/op	   89295 B/op	    1778 allocs/op
+BenchmarkValidatePatientWithData-12    	    9114	    114049 ns/op	   89332 B/op	    1779 allocs/op
+BenchmarkValidatePatientWithData-12    	   10491	    117355 ns/op	   89302 B/op	    1779 allocs/op
+BenchmarkValidateObservation-12        	    9664	    132155 ns/op	   75795 B/op	    1373 allocs/op
+BenchmarkValidateObservation-12        	   13470	     95210 ns/op	   75705 B/op	    1372 allocs/op
+BenchmarkValidateObservation-12        	   10000	    115202 ns/op	   75770 B/op	    1373 allocs/op
+BenchmarkValidateObservation-12        	   13548	     90124 ns/op	   75708 B/op	    1372 allocs/op
+BenchmarkValidateObservation-12        	   13118	     88109 ns/op	   75695 B/op	    1372 allocs/op
+BenchmarkValidateObservation-12        	   10000	    104487 ns/op	   75769 B/op	    1373 allocs/op
+BenchmarkValidateObservation-12        	    7773	    146481 ns/op	   75817 B/op	    1373 allocs/op
+BenchmarkValidateObservation-12        	   13028	     98820 ns/op	   75697 B/op	    1372 allocs/op
+PASS
+ok  	github.com/gofhir/validator/v2/pkg/validator	43.025s

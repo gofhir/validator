@@ -9,8 +9,12 @@ import (
 var (
 	// HL7 messages that name the element they are about: "Bundle.entry.request.method: minimum
 	// required = 1", "Quantity.comparator: max allowed = 0", "Slice 'Bundle.entry:composition':
-	// ...", "Unrecognized property 'bogusElement'".
-	hl7NamedElement = regexp.MustCompile(`^(?:Slice '([^']+)'|([A-Za-z][\w.:\[\]/-]*): (?:minimum required|max allowed)|Unrecognized property '([^']+)')`)
+	// ...", "Unrecognized property 'bogusElement'"
+	// (esta última la lee hl7Unrecognized).
+	hl7NamedElement = regexp.MustCompile(`^(?:Slice '([^']+)'|([A-Za-z][\w.:\[\]/-]*): (?:minimum required|max allowed))`)
+	// La clave literal de «Unrecognized property '<clave>'»: todo lo que hay entre las comillas externas, hasta la
+	// última (la clave puede ser vacía, traer apóstrofos o saltos de línea), sin recortar.
+	hl7Unrecognized = regexp.MustCompile(`^Unrecognized property '((?s:.*))'$`)
 	indexSuffix     = regexp.MustCompile(`\[\d+\]`)
 	// The element gofhir's cardinality messages quote: "Minimum cardinality of 'Observation.
 	// component:SystolicBP.system' is 1". Only element paths qualify, not URLs.
@@ -18,7 +22,14 @@ var (
 	// Las propiedades que gofhir lista cuando un objeto trae dos o más de una misma elección:
 	// "Only one variant of choice type 'value[x]' is allowed, but found: valueCode, valueString".
 	goFoundVariants = regexp.MustCompile(`but found: (\w+(?:, \w+)*)$`)
+	// La clave literal de una desconocida de gofhir, entre las comillas externas enteras (puede traer un
+	// apóstrofo): "Unknown element 'contact.gender'".
+	goUnknownKey = regexp.MustCompile(`^Unknown element '((?s:.*))'$`)
 )
+
+// unknownElementID es el ID del diagnóstico de una propiedad desconocida (issue.DiagStructureUnknownElement;
+// esta herramienta no importa pkg/issue).
+const unknownElementID = "STRUCTURE_UNKNOWN_ELEMENT"
 
 // mutualExclusionID es el ID del diagnóstico que lista esas propiedades (issue.DiagStructureChoiceMutualExclusion;
 // esta herramienta no importa pkg/issue): otro mensaje que termine igual no las lista.
@@ -75,16 +86,22 @@ func lastSegment(loc string) string {
 // plus the slices: when both sides name slices they must be the same ones, in order. A gofhir
 // location that names no slice (an instance path such as "Bundle.entry[1]") is not held to one.
 func namesAgree(fam *Families, g GoIssue, h HL7Issue) bool {
-	m := hl7NamedElement.FindStringSubmatch(h.Text)
-	if m == nil {
-		return true
-	}
 	goLoc := g.Location()
-	id := m[1] + m[2] + m[3]
-	if m[3] != "" && listsVariant(g, m[3]) {
-		// Las propiedades son las del mismo objeto: la regla "parent" de la familia aceptaría también el
-		// objeto padre o un hijo, donde HL7 informa una propiedad que gofhir no atribuye a esta elección.
-		return Located(ruleEqual, ComparableGoLocation(goLoc), h.Location)
+	var id string
+	if um := hl7Unrecognized.FindStringSubmatch(h.Text); um != nil {
+		switch g.MessageID {
+		case unknownElementID:
+			return unknownKeyAgrees(g, um[1], h.Location)
+		case mutualExclusionID:
+			// Las propiedades son las del mismo objeto: la regla "parent" de la familia aceptaría también el
+			// objeto padre o un hijo, donde HL7 informa una propiedad que gofhir no atribuye a esta elección.
+			return listsVariant(g, um[1]) && Located(ruleEqual, ComparableGoLocation(goLoc), h.Location)
+		}
+		id = um[1]
+	} else if m := hl7NamedElement.FindStringSubmatch(h.Text); m != nil {
+		id = m[1] + m[2]
+	} else {
+		return true
 	}
 	want, got := lastSegment(id), lastSegment(goLoc)
 	if !strings.Contains(got, ":") {
@@ -112,6 +129,46 @@ func namesAgree(fam *Families, g GoIssue, h HL7Issue) bool {
 	return true
 }
 
+// unknownKeyAgrees dice si una desconocida de gofhir es la propiedad que HL7 no reconoce: `key` en el objeto
+// de ubicación hl7Parent. Se empareja cuando la clave literal es la misma (sin recortar) y el objeto dueño también.
+// El dueño sale de la expresión de gofhir y de la clave literal: con una clave con punto es la expresión entera (se
+// informa siempre en el padre, §6.2, y repetiría el final de la ruta del padre); con las demás, si la expresión termina
+// en "."+clave (padre + clave) es la expresión sin ese sufijo y, si no (la clave `[x]` va en el padre), es la expresión.
+// Ni el último segmento de la clave ni la regla "parent" de la familia deciden: dejarían emparejar claves hermanas
+// o de objetos vecinos.
+func unknownKeyAgrees(g GoIssue, key, hl7Parent string) bool {
+	m := goUnknownKey.FindStringSubmatch(g.Diagnostics)
+	if len(m) < 2 || m[1] != key {
+		return false
+	}
+	owner := g.Location()
+	if !strings.Contains(key, ".") {
+		if base, ok := strings.CutSuffix(owner, "."+key); ok {
+			owner = base
+		}
+	}
+	return Located(ruleEqual, ComparableGoLocation(owner), hl7Parent)
+}
+
+// unknownKeyOwner es la clave literal y el objeto dueño de una desconocida de gofhir, con la misma regla de
+// unknownKeyAgrees pero tolerante a los dos formatos de la expresión: padre + clave (el viejo) y padre (el nuevo,
+// §6.2), también para una clave con punto. Sirve para decidir si una desconocida reemplaza a otra: la clave y el
+// dueño tienen que ser los mismos, no solo el lugar.
+func unknownKeyOwner(g GoIssue) (key, owner string, ok bool) {
+	if g.MessageID != unknownElementID {
+		return "", "", false
+	}
+	m := goUnknownKey.FindStringSubmatch(g.Diagnostics)
+	if m == nil {
+		return "", "", false
+	}
+	owner = g.Location()
+	if base, cut := strings.CutSuffix(owner, "."+m[1]); cut {
+		owner = base
+	}
+	return m[1], ComparableGoLocation(owner), true
+}
+
 // GoIdentity identifies a gofhir error: its severity, diagnostic ID, raw location, and the detail
 // that tells two errors at one location apart: the constraint key for a constraint, and for a
 // cardinality error the slices of the element its message quotes (gofhir reports a slice child at
@@ -122,6 +179,9 @@ func (f *Families) GoIdentity(g GoIssue) string {
 	detail := g.Diagnostics
 	if g.MessageID != "" {
 		detail = ""
+		if m := goUnknownKey.FindStringSubmatch(g.Diagnostics); m != nil && g.MessageID == unknownElementID {
+			detail = m[1] // la clave literal: dos desconocidas hermanas no son el mismo error
+		}
 		if m := goConstraintKey.FindStringSubmatch(g.Diagnostics); m != nil {
 			detail = m[1]
 		} else if f.quotesElement(g) {
@@ -193,7 +253,10 @@ func assignOwners(fam *Families, gos []GoIssue, hls []HL7Issue) []int {
 		loc := ComparableGoLocation(g.Location())
 		for j, h := range hls {
 			for _, c := range classes {
-				if hlClass[j] == c.Name && Located(c.Rule, loc, h.Location) && namesAgree(fam, g, h) {
+				// El dueño de una desconocida frente a «Unrecognized property» lo decide namesAgree antes que la
+				// regla de ubicación de la familia (que rechazaría Patient.foo[0] frente a Patient).
+				located := isUnknownVsUnrecognized(g, h) || Located(c.Rule, loc, h.Location)
+				if hlClass[j] == c.Name && located && namesAgree(fam, g, h) {
 					edges[i] = append(edges[i], j)
 					break
 				}
@@ -225,6 +288,11 @@ func assignOwners(fam *Families, gos []GoIssue, hls []HL7Issue) []int {
 	}
 
 	return owner
+}
+
+// isUnknownVsUnrecognized dice si g es una desconocida de gofhir y h un «Unrecognized property» de HL7.
+func isUnknownVsUnrecognized(g GoIssue, h HL7Issue) bool {
+	return g.MessageID == unknownElementID && hl7Unrecognized.MatchString(h.Text)
 }
 
 // sortedBy returns a copy of xs sorted by key, computing each key once.

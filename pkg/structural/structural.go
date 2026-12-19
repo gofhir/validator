@@ -304,7 +304,7 @@ func (v *Validator) validateElement(
 			result.AddErrorWithID(
 				issue.DiagStructureUnknownElement,
 				map[string]any{"element": key},
-				elementFHIRPath,
+				unknownExpression(key, sdPath, fhirPath, idx),
 			)
 			continue
 		}
@@ -324,7 +324,7 @@ func (v *Validator) validateShadow(data map[string]any, key string, value any, s
 	base := v.shadowedElement(baseKey, sdPath, idx)
 	if base == nil {
 		// The base element doesn't exist or isn't a primitive
-		result.AddErrorWithID(issue.DiagStructureUnknownElement, map[string]any{"element": key}, fhirPath+"."+key)
+		result.AddErrorWithID(issue.DiagStructureUnknownElement, map[string]any{"element": key}, unknownExpression(key, sdPath, fhirPath, idx))
 		return
 	}
 	if _, isArray := data[baseKey].([]any); isArray && !base.elemDef.Repeats() {
@@ -333,6 +333,22 @@ func (v *Validator) validateShadow(data map[string]any, key string, value any, s
 	if v.checkShadowShape(data, baseKey, value, base, fhirPath+"."+baseKey, ctx, result) {
 		v.validateShadowContent(value, fhirPath+"."+key, ctx, result)
 	}
+}
+
+// unknownExpression dice dónde se informa una clave desconocida de un objeto en fhirPath (definición
+// sdPath): en el objeto mismo cuando la clave no es el nombre de un elemento, como hace HL7
+// ("Unrecognized property 'contact.name'" en el padre), y en padre + clave en los demás casos. Una clave
+// no es un nombre si tiene un punto, o si, sin un "_" inicial (la sombra de un primitivo), es
+// exactamente la ruta de un choice ("value[x]", cuya propiedad JSON lleva el tipo). Las claves "" y "_"
+// no cumplen ninguna de las dos condiciones: se informan en padre + clave.
+func unknownExpression(key, sdPath, fhirPath string, idx *elementIndex) string {
+	if strings.Contains(key, ".") {
+		return fhirPath
+	}
+	if ed := idx.byPath[sdPath+"."+strings.TrimPrefix(key, "_")]; ed != nil && strings.HasSuffix(ed.Path, "[x]") {
+		return fhirPath
+	}
+	return fhirPath + "." + key
 }
 
 // shadowedElement returns the element a "_baseKey" property is the sibling of: a primitive element
@@ -388,8 +404,9 @@ func (v *Validator) resolveElementDefinition(
 	elementName string,
 	idx *elementIndex,
 ) *resolvedElement {
-	// 1. Try exact path match
-	if elemDef := idx.byPath[elementPath]; elemDef != nil {
+	// 1. Prueba la coincidencia exacta de ruta: la clave nombra el elemento mismo, no una ruta ("contact.name") ni un
+	// choice por su ruta ("value[x]"), que JSON escribe con su tipo (formats.html#choice)
+	if elemDef := idx.byPath[elementPath]; registry.MatchesExactly(elementName, elemDef) {
 		typeName := ""
 		if len(elemDef.Type) == 1 {
 			typeName = elemDef.Type[0].Code
@@ -411,6 +428,9 @@ func (v *Validator) resolveElementDefinition(
 	}
 
 	// 2. Try resolving as choice type
+	if !registry.IsElementName(elementName) {
+		return nil
+	}
 	// Look for a choice type whose base matches the beginning of elementName.
 	// Scope to choice types defined as a direct child of elementPath's parent,
 	// so that baseName collisions across levels (e.g. Observation.value[x] vs

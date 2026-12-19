@@ -1,0 +1,125 @@
+4.0.1 backtick-key.json
+   Patient | Unrecognized property '`active`'
+4.0.1 bundle-entry-dotted.json
+   Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+   Bundle.entry[0].resource | Unrecognized property 'contact.name'
+4.0.1 bundle-entry-key-dotted.json
+   Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+   Bundle.entry[0] | Unrecognized property 'resource.id'
+4.0.1 contained-dotted.json
+   Patient.contained[0] | Unrecognized property 'contact.name'
+   Patient.contained[0]/*Organization/o1*/ | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibl
+4.0.1 contained-value-x.json
+   Patient.contained[0] | Unrecognized property 'value[x]'
+   Patient.generalPractitioner[0] | Invalid Resource target type. Found Observation, but expected one of ([Practitioner, Organization, P
+4.0.1 ext-known-dotted.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.4.1 is not allowed to be 
+   Patient.extension[0] | Unrecognized property 'extension.url'
+4.0.1 ext-known-valid.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.4.1 is not allowed to be 
+4.0.1 ext-known-value-x.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.4.1 is not allowed to be 
+   Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7
+   Patient.extension[0] | Extension.value[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefini
+   Patient.extension[0] | The Extension 'http://hl7.org/fhir/StructureDefinition/patient-birthTime' definition is for a simple
+   Patient.extension[0] | Unrecognized property 'value[x]'
+4.0.1 nested-resourcetype.json
+   Patient.contact[0] | Unrecognized property 'resourceType'
+4.0.1 obs-shadow-valid.json
+   (no errors)
+4.0.1 pat-shadow-dotted.json
+   Patient | Unrecognized property '_contact.gender'
+4.0.1 pat-shadow-valid.json
+   Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organizat
+4.0.1 q-recursive-choice-x.json
+   Questionnaire.item[0].item[0].enableWhen[0] | Constraint failed: que-7: 'If the operator is 'exists', the value must be a boolean'
+   Questionnaire.item[0].item[0].enableWhen[0] | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org
+   Questionnaire.item[0].item[0].enableWhen[0] | Unrecognized property 'answer[x]'
+4.0.1 q-recursive-dotted.json
+   Questionnaire.item[0].item[0] | Unrecognized property 'item.text'
+4.0.1 q-recursive-valid.json
+   (no errors)
+4.3.0 backtick-key.json
+   Patient | Unrecognized property '`active`'
+4.3.0 bundle-entry-dotted.json
+   Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http
+   Bundle.entry[0].resource | Unrecognized property 'contact.name'
+4.3.0 bundle-entry-key-dotted.json
+   Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http
+   Bundle.entry[0] | Unrecognized property 'resource.id'
+4.3.0 contained-dotted.json
+   Patient.contained[0] | Unrecognized property 'contact.name'
+   Patient.contained[0]/*Organization/o1*/ | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibl
+4.3.0 contained-value-x.json
+   Patient.contained[0] | Unrecognized property 'value[x]'
+   Patient.generalPractitioner[0] | Invalid Resource target type. Found Observation, but expected one of ([Practitioner, Organization, P
+4.3.0 ext-known-dotted.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.4.1 is not allowed to be 
+   Patient.extension[0] | Unrecognized property 'extension.url'
+4.3.0 ext-known-valid.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.4.1 is not allowed to be 
+4.3.0 ext-known-value-x.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.4.1 is not allowed to be 
+   Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7
+   Patient.extension[0] | Extension.value[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefini
+   Patient.extension[0] | The Extension 'http://hl7.org/fhir/StructureDefinition/patient-birthTime' definition is for a simple
+   Patient.extension[0] | Unrecognized property 'value[x]'
+4.3.0 nested-resourcetype.json
+   Patient.contact[0] | Unrecognized property 'resourceType'
+4.3.0 obs-shadow-valid.json
+   (no errors)
+4.3.0 pat-shadow-dotted.json
+   Patient | Unrecognized property '_contact.gender'
+4.3.0 pat-shadow-valid.json
+   Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organizat
+4.3.0 q-recursive-choice-x.json
+   Questionnaire.item[0].item[0].enableWhen[0] | Constraint failed: que-7: 'If the operator is 'exists', the value must be a boolean' (defined in htt
+   Questionnaire.item[0].item[0].enableWhen[0] | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org
+   Questionnaire.item[0].item[0].enableWhen[0] | Unrecognized property 'answer[x]'
+4.3.0 q-recursive-dotted.json
+   Questionnaire.item[0].item[0] | Unrecognized property 'item.text'
+4.3.0 q-recursive-valid.json
+   (no errors)
+5.0.0 backtick-key.json
+   Patient | Unrecognized property '`active`'
+5.0.0 bundle-entry-dotted.json
+   Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all 
+   Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http
+   Bundle.entry[0].resource | Unrecognized property 'contact.name'
+5.0.0 bundle-entry-key-dotted.json
+   Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all 
+   Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http
+   Bundle.entry[0] | Unrecognized property 'resource.id'
+5.0.0 contained-dotted.json
+   Patient.contained[0] | Unrecognized property 'contact.name'
+   Patient.contained[0]/*Organization/o1*/ | Constraint failed: org-1: 'The organization SHALL at least have a name or an identifier, and possibl
+5.0.0 contained-value-x.json
+   Patient.contained[0] | Unrecognized property 'value[x]'
+   Patient.generalPractitioner[0] | Invalid Resource target type. Found Observation, but expected one of ([Practitioner, Organization, P
+5.0.0 ext-known-dotted.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.2.0 is not allowed to be 
+   Patient.extension[0] | Unrecognized property 'extension.url'
+5.0.0 ext-known-valid.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.2.0 is not allowed to be 
+5.0.0 ext-known-value-x.json
+   Patient | The extension http://hl7.org/fhir/StructureDefinition/patient-birthTime v5.2.0 is not allowed to be 
+   Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7
+   Patient.extension[0] | Extension.value[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefini
+   Patient.extension[0] | The Extension 'http://hl7.org/fhir/StructureDefinition/patient-birthTime' definition is for a simple
+   Patient.extension[0] | Unrecognized property 'value[x]'
+5.0.0 nested-resourcetype.json
+   Patient.contact[0] | Unrecognized property 'resourceType'
+5.0.0 obs-shadow-valid.json
+   (no errors)
+5.0.0 pat-shadow-dotted.json
+   Patient | Unrecognized property '_contact.gender'
+5.0.0 pat-shadow-valid.json
+   Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organizat
+5.0.0 q-recursive-choice-x.json
+   Questionnaire.item[0].item[0].enableWhen[0] | Constraint failed: que-7: 'If the operator is 'exists', the value must be a boolean' (defined in htt
+   Questionnaire.item[0].item[0].enableWhen[0] | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org
+   Questionnaire.item[0].item[0].enableWhen[0] | Unrecognized property 'answer[x]'
+5.0.0 q-recursive-dotted.json
+   Questionnaire.item[0].item[0] | Unrecognized property 'item.text'
+5.0.0 q-recursive-valid.json
+   (no errors)

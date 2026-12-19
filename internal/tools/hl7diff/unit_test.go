@@ -329,8 +329,8 @@ func TestSecondReviewScenarios(t *testing.T) {
 	})
 	t.Run("1: an unknown element is named by HL7", func(t *testing.T) {
 		x := hl7(HL7Issue{File: f, Severity: "error", Key: "structure", Code: "structure", Location: "Questionnaire.item[0]", Text: "Unrecognized property 'bogus'"})
-		base := run(g("STRUCTURE_UNKNOWN_ELEMENT", "Questionnaire.item[0].bogus", "unknown"))
-		head := run(g("STRUCTURE_UNKNOWN_ELEMENT", "Questionnaire.item[0].linkId", "unknown"))
+		base := run(g("STRUCTURE_UNKNOWN_ELEMENT", "Questionnaire.item[0].bogus", "Unknown element 'bogus'"))
+		head := run(g("STRUCTURE_UNKNOWN_ELEMENT", "Questionnaire.item[0].linkId", "Unknown element 'linkId'"))
 		if verdict(base, head, x) {
 			t.Error("must fail")
 		}
@@ -780,5 +780,26 @@ func TestEmptyArrayPairsWithHL7ParserError(t *testing.T) {
 		if un := Assign(fam, []GoIssue{g}, []HL7Issue{x}); len(un.Paired) != 0 {
 			t.Errorf("%s at %s must not pair", x.Text, x.Location)
 		}
+	}
+}
+
+// Una clave literal con punto repite el final de la ruta de su padre (`contact[0].name` dentro de
+// Patient.contact[0].name): el dueño es la expresión entera, no la que queda al quitar el sufijo.
+func TestUnknownKeyOwnerOfDottedKey(t *testing.T) {
+	fam, err := LoadFamilies()
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := GoIssue{File: "p/x.json", Severity: "error", MessageID: "STRUCTURE_UNKNOWN_ELEMENT",
+		Expression: []string{"Patient.contact[0].name"}, Diagnostics: "Unknown element 'contact[0].name'"}
+	h := func(loc string) HL7Issue {
+		return HL7Issue{File: "p/x.json", Severity: "error", Key: "structure", Code: "structure", Location: loc,
+			Text: "Unrecognized property 'contact[0].name'"}
+	}
+	if un := Assign(fam, []GoIssue{g}, []HL7Issue{h("Patient.contact[0].name")}); len(un.Paired) != 1 {
+		t.Error("a dotted key must pair with HL7 at the object that owns it (the whole expression)")
+	}
+	if un := Assign(fam, []GoIssue{g}, []HL7Issue{h("Patient")}); len(un.Paired) != 0 {
+		t.Error("a dotted key must not pair with the same HL7 text at another object")
 	}
 }

@@ -1,0 +1,25 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+                           │ ../bench-base.txt │         ../bench-change.txt         │
+                           │      sec/op       │    sec/op      vs base              │
+ValidateMinimalPatient-12         19.55µ ± 15%    20.68µ ±  9%       ~ (p=0.130 n=8)
+ValidatePatientWithData-12        116.9µ ±  9%    114.8µ ±  4%       ~ (p=0.505 n=8)
+ValidateObservation-12            95.12µ ± 10%   101.65µ ± 30%       ~ (p=0.195 n=8)
+geomean                           60.12µ          62.25µ        +3.53%
+
+                           │ ../bench-base.txt │        ../bench-change.txt         │
+                           │       B/op        │     B/op      vs base              │
+ValidateMinimalPatient-12         19.12Ki ± 0%   19.13Ki ± 0%       ~ (p=0.304 n=8)
+ValidatePatientWithData-12        87.23Ki ± 0%   87.23Ki ± 0%       ~ (p=0.938 n=8)
+ValidateObservation-12            73.94Ki ± 0%   73.96Ki ± 0%       ~ (p=0.743 n=8)
+geomean                           49.78Ki        49.79Ki       +0.01%
+
+                           │ ../bench-base.txt │         ../bench-change.txt         │
+                           │     allocs/op     │  allocs/op   vs base                │
+ValidateMinimalPatient-12           243.0 ± 0%    243.0 ± 0%       ~ (p=1.000 n=8) ¹
+ValidatePatientWithData-12         1.779k ± 0%   1.779k ± 0%       ~ (p=1.000 n=8)
+ValidateObservation-12             1.372k ± 0%   1.373k ± 0%       ~ (p=0.608 n=8)
+geomean                             840.2         840.3       +0.01%
+¹ all samples are equal
