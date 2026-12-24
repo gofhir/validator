@@ -98,6 +98,13 @@ func newCrefRegistry() (*registry.Registry, error) {
 				elem("CrefChain.two:second.sub", "CrefChain.two.sub", "1", map[string]any{"type": bb}),
 				elem("CrefChain.two:second.sub.c", "CrefChain.two.sub.c", "1", map[string]any{"type": []any{map[string]any{"code": "HumanName"}}}),
 				elem("CrefChain.viaSub", "CrefChain.viaSub", "1", map[string]any{"contentReference": "#CrefChain.two:second.sub"}),
+				elem("CrefChain.deep", "CrefChain.deep", "1", map[string]any{"type": bb}),
+				elem("CrefChain.deep.s", "CrefChain.deep.s", "*", map[string]any{"type": bb, "slicing": map[string]any{"rules": "open"}}),
+				elem("CrefChain.deep.s.k", "CrefChain.deep.s.k", "1", map[string]any{"type": []any{map[string]any{"code": "Quantity"}}}),
+				elem("CrefChain.deep.s:a", "CrefChain.deep.s", "1", map[string]any{"sliceName": "a", "type": bb}),
+				elem("CrefChain.deep.s:a.k", "CrefChain.deep.s.k", "1", map[string]any{"type": []any{map[string]any{"code": "HumanName"}}}),
+				elem("CrefChain.deep.s:a.j", "CrefChain.deep.s.j", "1", map[string]any{"type": []any{map[string]any{"code": "boolean"}}}),
+				elem("CrefChain.viaDeep", "CrefChain.viaDeep", "1", map[string]any{"contentReference": "#CrefChain.deep"}),
 				elem("CrefChain.viaSecond", "CrefChain.viaSecond", "1", map[string]any{"contentReference": "#CrefChain.two:second"}),
 				elem("CrefChain.late", "CrefChain.late", "1", map[string]any{"contentReference": latePatientURL + "#Patient.name"}),
 				// typedSliced (Quantity) con un slice one que declara unit, y viaTyped -> el elemento, no el slice: unit es de Quantity
@@ -189,6 +196,11 @@ func TestNormalizeContentReferenceJudgesAtTheTarget(t *testing.T) {
 		{"target inside a sibling slice", `{"viaSub":{"c":{"given":["Ada"]}}}`, []any{"viaSub", "c"}, []string{"given"}, nil},
 		{"target inside a sibling slice with an unknown of its type", `{"viaSub":{"c":{"value":1}}}`, []any{"viaSub", "c"}, nil,
 			[]string{"CrefChain.viaSub.c.value|value"}},
+		// un descendiente con slices dentro del destino se indexa como buildElementIndex: el elemento sin slicing primero (k es
+		// Quantity, no el HumanName del slice a) y también los hijos de sus slices (j, de s:a)
+		{"sliced descendant keeps a slice's child", `{"viaDeep":{"s":[{"j":true}]}}`, []any{"viaDeep", "s", 0}, []string{"j"}, nil},
+		{"sliced descendant is judged by the unsliced element first", `{"viaDeep":{"s":[{"k":{"value":1}}]}}`,
+			[]any{"viaDeep", "s", 0, "k"}, []string{"value"}, nil},
 		// el destino es typedSliced, no su slice one: unit es de Quantity (los hijos de un slice no son los del destino sin slicing)
 		{"typed target with a sliced child declared", `{"viaTyped":{"value":1}}`, []any{"viaTyped"}, []string{"value"}, nil},
 		{"typed target, a child of the type", `{"viaTyped":{"unit":"x"}}`, []any{"viaTyped"}, []string{"unit"}, nil},

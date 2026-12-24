@@ -1256,3 +1256,9 @@ Si la ronda 4 no converge, no hay quinta: queda la opción B (§23.12).
     22–25 por otras sesiones. `TestEntryIndexesPerValidation`, el test en curso al cortarse, corrido alternado con
     `-race`: 25–29 s en main y 26–27 s en el candidato. El paquete aislado pasa en 536 s. La confirmación queda para el CI
     del commit nuevo.
+- **Mutaciones** (`v10/mutations-before-r4.md`), sobre 53:
+  - 50 detectadas: R4a solo con `-count=40`, y R5 solo con `-race` (7 de 9 corridas).
+  - R3b es equivalente: un nodo resuelto implica un snapshot publicado.
+  - G4a y G4b (los slices de un descendiente dentro del destino) eran un hueco. Los cubren dos filas nuevas (`viaDeep`), y
+    ahora ambas se detectan: 52 de 53.
+  - G6, sobre el oráculo: con un oráculo circular, la parte (a) pierde 7 de 8 defectos. Con `ChildrenOf` los detecta.
