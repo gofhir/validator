@@ -1193,3 +1193,66 @@ que la resolución no cambia ninguna salida del corpus.
   - R4a es probabilística: falla en 11 de 20 corridas.
   - R5 la detecta solo `-race`, en 5 de 5 corridas.
   - R3b es equivalente: un destino resuelto siempre tiene snapshot.
+
+### 23.14 Ronda 3 de code review (Codex, 24-12-2026): no converge, y el incremento se detiene (tope de 3 rondas)
+
+Codex cierra H3 y H4 de la ronda 2 (caché de fallos y carrera), las bajas de f07/f08 y de N7a, y todo lo de la ronda 1
+menos H1. Deja **2 altas, confirmadas** con las mutaciones de fixture que propone, en la copia `scratchpad/verify-cr3`:
+
+1. **Los hijos de un slice imponen hijos a un destino sin slicing.**
+   - `parents` se marca por path (`structural.go:175`), así que un hijo de `amount:one` marca `CrefModel.amount` como si
+     tuviera hijos propios.
+   - Con `amount:one.unit`, `viaModel[0].value` se informa como desconocida y se quita.
+   - **Corrección:** decidir por `ElementNode.Children` del nodo destino, no por path.
+2. **Un slice o reslice sin hijos pierde los que hereda.**
+   - El subárbol empieza en el destino (`structural.go:215`). `ChildrenOf` sube por `SliceOf` hasta el nodo que tiene hijos
+     (`instance_children.go:214`).
+   - Con `flag` declarado en `sliced` y no en `sliced:one`, `viaSlice.flag` se quita.
+   - **Corrección:** subir por `SliceOf` hasta el nodo con hijos.
+
+Las dos solo aparecen en definiciones con slicing bajo el destino de una `contentReference`, y en ningún caso del corpus
+(compare-baseline idéntico).
+
+**Bajas:**
+- el test de primitive todavía llama a `t.TempDir` dentro de `sync.Once`;
+- el comentario de `CurrentSnapshot` está en inglés, y la carta pide comentarios en español.
+
+**Estado:** la PR #239 queda en borrador y el merge, detenido. La decisión es del usuario.
+
+**Decisión del usuario (24-12-2026):** corregir las 2 altas, y autoriza una cuarta ronda de Codex fuera del tope. La
+corrección decide los hijos del destino por nodo, como `registry.ChildrenOf`: los `Children` del nodo y, si no tiene, los
+del primero que los tenga subiendo por `SliceOf`. El índice del destino se arma desde ese subárbol, que nunca incluye los
+slices hermanos.
+
+Antes de la ronda 4, por sugerencia de planes-44:
+- un test diferencial contra `registry.ChildrenOf`, sobre combinaciones generadas de destino;
+- la propiedad central: no se quita ningún hijo que `ChildrenOf` reconozca, y lo ambiguo o lo que no se resuelve no se quita;
+- el CI en verde en el commit nuevo.
+
+Si la ronda 4 no converge, no hay quinta: queda la opción B (§23.12).
+
+### 23.15 Corrección de la ronda 3
+
+- **Hijos por nodo:** `governingNode` toma el nodo si tiene `Children` y, si no, el primero que los tenga subiendo por
+  `SliceOf`. `elementIndex.subtree` arma, y guarda en caché, el índice de ese subárbol, sin los slices hermanos.
+  `walkContentReference` recorre la cadena en este orden: hijos propios, después la referencia, después el tipo. Se quitaron
+  `parents`, `buildSubtreeIndex` e `inSlice`.
+- **Tests:**
+  - 7 filas nuevas en `content_reference_unknown_test.go` (`viaTyped`, `viaBare`, `viaReslice`); 5 fallaban antes de la
+    corrección.
+  - `content_reference_generated_test.go` (diferencial): 16 destinos generados × 1–3 saltos, en la misma definición y con
+    `url#id`.
+    - (a) Los nombres de los hijos coinciden con `registry.ChildrenOf` en las 96 combinaciones.
+    - (b) Con `Normalize`, en 100 combinaciones (incluidos ciclos y destinos que no se resuelven), no se quita ningún hijo
+      que `ChildrenOf` reconozca y solo se informa `zz`. Antes de la corrección fallaban 30.
+- **Bajas:**
+  - `loader.NewLoader(crefDir)` en el test de primitive;
+  - el comentario de `CurrentSnapshot`, en español.
+- **Verificación:**
+  - compare-baseline contra 130aabf6: idéntico (`v10/compare-baseline-cr3.txt`).
+  - `go test ./pkg/structural ./pkg/primitive ./pkg/constraint ./pkg/registry`, `-race ./pkg/structural` y
+    `./pkg/validator` pasan.
+  - `make check` pasa vet y lint, pero corta `pkg/validator` a los 10 minutos con `-race`, con la máquina a una carga de
+    22–25 por otras sesiones. `TestEntryIndexesPerValidation`, el test en curso al cortarse, corrido alternado con
+    `-race`: 25–29 s en main y 26–27 s en el candidato. El paquete aislado pasa en 536 s. La confirmación queda para el CI
+    del commit nuevo.

@@ -268,7 +268,10 @@ siempre (también `resourceType` y una desconocida). Paso 2 hecho: [plan v1](202
   - Rechazadas con evidencia: alta 3 y baja 9.
   - Corregidas y verificadas (§23.11): `make check` en verde, compare-baseline idéntico al de antes y mutaciones 32 de 33 (N7a equivalente). La 10 no era equivalente: ahora la detecta un caso medido en HL7.
   - Ronda 2 (§23.12): no converge, con 4 altos confirmados. Corregidos y verificados (§23.13): `make check` en verde, compare-baseline idéntico y 42 mutaciones detectadas de 43.
-  **Próximo:** commit, push y PR en borrador; después la ronda 3, la última.
+  - Commit f5afa05b; PR #239 en borrador (https://github.com/gofhir/validator/pull/239).
+  - Ronda 3 (§23.14): no converge, con 2 altas confirmadas (decidir hijos por nodo y no por path; heredar por `SliceOf`). El incremento queda detenido por el tope de 3 rondas.
+  - Decisión del usuario: corregir las 2 altas, con una cuarta ronda autorizada.
+  **Próximo:** corrección (Sonnet, tests primero), mutaciones, compare-baseline y ronda 4. Si converge, merge y release.
   **Decisión del usuario (24-12):**
   - commit, push y PR (borrador mientras falte la ronda 3);
   - al terminar los arreglos, merge;

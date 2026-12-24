@@ -31,7 +31,7 @@ var (
 func crefRegistry(t *testing.T) *registry.Registry {
 	t.Helper()
 	crefOnce.Do(func() {
-		l := loader.NewLoader(t.TempDir())
+		l := loader.NewLoader(crefDir)
 		var pkgs []*loader.Package
 		for _, data := range specs.GetPackages("4.0.1") {
 			p, err := l.LoadFromTgzData(data)
@@ -63,6 +63,9 @@ func crefRegistry(t *testing.T) *registry.Registry {
 	})
 	if errCref != nil {
 		t.Fatal(errCref)
+	}
+	if crefReg == nil {
+		t.Fatal("the cref registry is not loaded")
 	}
 	return crefReg
 }

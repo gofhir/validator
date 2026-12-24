@@ -100,6 +100,18 @@ func newCrefRegistry() (*registry.Registry, error) {
 				elem("CrefChain.viaSub", "CrefChain.viaSub", "1", map[string]any{"contentReference": "#CrefChain.two:second.sub"}),
 				elem("CrefChain.viaSecond", "CrefChain.viaSecond", "1", map[string]any{"contentReference": "#CrefChain.two:second"}),
 				elem("CrefChain.late", "CrefChain.late", "1", map[string]any{"contentReference": latePatientURL + "#Patient.name"}),
+				// typedSliced (Quantity) con un slice one que declara unit, y viaTyped -> el elemento, no el slice: unit es de Quantity
+				elem("CrefChain.typedSliced", "CrefChain.typedSliced", "*", map[string]any{"type": []any{map[string]any{"code": "Quantity"}}, "slicing": map[string]any{"rules": "open"}}),
+				elem("CrefChain.typedSliced:one", "CrefChain.typedSliced", "1", map[string]any{"sliceName": "one", "type": []any{map[string]any{"code": "Quantity"}}}),
+				elem("CrefChain.typedSliced:one.unit", "CrefChain.typedSliced.unit", "1", map[string]any{"type": []any{map[string]any{"code": "string"}}}),
+				elem("CrefChain.viaTyped", "CrefChain.viaTyped", "1", map[string]any{"contentReference": "#CrefChain.typedSliced"}),
+				// inherit declara flag; el slice bare y su reslice bare/r no tienen hijos propios y heredan los de su base
+				elem("CrefChain.inherit", "CrefChain.inherit", "*", map[string]any{"type": bb, "slicing": map[string]any{"rules": "open"}}),
+				elem("CrefChain.inherit.flag", "CrefChain.inherit.flag", "1", map[string]any{"type": []any{map[string]any{"code": "boolean"}}}),
+				elem("CrefChain.inherit:bare", "CrefChain.inherit", "1", map[string]any{"sliceName": "bare", "type": bb, "slicing": map[string]any{"rules": "open"}}),
+				elem("CrefChain.inherit:bare/r", "CrefChain.inherit", "1", map[string]any{"sliceName": "bare/r", "type": bb}),
+				elem("CrefChain.viaBare", "CrefChain.viaBare", "1", map[string]any{"contentReference": "#CrefChain.inherit:bare"}),
+				elem("CrefChain.viaReslice", "CrefChain.viaReslice", "1", map[string]any{"contentReference": "#CrefChain.inherit:bare/r"}),
 			)
 			if b, err = json.Marshal(sd); err != nil {
 				return nil, err
@@ -177,6 +189,17 @@ func TestNormalizeContentReferenceJudgesAtTheTarget(t *testing.T) {
 		{"target inside a sibling slice", `{"viaSub":{"c":{"given":["Ada"]}}}`, []any{"viaSub", "c"}, []string{"given"}, nil},
 		{"target inside a sibling slice with an unknown of its type", `{"viaSub":{"c":{"value":1}}}`, []any{"viaSub", "c"}, nil,
 			[]string{"CrefChain.viaSub.c.value|value"}},
+		// el destino es typedSliced, no su slice one: unit es de Quantity (los hijos de un slice no son los del destino sin slicing)
+		{"typed target with a sliced child declared", `{"viaTyped":{"value":1}}`, []any{"viaTyped"}, []string{"value"}, nil},
+		{"typed target, a child of the type", `{"viaTyped":{"unit":"x"}}`, []any{"viaTyped"}, []string{"unit"}, nil},
+		{"typed target with an unknown", `{"viaTyped":{"zz":1}}`, []any{"viaTyped"}, nil, []string{"CrefChain.viaTyped.zz|zz"}},
+		// un slice y un reslice sin hijos propios heredan los de su base
+		{"slice without children inherits", `{"viaBare":{"flag":true}}`, []any{"viaBare"}, []string{"flag"}, nil},
+		{"reslice without children inherits", `{"viaReslice":{"flag":true}}`, []any{"viaReslice"}, []string{"flag"}, nil},
+		{"slice without children inherits, with an unknown", `{"viaBare":{"flag":true,"zz":1}}`, []any{"viaBare"}, []string{"flag"},
+			[]string{"CrefChain.viaBare.zz|zz"}},
+		{"reslice without children inherits, with an unknown", `{"viaReslice":{"flag":true,"zz":1}}`, []any{"viaReslice"}, []string{"flag"},
+			[]string{"CrefChain.viaReslice.zz|zz"}},
 		// los hijos propios van antes que la contentReference (ChildrenOf): ownFirst tiene flag, no when
 		{"own children first", `{"ownFirst":{"flag":"s"}}`, []any{"ownFirst"}, []string{"flag"}, nil},
 		{"own children first with an unknown", `{"ownFirst":{"flag":"s","zz":1}}`, []any{"ownFirst"}, []string{"flag"},

@@ -79,19 +79,19 @@ type elementIndex struct {
 	// choiceTypes maps choice type base paths (without [x]) to their ElementDefinitions
 	// e.g., "Patient.deceased" -> ElementDefinition for "Patient.deceased[x]"
 	choiceTypes map[string]*registry.ElementDefinition
-	// parents son las rutas que tienen hijos en el snapshot (los hijos propios van antes que la contentReference, como en
-	// Registry.ChildrenOf)
-	parents map[string]bool
+	// subtrees guarda, por nodo que gobierna los hijos de una contentReference, el índice de su subárbol (*elementIndex): se arma
+	// una vez, no por objeto. Los índices se comparten entre goroutines.
+	subtrees sync.Map // map[*registry.ElementNode]*elementIndex
 	// targets guarda, por elemento con contentReference, adonde apunta (*contentTarget): se resuelve una vez, no por objeto.
 	// Los índices se comparten entre goroutines.
 	targets sync.Map // map[*registry.ElementDefinition]*contentTarget
 }
 
-// contentTarget es el elemento al que apunta una contentReference y el índice de su definición; def es nil si la referencia no
+// contentTarget es el nodo al que apunta una contentReference y el índice de su definición entera; node es nil si la referencia no
 // resuelve (destino no cargado): lo que cuelga de ella no se juzga.
 type contentTarget struct {
-	def *registry.ElementDefinition
-	idx *elementIndex
+	node *registry.ElementNode
+	idx  *elementIndex
 }
 
 // resolvedElement contains the ElementDefinition and the resolved type name (for choice types).
@@ -154,7 +154,6 @@ func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
 		sd:          sd,
 		byPath:      make(map[string]*registry.ElementDefinition),
 		choiceTypes: make(map[string]*registry.ElementDefinition),
-		parents:     make(map[string]bool),
 	}
 
 	snap := sd.CurrentSnapshot() // única lectura, bajo el cerrojo del registro: ver elementIndex.snapshot
@@ -170,11 +169,8 @@ func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
 	return idx
 }
 
-// add indexa elem: su ruta y la de su padre, y la base de un elemento de elección.
+// add indexa elem: su ruta y la base de un elemento de elección.
 func (idx *elementIndex) add(elem *registry.ElementDefinition) {
-	if dot := strings.LastIndexByte(elem.Path, '.'); dot >= 0 {
-		idx.parents[elem.Path[:dot]] = true
-	}
 	// The element itself, not a slice's: a snapshot lists an element before its slices, whose
 	// elements share its paths and may allow fewer types (a slice of Parameters.parameter whose
 	// value[x] is a boolean leaves another parameter's valueString the element's).
@@ -190,21 +186,37 @@ func (idx *elementIndex) add(elem *registry.ElementDefinition) {
 	}
 }
 
-// buildSubtreeIndex arma el índice del subárbol de node, un slice o un elemento dentro de uno, de la definición de full: sus
-// descendientes, con sus slices, en el orden del snapshot, por ruta como el índice de la definición. Un slice hermano tiene las
-// rutas de node pero no su definición (otro tipo en detail): con el índice de la definición entera, el primer elemento de cada ruta
-// gana, y ese puede ser el del hermano. Hereda el snapshot de full.
-func buildSubtreeIndex(full *elementIndex, node *registry.ElementNode) *elementIndex {
-	idx := &elementIndex{
-		sd:          full.sd,
-		snapshot:    full.snapshot,
+// governingNode es el nodo cuyos hijos gobiernan a node (los hijos propios van antes que la contentReference y el tipo, como en
+// Registry.ChildrenOf): node mismo si los tiene, si no el primero de su cadena SliceOf que los tiene (un slice o reslice sin
+// hijos propios hereda los de su base); nil si ninguno. Se decide por nodo, nunca por ruta: los slices comparten la ruta del
+// elemento y sus hijos no son los de este.
+func governingNode(node *registry.ElementNode) *registry.ElementNode {
+	for n := node; n != nil; n = n.SliceOf {
+		if len(n.Children) > 0 {
+			return n
+		}
+	}
+	return nil
+}
+
+// subtree devuelve el índice del subárbol de gov, un nodo de idx que tiene hijos: sus hijos y descendientes, con sus slices, por
+// ruta como el índice de la definición (el elemento sin slice primero, como buildElementIndex). Nunca incluye a los slices
+// hermanos de gov, que tienen sus rutas pero no su definición. Hereda el sd y el snapshot de idx; se arma una vez por nodo.
+func (idx *elementIndex) subtree(gov *registry.ElementNode) *elementIndex {
+	if cached, ok := idx.subtrees.Load(gov); ok {
+		if t, ok := cached.(*elementIndex); ok {
+			return t
+		}
+	}
+	sub := &elementIndex{
+		sd:          idx.sd,
+		snapshot:    idx.snapshot,
 		byPath:      make(map[string]*registry.ElementDefinition),
 		choiceTypes: make(map[string]*registry.ElementDefinition),
-		parents:     make(map[string]bool),
 	}
 	var visit func(n *registry.ElementNode)
 	visit = func(n *registry.ElementNode) {
-		idx.add(n.Def)
+		sub.add(n.Def)
 		for _, c := range n.Children {
 			visit(c)
 		}
@@ -212,18 +224,15 @@ func buildSubtreeIndex(full *elementIndex, node *registry.ElementNode) *elementI
 			visit(s)
 		}
 	}
-	visit(node)
-	return idx
-}
-
-// inSlice dice si node es un slice o está dentro de uno.
-func inSlice(node *registry.ElementNode) bool {
-	for n := node; n != nil; n = n.Parent {
-		if n.SliceOf != nil {
-			return true
+	for _, c := range gov.Children {
+		visit(c)
+	}
+	if actual, loaded := idx.subtrees.LoadOrStore(gov, sub); loaded {
+		if t, ok := actual.(*elementIndex); ok {
+			return t
 		}
 	}
-	return false
+	return sub
 }
 
 // getOrBuildIndex returns a cached element index or builds and caches a new one. Solo se guarda el índice de una definición con
@@ -845,9 +854,10 @@ func (v *Validator) validateComplexElement(
 }
 
 // validateContentReference sigue data, el valor de un elemento con contentReference, con la definición del elemento al que apunta:
-// la misma u otra (url#id), de un contenedor en línea o de un tipo de datos, que a su vez puede ser una contentReference. Si el
-// snapshot desenrolla hijos bajo el elemento, esos van primero, como en Registry.ChildrenOf. Una referencia que no resuelve, o una
-// cadena que no termina, no se juzga: ni se informa ni se quita lo que cuelga de ella.
+// la misma u otra (url#id), de un contenedor en línea o de un tipo de datos, que a su vez puede ser una contentReference. En cada
+// nodo, como en Registry.ChildrenOf: los hijos propios (o los de su base, si es un slice sin hijos), luego la contentReference,
+// luego el tipo. Todo se decide por nodo, no por ruta. Una referencia que no resuelve, o una cadena que no termina, no se juzga:
+// ni se informa ni se quita lo que cuelga de ella.
 func (v *Validator) validateContentReference(
 	data map[string]any,
 	elemDef *registry.ElementDefinition,
@@ -856,52 +866,66 @@ func (v *Validator) validateContentReference(
 	ctx *validationContext,
 	result *issue.Result,
 ) {
+	if idx.sd == nil {
+		return
+	}
+	node := idx.sd.Tree().ByID(elemDef.ID)
+	if node == nil {
+		return
+	}
+	final, fidx, gov, ok := v.walkContentReference(node, idx)
+	if !ok {
+		return
+	}
+	if gov != nil {
+		v.validateElement(data, final.Def.Path, fhirPath, fidx.subtree(gov), ctx, result)
+		return
+	}
+	v.validateComplexElement(data, &resolvedElement{elemDef: final.Def}, final.Def.Path, fhirPath, fidx, ctx, result)
+}
+
+// walkContentReference sigue la cadena de contentReference desde node, un nodo de idx, hasta el nodo que gobierna: devuelve ese
+// nodo, el índice de su definición, y gov, el nodo cuyos hijos gobiernan (nil si ninguno: manda el tipo). Si la
+// cadena no resuelve o no termina (MaxContentReferenceHops), ok es false y no se juzga.
+func (v *Validator) walkContentReference(node *registry.ElementNode, idx *elementIndex) (final *registry.ElementNode, fidx *elementIndex, gov *registry.ElementNode, ok bool) {
 	for hops := 0; ; hops++ {
-		// En cada nodo, el destino final incluido: los hijos propios, luego la contentReference, luego el tipo.
-		if idx.parents[elemDef.Path] {
-			v.validateElement(data, elemDef.Path, fhirPath, idx, ctx, result)
-			return
-		}
-		if elemDef.ContentReference == nil {
-			v.validateComplexElement(data, &resolvedElement{elemDef: elemDef}, elemDef.Path, fhirPath, idx, ctx, result)
-			return
+		if gov = governingNode(node); gov != nil || node.Def.ContentReference == nil {
+			return node, idx, gov, true
 		}
 		if hops >= registry.MaxContentReferenceHops {
-			return
+			return nil, nil, nil, false
 		}
-		target := v.resolveContentTarget(idx, elemDef)
-		if target.def == nil {
-			return
+		target := v.resolveContentTarget(idx, node)
+		if target.node == nil {
+			return nil, nil, nil, false
 		}
-		elemDef, idx = target.def, target.idx
+		node, idx = target.node, target.idx
 	}
 }
 
-// resolveContentTarget resuelve la contentReference de elemDef, un elemento de idx, una vez por elemento. Solo guarda la
-// resolución que tuvo éxito, con el índice de un snapshot: un destino que aún no resuelve (definición sin snapshot, que otro
-// recibe después con EnsureSnapshot) se calcula de nuevo cada vez. Un destino que es un slice, o está dentro de uno, se juzga con
-// el índice de su subárbol, no con el de la definición, donde un slice hermano tiene sus rutas.
-func (v *Validator) resolveContentTarget(idx *elementIndex, elemDef *registry.ElementDefinition) *contentTarget {
-	if cached, ok := idx.targets.Load(elemDef); ok {
+// resolveContentTarget resuelve la contentReference de node, un nodo de idx, una vez por elemento. Solo guarda la resolución que
+// tuvo éxito, con el índice de un snapshot: un destino que aún no resuelve (definición sin snapshot, que otro recibe después con
+// EnsureSnapshot) se calcula de nuevo cada vez. El índice del destino es el de su definición; los hijos que se miran son los de
+// su nodo (elementIndex.subtree), que se arma una vez y se guarda en ese índice.
+func (v *Validator) resolveContentTarget(idx *elementIndex, node *registry.ElementNode) *contentTarget {
+	if cached, ok := idx.targets.Load(node.Def); ok {
 		if t, ok := cached.(*contentTarget); ok {
 			return t
 		}
 	}
 	target := &contentTarget{}
 	if idx.sd != nil {
-		if node := idx.sd.Tree().ByID(elemDef.ID); node != nil {
-			if tsd, tnode, _ := v.registry.ContentReferenceTarget(idx.sd, node); tnode != nil {
-				target.def, target.idx = tnode.Def, v.getOrBuildIndex(tsd)
-				if inSlice(tnode) {
-					target.idx = buildSubtreeIndex(target.idx, tnode)
-				}
-			}
+		if tsd, tnode, _ := v.registry.ContentReferenceTarget(idx.sd, node); tnode != nil {
+			target.node, target.idx = tnode, v.getOrBuildIndex(tsd)
 		}
 	}
-	if target.def == nil || target.idx.snapshot == nil {
+	if target.node == nil || target.idx.snapshot == nil {
 		return &contentTarget{}
 	}
-	if actual, loaded := idx.targets.LoadOrStore(elemDef, target); loaded {
+	if gov := governingNode(target.node); gov != nil {
+		target.idx.subtree(gov) // se arma y se guarda una vez, no en cada objeto
+	}
+	if actual, loaded := idx.targets.LoadOrStore(node.Def, target); loaded {
 		if t, ok := actual.(*contentTarget); ok {
 			return t
 		}

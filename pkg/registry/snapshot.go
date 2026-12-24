@@ -98,8 +98,8 @@ func (r *Registry) EnsureSnapshot(ctx context.Context, sd *StructureDefinition) 
 	return err
 }
 
-// CurrentSnapshot returns the snapshot sd holds now, read under the lock [Registry.EnsureSnapshot] publishes it with, or nil.
-// A caller that may run while another goroutine generates sd's snapshot reads it here, not from the field.
+// CurrentSnapshot devuelve el snapshot que sd tiene ahora, leído bajo el cerrojo con que [Registry.EnsureSnapshot] lo publica, o nil
+// si no tiene. Quien puede correr mientras otra goroutine genera el snapshot de sd lo lee aquí, no del campo.
 func (sd *StructureDefinition) CurrentSnapshot() *Snapshot { return sd.storedSnapshot() }
 
 // storedSnapshot returns the snapshot sd holds, under its lock.
