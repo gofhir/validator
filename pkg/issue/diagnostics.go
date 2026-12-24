@@ -793,6 +793,25 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 	},
 }
 
+// choiceVariantDiscardedTemplate es el texto del descarte de una clave de un elemento de elección que no se lee porque
+// otra variante es la que se conserva (formats.html#choice). Lo informa un STRUCTURE_CHOICE_MUTUAL_EXCLUSION por clave
+// literal descartada, en vez del agregado de su plantilla, que lista todas las alternativas de un objeto.
+const choiceVariantDiscardedTemplate = "'{discarded}' is not read: only one variant of choice type '{base}[x]' is allowed, and '{kept}' is the one read"
+
+// AddChoiceVariantDiscarded agrega, en expression (el objeto dueño), el descarte de la clave literal discarded de
+// la alternativa que no se lee del elemento de elección base[x]: kept es el nombre de la variante que se lee.
+// Lleva el ID de DiagStructureChoiceMutualExclusion.
+func (r *Result) AddChoiceVariantDiscarded(discarded, base, kept string, expression ...string) {
+	tmpl := diagnosticTemplates[DiagStructureChoiceMutualExclusion]
+	r.Issues = append(r.Issues, Issue{
+		Severity:    tmpl.Severity,
+		Code:        tmpl.Code,
+		Diagnostics: formatTemplate(choiceVariantDiscardedTemplate, map[string]any{"discarded": discarded, "base": base, "kept": kept}),
+		Expression:  expression,
+		MessageID:   string(DiagStructureChoiceMutualExclusion),
+	})
+}
+
 // FormatDiagnostic formats a diagnostic message with the given parameters.
 func FormatDiagnostic(id DiagnosticID, params map[string]any) string {
 	tmpl, ok := diagnosticTemplates[id]

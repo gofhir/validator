@@ -1,0 +1,35 @@
+mutation	description	file:line	command	result	first failing test
+M1	select by map order (first seen wins)	internal/elementvalues/elementvalues.go:210	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=5	caught	TestNormalizeChoiceSurvivors
+M2	select alphabetically	internal/elementvalues/elementvalues.go:210	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M3	rank by node's own (profile) type list, not Types.ChoiceTypes	internal/elementvalues/elementvalues.go:197	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceUsesBaseTypesWithAProfile
+M4	count _valueX shadow of complex type as presence	internal/elementvalues/elementvalues.go:133	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M5	fall back to next variant when winner malformed (null/array/empty)	internal/elementvalues/elementvalues.go:206	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M6	walk the losers (do not skip)	pkg/structural/structural.go:290	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceLoserIsNotWalked
+M7	single aggregate diagnostic (only first loser emits)	pkg/structural/structural.go:367	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceDiscardOrderAndCoordinates
+M8	one diagnostic per variant (merge valueX and _valueX)	pkg/structural/structural.go:367	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M9	owner location instead of key location	pkg/structural/structural.go:368	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceDiscardOrderAndCoordinates
+M10	do not remove loser from exact twin	pkg/structural/normalize.go:711	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M11	edit parsed map before encoding twin	pkg/structural/normalize.go:689	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeRollsBackWhenTheTwinCannotBeEncoded
+M12	a discard marks its owner (remove && !x.discard)	pkg/structural/normalize.go:217	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeLegacyContentMethods
+M13	on encode failure do not re-run legacy walk	pkg/structural/normalize.go:192	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeRollsBackWhenTheTwinCannotBeEncoded
+M14	hl7diff: drop literal key from choice identity (GoIdentity)	internal/tools/hl7diff/match.go:245	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardIdentityIncludesKey
+M15	hl7diff: replaces() ignores owner/key for choice	internal/tools/hl7diff/invariant.go:276	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardRemovalIsNotExcusedBySibling
+M16a	hl7diff: never project primitive-shadow index	internal/tools/hl7diff/match.go:184	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardShadowIndexProjection
+M16b	hl7diff: always project primitive-shadow index	internal/tools/hl7diff/match.go:184	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardOwnerMustMatch
+M17	hl7diff: no merge of two gofhir discards onto one HL7 row	internal/tools/hl7diff/match.go:321	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardMergedRowOfSharedShadowItems
+M18	discard severity warning	pkg/issue/diagnostics.go:806	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceDiscardOrderAndCoordinates
+M19	markLoser no-op	pkg/structural/structural.go:389	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeLegacyContentMethods
+M20	hl7diff: choiceAgrees ignores owner	internal/tools/hl7diff/match.go:141	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardOwnerMustMatch
+M21	hl7diff: choiceAgrees ignores key	internal/tools/hl7diff/match.go:141	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardPairsByLiteralKey
+M22	variantKey: shadow of a loser not discarded	internal/elementvalues/elementvalues.go:237	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M23	hl7diff: drop per-(owner,key) multiplicity (taken)	internal/tools/hl7diff/match.go:322	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardDuplicateOwnerKeyIsAFinding
+M24	hl7diff: sharesRow allows same written owner	internal/tools/hl7diff/match.go:328	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1 ;; go test ./pkg/structural ./pkg/validator ./internal/tools/hl7diff ./internal/elementvalues ./pkg/registry -failfast -count=1	SURVIVED	
+M25	hl7diff: primitive projection ignores run release (default release)	internal/tools/hl7diff/primitive.go:61	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardShadowIndexFollowsTheRunRelease
+M26	hl7diff primitive.go: childOf does not resolve typed choice segments	internal/tools/hl7diff/primitive.go:119	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardShadowIndexThroughTypedChoiceAndEmbeddedResource
+M27	hl7diff primitive.go: ignore HL7 resource comment	internal/tools/hl7diff/primitive.go:45	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardShadowIndexThroughTypedChoiceAndEmbeddedResource
+M28	inject warning for Observation in pkg/validator/validator.go (acceptance)	pkg/validator/validator.go:844	go test ./pkg/validator/ -run 'Choice' -failfast -count=1	caught	TestChoiceSelection
+M29	Registry.ChoiceTypes returns node.Def.Type always	pkg/registry/registry.go:752	go test ./pkg/registry/ ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard|Legacy' -failfast -count=1	caught	TestChoiceTypeBaseElement
+caught 29 of 30
+Survivor M24: equivalent mutant (sharesRow's `Location() != g.Location()` is redundant: taken[id] already rejects a same-owner+key duplicate whose twin has a row; no input exposes it).
+Total time: baseline 9s + mutations 128s (two passes; 3 mutations re-run after fixing compile errors in M1, M2, M21)
+Restore: cmp of every touched file against bak2 verified.

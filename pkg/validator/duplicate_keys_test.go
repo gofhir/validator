@@ -31,6 +31,7 @@ var (
 	dkDuplicateText = regexp.MustCompile(`(?s)^The JSON property '(.*)' is a duplicate and will be ignored$`)
 	dkFoundText     = regexp.MustCompile(`but found (\d+)`)
 	dkUnknownText   = regexp.MustCompile(`(?s)^Unknown element '(.*)'$`)
+	dkDiscardText   = regexp.MustCompile(`(?s)^'[^']+' is not read: only one variant of choice type '[^']+\[x\]' is allowed, and '[^']+' is the one read$`)
 	dkIndex         = regexp.MustCompile(`\[\d+\]`)
 )
 
@@ -66,6 +67,9 @@ func dkIssue(is issue.Issue) irIssue {
 		}
 	case strings.HasPrefix(is.Diagnostics, "Invalid JSON"):
 		return irIssue{"invalid-json", expr}
+	case id == issue.DiagStructureChoiceMutualExclusion && dkDiscardText.MatchString(is.Diagnostics):
+		// El descarte de una variante es el «Unrecognized property» de HL7, en el objeto que la tiene.
+		return irIssue{"unknown", expr}
 	case id == issue.DiagStructureUnknownElement:
 		// HL7 da el objeto que contiene la propiedad; gofhir, la propiedad.
 		if m := dkUnknownText.FindStringSubmatch(is.Diagnostics); m != nil {
@@ -149,10 +153,11 @@ func dkDeliberate(name string, want []irIssue) []irIssue {
 
 // dkKnown son divergencias previas con HL7, que no tienen que ver con las claves repetidas ni con #221: se quitan
 // del esperado, una por entrada (como irKnown).
-var dkKnown = map[string][]struct{ item, reason string }{
-	"choice-two-types": {{"unknown @ Patient.extension[0]",
-		"HL7 lee valueCode y valueString juntos y da «Unrecognized property 'valueCode'»; gofhir da STRUCTURE_CHOICE_MUTUAL_EXCLUSION (otro tipo)"}},
-}
+//
+// Ya no hay ninguna: «choice-two-types» era una (HL7 da «Unrecognized property» por una variante y gofhir una exclusión mutua
+// agregada). Con docs/plans/2026-12-20-choice-variant-selection.md (v4) gofhir descarta una clave por variante, igual que HL7:
+// HL7 7.0.8 conserva valueCode (primera de la base) y descarta valueString (choice-r2/extension-order-out.json, Patient.extension[0]).
+var dkKnown = map[string][]struct{ item, reason string }{}
 
 func dkLoadExpected(t *testing.T) map[string]map[string][]irIssue {
 	t.Helper()

@@ -1,0 +1,828 @@
+{
+ "4.0.1": {
+  "in-profiled/bind-loser": [
+   "error BINDING_REQUIRED @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/bind-winner": [
+   "error BINDING_REQUIRED_NO_CODING @ Observation.component[0].valueCodeableConcept",
+   "error CODE_NOT_IN_CODESYSTEM @ Observation.component[0].valueCodeableConcept.coding[0].code",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/forbid-winner": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[1].valueString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/inv-loser": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/inv-winner": [
+   "error CONSTRAINT_FAILED:cv-1 @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pattern-loser": [
+   "error FIXED_VALUE_MISMATCH @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pattern-winner": [
+   "error FIXED_VALUE_MISMATCH @ Observation.component[0].valueString",
+   "error PATTERN_ITEM_UNMATCHED @ Observation.component[0].valueCodeableConcept",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pcard-loser": [
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[0].valuePeriod",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pcard-winner": [
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[0].valueString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/profile": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[2]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[1].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[2].valueBoolean",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[2].valueString"
+  ],
+  "in-profiled/reorder": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/slice-loser": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valuePeriod",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/slice-winner": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valueQuantity",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/t21": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].valueTiming.repeat",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in-profiled/t21one": [
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in-profiled/t21rev": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].valueTiming.repeat",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in/bundle-entry": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Bundle.entry[0].resource.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Bundle.entry[0].resource"
+  ],
+  "in/bundle-resources": [
+   "error CONSTRAINT_FAILED:bdl-15 @ Bundle",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[0]",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[1]",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[2]",
+   "error CONSTRAINT_FAILED:inv-1 @ Bundle.entry[3].resource.parameter[0]",
+   "error STRUCTURE_EMPTY_OBJECT @ Bundle.entry[0].resource",
+   "error STRUCTURE_EMPTY_OBJECT @ Bundle.entry[3].resource.parameter[0].resource",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Bundle.entry[0].resource",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Bundle.entry[3].resource.parameter[0].resource",
+   "error STRUCTURE_OBJECT_EXPECTED @ Bundle.entry[2].resource",
+   "error STRUCTURE_UNKNOWN_RESOURCE @ Bundle.entry[1].resource"
+  ],
+  "in/card-loser": [
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Questionnaire"
+  ],
+  "in/card-winner": [
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerBoolean",
+   "warning CONSTRAINT_FAILED:dom-6 @ Questionnaire"
+  ],
+  "in/choice-permuted": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[3]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[4]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.extension[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.extension[0].valueString"
+  ],
+  "in/competing-choices": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[3]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[4]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[6]",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[0].valueQuantity",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[1].valueCodeableConcept",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[2].valuePeriod",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[3].valuePeriod",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[3].valueRange",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[5].valueRange.high",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[4].valueQuantity.value",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[6].valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/contained": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.contained[0].component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation.contained[0]"
+  ],
+  "in/extension-order": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[2]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[1]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[2]"
+  ],
+  "in/given-multi": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[0].extension[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]"
+  ],
+  "in/given-multi-distinct": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[0].extension[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]"
+  ],
+  "in/nested-choice": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0].valueCodeableConcept.coding[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1].valueCodeableConcept.coding[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation",
+   "warning EXTENSION_UNKNOWN @ Observation.component[0].valueCodeableConcept.coding[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Observation.component[1].valueCodeableConcept.coding[0].extension[0]"
+  ],
+  "in/obs": [
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[1].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[7]",
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[4].valueQuantity",
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[6].valueString",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[0]._valueQuantity",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[2]._valueString.x",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[7]._valueQuantity",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[3].valueString",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[5].valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/parameters-resources": [
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[0]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[1]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[2]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[3]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[4]",
+   "error STRUCTURE_ARRAY_EMPTY @ Parameters.parameter[4].part",
+   "error STRUCTURE_EMPTY_OBJECT @ Parameters.parameter[0].resource",
+   "error STRUCTURE_EMPTY_OBJECT @ Parameters.parameter[3].valueAddress",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Parameters.parameter[0].resource",
+   "error STRUCTURE_UNKNOWN_RESOURCE @ Parameters.parameter[1].resource",
+   "error STRUCTURE_VALUE_EXPECTED @ Parameters.parameter[2].valueString"
+  ],
+  "in/params": [
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[2]",
+   "error STRUCTURE_ARRAY_EXPECTED @ Parameters.parameter[1].resource.component",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[1].resource.component",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Parameters.parameter[2].resource",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Parameters.parameter[0].valueCodeableReference",
+   "error STRUCTURE_VALUE_EXPECTED @ Parameters.parameter[1].resource.component.valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Parameters.parameter[1].resource"
+  ],
+  "in/params-resource": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].resource.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Parameters.parameter[0].resource"
+  ],
+  "in/refcr-ext": [
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.extension[0].valueCodeableReference",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.extension[1].valueCodeableReference",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[1]"
+  ],
+  "in/refcr-params": [
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Parameters.parameter[0].valueCodeableReference",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Parameters.parameter[1].valueCodeableReference"
+  ],
+  "in/required-choice": [
+   "error CONSTRAINT_FAILED:ele-1 @ Questionnaire.item[1].enableWhen[2].answerBoolean",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Questionnaire.item[1].enableWhen[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Questionnaire.item[1].enableWhen[3]",
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerBoolean",
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[1].answerBoolean",
+   "error TYPE_INVALID_FORMAT @ Questionnaire.item[1].enableWhen[3].answerBoolean",
+   "error TYPE_WRONG_JSON_TYPE @ Questionnaire.item[1].enableWhen[3].answerBoolean",
+   "warning CONSTRAINT_FAILED:dom-6 @ Questionnaire"
+  ],
+  "in/shadow-padding": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[1]._given[1].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[2]._given[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[1].given[1].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[2].given[0].extension[0]"
+  ],
+  "in/shadow-winner": [
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/split-lines": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "error STRUCTURE_VALUE_EXPECTED @ Patient.name[0].given",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]"
+  ],
+  "in/split-value": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/three-variants": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/unknown-suffix": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[0].valueFoo",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[1].valueFoo",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/wrapped": [
+   "error STRUCTURE_ARRAY_EXPECTED @ Observation.component",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ]
+ },
+ "4.3.0": {
+  "in-profiled/bind-loser": [
+   "error BINDING_REQUIRED @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/bind-winner": [
+   "error BINDING_REQUIRED_NO_CODING @ Observation.component[0].valueCodeableConcept",
+   "error CODE_NOT_IN_CODESYSTEM @ Observation.component[0].valueCodeableConcept.coding[0].code",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/forbid-winner": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[1].valueString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/inv-loser": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/inv-winner": [
+   "error CONSTRAINT_FAILED:cv-1 @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pattern-loser": [
+   "error FIXED_VALUE_MISMATCH @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pattern-winner": [
+   "error FIXED_VALUE_MISMATCH @ Observation.component[0].valueString",
+   "error PATTERN_ITEM_UNMATCHED @ Observation.component[0].valueCodeableConcept",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pcard-loser": [
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[0].valuePeriod",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pcard-winner": [
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[0].valueString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/profile": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[2]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[1].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[2].valueBoolean",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[2].valueString"
+  ],
+  "in-profiled/reorder": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/slice-loser": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valuePeriod",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/slice-winner": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valueQuantity",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/t21": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].valueTiming.repeat",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in-profiled/t21one": [
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in-profiled/t21rev": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].valueTiming.repeat",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in/bundle-entry": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Bundle.entry[0].resource.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Bundle.entry[0].resource"
+  ],
+  "in/bundle-resources": [
+   "error CONSTRAINT_FAILED:bdl-15 @ Bundle",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[0]",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[1]",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[2]",
+   "error CONSTRAINT_FAILED:inv-1 @ Bundle.entry[3].resource.parameter[0]",
+   "error STRUCTURE_EMPTY_OBJECT @ Bundle.entry[0].resource",
+   "error STRUCTURE_EMPTY_OBJECT @ Bundle.entry[3].resource.parameter[0].resource",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Bundle.entry[0].resource",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Bundle.entry[3].resource.parameter[0].resource",
+   "error STRUCTURE_OBJECT_EXPECTED @ Bundle.entry[2].resource",
+   "error STRUCTURE_UNKNOWN_RESOURCE @ Bundle.entry[1].resource"
+  ],
+  "in/card-loser": [
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Questionnaire"
+  ],
+  "in/card-winner": [
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerBoolean",
+   "warning CONSTRAINT_FAILED:dom-6 @ Questionnaire"
+  ],
+  "in/choice-permuted": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[3]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[4]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.extension[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.extension[0].valueString"
+  ],
+  "in/competing-choices": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[3]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[4]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[6]",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[0].valueQuantity",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[1].valueCodeableConcept",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[2].valuePeriod",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[3].valuePeriod",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[3].valueRange",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[5].valueRange.high",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[4].valueQuantity.value",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[6].valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/contained": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.contained[0].component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation.contained[0]"
+  ],
+  "in/extension-order": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[2]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[1]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[2]"
+  ],
+  "in/given-multi": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[0].extension[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]"
+  ],
+  "in/given-multi-distinct": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[0].extension[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]"
+  ],
+  "in/nested-choice": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0].valueCodeableConcept.coding[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1].valueCodeableConcept.coding[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation",
+   "warning EXTENSION_UNKNOWN @ Observation.component[0].valueCodeableConcept.coding[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Observation.component[1].valueCodeableConcept.coding[0].extension[0]"
+  ],
+  "in/obs": [
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[1].valueString",
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[1].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[7]",
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[4].valueQuantity",
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[6].valueString",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[0]._valueQuantity",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[2]._valueString.x",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[7]._valueQuantity",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[3].valueString",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[5].valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/parameters-resources": [
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[0]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[1]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[2]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[3]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[4]",
+   "error STRUCTURE_ARRAY_EMPTY @ Parameters.parameter[4].part",
+   "error STRUCTURE_EMPTY_OBJECT @ Parameters.parameter[0].resource",
+   "error STRUCTURE_EMPTY_OBJECT @ Parameters.parameter[3].valueAddress",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Parameters.parameter[0].resource",
+   "error STRUCTURE_UNKNOWN_RESOURCE @ Parameters.parameter[1].resource",
+   "error STRUCTURE_VALUE_EXPECTED @ Parameters.parameter[2].valueString"
+  ],
+  "in/params": [
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[2]",
+   "error STRUCTURE_ARRAY_EXPECTED @ Parameters.parameter[1].resource.component",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[1].resource.component",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Parameters.parameter[2].resource",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Parameters.parameter[0].valueCodeableReference",
+   "error STRUCTURE_VALUE_EXPECTED @ Parameters.parameter[1].resource.component.valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Parameters.parameter[1].resource"
+  ],
+  "in/params-resource": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].resource.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Parameters.parameter[0].resource"
+  ],
+  "in/refcr-ext": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[1]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[1]"
+  ],
+  "in/refcr-params": [
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Parameters.parameter[0].valueCodeableReference",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Parameters.parameter[1].valueCodeableReference"
+  ],
+  "in/required-choice": [
+   "error CONSTRAINT_FAILED:ele-1 @ Questionnaire.item[1].enableWhen[2].answerBoolean",
+   "error CONSTRAINT_FAILED:ele-1 @ Questionnaire.item[1].enableWhen[2].answerBoolean",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Questionnaire.item[1].enableWhen[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Questionnaire.item[1].enableWhen[3]",
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerBoolean",
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[1].answerBoolean",
+   "error TYPE_INVALID_FORMAT @ Questionnaire.item[1].enableWhen[3].answerBoolean",
+   "error TYPE_WRONG_JSON_TYPE @ Questionnaire.item[1].enableWhen[3].answerBoolean",
+   "warning CONSTRAINT_FAILED:dom-6 @ Questionnaire"
+  ],
+  "in/shadow-padding": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[1]._given[1].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[2]._given[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[1].given[1].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[2].given[0].extension[0]"
+  ],
+  "in/shadow-winner": [
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[0].valueString",
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/split-lines": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "error STRUCTURE_VALUE_EXPECTED @ Patient.name[0].given",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]"
+  ],
+  "in/split-value": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/three-variants": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/unknown-suffix": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[0].valueFoo",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[1].valueFoo",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/wrapped": [
+   "error STRUCTURE_ARRAY_EXPECTED @ Observation.component",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ]
+ },
+ "5.0.0": {
+  "in-profiled/bind-loser": [
+   "error BINDING_REQUIRED @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/bind-winner": [
+   "error BINDING_REQUIRED_NO_CODING @ Observation.component[0].valueCodeableConcept",
+   "error CODE_NOT_IN_CODESYSTEM @ Observation.component[0].valueCodeableConcept.coding[0].code",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/forbid-winner": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[1].valueString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/inv-loser": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/inv-winner": [
+   "error CONSTRAINT_FAILED:cv-1 @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pattern-loser": [
+   "error FIXED_VALUE_MISMATCH @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pattern-winner": [
+   "error FIXED_VALUE_MISMATCH @ Observation.component[0].valueString",
+   "error PATTERN_ITEM_UNMATCHED @ Observation.component[0].valueCodeableConcept",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pcard-loser": [
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[0].valuePeriod",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/pcard-winner": [
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[0].valueString",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/profile": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[2]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[1].valueString",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[2].valueBoolean",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[2].valueString"
+  ],
+  "in-profiled/reorder": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/slice-loser": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valuePeriod",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/slice-winner": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.component[0].valueQuantity",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in-profiled/t21": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].valueTiming.repeat",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in-profiled/t21one": [
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in-profiled/t21rev": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].valueTiming.repeat",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Parameters.parameter[0].valueTiming.repeat.boundsDuration"
+  ],
+  "in/bundle-entry": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Bundle.entry[0].resource.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Bundle.entry[0].resource"
+  ],
+  "in/bundle-resources": [
+   "error CONSTRAINT_FAILED:bdl-15 @ Bundle",
+   "error CONSTRAINT_FAILED:bdl-3a @ Bundle",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[0]",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[1]",
+   "error CONSTRAINT_FAILED:bdl-5 @ Bundle.entry[2]",
+   "error CONSTRAINT_FAILED:inv-1 @ Bundle.entry[3].resource.parameter[0]",
+   "error STRUCTURE_EMPTY_OBJECT @ Bundle.entry[0].resource",
+   "error STRUCTURE_EMPTY_OBJECT @ Bundle.entry[3].resource.parameter[0].resource",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Bundle.entry[0].resource",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Bundle.entry[3].resource.parameter[0].resource",
+   "error STRUCTURE_OBJECT_EXPECTED @ Bundle.entry[2].resource",
+   "error STRUCTURE_UNKNOWN_RESOURCE @ Bundle.entry[1].resource"
+  ],
+  "in/card-loser": [
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerString"
+  ],
+  "in/card-winner": [
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerBoolean"
+  ],
+  "in/choice-permuted": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[3]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[4]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.extension[0]",
+   "error STRUCTURE_TYPE_NOT_ALLOWED @ Observation.extension[0].valueString"
+  ],
+  "in/competing-choices": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[3]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[4]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[6]",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[0].valueQuantity",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[1].valueCodeableConcept",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[2].valuePeriod",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[3].valuePeriod",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[3].valueRange",
+   "error STRUCTURE_EMPTY_OBJECT @ Observation.component[5].valueRange.high",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[4].valueQuantity.value",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[6].valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/contained": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.contained[0].component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation.contained[0]"
+  ],
+  "in/extension-order": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[2]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[1]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[2]"
+  ],
+  "in/given-multi": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[0].extension[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]"
+  ],
+  "in/given-multi-distinct": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[0].extension[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]"
+  ],
+  "in/nested-choice": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0].valueCodeableConcept.coding[0].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1].valueCodeableConcept.coding[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation",
+   "warning EXTENSION_UNKNOWN @ Observation.component[0].valueCodeableConcept.coding[0].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Observation.component[1].valueCodeableConcept.coding[0].extension[0]"
+  ],
+  "in/obs": [
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[1].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[5]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[7]",
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[4].valueQuantity",
+   "error STRUCTURE_OBJECT_EXPECTED @ Observation.component[6].valueString",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[0]._valueQuantity",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[2]._valueString.x",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[7]._valueQuantity",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[3].valueString",
+   "error STRUCTURE_VALUE_EXPECTED @ Observation.component[5].valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/parameters-resources": [
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[0]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[1]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[2]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[3]",
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[4]",
+   "error STRUCTURE_ARRAY_EMPTY @ Parameters.parameter[4].part",
+   "error STRUCTURE_EMPTY_OBJECT @ Parameters.parameter[0].resource",
+   "error STRUCTURE_EMPTY_OBJECT @ Parameters.parameter[3].valueAddress",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Parameters.parameter[0].resource",
+   "error STRUCTURE_UNKNOWN_RESOURCE @ Parameters.parameter[1].resource",
+   "error STRUCTURE_VALUE_EXPECTED @ Parameters.parameter[2].valueString"
+  ],
+  "in/params": [
+   "error CONSTRAINT_FAILED:inv-1 @ Parameters.parameter[2]",
+   "error STRUCTURE_ARRAY_EXPECTED @ Parameters.parameter[1].resource.component",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[1].resource.component",
+   "error STRUCTURE_NO_RESOURCE_TYPE @ Parameters.parameter[2].resource",
+   "error STRUCTURE_VALUE_EXPECTED @ Parameters.parameter[1].resource.component.valuePeriod.start",
+   "warning CONSTRAINT_FAILED:dom-6 @ Parameters.parameter[1].resource"
+  ],
+  "in/params-resource": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0].resource.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Parameters.parameter[0].resource"
+  ],
+  "in/refcr-ext": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.extension[1]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.extension[1]"
+  ],
+  "in/refcr-params": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Parameters.parameter[1]"
+  ],
+  "in/required-choice": [
+   "error CONSTRAINT_FAILED:ele-1 @ Questionnaire.item[1].enableWhen[2].answerBoolean",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Questionnaire.item[1].enableWhen[2]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Questionnaire.item[1].enableWhen[3]",
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[0].answerBoolean",
+   "error STRUCTURE_VALUE_EXPECTED @ Questionnaire.item[1].enableWhen[1].answerBoolean",
+   "error TYPE_INVALID_FORMAT @ Questionnaire.item[1].enableWhen[3].answerBoolean",
+   "error TYPE_WRONG_JSON_TYPE @ Questionnaire.item[1].enableWhen[3].answerBoolean"
+  ],
+  "in/shadow-padding": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[1]._given[1].extension[0]",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[2]._given[0].extension[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[1].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[1].given[1].extension[0]",
+   "warning EXTENSION_UNKNOWN @ Patient.name[2].given[0].extension[0]"
+  ],
+  "in/shadow-winner": [
+   "error CONSTRAINT_FAILED:ele-1 @ Observation.component[0].valueString",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/split-lines": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient.name[0]._given[1].extension[0].extension[0]",
+   "error STRUCTURE_VALUE_EXPECTED @ Patient.name[0].given",
+   "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+   "warning EXTENSION_UNKNOWN @ Patient.name[0].given[0].extension[0]"
+  ],
+  "in/split-value": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/three-variants": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[0]",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/unknown-suffix": [
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component[1]",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[0].valueFoo",
+   "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.component[1].valueFoo",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ],
+  "in/wrapped": [
+   "error STRUCTURE_ARRAY_EXPECTED @ Observation.component",
+   "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation.component",
+   "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+  ]
+ }
+}

@@ -269,6 +269,12 @@ func replaces(fam *Families, g, r GoIssue) bool {
 	if !nearbyGo(fam, g, r) {
 		return false
 	}
+	// El descarte de una clave de una elección lo excusa solo otro de la misma clave y del mismo dueño: ni la clave
+	// hermana (la sombra _valueX es otra) ni el mismo nombre en otro objeto (plan §10.5)
+	if gk, ok := discardKey(g); ok {
+		rk, rok := discardKey(r)
+		return rok && gk == rk && ComparableGoLocation(g.Location()) == ComparableGoLocation(r.Location())
+	}
 	gk, gowner, gok := unknownKeyOwner(g)
 	if !gok {
 		return true

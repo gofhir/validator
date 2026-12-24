@@ -1,0 +1,28 @@
+{
+ "resourceType": "Patient",
+ "id": "refcr-ext",
+ "extension": [
+  {
+   "url": "http://example.org/ext",
+   "valueReference": {
+    "reference": "Patient/p1"
+   },
+   "valueCodeableReference": {
+    "reference": {
+     "reference": "Patient/p1"
+    }
+   }
+  },
+  {
+   "url": "http://example.org/ext",
+   "valueCodeableReference": {
+    "reference": {
+     "reference": "Patient/p1"
+    }
+   },
+   "valueReference": {
+    "reference": "Patient/p1"
+   }
+  }
+ ]
+}

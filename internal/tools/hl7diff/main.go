@@ -67,6 +67,7 @@ func cmdDiff(args []string, out io.Writer) (bool, error) {
 	head := fs.String("head", "", "head corpusrun .jsonl")
 	hl7 := fs.String("hl7", "", "validator_cli -output file")
 	divs := fs.String("divergences", "", "declared divergences .json")
+	version := fs.String("version", defaultRelease, "FHIR version of the runs")
 	if err := fs.Parse(args); err != nil {
 		return false, err
 	}
@@ -76,7 +77,7 @@ func cmdDiff(args []string, out io.Writer) (bool, error) {
 	if *base == "" || *head == "" || *hl7 == "" {
 		return false, errors.New("diff needs -base, -head and -hl7")
 	}
-	rep, err := checkFiles(*base, *head, *hl7, *divs)
+	rep, err := checkFiles(*base, *head, *hl7, *divs, *version)
 	if err != nil {
 		return false, err
 	}
@@ -86,7 +87,7 @@ func cmdDiff(args []string, out io.Writer) (bool, error) {
 	return rep.OK(), nil
 }
 
-func checkFiles(basePath, headPath, hl7Path, divPath string) (Report, error) {
+func checkFiles(basePath, headPath, hl7Path, divPath, version string) (Report, error) {
 	fam, err := LoadFamilies()
 	if err != nil {
 		return Report{}, err
@@ -111,7 +112,11 @@ func checkFiles(basePath, headPath, hl7Path, divPath string) (Report, error) {
 	if err := portable(&base, &head, &hl7); err != nil {
 		return Report{}, err
 	}
-	return Check(fam, base, head, hl7, divs)
+	rel, err := fam.ForRelease(version)
+	if err != nil {
+		return Report{}, err
+	}
+	return Check(rel, base, head, hl7, divs)
 }
 
 // writeReport renders the report in memory and writes it once, so a failed write is reported.

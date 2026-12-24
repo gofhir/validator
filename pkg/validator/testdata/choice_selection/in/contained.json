@@ -1,0 +1,34 @@
+{
+ "resourceType": "Observation",
+ "id": "contained",
+ "contained": [
+  {
+   "resourceType": "Observation",
+   "id": "o1",
+   "status": "final",
+   "code": {
+    "text": "test"
+   },
+   "component": [
+    {
+     "code": {
+      "text": "test"
+     },
+     "valueString": "a",
+     "valuePeriod": {
+      "start": "2020-01-01"
+     }
+    }
+   ]
+  }
+ ],
+ "status": "final",
+ "code": {
+  "text": "test"
+ },
+ "hasMember": [
+  {
+   "reference": "#o1"
+  }
+ ]
+}

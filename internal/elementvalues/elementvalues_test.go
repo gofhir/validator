@@ -33,6 +33,8 @@ func (types) ChoiceType(node *registry.ElementNode, key string) string {
 	return ""
 }
 
+func (types) ChoiceTypes(node *registry.ElementNode) []registry.Type { return node.Def.Type }
+
 func (types) IsPrimitiveTypeCode(code string) bool {
 	return code == "code" || code == "date" || code == "string"
 }

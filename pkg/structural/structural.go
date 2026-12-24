@@ -97,6 +97,9 @@ type validationContext struct {
 	// placeholder, when set, dice si un objeto es el nodo vacío que Normalize puso en la posición de un recurso roto
 	// (Normalized.Placeholder): ya se informó una vez y no es un recurso que validar.
 	placeholder func(map[string]any) bool
+	// selecting, con edits, es que se elige una variante por elemento de elección y se descartan las demás (Normalize);
+	// sin él, todas se recorren y el objeto informa el agregado (reportCompetingVariants)
+	selecting bool
 }
 
 // skips dice si m es un nodo vacío puesto por Normalize (placeholder).
@@ -274,52 +277,134 @@ func (v *Validator) validateElement(
 	keys := objectkeys.Sorted(data)
 	defer keys.Release()
 
-	// Varias propiedades de un mismo elemento de elección (formats.html#choice), antes de revisar cada clave
-	v.reportCompetingVariants(data, sdPath, fhirPath, idx, result)
+	// Varias propiedades de un mismo elemento de elección (formats.html#choice), antes de revisar cada clave: Normalize
+	// se queda con una variante y descarta las otras, que no se recorren; sin él, se informan todas juntas
+	var discarded []string
+	if ctx.selecting {
+		discarded = v.discardLosingVariants(data, sdPath, fhirPath, idx, ctx, result)
+	} else {
+		v.reportCompetingVariants(data, sdPath, fhirPath, idx, result)
+	}
 
 	for _, key := range keys.List {
-		value := data[key]
-		// A resource's own type (json.html#resources), not an element, at the resource's root:
-		// handled separately.
-		if key == resourceTypeKey && v.registry.IsResourceType(sdPath) {
+		if slices.Contains(discarded, key) {
 			continue
 		}
+		v.validateKey(data, key, sdPath, fhirPath, idx, ctx, result, false)
+	}
+}
 
-		// Handle shadow elements (_elementName) for primitive extensions
-		// Per FHIR spec, for any primitive element "foo", there can be "_foo" containing id and extension
-		if strings.HasPrefix(key, "_") {
-			v.validateShadow(data, key, value, sdPath, fhirPath, idx, ctx, result)
+// validateKey valida key, una propiedad de data. Con shapeOnly, solo su forma: no baja a su contenido.
+func (v *Validator) validateKey(data map[string]any, key, sdPath, fhirPath string, idx *elementIndex, ctx *validationContext, result *issue.Result, shapeOnly bool) {
+	value := data[key]
+	// A resource's own type (json.html#resources), not an element, at the resource's root:
+	// handled separately.
+	if key == resourceTypeKey && v.registry.IsResourceType(sdPath) {
+		return
+	}
+
+	// Handle shadow elements (_elementName) for primitive extensions
+	// Per FHIR spec, for any primitive element "foo", there can be "_foo" containing id and extension
+	if strings.HasPrefix(key, "_") {
+		v.validateShadow(data, key, value, sdPath, fhirPath, idx, ctx, result, shapeOnly)
+		return
+	}
+
+	// Build paths for this element
+	elementSDPath := sdPath + "." + key
+	elementFHIRPath := fhirPath + "." + key
+
+	// Try to find the ElementDefinition
+	resolved := v.resolveElementDefinition(elementSDPath, key, idx)
+
+	if resolved == nil {
+		// Unknown element - report error
+		result.AddErrorWithID(
+			issue.DiagStructureUnknownElement,
+			map[string]any{"element": key},
+			unknownExpression(key, sdPath, fhirPath, idx),
+		)
+		return
+	}
+
+	// The value's shape (json.html), then its children, by its type
+	if content, ok := v.checkShape(data, key, value, resolved, elementFHIRPath, ctx, result); ok && !shapeOnly {
+		v.validateChildren(content, resolved, elementSDPath, elementFHIRPath, idx, ctx, result)
+	}
+}
+
+// discardLosingVariants descarta, de data, las alternativas de cada elemento de elección de sdPath que no se leen, como
+// HL7 (elementvalues.Selection: la primera del orden de los tipos de la base cuya clave está) y devuelve sus claves
+// literales. Informa un STRUCTURE_CHOICE_MUTUAL_EXCLUSION por clave, en el objeto, en orden de clave, y las quita con las
+// ediciones de Normalize, que las aplica al mapa y al gemelo exacto si pueden. Las perdedoras no se recorren: su forma
+// no se informa. Solo marcan a su dueño, como en el recorrido de siempre, si su forma lo habría marcado (markLoser).
+func (v *Validator) discardLosingVariants(data map[string]any, sdPath, fhirPath string, idx *elementIndex, ctx *validationContext, result *issue.Result) []string {
+	type loser struct{ key, base, kept string }
+	var found []loser
+	for choiceBasePath, def := range idx.choiceTypes {
+		// Solo los hijos inmediatos de sdPath (#59); se compara sin concatenar: corre por cada objeto.
+		if dot := strings.LastIndex(choiceBasePath, "."); dot < 0 || choiceBasePath[:dot] != sdPath {
 			continue
 		}
-
-		// Build paths for this element
-		elementSDPath := sdPath + "." + key
-		elementFHIRPath := fhirPath + "." + key
-
-		// Try to find the ElementDefinition
-		resolved := v.resolveElementDefinition(elementSDPath, key, idx)
-
-		if resolved == nil {
-			// Unknown element - report error
-			result.AddErrorWithID(
-				issue.DiagStructureUnknownElement,
-				map[string]any{"element": key},
-				unknownExpression(key, sdPath, fhirPath, idx),
-			)
+		node := choiceNode(idx, def)
+		if node == nil {
 			continue
 		}
-
-		// The value's shape (json.html), then its children, by its type
-		if content, ok := v.checkShape(data, key, value, resolved, elementFHIRPath, ctx, result); ok {
-			v.validateChildren(content, resolved, elementSDPath, elementFHIRPath, idx, ctx, result)
+		if kept, dropped := elementvalues.Selection(node, data, v.registry); kept != "" {
+			base := choiceBasePath[strings.LastIndex(choiceBasePath, ".")+1:]
+			for _, k := range dropped {
+				found = append(found, loser{k, base, kept})
+			}
 		}
+	}
+	if len(found) == 0 {
+		return nil
+	}
+	slices.SortFunc(found, func(a, b loser) int { return strings.Compare(a.key, b.key) })
+	owner := writtenOwner(fhirPath)
+	keys := make([]string, 0, len(found))
+	for _, l := range found {
+		result.AddChoiceVariantDiscarded(l.key, l.base, l.kept, owner)
+		ctx.edits.discard(data, l.key, len(result.Issues)-1, fhirPath+"."+l.key)
+		v.markLoser(data, l.key, sdPath, fhirPath, idx, ctx)
+		keys = append(keys, l.key)
+	}
+	return keys
+}
+
+// writtenOwner es la ruta del objeto en fhirPath como la informa Normalize: la de un objeto bajo la sombra de un
+// primitivo ("name[0]._given[1].extension[0]") nombra al primitivo ("name[0].given[1].extension[0]"), con el índice del
+// ítem de su sombra. Un elemento no empieza con "_" (json.html#primitive).
+func writtenOwner(fhirPath string) string {
+	if !strings.Contains(fhirPath, "._") {
+		return fhirPath
+	}
+	return strings.ReplaceAll(fhirPath, "._", ".")
+}
+
+// markLoser marca al dueño data de la variante key, que se descarta sin recorrerla, si su forma lo habría marcado en el
+// recorrido de siempre (un objeto vacío, o un valor mal escrito que se quita): HadContent y ContentJudged del dueño no
+// cambian con el descarte. Solo mira la forma de la propia clave, sin informar nada ni bajar a su contenido.
+func (v *Validator) markLoser(data map[string]any, key, sdPath, fhirPath string, idx *elementIndex, ctx *validationContext) {
+	scratch := &validationContext{rootSD: ctx.rootSD, rootIdx: ctx.rootIdx, edits: &edits{}}
+	res := issue.GetPooledResult()
+	defer issue.ReleaseResult(res)
+	v.validateKey(data, key, sdPath, fhirPath, idx, scratch, res, true)
+	marks := scratch.edits.holders.has(data)
+	for _, x := range scratch.edits.byElement {
+		if !x.wrapped && !x.onlyCoerces() {
+			marks = true
+		}
+	}
+	if marks {
+		ctx.edits.holders.add(data)
 	}
 }
 
 // validateShadow validates key, a "_key" property of data at fhirPath: a primitive's sibling, its
 // shape then its structure (only id and extension), reported at its element, as HL7 does; else an
 // unknown element.
-func (v *Validator) validateShadow(data map[string]any, key string, value any, sdPath, fhirPath string, idx *elementIndex, ctx *validationContext, result *issue.Result) {
+func (v *Validator) validateShadow(data map[string]any, key string, value any, sdPath, fhirPath string, idx *elementIndex, ctx *validationContext, result *issue.Result, shapeOnly bool) {
 	baseKey := key[1:]
 	base := v.shadowedElement(baseKey, sdPath, idx)
 	if base == nil {
@@ -330,7 +415,7 @@ func (v *Validator) validateShadow(data map[string]any, key string, value any, s
 	if _, isArray := data[baseKey].([]any); isArray && !base.elemDef.Repeats() {
 		return // its value is an array where one goes: reported, nothing in it checked
 	}
-	if v.checkShadowShape(data, baseKey, value, base, fhirPath+"."+baseKey, ctx, result) {
+	if v.checkShadowShape(data, baseKey, value, base, fhirPath+"."+baseKey, ctx, result) && !shapeOnly {
 		v.validateShadowContent(value, fhirPath+"."+key, ctx, result)
 	}
 }
@@ -553,6 +638,7 @@ func (v *Validator) validateContainedResources(contained []any, baseFhirPath str
 			edits:   ctx.edits,
 
 			placeholder: ctx.placeholder,
+			selecting:   ctx.selecting,
 		}
 
 		// Validate the contained resource against its own SD
@@ -592,6 +678,7 @@ func (v *Validator) validateResourceElement(data map[string]any, fhirPath string
 		edits:   ctx.edits,
 
 		placeholder: ctx.placeholder,
+		selecting:   ctx.selecting,
 	}
 
 	// Validate the resource against its own SD

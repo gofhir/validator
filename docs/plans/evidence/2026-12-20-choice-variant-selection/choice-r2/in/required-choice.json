@@ -1,0 +1,16 @@
+{
+  "resourceType":"Questionnaire",
+  "status":"draft",
+  "item":[{
+    "linkId":"q","type":"boolean"
+  },{
+    "linkId":"x","type":"string",
+    "enableWhen":[
+      {"question":"q","operator":"=","answerBoolean":null,"answerString":"x"},
+      {"question":"q","operator":"=","answerBoolean":[],"answerString":"x"},
+      {"question":"q","operator":"=","_answerBoolean":{"id":"b"},"answerString":"x"},
+      {"question":"q","operator":"=","answerBoolean":"wrong","answerString":"x"}
+    ],
+    "enableBehavior":"any"
+  }]
+}

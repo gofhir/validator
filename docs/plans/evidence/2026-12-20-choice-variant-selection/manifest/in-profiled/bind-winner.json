@@ -1,0 +1,29 @@
+{
+ "resourceType": "Observation",
+ "id": "bind-winner",
+ "meta": {
+  "profile": [
+   "http://example.org/fhir/StructureDefinition/p-bind"
+  ]
+ },
+ "status": "final",
+ "code": {
+  "text": "test"
+ },
+ "component": [
+  {
+   "code": {
+    "text": "test"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "system": "http://example.org/fhir/CodeSystem/cs",
+      "code": "zzz"
+     }
+    ]
+   },
+   "valueString": "a"
+  }
+ ]
+}

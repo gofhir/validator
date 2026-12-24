@@ -1,0 +1,29 @@
+{
+ "resourceType": "Bundle",
+ "id": "bundle-entry",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "http://example.org/fhir/Observation/o1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o1",
+    "status": "final",
+    "code": {
+     "text": "test"
+    },
+    "component": [
+     {
+      "code": {
+       "text": "test"
+      },
+      "valueString": "a",
+      "valuePeriod": {
+       "start": "2020-01-01"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

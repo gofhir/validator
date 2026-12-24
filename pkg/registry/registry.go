@@ -738,14 +738,21 @@ func (r *Registry) ChoiceType(node *ElementNode, key string) string {
 	if !ok || suffix == "" {
 		return ""
 	}
-	types := def.Type
-	if b := r.choiceBase(node); b != nil {
-		types = b.Def.Type
-	}
+	types := r.ChoiceTypes(node)
 	if i := ChoiceTypeIndex(types, suffix); i >= 0 {
 		return types[i].Code
 	}
 	return ""
+}
+
+// ChoiceTypes devuelve los tipos, en su orden, del elemento base de node, el elemento de elección: los que deciden
+// cuáles son sus propiedades y cuál se lee cuando hay varias (HL7 sigue la lista de la base, no la del perfil). Un
+// nodo sin base conocida (armado a mano) tiene los suyos.
+func (r *Registry) ChoiceTypes(node *ElementNode) []Type {
+	if b := r.choiceBase(node); b != nil {
+		return b.Def.Type
+	}
+	return node.Def.Type
 }
 
 // choiceBase devuelve el elemento base de node, o nil si no se encuentra. Se calcula una vez por

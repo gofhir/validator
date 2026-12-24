@@ -1,0 +1,54 @@
+{
+ "resourceType": "Observation",
+ "id": "nested-choice",
+ "status": "final",
+ "code": {
+  "text": "test"
+ },
+ "component": [
+  {
+   "code": {
+    "text": "test"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "extension": [
+       {
+        "url": "http://example.org/inner",
+        "valueBoolean": true,
+        "valueString": "x"
+       }
+      ],
+      "system": "http://example.org/fhir/CodeSystem/cs",
+      "code": "a"
+     }
+    ]
+   },
+   "valueString": "loser"
+  },
+  {
+   "code": {
+    "text": "test"
+   },
+   "valueQuantity": {
+    "value": 1
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "extension": [
+       {
+        "url": "http://example.org/inner",
+        "valueBoolean": true,
+        "valueString": "x"
+       }
+      ],
+      "system": "http://example.org/fhir/CodeSystem/cs",
+      "code": "a"
+     }
+    ]
+   }
+  }
+ ]
+}

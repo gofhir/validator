@@ -41,10 +41,11 @@ func (v Value) Path(parent string) string {
 }
 
 // Types tells what the values' types are: the type a choice property names among those of the
-// element's base (Registry.ChoiceType) and whether a type is primitive (Registry.IsPrimitiveTypeCode).
+// element's base (Registry.ChoiceType, Registry.ChoiceTypes) and whether a type is primitive (Registry.IsPrimitiveTypeCode).
 // *registry.Registry is one.
 type Types interface {
 	ChoiceType(node *registry.ElementNode, key string) string
+	ChoiceTypes(node *registry.ElementNode) []registry.Type
 	IsPrimitiveTypeCode(code string) bool
 }
 
@@ -162,6 +163,81 @@ func CompetingVariants(node *registry.ElementNode, inst map[string]any, types Ty
 	}
 	sort.Strings(out)
 	return out
+}
+
+// Selection elige, de las alternativas que inst tiene de node, un elemento de elección, la que se lee como HL7
+// (formats.html#choice no dice cuál; el parser de HL7 7.0.8 se queda con la primera): la primera del orden de
+// ElementDefinition.type de node cuya clave está (valueX, o _valueX si X es primitivo). Devuelve su nombre (el de
+// la clave del valor, aunque solo esté su sombra) y las claves literales de las demás alternativas, el valor y la
+// sombra de cada una por separado, en orden de nombre. No pasa a otra si la elegida está mal formada.
+//
+// El perfil no cambia la elección: node puede ser el de un perfil, y el orden sale siempre de los tipos de su elemento
+// base (Types.ChoiceTypes; un tipo que no está entre ellos cuenta después de todos, por nombre). No asigna si no hay
+// alternativas en competencia.
+func Selection(node *registry.ElementNode, inst map[string]any, types Types) (kept string, dropped []string) {
+	base, isChoice := strings.CutSuffix(node.Def.Path[strings.LastIndex(node.Def.Path, ".")+1:], "[x]")
+	if !isChoice {
+		return "", nil
+	}
+	var first string
+	competing := false
+	for k := range inst {
+		key, _, ok := variantOf(base, node, k, inst, types)
+		switch {
+		case !ok:
+		case first == "":
+			first = key
+		case key != first:
+			competing = true
+		}
+	}
+	if !competing {
+		return "", nil
+	}
+	baseTypes := types.ChoiceTypes(node) // una vez por elección: siempre la lista de la base, aunque node sea del perfil
+	rank := func(key string) int {
+		if i := registry.ChoiceTypeIndex(baseTypes, key[len(base):]); i >= 0 {
+			return i
+		}
+		return len(baseTypes)
+	}
+	kept = ""
+	for k := range inst {
+		key, _, ok := variantOf(base, node, k, inst, types)
+		if !ok {
+			continue
+		}
+		if kept == "" || rank(key) < rank(kept) || (rank(key) == rank(kept) && key < kept) {
+			kept = key
+		}
+	}
+	for k := range inst {
+		if key, ok := variantKey(base, node, k, inst, types); ok && key != kept {
+			dropped = append(dropped, k)
+		}
+	}
+	sort.Strings(dropped)
+	return kept, dropped
+}
+
+// variantKey es el nombre de la variante de la que k, una clave literal de inst, es el valor o la sombra: como variantOf,
+// y además el hermano "_x" de un primitivo cuyo valor "x" también está (variantOf lo deja fuera porque la clave del
+// valor ya lo representa).
+func variantKey(base string, node *registry.ElementNode, k string, inst map[string]any, t Types) (string, bool) {
+	if key, _, ok := variantOf(base, node, k, inst, t); ok {
+		return key, true
+	}
+	key, underscored := strings.CutPrefix(k, "_")
+	if !underscored {
+		return "", false
+	}
+	if _, hasValue := inst[key]; !hasValue {
+		return "", false
+	}
+	if _, code, ok := variantOf(base, node, key, inst, t); ok && primitive(t, code) {
+		return key, true
+	}
+	return "", false
 }
 
 // Occurrences returns how many times child occurs given its values, those Of returned (or the

@@ -499,14 +499,16 @@ func runGroup(ctx context.Context, env *runEnv, g Group, report io.Writer) (bool
 	if err := portable(&base, &head, &hl7); err != nil {
 		return false, err
 	}
-	rep, err := Check(env.fam, base, head, hl7, env.divs)
+	rel, err := env.fam.ForRelease(p.version)
 	if err != nil {
 		return false, err
 	}
-	for _, e := range p.excluded {
-		if _, err := fmt.Fprintf(report, "%s: excluded %s: %s\n\n", g.Name, e.File, e.Reason); err != nil {
-			return false, err
-		}
+	rep, err := Check(rel, base, head, hl7, env.divs)
+	if err != nil {
+		return false, err
+	}
+	if err := writeExcluded(report, g.Name, p.excluded); err != nil {
+		return false, err
 	}
 	if err := writePackages(report, env, g.Name, loaded, basePkgs, p.skipped); err != nil {
 		return false, err
@@ -1041,4 +1043,14 @@ func splitList(s string) []string {
 		}
 	}
 	return out
+}
+
+// writeExcluded informa los archivos que el grupo excluye de la comparación, con su razón.
+func writeExcluded(w io.Writer, group string, excluded []Exclusion) error {
+	for _, e := range excluded {
+		if _, err := fmt.Fprintf(w, "%s: excluded %s: %s\n\n", group, e.File, e.Reason); err != nil {
+			return err
+		}
+	}
+	return nil
 }

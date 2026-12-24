@@ -22,6 +22,10 @@ var (
 	// Las propiedades que gofhir lista cuando un objeto trae dos o más de una misma elección:
 	// "Only one variant of choice type 'value[x]' is allowed, but found: valueCode, valueString".
 	goFoundVariants = regexp.MustCompile(`but found: (\w+(?:, \w+)*)$`)
+	// El descarte de una clave de una elección, que gofhir informa uno por clave literal (valueString y _valueString son
+	// dos), en el objeto dueño: "'valuePeriod' is not read: only one variant of choice type 'value[x]' is allowed,
+	// and 'valueString' is the one read".
+	goDiscard = regexp.MustCompile(`^'(\S+)' is not read: only one variant of choice type '[^']*\[x\]' is allowed, and '[^']*' is the one read$`)
 	// La clave literal de una desconocida de gofhir, entre las comillas externas enteras (puede traer un
 	// apóstrofo): "Unknown element 'contact.gender'".
 	goUnknownKey = regexp.MustCompile(`^Unknown element '((?s:.*))'$`)
@@ -93,9 +97,7 @@ func namesAgree(fam *Families, g GoIssue, h HL7Issue) bool {
 		case unknownElementID:
 			return unknownKeyAgrees(g, um[1], h.Location)
 		case mutualExclusionID:
-			// Las propiedades son las del mismo objeto: la regla "parent" de la familia aceptaría también el
-			// objeto padre o un hijo, donde HL7 informa una propiedad que gofhir no atribuye a esta elección.
-			return listsVariant(g, um[1]) && Located(ruleEqual, ComparableGoLocation(goLoc), h.Location)
+			return choiceAgrees(fam, g, um[1], h)
 		}
 		id = um[1]
 	} else if m := hl7NamedElement.FindStringSubmatch(h.Text); m != nil {
@@ -127,6 +129,93 @@ func namesAgree(fam *Families, g GoIssue, h HL7Issue) bool {
 		return false
 	}
 	return true
+}
+
+// choiceAgrees dice si el STRUCTURE_CHOICE_MUTUAL_EXCLUSION g de gofhir es la propiedad key que HL7 no reconoce en hl7Location.
+// Un descarte por clave literal: la misma clave, en el mismo objeto dueño; ni una clave hermana (la sombra _valueX es
+// otra), ni el dueño de al lado, ni el padre o un hijo (la regla "parent" de la familia). El agregado (ValidateData sin
+// Normalize) lista las propiedades del mismo objeto, y la regla "parent" de la familia aceptaría también el objeto
+// padre o un hijo, donde HL7 informa una propiedad que gofhir no atribuye a esta elección.
+func choiceAgrees(fam *Families, g GoIssue, key string, h HL7Issue) bool {
+	if discarded, ok := discardKey(g); ok {
+		return discarded == key && fam.sameOwner(g.Location(), h)
+	}
+	return listsVariant(g, key) && Located(ruleEqual, ComparableGoLocation(g.Location()), h.Location)
+}
+
+// discardKey es la clave literal que descarta g, un STRUCTURE_CHOICE_MUTUAL_EXCLUSION por clave de gofhir. El agregado
+// de ValidateData sin Normalize no tiene una.
+func discardKey(g GoIssue) (string, bool) {
+	if g.MessageID != mutualExclusionID {
+		return "", false
+	}
+	m := goDiscard.FindStringSubmatch(g.Diagnostics)
+	if m == nil {
+		return "", false
+	}
+	return m[1], true
+}
+
+// sameOwner dice si goOwner, la expresión del objeto dueño de un descarte de gofhir, y la ubicación del «Unrecognized
+// property» h de HL7 son el mismo objeto. HL7 omite el índice del ítem de un primitivo bajo su sombra (given[1].extension[0] se escribe
+// given.extension[0], plan §10.2, medido en given-multi-distinct.json): gofhir lo escribe, y se le quita solo donde HL7
+// lo omite y el segmento es un elemento primitivo. El índice de cualquier otro segmento tiene que ser el mismo, y uno que
+// gofhir no escribe (un objeto envuelto) no lo escribe HL7 con el [0] de un ítem.
+func (f *Families) sameOwner(goOwner string, h HL7Issue) bool {
+	gs, hs := strings.Split(ComparableGoLocation(goOwner), "."), strings.Split(h.Location, ".")
+	var resources map[string]string // el tipo de cada recurso embebido, de lo que escribe HL7 (la expresión de gofhir no lo trae)
+	if len(gs) != len(hs) {
+		return false
+	}
+	for i := range gs {
+		if gs[i] == hs[i] {
+			continue
+		}
+		// el nombre se compara sin índice (un choice tipado de gofhir es el value[x] de HL7) y el índice aparte
+		gBare, hBare := indexSuffix.ReplaceAllString(gs[i], ""), indexSuffix.ReplaceAllString(hs[i], "")
+		if gBare != hBare && !choiceOf(hBare, gBare) {
+			return false
+		}
+		if indexSuffix.FindString(gs[i]) == indexSuffix.FindString(hs[i]) {
+			continue
+		}
+		// gofhir escribe un índice que HL7 omite: solo el de un ítem de un primitivo (otro índice tiene que ser el mismo)
+		if !itemIndex.MatchString(gs[i]) || itemIndex.MatchString(hs[i]) {
+			return false
+		}
+		bare := make([]string, i+1)
+		for j := range bare {
+			bare[j] = indexSuffix.ReplaceAllString(gs[j], "")
+		}
+		if resources == nil {
+			resources = embeddedResources(h.Written)
+		}
+		if !f.primitiveElement(strings.Join(bare, "."), resources) {
+			return false
+		}
+	}
+	return true
+}
+
+// projectOwner es el dueño goOwner, una expresión de gofhir, sin el índice de los ítems de un primitivo que HL7 omite en una
+// sombra (given[1].extension[0] es given.extension[0]): la forma en que HL7 lo escribe, con el mismo criterio que sameOwner
+// para un dueño ya normalizado (sharesRow lo normaliza antes y exige que los dos dueños difieran).
+// Conserva el índice de cualquier otro segmento y el nombre tipado de un choice (valueHumanName no es valueAddress).
+func (f *Families) projectOwner(goOwner string, resources map[string]string) string {
+	gs := strings.Split(ComparableGoLocation(goOwner), ".")
+	for i, seg := range gs {
+		if !itemIndex.MatchString(seg) {
+			continue
+		}
+		bare := make([]string, i+1)
+		for j := range bare {
+			bare[j] = indexSuffix.ReplaceAllString(gs[j], "")
+		}
+		if f.primitiveElement(strings.Join(bare, "."), resources) {
+			gs[i] = bare[i]
+		}
+	}
+	return strings.Join(gs, ".")
 }
 
 // unknownKeyAgrees dice si una desconocida de gofhir es la propiedad que HL7 no reconoce: `key` en el objeto
@@ -182,6 +271,9 @@ func (f *Families) GoIdentity(g GoIssue) string {
 		if m := goUnknownKey.FindStringSubmatch(g.Diagnostics); m != nil && g.MessageID == unknownElementID {
 			detail = m[1] // la clave literal: dos desconocidas hermanas no son el mismo error
 		}
+		if key, ok := discardKey(g); ok {
+			detail = key // la clave literal descartada: dos descartes del mismo dueño no son el mismo error
+		}
 		if m := goConstraintKey.FindStringSubmatch(g.Diagnostics); m != nil {
 			detail = m[1]
 		} else if f.quotesElement(g) {
@@ -219,18 +311,26 @@ type Unexplained struct {
 func Assign(fam *Families, gos []GoIssue, hls []HL7Issue) Unexplained {
 	gos, hls = sortedBy(gos, fam.GoIdentity), sortedBy(hls, hl7Identity)
 
-	owner := assignOwners(fam, gos, hls)
+	owner, edges := assignOwners(fam, gos, hls)
 
 	matched := make([]bool, len(gos))
 	var u Unexplained
+	// El descarte exacto (dueño escrito y clave) de cada uno que ya tiene su fila: otra copia no la usa (sharesRow).
+	taken := map[string]bool{}
 	for j, i := range owner {
 		if i < 0 {
 			u.HL7 = append(u.HL7, hls[j])
 		} else {
 			matched[i] = true
+			if id, ok := discardIdentity(gos[i]); ok {
+				taken[id] = true
+			}
 		}
 	}
 	for i, g := range gos {
+		if !matched[i] && sharesRow(fam, gos, hls, owner, edges[i], g, taken) {
+			matched[i] = true
+		}
 		if matched[i] {
 			u.Paired = append(u.Paired, g)
 		} else {
@@ -240,21 +340,61 @@ func Assign(fam *Families, gos []GoIssue, hls []HL7Issue) Unexplained {
 	return u
 }
 
+// sharesRow dice si g, el descarte de una clave de una elección que el emparejamiento uno a uno dejó sin fila de HL7,
+// usa también la de otro de gofhir ya emparejado. HL7 junta los issues idénticos en una fila (dos ítems de _given que pierden
+// la misma clave dan un solo «Unrecognized property», given-multi.json del manifiesto del plan 2026-12-20) y gofhir informa
+// cada uno con el índice de su ítem. Solo se usa a la vez entre dueños escritos distintos que son el mismo una vez quitado el
+// índice de los ítems de un primitivo que HL7 omite (projectOwner; valueHumanName y valueAddress no lo son, ni name[0] y
+// name[1]): el mismo dueño y la misma clave dos veces es un
+// descarte de más, y como el dueño exacto con su clave cuenta una sola vez (taken), el orden en que se ordenan no decide
+// cuál sobra.
+func sharesRow(fam *Families, gos []GoIssue, hls []HL7Issue, owner, rows []int, g GoIssue, taken map[string]bool) bool {
+	id, ok := discardIdentity(g)
+	if !ok || taken[id] {
+		return false
+	}
+	key, _ := discardKey(g)
+	for _, j := range rows {
+		if i := owner[j]; i >= 0 {
+			if other, ok := discardKey(gos[i]); ok && other == key {
+				resources := embeddedResources(hls[j].Written)
+				a, b := ComparableGoLocation(gos[i].Location()), ComparableGoLocation(g.Location())
+				if a != b && fam.projectOwner(a, resources) == fam.projectOwner(b, resources) {
+					taken[id] = true
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// discardIdentity es el dueño de g normalizado (ComparableGoLocation: given[0] y _given[0] son el mismo ítem), con sus
+// índices, y la clave literal que descarta: lo que no puede repetirse.
+func discardIdentity(g GoIssue) (string, bool) {
+	key, ok := discardKey(g)
+	if !ok {
+		return "", false
+	}
+	return ComparableGoLocation(g.Location()) + "\x00" + key, true
+}
+
 // assignOwners computes a maximum matching over sorted inputs: owner[j] is the index of the gofhir
-// error paired with HL7 error j, or -1.
-func assignOwners(fam *Families, gos []GoIssue, hls []HL7Issue) []int {
+// error paired with HL7 error j, or -1; edges[i] are the HL7 errors gofhir error i could be paired with.
+func assignOwners(fam *Families, gos []GoIssue, hls []HL7Issue) (owner []int, edges [][]int) {
 	hlClass := make([]string, len(hls))
 	for j, h := range hls {
 		hlClass[j] = fam.HL7Class(h)
 	}
-	edges := make([][]int, len(gos))
+	edges = make([][]int, len(gos))
 	for i, g := range gos {
 		classes := fam.GoClasses(g)
 		loc := ComparableGoLocation(g.Location())
 		for j, h := range hls {
 			for _, c := range classes {
-				// El dueño de una desconocida frente a «Unrecognized property» lo decide namesAgree antes que la
-				// regla de ubicación de la familia (que rechazaría Patient.foo[0] frente a Patient).
+				// El dueño de una desconocida, o de un descarte de una elección, frente a «Unrecognized property» lo
+				// decide namesAgree antes que la regla de ubicación de la familia (que rechazaría Patient.foo[0]
+				// frente a Patient).
 				located := isUnknownVsUnrecognized(g, h) || Located(c.Rule, loc, h.Location)
 				if hlClass[j] == c.Name && located && namesAgree(fam, g, h) {
 					edges[i] = append(edges[i], j)
@@ -265,7 +405,7 @@ func assignOwners(fam *Families, gos []GoIssue, hls []HL7Issue) []int {
 	}
 
 	// Maximum bipartite matching by augmenting paths (Kuhn). Sizes are per file and small.
-	owner := make([]int, len(hls))
+	owner = make([]int, len(hls))
 	for j := range owner {
 		owner[j] = -1
 	}
@@ -287,12 +427,14 @@ func assignOwners(fam *Families, gos []GoIssue, hls []HL7Issue) []int {
 		augment(i, make([]bool, len(hls)))
 	}
 
-	return owner
+	return owner, edges
 }
 
-// isUnknownVsUnrecognized dice si g es una desconocida de gofhir y h un «Unrecognized property» de HL7.
+// isUnknownVsUnrecognized dice si g es una desconocida de gofhir, o el descarte de una clave de una elección, y h un
+// «Unrecognized property» de HL7.
 func isUnknownVsUnrecognized(g GoIssue, h HL7Issue) bool {
-	return g.MessageID == unknownElementID && hl7Unrecognized.MatchString(h.Text)
+	_, discard := discardKey(g)
+	return (g.MessageID == unknownElementID || discard) && hl7Unrecognized.MatchString(h.Text)
 }
 
 // sortedBy returns a copy of xs sorted by key, computing each key once.

@@ -1,0 +1,41 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "p",
+      "valueReference": {
+        "display": "r"
+      },
+      "valueCodeableReference": {
+        "concept": {
+          "text": "c"
+        }
+      }
+    },
+    {
+      "name": "w",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "t"
+        },
+        "component": {
+          "code": {
+            "text": "c"
+          },
+          "valueString": "ok",
+          "valuePeriod": {
+            "start": {}
+          }
+        }
+      }
+    },
+    {
+      "name": "bad",
+      "resource": {
+        "foo": "q"
+      }
+    }
+  ]
+}

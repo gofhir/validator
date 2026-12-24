@@ -1,0 +1,26 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "p-card",
+ "url": "http://example.org/fhir/StructureDefinition/p-card",
+ "name": "Pcard",
+ "status": "active",
+ "fhirVersion": "4.3.0",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "differential": {
+  "element": [
+   {
+    "id": "Observation",
+    "path": "Observation"
+   },
+   {
+    "id": "Observation.component.value[x]",
+    "path": "Observation.component.value[x]",
+    "min": 1
+   }
+  ]
+ }
+}
