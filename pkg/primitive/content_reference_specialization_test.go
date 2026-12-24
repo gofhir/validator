@@ -12,7 +12,6 @@ import (
 	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/loader"
 	"github.com/gofhir/validator/v2/pkg/registry"
-	"github.com/gofhir/validator/v2/pkg/specs"
 )
 
 // Las definiciones de contentReference que no usan los recursos del núcleo: cref-chain, un modelo lógico
@@ -28,19 +27,18 @@ var (
 	errCref  error
 )
 
+// crefRegistry es un clon del registro de R4 que comparten los demás tests del paquete (loadSharedRegistry: cargar el núcleo
+// cuesta cerca de 12 s, 35 con el detector de carreras en CI), con cref-chain y cref-model. Es un clon, con su versión puesta
+// (SetFHIRVersion, que el compartido no tiene): lo que se le suma no llega a los otros tests.
 func crefRegistry(t *testing.T) *registry.Registry {
 	t.Helper()
 	crefOnce.Do(func() {
-		l := loader.NewLoader(crefDir)
-		var pkgs []*loader.Package
-		for _, data := range specs.GetPackages("4.0.1") {
-			p, err := l.LoadFromTgzData(data)
-			if err != nil {
-				errCref = err
-				return
-			}
-			pkgs = append(pkgs, p)
+		shared, err := loadSharedRegistry()
+		if err != nil {
+			errCref = err
+			return
 		}
+		l := loader.NewLoader(crefDir)
 		var defs [][]byte
 		for _, name := range []string{"cref-chain", "cref-model"} {
 			b, err := os.ReadFile(filepath.Join(crefDir, "StructureDefinition-"+name+".json"))
@@ -55,9 +53,9 @@ func crefRegistry(t *testing.T) *registry.Registry {
 			errCref = err
 			return
 		}
-		reg := registry.New()
+		reg := shared.Clone()
 		reg.SetFHIRVersion("4.0.1")
-		if errCref = reg.LoadFromPackages(append(pkgs, p)); errCref == nil {
+		if errCref = reg.LoadFromPackages([]*loader.Package{p}); errCref == nil {
 			crefReg = reg
 		}
 	})

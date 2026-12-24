@@ -1262,3 +1262,31 @@ Si la ronda 4 no converge, no hay quinta: queda la opción B (§23.12).
   - G4a y G4b (los slices de un descendiente dentro del destino) eran un hueco. Los cubren dos filas nuevas (`viaDeep`), y
     ahora ambas se detectan: 52 de 53.
   - G6, sobre el oráculo: con un oráculo circular, la parte (a) pierde 7 de 8 defectos. Con `ChildrenOf` los detecta.
+
+### 23.16 Costo de los tests en el CI
+
+El CI de f5afa05b y de e16e3347 falla por tiempo: `pkg/registry` y `pkg/validator` pasan de los 10 minutos con `-race`, `-short`
+y cobertura. En main ya tardaban 333 s y 353 s, y todos los paquetes corrían ~1,8 veces más lento.
+
+**Medición local, con las banderas del CI** (`v10/testcost/summary.txt`):
+- `pkg/registry`, con los mismos 182 tests en los dos árboles, tarda 260 s en main y en el candidato. La lentitud del CI es
+  contención por la CPU de los tests nuevos, que corren en paralelo, no un cambio de código.
+- `pkg/structural` tardaba 183 s, contra 75 s en main. Lo caro era que cada test de cref armaba su propio registro R4
+  (~12 s cada uno), y que el test de vuelta atrás construía tres validadores en serie (~16 s cada uno).
+
+**Corrección:**
+- un solo registro cref por binario, clonado del R4 que `testfhir` ya carga, con las definiciones cref, late-patient y las
+  generadas;
+- los tests que lo modifican usan `Clone()`, que copia las definiciones sin snapshot, así que no dependen del orden ni de
+  `-count`;
+- `NestedLevel` usa `testfhir.Registry`;
+- los tres validadores de vuelta atrás se construyen a la vez;
+- primitive clona su registro compartido.
+
+No se subió ningún timeout y no se quitó ninguna aserción.
+
+**Resultado:**
+- `pkg/structural` pasa de 183 s a 98 s, y `pkg/primitive` de 63 s a 51 s (en main, 50 s).
+- `-shuffle=on` con `-race` y `-count=2` pasa con las semillas 1735084800 y 20261224.
+- Las mutaciones cuyos detectores se tocaron se siguen detectando: N1–N5, R1, R2a/b, R3a, R4b, R5 (`-race`), G1–G5, G4a y
+  G4b.

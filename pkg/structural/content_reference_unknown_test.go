@@ -9,9 +9,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/gofhir/validator/v2/internal/testfhir"
 	"github.com/gofhir/validator/v2/pkg/loader"
 	"github.com/gofhir/validator/v2/pkg/registry"
-	"github.com/gofhir/validator/v2/pkg/specs"
 )
 
 // Plan docs/plans/2026-12-10-ele1-unknown-only.md §23.1: la fase estructural resuelve la contentReference como
@@ -35,11 +35,13 @@ var (
 // latePatientURL es un perfil diferencial de Patient, sin snapshot hasta que alguien llama a EnsureSnapshot: el destino de `late`.
 const latePatientURL = "http://example.org/fhir/StructureDefinition/late-patient"
 
-// crefRegistry es el registro compartido de las pruebas que no mutan el registro (ver newCrefRegistry). Si no se arma, todo
-// subtest falla con el error, sin tocar un registro nulo.
-func crefRegistry(t *testing.T) *registry.Registry {
+// crefRegistry es el registro de todas las pruebas de contentReference (las de este archivo y las generadas), armado una vez por
+// binario de test (ver newCrefRegistry). Las pruebas que lo mutan (EnsureSnapshot) trabajan sobre crefRegistry(t).Clone(), no
+// sobre este: así no dependen del orden, de -shuffle ni de -count (el registro vive todo el binario). Si no se arma, todo subtest
+// falla con el error, sin tocar un registro nulo.
+func crefRegistry(t testing.TB) *registry.Registry {
 	t.Helper()
-	crefOnce.Do(func() { crefReg, errCref = newCrefRegistry() })
+	crefOnce.Do(func() { crefReg, errCref = newCrefRegistry(t) })
 	if errCref != nil {
 		t.Fatal(errCref)
 	}
@@ -49,21 +51,16 @@ func crefRegistry(t *testing.T) *registry.Registry {
 	return crefReg
 }
 
-// newCrefRegistry arma un registro propio: el núcleo R4 con cref-chain y cref-model, más los elementos sintéticos de cref-chain (en
-// el test, no en el JSON compartido): `dangling` y `danglingMany`, una contentReference a una definición que no está cargada y sin
+// newCrefRegistry arma el registro de las pruebas de contentReference: un clon del núcleo R4 que testfhir carga una vez por binario
+// (cargarlo cuesta casi todo lo que cuesta una prueba, diez veces más con el detector de carreras), con cref-chain y cref-model, más
+// los elementos sintéticos de cref-chain (en el test, no en el JSON compartido): `dangling` y `danglingMany`, una contentReference a una definición que no está cargada y sin
 // hijos propios (las demás referencias sin destino de las definiciones traen hijos propios); `viaRoot` -> #CrefChain, la raíz;
 // `two` con los slices one y second, que difieren en `detail`, y `viaSecond` -> #CrefChain.two:second; y `late`, a Patient.name de
-// late-patient, un perfil diferencial sin snapshot. Las pruebas que le dan snapshot a late-patient (EnsureSnapshot) arman el suyo.
-func newCrefRegistry() (*registry.Registry, error) {
+// late-patient, un perfil diferencial sin snapshot (las pruebas que le dan snapshot, EnsureSnapshot, lo hacen en un clon). Suma
+// cref-gen y cref-gen2, que genera genDefinitions para las pruebas de destinos generados.
+func newCrefRegistry(t testing.TB) (*registry.Registry, error) {
+	t.Helper()
 	l := loader.NewLoader(crefDir)
-	var pkgs []*loader.Package
-	for _, data := range specs.GetPackages("4.0.1") {
-		p, err := l.LoadFromTgzData(data)
-		if err != nil {
-			return nil, err
-		}
-		pkgs = append(pkgs, p)
-	}
 	var defs [][]byte
 	for _, name := range []string{"cref-chain", "cref-model"} {
 		b, err := os.ReadFile(filepath.Join(crefDir, "StructureDefinition-"+name+".json"))
@@ -129,13 +126,16 @@ func newCrefRegistry() (*registry.Registry, error) {
 	defs = append(defs, []byte(`{"resourceType":"StructureDefinition","url":"`+latePatientURL+`","name":"LatePatient","status":"draft",
 	"kind":"resource","abstract":false,"type":"Patient","baseDefinition":"http://hl7.org/fhir/StructureDefinition/Patient","derivation":"constraint",
 	"differential":{"element":[{"id":"Patient","path":"Patient"}]}}`))
-	p, err := l.LoadFromResources(defs)
+	gen, err := genDefinitions()
 	if err != nil {
 		return nil, err
 	}
-	reg := registry.New()
-	reg.SetFHIRVersion("4.0.1")
-	if err := reg.LoadFromPackages(append(pkgs, p)); err != nil {
+	p, err := l.LoadFromResources(append(defs, gen...))
+	if err != nil {
+		return nil, err
+	}
+	reg := testfhir.Registry(t, "4.0.1")
+	if err := reg.LoadFromPackages([]*loader.Package{p}); err != nil {
 		return nil, err
 	}
 	return reg, nil
@@ -251,12 +251,10 @@ func TestNormalizeContentReferenceJudgesAtTheTarget(t *testing.T) {
 }
 
 // Una referencia que no resuelve no se guarda: en un mismo Validator, `late` no se juzga mientras late-patient no tiene snapshot, y se
-// juzga (se quita `zz`, queda `given`) en cuanto lo recibe (EnsureSnapshot). Registro propio: EnsureSnapshot lo muta.
+// juzga (se quita `zz`, queda `given`) en cuanto lo recibe (EnsureSnapshot). Trabaja en un clon del registro compartido: el clon
+// tiene su propia copia de late-patient (sin snapshot), y EnsureSnapshot no toca la del registro compartido.
 func TestNormalizeContentReferenceUnresolvedTargetIsNotCached(t *testing.T) {
-	reg, err := newCrefRegistry()
-	if err != nil {
-		t.Fatal(err)
-	}
+	reg := crefRegistry(t).Clone()
 	v := New(reg)
 	const src = `{"late":{"given":["Ada"],"zz":1}}`
 	data, n := normalizeCrefWith(t, v, src)
@@ -285,11 +283,9 @@ func TestNormalizeContentReferenceUnresolvedTargetIsNotCached(t *testing.T) {
 // Normalize concurrente con EnsureSnapshot sobre la misma definición (sin snapshot al empezar): `gender` nunca se quita, y el
 // detector de carreras no ve ninguna lectura del snapshot contra su publicación.
 func TestNormalizeConcurrentWithEnsureSnapshotNeverRemovesAKnownKey(t *testing.T) {
-	// buildElementIndex lee el snapshot con CurrentSnapshot, bajo el cerrojo con que EnsureSnapshot lo publica.
-	reg, err := newCrefRegistry()
-	if err != nil {
-		t.Fatal(err)
-	}
+	// buildElementIndex lee el snapshot con CurrentSnapshot, bajo el cerrojo con que EnsureSnapshot lo publica. Un clon: la copia de
+	// late-patient del clon es la que recibe el snapshot, y cada repetición del test empieza sin él.
+	reg := crefRegistry(t).Clone()
 	late := reg.GetByURL(latePatientURL)
 	if late == nil {
 		t.Fatal("late-patient is not loaded")
@@ -328,10 +324,7 @@ func TestNormalizeConcurrentWithEnsureSnapshotNeverRemovesAKnownKey(t *testing.T
 // BenchmarkNormalizeDanglingMany mide el costo de no guardar la referencia que no resuelve: mil objetos bajo un elemento de
 // contentReference sin destino cargado ni hijos propios, en un mismo Validator.
 func BenchmarkNormalizeDanglingMany(b *testing.B) {
-	reg, err := newCrefRegistry()
-	if err != nil {
-		b.Fatal(err)
-	}
+	reg := crefRegistry(b)
 	items := make([]any, 1000)
 	for i := range items {
 		items[i] = map[string]any{"flag": true, "zz": i}

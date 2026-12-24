@@ -433,11 +433,7 @@ func TestNormalizeWithoutSnapshotRemovesNothing(t *testing.T) {
 // claves en el mapa y en el gemelo, y su hermano con snapshot, en la misma entrada, pierde las desconocidas. Mutación: aplicar la
 // protección solo en la raíz.
 func TestNormalizeWithoutSnapshotNestedLevel(t *testing.T) {
-	reg := registry.New()
-	reg.SetFHIRVersion("4.0.1")
-	if err := reg.LoadFromPackages(testfhir.Packages(t, "4.0.1")); err != nil {
-		t.Fatal(err)
-	}
+	reg := testfhir.Registry(t, "4.0.1") // clon del núcleo R4 cargado una vez: cargarlo aquí costaba 21 s en CI
 	synthetic := [][]byte{
 		[]byte(`{"resourceType":"StructureDefinition","id":"NoSnap","url":"http://example.org/StructureDefinition/NoSnap","name":"NoSnap","status":"draft","fhirVersion":"4.0.1","kind":"complex-type","abstract":false,"type":"NoSnap","baseDefinition":"http://hl7.org/fhir/StructureDefinition/Element","derivation":"specialization"}`),
 		[]byte(`{"resourceType":"StructureDefinition","id":"WithSnap","url":"http://example.org/StructureDefinition/WithSnap","name":"WithSnap","status":"draft","fhirVersion":"4.0.1","kind":"complex-type","abstract":false,"type":"WithSnap","baseDefinition":"http://hl7.org/fhir/StructureDefinition/Element","derivation":"specialization",

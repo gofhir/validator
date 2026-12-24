@@ -6,12 +6,9 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"sync"
 	"testing"
 
-	"github.com/gofhir/validator/v2/pkg/loader"
 	"github.com/gofhir/validator/v2/pkg/registry"
-	"github.com/gofhir/validator/v2/pkg/specs"
 )
 
 // Plan docs/plans/2026-12-10-ele1-unknown-only.md §23.12–§23.14: la fase estructural decide los hijos de una contentReference como
@@ -27,20 +24,9 @@ const (
 	genRoot2 = "CrefGen2"
 )
 
-var (
-	genOnce sync.Once
-	genReg  *registry.Registry
-	errGen  error
-)
-
-func genRegistry(t *testing.T) *registry.Registry {
-	t.Helper()
-	genOnce.Do(func() { genReg, errGen = newGenRegistry() })
-	if errGen != nil {
-		t.Fatal(errGen)
-	}
-	return genReg
-}
+// genRegistry es el registro de las pruebas de contentReference: cref-gen y cref-gen2 están en el mismo que cref-chain (ver
+// newCrefRegistry).
+func genRegistry(t *testing.T) *registry.Registry { return crefRegistry(t) }
 
 // genTargets son los destinos de cada definición, por id (sin la raíz): kind dice qué son.
 var genTargets = func() []string {
@@ -123,16 +109,8 @@ func genElements(root, other, otherURL string) []any {
 	return els
 }
 
-func newGenRegistry() (*registry.Registry, error) {
-	l := loader.NewLoader(crefDir)
-	var pkgs []*loader.Package
-	for _, data := range specs.GetPackages("4.0.1") {
-		p, err := l.LoadFromTgzData(data)
-		if err != nil {
-			return nil, err
-		}
-		pkgs = append(pkgs, p)
-	}
+// genDefinitions son las dos definiciones generadas, cref-gen y cref-gen2, que se cargan en el registro de crefRegistry.
+func genDefinitions() ([][]byte, error) {
 	var defs [][]byte
 	for _, d := range []struct{ url, root, other, otherURL string }{
 		{genURL, genRoot, genRoot2, genURL2},
@@ -149,16 +127,7 @@ func newGenRegistry() (*registry.Registry, error) {
 		}
 		defs = append(defs, b)
 	}
-	p, err := l.LoadFromResources(defs)
-	if err != nil {
-		return nil, err
-	}
-	reg := registry.New()
-	reg.SetFHIRVersion("4.0.1")
-	if err := reg.LoadFromPackages(append(pkgs, p)); err != nil {
-		return nil, err
-	}
-	return reg, nil
+	return defs, nil
 }
 
 // genValue es un valor válido para un hijo, por el tipo de su definición.

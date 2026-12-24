@@ -271,7 +271,8 @@ siempre (también `resourceType` y una desconocida). Paso 2 hecho: [plan v1](202
   - Commit f5afa05b; PR #239 en borrador (https://github.com/gofhir/validator/pull/239).
   - Ronda 3 (§23.14): no converge, con 2 altas confirmadas (decidir hijos por nodo y no por path; heredar por `SliceOf`). El incremento queda detenido por el tope de 3 rondas.
   - Decisión del usuario: corregir las 2 altas, con una cuarta ronda autorizada.
-  **Próximo:** corrección (Sonnet, tests primero), mutaciones, compare-baseline y ronda 4. Si converge, merge y release.
+  - Corrección hecha (e16e3347, 79ebf0b8); mutaciones: 52 de 53. El CI de #239 está en rojo por tiempo: `registry` y `validator` se cortan a los 10 min, y los tests nuevos suman ~355 s.
+  **Próximo:** abaratar los tests nuevos (registro compartido, validadores reusados) sin subir el timeout; medir main frente al candidato; `-shuffle=on -race`; mutaciones afectadas; CI en verde; ronda 4.
   **Decisión del usuario (24-12):**
   - commit, push y PR (borrador mientras falte la ronda 3);
   - al terminar los arreglos, merge;
@@ -285,6 +286,6 @@ siempre (también `resourceType` y una desconocida). Paso 2 hecho: [plan v1](202
   - ele-1 se fusiona solo si la ronda 3 converge.
   - apidiff v2.2.0 → 130aabf6: hay 4 cambios incompatibles (`ChildrenOf`, `DiagExtensionInvalidValueType` quitada, y
     `reference.Validator` y `validator.Validator` dejan de ser comparables).
-    - Propuesta: v2.3.0, con una sección en el CHANGELOG. Falta el sí de Roberto.
+    - **Aprobado por Roberto (24-12, vía planes-44):** v2.3.0, versión menor, con los cambios incompatibles en las notas y sin restaurar firmas. El visto bueno final se da antes de fusionar #186, con apidiff, gofhir/server y el CI de main en el commit final.
     - Nunca `BREAKING CHANGE:` ni `!` en commits: release-please subiría a 3.0.0, que en Go exige /v3.
     - Después del merge de ele-1, comprobar que #186 siga en 2.3.0 y conserve la sección. La implementación espera aprobación (planes-44). Después, Primitive_ValueExt. Revisión previa en `evidence/2026-12-10-ele1-unknown-only/prior-review.md`. **HL7 (24-12):** core#2982 y fhir-test-cases#368 fusionados (aprobó grahamegrieve) y el issue #2981 cerrado. **Pendiente, fuera de ele-1:** cuando salga una release de validator_cli posterior a 7.0.10 con #2982, volver a medir las filas «HL7 se cae» (`primitive-pairs`) y reemplazarlas por su salida real. **Pendiente:** volver a medir el p95 de la puerta con la máquina tranquila (hay un vigilante de carga en segundo plano). Puerta del 011 contra `0c34ef2` (minsal-12, 09-12): 163 divergencias en 16 grupos (antes 242); desaparecieron los `SLICING_NO_MATCH` falsos.

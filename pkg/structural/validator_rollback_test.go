@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -65,23 +66,42 @@ func tuples(res *issue.Result) []string {
 }
 
 var (
-	validatorsMu sync.Mutex
-	validators   = map[string]*validator.Validator{}
+	validatorsOnce sync.Once
+	validators     = map[string]*validator.Validator{}
+	errValidators  error
 )
 
-// versionValidator es el validador de la versión, creado una vez por binario de test (crearlo cuesta cerca de un segundo).
+// versionValidator es el validador de la versión. Se crean los tres a la vez, una vez por binario de test: crear uno cuesta
+// la carga del núcleo de su versión (cerca de 16 s con el detector de carreras; las corridas de los casos casi no cuestan),
+// y las tres cargas son independientes. Así el binario espera lo que tarda la más lenta, no la suma.
 func versionValidator(t *testing.T, version string) *validator.Validator {
 	t.Helper()
-	validatorsMu.Lock()
-	defer validatorsMu.Unlock()
-	if v, ok := validators[version]; ok {
-		return v
+	validatorsOnce.Do(func() {
+		var mu sync.Mutex
+		var wg sync.WaitGroup
+		for _, v := range rollbackVersions {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				val, err := validator.New(validator.WithVersion(v))
+				mu.Lock()
+				defer mu.Unlock()
+				if err != nil {
+					errValidators = errors.Join(errValidators, fmt.Errorf("version %s: %w", v, err))
+					return
+				}
+				validators[v] = val
+			}()
+		}
+		wg.Wait()
+	})
+	if errValidators != nil {
+		t.Fatal(errValidators)
 	}
-	v, err := validator.New(validator.WithVersion(version))
-	if err != nil {
-		t.Fatal(err)
+	v, ok := validators[version]
+	if !ok {
+		t.Fatalf("no validator for version %s", version)
 	}
-	validators[version] = v
 	return v
 }
 
