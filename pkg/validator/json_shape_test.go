@@ -207,10 +207,15 @@ func TestJSONShape(t *testing.T) {
 			// cpt-2 nor ele-1 on them, dom-6 finds no div (b8); pat-1 finds no contact name, ext-1
 			// no value, and the contact the name was in is not without content (d2).
 			if want, ok := map[string][]string{
-				"b8_misshapen_invariants":         {"dom-6 @ Patient"},
-				"d2_parent_invariants":            {"ext-1 @ Patient.extension[0]", "pat-1 @ Patient.contact[0]"},
-				"e1_empty_objects":                {"ext-1 @ Patient.extension[0]", "pat-1 @ Patient.contact[0]"},
-				"e2_empty_and_id_only":            {"ele-1 @ Patient.maritalStatus", "pat-1 @ Patient.contact[0]"},
+				"b8_misshapen_invariants": {"dom-6 @ Patient"},
+				// probes-r2/summary-hl7.txt (js_d2_parent_invariants, R4): ele-1 en contact[0], que se queda sin la name que se quita;
+				// no está en el plan §18.3, que solo nombra js_e1: el esperado sale de HL7
+				"d2_parent_invariants": {"ele-1 @ Patient.contact[0]", "ext-1 @ Patient.extension[0]", "pat-1 @ Patient.contact[0]"},
+				// probes-r2/summary-hl7.txt:163-169 (R4): ele-1 también en el Address vacío (HL7 lo ubica en
+				// Patient.extension[0].value.ofType(Address): gofhir, valueAddress) y en contact[0].name; plan ele1-unknown-only §18.3
+				"e1_empty_objects": {"ele-1 @ Patient.contact[0].name", "ele-1 @ Patient.extension[0].valueAddress", "ext-1 @ Patient.extension[0]", "pat-1 @ Patient.contact[0]"},
+				// probes-r2/summary-hl7.txt (js_e2_empty_and_id_only, R4): ele-1 también en name[0], el objeto vacío; tampoco está en §18.3
+				"e2_empty_and_id_only":            {"ele-1 @ Patient.maritalStatus", "ele-1 @ Patient.name[0]", "pat-1 @ Patient.contact[0]"},
 				"f2_sibling_misshapen_invariants": nil,
 			}[tt.probe]; ok {
 				var invariants []string

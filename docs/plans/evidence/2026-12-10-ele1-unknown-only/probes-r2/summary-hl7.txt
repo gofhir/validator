@@ -1,0 +1,773 @@
+===== 4.0.1
+== bundle-invalid.json
+    fatal | invalid |  | Bundle.entry[0].resource | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Bundle.entry[1].resource.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[0].resource/*Resource/null*/ | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[1] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Bundle.entry[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[0] | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[1] | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+== choice-case-shadow.json
+    error | structure |  | Observation.component[0] | Unrecognized property 'valueFOO'
+    error | structure |  | Observation.component[0] | Unrecognized property '_valueFOO'
+    error | structure |  | Observation.component[0] | Unrecognized property 'valuestring'
+== contained-invalid.json
+    fatal | invalid |  | Patient.contained[0] | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Patient.contained[1].name[0] | Unrecognized property 'x'
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contained[1]/*Patient/ok*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Reference_REF_CantResolve | Patient.managingOrganization | Unable to resolve resource with reference '#bad'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (url: bad; ids: ok) (log:  (url: bad; ids: ok))
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[1] | The contained resource 'ok' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== contained-numeric.json
+    fatal | invalid |  | Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== dropped-primitive-only.json
+    error | invalid |  | Patient.name[0].family | This property must be a simple value, not an Object (family at Patient.name[0].family)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== empty-child-and-dropped-sibling.json
+    error | invalid |  | Patient.contact[0].name | Object must have some content
+    error | invalid |  | Patient.contact[0].telecom | The property telecom must be a JSON Array, not a Primitive property (at Patient.contact[0])
+    error | invalid |  | Patient.contact[0].telecom | The property telecom must be an Array, not a Primitive property (at Patient.contact[0].telecom)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== extension-nested-unknown.json
+    error | structure |  | Patient.extension[0].extension[0] | Unrecognized property 'x'
+    error | structure |  | Patient.extension[0] | Unrecognized property 'valueWrong'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | The extension http://example.org/ext could not be found so is not allowed here
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].extension[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0].extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | invalid | Extension_EXT_Url_NotFound | Patient.extension[0].extension[0] | Extension.url is required in order to identify, use and validate the extension
+    error | structure | Validation_VAL_Profile_Minimum | Patient.extension[0].extension[0] | Extension.url: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Extension|4.0.1)
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | Example URLs are not allowed in this context (http://example.org/ext)
+== js_a1_contained_object.json
+    error | invalid |  | Patient.contained | The property contained must be a JSON Array, not an Object (at Patient)
+== js_a2_resource_array.json
+    error | invalid |  | Bundle.entry[0].resource | The property resource must be an Object, not an Array (at Bundle.entry[0].resource)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+== js_a3_resource_primitive.json
+    error | invalid |  | Parameters.parameter[0].resource | The property resource must be an Object, not a Primitive property (at Parameters.parameter[0].resource)
+    error | invalid |  | Parameters.parameter[1].resource | The property resource must be an Object, not a Primitive property (at Parameters.parameter[1].resource)
+    error | invalid |  | Parameters.parameter[2].resource | The property resource must be an Object, not a Null (at Parameters.parameter[2].resource)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+== js_a4_contained_primitives.json
+    error | invalid |  | Patient.contained[0] | The property contained must be an Array, not a Primitive property (at Patient.contained[0])
+    error | invalid |  | Patient.contained[1] | The property contained must be an Array, not a Primitive property (at Patient.contained[1])
+    error | invalid |  | Patient.contained[2] | The property contained must be an Array, not a Null (at Patient.contained[2])
+    error | invalid |  | Patient.contained[3] | The property contained must be an Array, not a Primitive property (at Patient.contained[3])
+== js_a5_complex_array_for_one.json
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not an Array (at Patient.maritalStatus)
+== js_a6_primitive_object.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Object (birthDate at Patient.birthDate)
+== js_a7_primitive_single_for_many.json
+    error | invalid |  | Patient.name[0].family | This property must be a simple value, not an Array (family at Patient.name[0].family)
+    error | invalid |  | Patient.name[0].given | The property given must be a JSON Array, not a Primitive property (at Patient.name[0])
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_a8_complex_primitive.json
+    error | invalid |  | Patient.identifier[1] | The property identifier must be an Array, not a Primitive property (at Patient.identifier[1])
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not a Primitive property (at Patient)
+    error | invalid |  | Patient.name | The property name must be an Array, not a Primitive property (at Patient.name)
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not a Primitive property (at Patient.maritalStatus)
+== js_a9_complex_single_for_many.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not an Object (at Patient)
+== js_b1_sibling_shapes.json
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not an Array
+    error | invalid |  | Patient.gender | This property must be an object, not a Primitive property (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be an object, not an Array (birthDate at Patient.birthDate)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_b2_nulls.json
+    error | invalid |  | Patient.active | This property must be a simple value, not a Null (active at Patient.active)
+    error | invalid |  | Patient.name[0] | The property name must be an Array, not a Null (at Patient.name[0])
+== js_b3_entry_object.json
+    error | invalid |  | Bundle.entry | The property entry must be a JSON Array, not an Object (at Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+== js_b4_array_for_one_content.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Array (birthDate at Patient.birthDate)
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not an Array (at Patient.maritalStatus)
+== js_b5_single_null_with_sibling.json
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not a Null (birthDate at Patient.birthDate)
+== js_b6_misshapen_minimum.json
+    error | invalid |  | Observation.status | This property must be a simple value, not an Array (status at Observation.status)
+    error | invalid |  | Observation.code | The property code must be an Object, not an Array (at Observation.code)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.0.1)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | Observation.code: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.0.1)
+== js_b7_primitive_array_items.json
+    error | invalid |  | Patient.name[0].given | This property must be an object, not a Primitive property (given at Patient.name[0].given)
+    error | invalid |  | Patient.name[0].given | The JSON array for '1' is invalid at index {1} - must have at least one valid value
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_b8_misshapen_invariants.json
+    error | invalid |  | Patient.text.div | This property must be a simple value, not an Object (div at Patient.text.div)
+    error | invalid |  | Patient.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.telecom[0])
+    error | invalid |  | Patient.address[0].line | The property line must be a JSON Array, not a Null (at Patient.address[0])
+    error | structure | Validation_VAL_Profile_Minimum | Patient.text | Narrative.div: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Narrative|4.0.1)
+== js_b9_null_minimum_and_repeats.json
+    error | invalid |  | Patient.text.status | This property must be a simple value, not a Null (status at Patient.text.status)
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | invalid |  | Patient.name[1].given | This property must be an object, not a Primitive property (given at Patient.name[1].given)
+    error | structure | Validation_VAL_Profile_Minimum | Patient.text | Narrative.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Narrative|4.0.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[1] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_c1_array_for_one_siblings.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Array (birthDate at Patient.birthDate)
+== js_c2_single_for_many_sibling_context.json
+    error | invalid |  | Patient.name[0].given | The property given must be a JSON Array, not a Primitive property (at Patient.name[0])
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not a Primitive property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_c3_single_for_many_context_paths.json
+    error | invalid |  | Patient.contained | The property contained must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact | The property contact must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact.telecom | The property telecom must be a JSON Array, not an Object (at Patient.contact)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contained[0]/*Basic/b*/ | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.4.1 is not allowed to be used at this point (this element is [Basic, Patient.contained, Patient.contained/*Basic/b*/]; allowed for this version = e:Patient)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contact[0].name | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.4.1 is not allowed to be used at this point (this element is [HumanName, Patient.contact.name]; allowed for this version = e:Patient)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contact[0].telecom[0] | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.4.1 is not allowed to be used at this point (this element is [ContactPoint, Patient.contact.telecom]; allowed for this version = e:Patient)
+    error | structure | Reference_REF_BadTargetType | Patient.managingOrganization | Invalid Resource target type. Found Basic, but expected one of ([Organization])
+== js_d1_renumbered.json
+    error | invalid |  | Patient.contained[0] | The property contained must be an Array, not a Primitive property (at Patient.contained[0])
+    error | invalid |  | Patient.name[0] | The property name must be an Array, not a Primitive property (at Patient.name[0])
+    error | invalid |  | Patient.name[1].given | This property must be a simple value, not an Object (given at Patient.name[1].given)
+    error | invalid |  | Patient.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.telecom[0])
+    error | not-found | UNABLE_TO_INFER_CODESYSTEM | Patient.contained[0]/*Patient/c*/.gender | The System URI could not be determined for the code 'bogus' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1'
+    error | code-invalid | Terminology_TX_NoValid_16 | Patient.contained[0]/*Patient/c*/.gender | The value provided ('bogus') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'bogus' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1'; The provided code '#bogus' was not found in the value set 'http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1')
+    error | invariant | http://hl7.org/fhir/StructureDefinition/ContactPoint#cpt-2 | Patient.telecom[0] | Constraint failed: cpt-2: 'A system is required if a value is provided.'
+== js_d2_parent_invariants.json
+    error | invalid |  | Patient.extension[0].value[x] | This property must be a simple value, not an Object (valueString at Patient.extension[0].value[x])
+    error | invalid |  | Patient.contact[0].name | The property name must be an Object, not an Array (at Patient.contact[0].name)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Simple_ABSENT | Patient.extension[0] | The Extension 'http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName' definition is for a simple extension, so it must contain a value
+    error | structure | Validation_VAL_Profile_Minimum | Patient.extension[0] | Extension.value[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName|5.4.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization'
+== js_d3_single_for_many_dropped.json
+    error | invalid |  | Observation.effective[x].event | The property event must be a JSON Array, not a Primitive property (at Observation.effective[x])
+    error | invalid |  | Observation.component | The property component must be a JSON Array, not an Object (at Observation)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.effective.ofType(Timing) | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | business-rule | Error_validating_code_running_without_terminology_services | Observation.component[0].value.ofType(Quantity) | Unable to validate code 'kg' in system 'http://unitsofmeasure.org' because the validator is running without terminology services
+== js_d4_primitive_items_renumbered.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | The extension http://example.org/x could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | Example URLs are not allowed in this context (http://example.org/x)
+== js_d5_sibling_extension_value.json
+    error | invalid |  | Patient.birthDate.extension[0].value[x] | This property must be a simple value, not an Object (valueString at Patient.birthDate.extension[0].value[x])
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.birthDate.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.birthDate.extension[0] | The extension http://x could not be found so is not allowed here
+== js_e1_empty_objects.json
+    error | invalid |  | Patient.extension[0].value[x] | Object must have some content
+    error | invalid |  | Patient.contact[0].name | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].value.ofType(Address) | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_e2_empty_and_id_only.json
+    error | invalid |  | Patient.name[0] | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.0.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization'
+== js_e3_empty_resource_and_siblings.json
+    error | invalid |  | Patient.contained[0] | Object must have some content
+    fatal | invalid |  | Patient.contained[0] | Unable to find resourceType property
+    error | invalid |  | Patient.name[0].given | Object must have some content
+    error | invalid |  | Patient.birthDate | Object must have some content
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== js_e4_empty_entry_resource.json
+    error | invalid |  | Bundle.entry[0].resource | Object must have some content
+    fatal | invalid |  | Bundle.entry[0].resource | Unable to find resourceType property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+== js_f1_sibling_misshapen_drops_value.json
+    error | invalid |  | Patient.birthDate | This property must be an object, not a Primitive property (birthDate at Patient.birthDate)
+== js_f2_sibling_misshapen_invariants.json
+    error | invalid |  | Observation.value[x] | This property must be an object, not a Primitive property (valueString at Observation.value[x])
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Observation.dataAbsentReason | No code provided, and a code should be provided from the value set 'DataAbsentReason' (http://hl7.org/fhir/ValueSet/data-absent-reason|4.0.1)
+== js_f3_sibling_single_for_many.json
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not an Array
+== js_f4_sibling_item_misshapen.json
+    error | invalid |  | Patient.name[0].given | This property must be an object, not a Primitive property (given at Patient.name[0].given)
+== later-release.json
+    error | structure |  | Encounter | Unrecognized property 'admission'
+    error | structure | Validation_VAL_Profile_Minimum | Encounter | Encounter.class: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1)
+== parameters-invalid.json
+    fatal | invalid |  | Parameters.parameter[0].resource | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Parameters.parameter[1].resource.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== profile-discriminator-empty-child.json
+    error | invalid |  | Patient.name[0].period | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].period | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== profile-discriminator-misshapen.json
+    error | invalid |  | Patient.name[0].period | The property period must be an Object, not a Primitive property (at Patient.name[0].period)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== profile-discriminator-unknown.json
+    error | structure |  | Patient.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== unknown-diagnostic-order.json
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not an Object (at Patient)
+    error | structure |  | Patient.name | Unrecognized property 'x'
+    error | structure |  | Patient | Unrecognized property 'aaa'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== unknown-exact-numbers.json
+    error | structure |  | Observation.value[x] | Unrecognized property 'x'
+    error | invalid |  | Observation.component[0] | The property component must be an Array, not a Primitive property (at Observation.component[0])
+    error | structure |  | Observation.component[1].value[x] | Unrecognized property 'x'
+== unknown-shadow-after-drop.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+== unknown-shadow-aligned.json
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+== unknown-shadow-dropped-ancestor.json
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Object (birthDate at Patient.birthDate)
+== unknown-shadow-dropped-array-item.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+== unknown-shadow-null.json
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].given[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Primitive_ValueExt | Patient.name[0].given[0] | Primitive types must have a value or must have child extensions
+== unknown-twins.json
+    error | structure |  | Patient.name[0] | Unrecognized property 'x'
+    error | structure |  | Patient.name[0] | Unrecognized property '_x'
+== unknown-wrapped-renumbered.json
+    error | invalid |  | Patient.contact | The property contact must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.contact.telecom[0])
+    error | structure |  | Patient.contact.telecom[1] | Unrecognized property 'x'
+    error | structure |  | Patient.contact | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].telecom[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+===== 4.3.0
+== bundle-invalid.json
+    fatal | invalid |  | Bundle.entry[0].resource | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Bundle.entry[1].resource.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[0].resource/*Resource/null*/ | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[1] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Bundle.entry[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Bundle.entry[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[0] | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[1] | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+== choice-case-shadow.json
+    error | structure |  | Observation.component[0] | Unrecognized property 'valueFOO'
+    error | structure |  | Observation.component[0] | Unrecognized property '_valueFOO'
+    error | structure |  | Observation.component[0] | Unrecognized property 'valuestring'
+== contained-invalid.json
+    fatal | invalid |  | Patient.contained[0] | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Patient.contained[1].name[0] | Unrecognized property 'x'
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contained[1]/*Patient/ok*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contained[1]/*Patient/ok*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Reference_REF_CantResolve | Patient.managingOrganization | Unable to resolve resource with reference '#bad'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http://hl7.org/fhir/StructureDefinition/Reference) (url: bad; ids: ok) (log:  (url: bad; ids: ok))
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[1] | The contained resource 'ok' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== contained-numeric.json
+    fatal | invalid |  | Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== dropped-primitive-only.json
+    error | invalid |  | Patient.name[0].family | This property must be a simple value, not an Object (family at Patient.name[0].family)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== empty-child-and-dropped-sibling.json
+    error | invalid |  | Patient.contact[0].name | Object must have some content
+    error | invalid |  | Patient.contact[0].telecom | The property telecom must be a JSON Array, not a Primitive property (at Patient.contact[0])
+    error | invalid |  | Patient.contact[0].telecom | The property telecom must be an Array, not a Primitive property (at Patient.contact[0].telecom)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== extension-nested-unknown.json
+    error | structure |  | Patient.extension[0].extension[0] | Unrecognized property 'x'
+    error | structure |  | Patient.extension[0] | Unrecognized property 'valueWrong'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | The extension http://example.org/ext could not be found so is not allowed here
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].extension[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0].extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | invalid | Extension_EXT_Url_NotFound | Patient.extension[0].extension[0] | Extension.url is required in order to identify, use and validate the extension
+    error | structure | Validation_VAL_Profile_Minimum | Patient.extension[0].extension[0] | Extension.url: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Extension|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].extension[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | Example URLs are not allowed in this context (http://example.org/ext)
+== js_a1_contained_object.json
+    error | invalid |  | Patient.contained | The property contained must be a JSON Array, not an Object (at Patient)
+== js_a2_resource_array.json
+    error | invalid |  | Bundle.entry[0].resource | The property resource must be an Object, not an Array (at Bundle.entry[0].resource)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+== js_a3_resource_primitive.json
+    error | invalid |  | Parameters.parameter[0].resource | The property resource must be an Object, not a Primitive property (at Parameters.parameter[0].resource)
+    error | invalid |  | Parameters.parameter[1].resource | The property resource must be an Object, not a Primitive property (at Parameters.parameter[1].resource)
+    error | invalid |  | Parameters.parameter[2].resource | The property resource must be an Object, not a Null (at Parameters.parameter[2].resource)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+== js_a4_contained_primitives.json
+    error | invalid |  | Patient.contained[0] | The property contained must be an Array, not a Primitive property (at Patient.contained[0])
+    error | invalid |  | Patient.contained[1] | The property contained must be an Array, not a Primitive property (at Patient.contained[1])
+    error | invalid |  | Patient.contained[2] | The property contained must be an Array, not a Null (at Patient.contained[2])
+    error | invalid |  | Patient.contained[3] | The property contained must be an Array, not a Primitive property (at Patient.contained[3])
+== js_a5_complex_array_for_one.json
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not an Array (at Patient.maritalStatus)
+== js_a6_primitive_object.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Object (birthDate at Patient.birthDate)
+== js_a7_primitive_single_for_many.json
+    error | invalid |  | Patient.name[0].family | This property must be a simple value, not an Array (family at Patient.name[0].family)
+    error | invalid |  | Patient.name[0].given | The property given must be a JSON Array, not a Primitive property (at Patient.name[0])
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_a8_complex_primitive.json
+    error | invalid |  | Patient.identifier[1] | The property identifier must be an Array, not a Primitive property (at Patient.identifier[1])
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not a Primitive property (at Patient)
+    error | invalid |  | Patient.name | The property name must be an Array, not a Primitive property (at Patient.name)
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not a Primitive property (at Patient.maritalStatus)
+== js_a9_complex_single_for_many.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not an Object (at Patient)
+== js_b1_sibling_shapes.json
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not an Array
+    error | invalid |  | Patient.gender | This property must be an object, not a Primitive property (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be an object, not an Array (birthDate at Patient.birthDate)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_b2_nulls.json
+    error | invalid |  | Patient.active | This property must be a simple value, not a Null (active at Patient.active)
+    error | invalid |  | Patient.name[0] | The property name must be an Array, not a Null (at Patient.name[0])
+== js_b3_entry_object.json
+    error | invalid |  | Bundle.entry | The property entry must be a JSON Array, not an Object (at Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+== js_b4_array_for_one_content.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Array (birthDate at Patient.birthDate)
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not an Array (at Patient.maritalStatus)
+== js_b5_single_null_with_sibling.json
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not a Null (birthDate at Patient.birthDate)
+== js_b6_misshapen_minimum.json
+    error | invalid |  | Observation.status | This property must be a simple value, not an Array (status at Observation.status)
+    error | invalid |  | Observation.code | The property code must be an Object, not an Array (at Observation.code)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.3.0)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | Observation.code: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.3.0)
+== js_b7_primitive_array_items.json
+    error | invalid |  | Patient.name[0].given | This property must be an object, not a Primitive property (given at Patient.name[0].given)
+    error | invalid |  | Patient.name[0].given | The JSON array for '1' is invalid at index {1} - must have at least one valid value
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_b8_misshapen_invariants.json
+    error | invalid |  | Patient.text.div | This property must be a simple value, not an Object (div at Patient.text.div)
+    error | invalid |  | Patient.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.telecom[0])
+    error | invalid |  | Patient.address[0].line | The property line must be a JSON Array, not a Null (at Patient.address[0])
+    error | structure | Validation_VAL_Profile_Minimum | Patient.text | Narrative.div: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Narrative|4.3.0)
+== js_b9_null_minimum_and_repeats.json
+    error | invalid |  | Patient.text.status | This property must be a simple value, not a Null (status at Patient.text.status)
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | invalid |  | Patient.name[1].given | This property must be an object, not a Primitive property (given at Patient.name[1].given)
+    error | structure | Validation_VAL_Profile_Minimum | Patient.text | Narrative.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Narrative|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[1] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[1] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_c1_array_for_one_siblings.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Array (birthDate at Patient.birthDate)
+== js_c2_single_for_many_sibling_context.json
+    error | invalid |  | Patient.name[0].given | The property given must be a JSON Array, not a Primitive property (at Patient.name[0])
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not a Primitive property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_c3_single_for_many_context_paths.json
+    error | invalid |  | Patient.contained | The property contained must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact | The property contact must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact.telecom | The property telecom must be a JSON Array, not an Object (at Patient.contact)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contained[0]/*Basic/b*/ | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.4.1 is not allowed to be used at this point (this element is [Basic, Patient.contained, Patient.contained/*Basic/b*/]; allowed for this version = e:Patient)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contact[0].name | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.4.1 is not allowed to be used at this point (this element is [HumanName, Patient.contact.name]; allowed for this version = e:Patient)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contact[0].telecom[0] | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.4.1 is not allowed to be used at this point (this element is [ContactPoint, Patient.contact.telecom]; allowed for this version = e:Patient)
+    error | structure | Reference_REF_BadTargetType | Patient.managingOrganization | Invalid Resource target type. Found Basic, but expected one of ([Organization])
+== js_d1_renumbered.json
+    error | invalid |  | Patient.contained[0] | The property contained must be an Array, not a Primitive property (at Patient.contained[0])
+    error | invalid |  | Patient.name[0] | The property name must be an Array, not a Primitive property (at Patient.name[0])
+    error | invalid |  | Patient.name[1].given | This property must be a simple value, not an Object (given at Patient.name[1].given)
+    error | invalid |  | Patient.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.telecom[0])
+    error | not-found | UNABLE_TO_INFER_CODESYSTEM | Patient.contained[0]/*Patient/c*/.gender | The System URI could not be determined for the code 'bogus' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|4.3.0'
+    error | code-invalid | Terminology_TX_NoValid_16 | Patient.contained[0]/*Patient/c*/.gender | The value provided ('bogus') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/administrative-gender|4.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'bogus' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|4.3.0'; The provided code '#bogus' was not found in the value set 'http://hl7.org/fhir/ValueSet/administrative-gender|4.3.0')
+    error | invariant | http://hl7.org/fhir/StructureDefinition/ContactPoint#cpt-2 | Patient.telecom[0] | Constraint failed: cpt-2: 'A system is required if a value is provided.' (defined in http://hl7.org/fhir/StructureDefinition/ContactPoint)
+== js_d2_parent_invariants.json
+    error | invalid |  | Patient.extension[0].value[x] | This property must be a simple value, not an Object (valueString at Patient.extension[0].value[x])
+    error | invalid |  | Patient.contact[0].name | The property name must be an Object, not an Array (at Patient.contact[0].name)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Simple_ABSENT | Patient.extension[0] | The Extension 'http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName' definition is for a simple extension, so it must contain a value
+    error | structure | Validation_VAL_Profile_Minimum | Patient.extension[0] | Extension.value[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName|5.4.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+== js_d3_single_for_many_dropped.json
+    error | invalid |  | Observation.effective[x].event | The property event must be a JSON Array, not a Primitive property (at Observation.effective[x])
+    error | invalid |  | Observation.component | The property component must be a JSON Array, not an Object (at Observation)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.effective.ofType(Timing) | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | business-rule | Error_validating_code_running_without_terminology_services | Observation.component[0].value.ofType(Quantity) | Unable to validate code 'kg' in system 'http://unitsofmeasure.org' because the validator is running without terminology services
+== js_d4_primitive_items_renumbered.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | The extension http://example.org/x could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | Example URLs are not allowed in this context (http://example.org/x)
+== js_d5_sibling_extension_value.json
+    error | invalid |  | Patient.birthDate.extension[0].value[x] | This property must be a simple value, not an Object (valueString at Patient.birthDate.extension[0].value[x])
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.birthDate.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.birthDate.extension[0] | The extension http://x could not be found so is not allowed here
+== js_e1_empty_objects.json
+    error | invalid |  | Patient.extension[0].value[x] | Object must have some content
+    error | invalid |  | Patient.contact[0].name | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].value.ofType(Address) | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].value.ofType(Address) | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_e2_empty_and_id_only.json
+    error | invalid |  | Patient.name[0] | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+== js_e3_empty_resource_and_siblings.json
+    error | invalid |  | Patient.contained[0] | Object must have some content
+    fatal | invalid |  | Patient.contained[0] | Unable to find resourceType property
+    error | invalid |  | Patient.name[0].given | Object must have some content
+    error | invalid |  | Patient.birthDate | Object must have some content
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== js_e4_empty_entry_resource.json
+    error | invalid |  | Bundle.entry[0].resource | Object must have some content
+    fatal | invalid |  | Bundle.entry[0].resource | Unable to find resourceType property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+== js_f1_sibling_misshapen_drops_value.json
+    error | invalid |  | Patient.birthDate | This property must be an object, not a Primitive property (birthDate at Patient.birthDate)
+== js_f2_sibling_misshapen_invariants.json
+    error | invalid |  | Observation.value[x] | This property must be an object, not a Primitive property (valueString at Observation.value[x])
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Observation.dataAbsentReason | No code provided, and a code should be provided from the value set 'DataAbsentReason' (http://hl7.org/fhir/ValueSet/data-absent-reason|4.3.0)
+== js_f3_sibling_single_for_many.json
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not an Array
+== js_f4_sibling_item_misshapen.json
+    error | invalid |  | Patient.name[0].given | This property must be an object, not a Primitive property (given at Patient.name[0].given)
+== later-release.json
+    error | structure |  | Encounter | Unrecognized property 'admission'
+    error | structure | Validation_VAL_Profile_Minimum | Encounter | Encounter.class: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Encounter|4.3.0)
+== parameters-invalid.json
+    fatal | invalid |  | Parameters.parameter[0].resource | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Parameters.parameter[1].resource.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== profile-discriminator-empty-child.json
+    error | invalid |  | Patient.name[0].period | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].period | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].period | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== profile-discriminator-misshapen.json
+    error | invalid |  | Patient.name[0].period | The property period must be an Object, not a Primitive property (at Patient.name[0].period)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== profile-discriminator-unknown.json
+    error | structure |  | Patient.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== unknown-diagnostic-order.json
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not an Object (at Patient)
+    error | structure |  | Patient.name | Unrecognized property 'x'
+    error | structure |  | Patient | Unrecognized property 'aaa'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== unknown-exact-numbers.json
+    error | structure |  | Observation.value[x] | Unrecognized property 'x'
+    error | invalid |  | Observation.component[0] | The property component must be an Array, not a Primitive property (at Observation.component[0])
+    error | structure |  | Observation.component[1].value[x] | Unrecognized property 'x'
+== unknown-shadow-after-drop.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+== unknown-shadow-aligned.json
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+== unknown-shadow-dropped-ancestor.json
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Object (birthDate at Patient.birthDate)
+== unknown-shadow-dropped-array-item.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+== unknown-shadow-null.json
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].given[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Primitive_ValueExt | Patient.name[0].given[0] | Primitive types must have a value or must have child extensions
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].given[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== unknown-twins.json
+    error | structure |  | Patient.name[0] | Unrecognized property 'x'
+    error | structure |  | Patient.name[0] | Unrecognized property '_x'
+== unknown-wrapped-renumbered.json
+    error | invalid |  | Patient.contact | The property contact must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.contact.telecom[0])
+    error | structure |  | Patient.contact.telecom[1] | Unrecognized property 'x'
+    error | structure |  | Patient.contact | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].telecom[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].telecom[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+===== 5.0.0
+== bundle-invalid.json
+    fatal | invalid |  | Bundle.entry[0].resource | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Bundle.entry[1].resource.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[0].resource/*Resource/null*/ | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[1] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Bundle.entry[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-15 | Bundle | Constraint failed: bdl-15: 'Bundle resources where type is not transaction, transaction-response, batch, or batch-response or when the request is a POST SHALL have Bundle.entry.fullUrl populated' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries must contain resources, and not have request or response elements' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[0] | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[1] | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+== choice-case-shadow.json
+    error | structure |  | Observation.component[0] | Unrecognized property 'valueFOO'
+    error | structure |  | Observation.component[0] | Unrecognized property '_valueFOO'
+    error | structure |  | Observation.component[0] | Unrecognized property 'valuestring'
+== contained-invalid.json
+    fatal | invalid |  | Patient.contained[0] | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Patient.contained[1].name[0] | Unrecognized property 'x'
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contained[1]/*Patient/ok*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Reference_REF_CantResolve | Patient.managingOrganization | Unable to resolve resource with reference '#bad'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Reference#ref-1 | Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided' (defined in http://hl7.org/fhir/StructureDefinition/Reference) (url: bad; ids: ok) (log:  (url: bad; ids: ok))
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[1] | The contained resource 'ok' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== contained-numeric.json
+    fatal | invalid |  | Patient.contained[0] | The JSON element 'resourceType' has the wrong JSON type: Number
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== dropped-primitive-only.json
+    error | invalid |  | Patient.name[0].family | This property must be a simple value, not an Object (family at Patient.name[0].family)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== empty-child-and-dropped-sibling.json
+    error | invalid |  | Patient.contact[0].name | Object must have some content
+    error | invalid |  | Patient.contact[0].telecom | The property telecom must be a JSON Array, not a Primitive property (at Patient.contact[0])
+    error | invalid |  | Patient.contact[0].telecom | The property telecom must be an Array, not a Primitive property (at Patient.contact[0].telecom)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== extension-nested-unknown.json
+    error | structure |  | Patient.extension[0].extension[0] | Unrecognized property 'x'
+    error | structure |  | Patient.extension[0] | Unrecognized property 'valueWrong'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | The extension http://example.org/ext could not be found so is not allowed here
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].extension[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0].extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | invalid | Extension_EXT_Url_NotFound | Patient.extension[0].extension[0] | Extension.url is required in order to identify, use and validate the extension
+    error | structure | Validation_VAL_Profile_Minimum | Patient.extension[0].extension[0] | Extension.url: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Extension|5.0.0)
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | Example URLs are not allowed in this context (http://example.org/ext)
+== js_a1_contained_object.json
+    error | invalid |  | Patient.contained | The property contained must be a JSON Array, not an Object (at Patient)
+== js_a2_resource_array.json
+    error | invalid |  | Bundle.entry[0].resource | The property resource must be an Object, not an Array (at Bundle.entry[0].resource)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries must contain resources, and not have request or response elements' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+== js_a3_resource_primitive.json
+    error | invalid |  | Parameters.parameter[0].resource | The property resource must be an Object, not a Primitive property (at Parameters.parameter[0].resource)
+    error | invalid |  | Parameters.parameter[1].resource | The property resource must be an Object, not a Primitive property (at Parameters.parameter[1].resource)
+    error | invalid |  | Parameters.parameter[2].resource | The property resource must be an Object, not a Null (at Parameters.parameter[2].resource)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+== js_a4_contained_primitives.json
+    error | invalid |  | Patient.contained[0] | The property contained must be an Array, not a Primitive property (at Patient.contained[0])
+    error | invalid |  | Patient.contained[1] | The property contained must be an Array, not a Primitive property (at Patient.contained[1])
+    error | invalid |  | Patient.contained[2] | The property contained must be an Array, not a Null (at Patient.contained[2])
+    error | invalid |  | Patient.contained[3] | The property contained must be an Array, not a Primitive property (at Patient.contained[3])
+== js_a5_complex_array_for_one.json
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not an Array (at Patient.maritalStatus)
+== js_a6_primitive_object.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Object (birthDate at Patient.birthDate)
+== js_a7_primitive_single_for_many.json
+    error | invalid |  | Patient.name[0].family | This property must be a simple value, not an Array (family at Patient.name[0].family)
+    error | invalid |  | Patient.name[0].given | The property given must be a JSON Array, not a Primitive property (at Patient.name[0])
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_a8_complex_primitive.json
+    error | invalid |  | Patient.identifier[1] | The property identifier must be an Array, not a Primitive property (at Patient.identifier[1])
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not a Primitive property (at Patient)
+    error | invalid |  | Patient.name | The property name must be an Array, not a Primitive property (at Patient.name)
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not a Primitive property (at Patient.maritalStatus)
+== js_a9_complex_single_for_many.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not an Object (at Patient)
+== js_b1_sibling_shapes.json
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not an Array
+    error | invalid |  | Patient.gender | This property must be an object, not a Primitive property (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be an object, not an Array (birthDate at Patient.birthDate)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_b2_nulls.json
+    error | invalid |  | Patient.active | This property must be a simple value, not a Null (active at Patient.active)
+    error | invalid |  | Patient.name[0] | The property name must be an Array, not a Null (at Patient.name[0])
+== js_b3_entry_object.json
+    error | invalid |  | Bundle.entry | The property entry must be a JSON Array, not an Object (at Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries must contain resources, and not have request or response elements' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+== js_b4_array_for_one_content.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Array (birthDate at Patient.birthDate)
+    error | invalid |  | Patient.maritalStatus | The property maritalStatus must be an Object, not an Array (at Patient.maritalStatus)
+== js_b5_single_null_with_sibling.json
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not a Null (birthDate at Patient.birthDate)
+== js_b6_misshapen_minimum.json
+    error | invalid |  | Observation.status | This property must be a simple value, not an Array (status at Observation.status)
+    error | invalid |  | Observation.code | The property code must be an Object, not an Array (at Observation.code)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|5.0.0)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | Observation.code: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|5.0.0)
+== js_b7_primitive_array_items.json
+    error | invalid |  | Patient.name[0].given | This property must be an object, not a Primitive property (given at Patient.name[0].given)
+    error | invalid |  | Patient.name[0].given | The JSON array for '1' is invalid at index {1} - must have at least one valid value
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_b8_misshapen_invariants.json
+    error | invalid |  | Patient.text.div | This property must be a simple value, not an Object (div at Patient.text.div)
+    error | invalid |  | Patient.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.telecom[0])
+    error | invalid |  | Patient.address[0].line | The property line must be a JSON Array, not a Null (at Patient.address[0])
+    error | structure | Validation_VAL_Profile_Minimum | Patient.text | Narrative.div: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Narrative|5.0.0)
+== js_b9_null_minimum_and_repeats.json
+    error | invalid |  | Patient.text.status | This property must be a simple value, not a Null (status at Patient.text.status)
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | invalid |  | Patient.name[1].given | This property must be an object, not a Primitive property (given at Patient.name[1].given)
+    error | structure | Validation_VAL_Profile_Minimum | Patient.text | Narrative.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Narrative|5.0.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[1] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_c1_array_for_one_siblings.json
+    error | invalid |  | Patient.gender | This property must be a simple value, not an Array (gender at Patient.gender)
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Array (birthDate at Patient.birthDate)
+== js_c2_single_for_many_sibling_context.json
+    error | invalid |  | Patient.name[0].given | The property given must be a JSON Array, not a Primitive property (at Patient.name[0])
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not a Primitive property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_c3_single_for_many_context_paths.json
+    error | invalid |  | Patient.contained | The property contained must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact | The property contact must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact.telecom | The property telecom must be a JSON Array, not an Object (at Patient.contact)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contained[0]/*Basic/b*/ | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.2.0 is not allowed to be used at this point (this element is [Basic, Patient.contained, Patient.contained/*Basic/b*/]; allowed for this version = e:Patient)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contact[0].name | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.2.0 is not allowed to be used at this point (this element is [HumanName, Patient.contact.name]; allowed for this version = e:Patient)
+    error | structure | Extension_EXTP_Context_Wrong | Patient.contact[0].telecom[0] | The extension http://hl7.org/fhir/StructureDefinition/patient-birthPlace v5.2.0 is not allowed to be used at this point (this element is [ContactPoint, Patient.contact.telecom]; allowed for this version = e:Patient)
+    error | structure | Reference_REF_BadTargetType | Patient.managingOrganization | Invalid Resource target type. Found Basic, but expected one of ([Organization])
+== js_d1_renumbered.json
+    error | invalid |  | Patient.contained[0] | The property contained must be an Array, not a Primitive property (at Patient.contained[0])
+    error | invalid |  | Patient.name[0] | The property name must be an Array, not a Primitive property (at Patient.name[0])
+    error | invalid |  | Patient.name[1].given | This property must be a simple value, not an Object (given at Patient.name[1].given)
+    error | invalid |  | Patient.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.telecom[0])
+    error | not-found | UNABLE_TO_INFER_CODESYSTEM | Patient.contained[0]/*Patient/c*/.gender | The System URI could not be determined for the code 'bogus' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|5.0.0'
+    error | code-invalid | Terminology_TX_NoValid_16 | Patient.contained[0]/*Patient/c*/.gender | The value provided ('bogus') was not found in the value set 'AdministrativeGender' (http://hl7.org/fhir/ValueSet/administrative-gender|5.0.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'bogus' in the ValueSet 'http://hl7.org/fhir/ValueSet/administrative-gender|5.0.0'; The provided code '#bogus' was not found in the value set 'http://hl7.org/fhir/ValueSet/administrative-gender|5.0.0')
+    error | invariant | http://hl7.org/fhir/StructureDefinition/ContactPoint#cpt-2 | Patient.telecom[0] | Constraint failed: cpt-2: 'A system is required if a value is provided.' (defined in http://hl7.org/fhir/StructureDefinition/ContactPoint)
+== js_d2_parent_invariants.json
+    error | invalid |  | Patient.extension[0].value[x] | This property must be a simple value, not an Object (valueString at Patient.extension[0].value[x])
+    error | invalid |  | Patient.contact[0].name | The property name must be an Object, not an Array (at Patient.contact[0].name)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Simple_ABSENT | Patient.extension[0] | The Extension 'http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName' definition is for a simple extension, so it must contain a value
+    error | structure | Validation_VAL_Profile_Minimum | Patient.extension[0] | Extension.value[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName|5.2.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+== js_d3_single_for_many_dropped.json
+    error | invalid |  | Observation.effective[x].event | The property event must be a JSON Array, not a Primitive property (at Observation.effective[x])
+    error | invalid |  | Observation.component | The property component must be a JSON Array, not an Object (at Observation)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.effective.ofType(Timing) | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | business-rule | Error_validating_code_running_without_terminology_services | Observation.component[0].value.ofType(Quantity) | Unable to validate code 'kg' in system 'http://unitsofmeasure.org' because the validator is running without terminology services
+== js_d4_primitive_items_renumbered.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | The extension http://example.org/x could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | Example URLs are not allowed in this context (http://example.org/x)
+== js_d5_sibling_extension_value.json
+    error | invalid |  | Patient.birthDate.extension[0].value[x] | This property must be a simple value, not an Object (valueString at Patient.birthDate.extension[0].value[x])
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.birthDate.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.birthDate.extension[0] | The extension http://x could not be found so is not allowed here
+== js_e1_empty_objects.json
+    error | invalid |  | Patient.extension[0].value[x] | Object must have some content
+    error | invalid |  | Patient.contact[0].name | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Extension#ext-1 | Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http://hl7.org/fhir/StructureDefinition/Extension)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.extension[0].value.ofType(Address) | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== js_e2_empty_and_id_only.json
+    error | invalid |  | Patient.name[0] | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'Marital Status Codes' (http://hl7.org/fhir/ValueSet/marital-status|5.0.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+== js_e3_empty_resource_and_siblings.json
+    error | invalid |  | Patient.contained[0] | Object must have some content
+    fatal | invalid |  | Patient.contained[0] | Unable to find resourceType property
+    error | invalid |  | Patient.name[0].given | Object must have some content
+    error | invalid |  | Patient.birthDate | Object must have some content
+    error | invalid | Resource_RES_ID_Missing | Patient.contained[0]/*Resource/null*/ | Resource requires an id, but none is present
+    error | invalid | CONTAINED_ORPHAN_DOM3 | Patient.contained[0] | The contained resource 'null' is not referenced to from elsewhere in the containing resource nor does it refer to the containing resource (dom-3)
+== js_e4_empty_entry_resource.json
+    error | invalid |  | Bundle.entry[0].resource | Object must have some content
+    fatal | invalid |  | Bundle.entry[0].resource | Unable to find resourceType property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Bundle | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries must contain resources, and not have request or response elements' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+== js_f1_sibling_misshapen_drops_value.json
+    error | invalid |  | Patient.birthDate | This property must be an object, not a Primitive property (birthDate at Patient.birthDate)
+== js_f2_sibling_misshapen_invariants.json
+    error | invalid |  | Observation.value[x] | This property must be an object, not a Primitive property (valueString at Observation.value[x])
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Observation.dataAbsentReason | No code provided, and a code should be provided from the value set 'Data Absent Reason' (http://hl7.org/fhir/ValueSet/data-absent-reason|5.0.0)
+== js_f3_sibling_single_for_many.json
+    error | invalid |  | Patient.name[0].given | This base property must be an Array, not an Array
+== js_f4_sibling_item_misshapen.json
+    error | invalid |  | Patient.name[0].given | This property must be an object, not a Primitive property (given at Patient.name[0].given)
+== later-release.json
+    error | structure |  | Encounter.admission | Unrecognized property 'x'
+    error | not-found | UNABLE_TO_INFER_CODESYSTEM | Encounter.status | The System URI could not be determined for the code 'finished' in the ValueSet 'http://hl7.org/fhir/ValueSet/encounter-status|5.0.0'
+    error | code-invalid | Terminology_TX_NoValid_16 | Encounter.status | The value provided ('finished') was not found in the value set 'Encounter Status' (http://hl7.org/fhir/ValueSet/encounter-status|5.0.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'finished' in the ValueSet 'http://hl7.org/fhir/ValueSet/encounter-status|5.0.0'; The provided code '#finished' was not found in the value set 'http://hl7.org/fhir/ValueSet/encounter-status|5.0.0')
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Encounter.admission | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== parameters-invalid.json
+    fatal | invalid |  | Parameters.parameter[0].resource | Contained resource does not appear to be a FHIR resource (unknown name 'NoSuchResource')
+    error | structure |  | Parameters.parameter[1].resource.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[1].resource/*Patient/null*/.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== profile-discriminator-empty-child.json
+    error | invalid |  | Patient.name[0].period | Object must have some content
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].period | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== profile-discriminator-misshapen.json
+    error | invalid |  | Patient.name[0].period | The property period must be an Object, not a Primitive property (at Patient.name[0].period)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== profile-discriminator-unknown.json
+    error | structure |  | Patient.name[0] | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Patient | Slice 'Patient.name:target': a matching slice is required, but not found (from http://example.org/fhir/StructureDefinition/r2-patient). Note that other slices are allowed in addition to this required slice
+== unknown-diagnostic-order.json
+    error | invalid |  | Patient.name | The property name must be a JSON Array, not an Object (at Patient)
+    error | structure |  | Patient.name | Unrecognized property 'x'
+    error | structure |  | Patient | Unrecognized property 'aaa'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== unknown-exact-numbers.json
+    error | structure |  | Observation.value[x] | Unrecognized property 'x'
+    error | invalid |  | Observation.component[0] | The property component must be an Array, not a Primitive property (at Observation.component[0])
+    error | structure |  | Observation.component[1].value[x] | Unrecognized property 'x'
+== unknown-shadow-after-drop.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+== unknown-shadow-aligned.json
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+== unknown-shadow-dropped-ancestor.json
+    error | invalid |  | Patient.birthDate | This property must be a simple value, not an Object (birthDate at Patient.birthDate)
+== unknown-shadow-dropped-array-item.json
+    error | invalid |  | Patient.name[0].given | This property must be a simple value, not an Object (given at Patient.name[0].given)
+== unknown-shadow-null.json
+    error | structure |  | Patient.name[0].given | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.name[0].given[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Primitive_ValueExt | Patient.name[0].given[0] | Primitive types must have a value or must have child extensions
+== unknown-twins.json
+    error | structure |  | Patient.name[0] | Unrecognized property 'x'
+    error | structure |  | Patient.name[0] | Unrecognized property '_x'
+== unknown-wrapped-renumbered.json
+    error | invalid |  | Patient.contact | The property contact must be a JSON Array, not an Object (at Patient)
+    error | invalid |  | Patient.contact.telecom[0] | The property telecom must be an Array, not a Primitive property (at Patient.contact.telecom[0])
+    error | structure |  | Patient.contact.telecom[1] | Unrecognized property 'x'
+    error | structure |  | Patient.contact | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Patient#pat-1 | Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization' (defined in http://hl7.org/fhir/StructureDefinition/Patient)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.contact[0].telecom[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)

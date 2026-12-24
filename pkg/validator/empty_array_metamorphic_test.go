@@ -424,12 +424,15 @@ func eaCheck(t *testing.T, v *Validator, version, file string, root map[string]a
 			// ele-1 es uno por texto de la invariante: HL7 7.0.4 da dos en un tipo de datos de R4B (los dos
 			// textos, hl7diff-run-7.0.4.txt) y uno en un BackboneElement (sonda ValueSet.compose) y en las
 			// demás releases. Aquí se exige entre uno y el máximo de la release; las sondas fijan el número.
-			n := eaEle1At(res, c.path)
-			if n < 1 || n > eaEle1Max(version) {
-				t.Errorf("%s: %s holds only the empty array: %d ele-1, want 1..%d: %q", where, c.path, n, eaEle1Max(version), eaLines(res))
+			// Plan ele1-unknown-only §18.3: la omitida deja {} y su ele-1 ya está en want (sin la supresión, HL7 lo da sobre el objeto
+			// vacío: probes-r2/summary-hl7.txt:163-169); el de la escrita con [] es el mismo, en el mismo path, y la multiplicidad
+			// compartida se cuenta una vez: no se suma otra vez.
+			n, k := eaEle1At(res, c.path), eaEle1At(twin, c.path)
+			if k < 1 || k > eaEle1Max(version) {
+				t.Errorf("%s: the omitted twin leaves %s as {} and gives %d ele-1, want 1..%d: %q", where, c.path, k, eaEle1Max(version), eaLines(twin))
 			}
-			for range n {
-				want = append(want, eaMakeLine(string(issue.DiagConstraintFailed), c.path))
+			if n != k {
+				t.Errorf("%s: %s holds only the empty array and gives %d ele-1, the omitted twin gives %d: %q", where, c.path, n, k, eaLines(res))
 			}
 		}
 		if report {

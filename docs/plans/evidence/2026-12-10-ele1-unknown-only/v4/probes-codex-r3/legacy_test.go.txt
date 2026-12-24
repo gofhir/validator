@@ -1,0 +1,26 @@
+package structural
+
+import (
+    "encoding/json"
+    "testing"
+)
+
+func TestR3Legacy(t *testing.T) {
+    for _, src := range []string{
+        `{"resourceType":"Observation","valueString":"ok","valuePeriod":{}}`,
+        `{"resourceType":"Patient","contained":[{"id":"bad"}]}`,
+        `{"resourceType":"Patient","contained":{"id":"bad"}}`,
+    } {
+        data, n := normalize(t, src)
+        t.Logf("%s -> owner HadContent=%v, ContentJudged=%v", src, n.HadContent(data), n.ContentJudged(data))
+    }
+    src := `{"resourceType":"Observation","valueString":"ok","valuePeriod":{}}`
+    var data map[string]any
+    if err := json.Unmarshal([]byte(src), &data); err != nil { t.Fatal(err) }
+    reg := setupTestRegistry(t)
+    v := New(reg)
+    sd := reg.GetByType("Observation")
+    n := v.Normalize(data, []byte(src), sd)
+    for _, is := range n.Issues.Issues { t.Logf("Normalize %s %v",is.MessageID,is.Expression) }
+    for _, is := range v.ValidateData(data, sd).Issues { t.Logf("Structural %s %v",is.MessageID,is.Expression) }
+}

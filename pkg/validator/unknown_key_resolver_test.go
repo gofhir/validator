@@ -155,25 +155,26 @@ var ukResiduals = map[string]ukExpect{
 	// r2/summary-hl7.txt, pat-shadow-valid: "Patient.contact[0] | Constraint failed: pat-1".
 	"pat-shadow-valid": {residual: []ukIssue{{"CONSTRAINT_FAILED:pat-1", "Patient.contact[0]"}}},
 
-	// summary-hl7.txt, pat-name-given: "Patient.name[0] | Constraint failed: ele-1" (R4B lo informa dos veces, con el
-	// texto de R4 y el de R5). Gofhir no informa ele-1 (incremento de ele-1).
-	"pat-name-given": {diffs: []ukDiff{
-		{"4.0.1", "hl7", ukIssue{ukEle1, "Patient.name[0]"}, "ele-1: out of scope (ele-1 increment)"},
-		{"4.3.0", "hl7", ukIssue{ukEle1, "Patient.name[0]"}, "ele-1: out of scope (ele-1 increment)"},
-		{"4.3.0", "hl7", ukIssue{ukEle1, "Patient.name[0]"}, "ele-1, second text of R4B: out of scope"},
-		{"5.0.0", "hl7", ukIssue{ukEle1, "Patient.name[0]"}, "ele-1: out of scope (ele-1 increment)"},
-	}},
+	// summary-hl7.txt, pat-name-given: "Patient.name[0] | Constraint failed: ele-1" (R4B lo informa dos veces, con el texto
+	// de R4 y el de R5). El objeto no tiene más que la desconocida, así que HL7 no lo lee y no tiene ni valor ni hijos: gofhir
+	// lo informa igual (plan ele1-unknown-only §17.4, §19). Los dos textos de R4B se afirman una vez cada uno en
+	// TestUnknownKeyResolverEle1Texts.
+	"pat-name-given": {
+		residual:   []ukIssue{{ukEle1, "Patient.name[0]"}},
+		residualIn: map[string][]ukIssue{"4.3.0": {{ukEle1, "Patient.name[0]"}}},
+	},
 	// summary-hl7.txt, q-item-item-dotted: "Questionnaire.item[0] | Constraint failed: que-1" solo en 4.0.1 (4.3.0 y
 	// 5.0.0 no lo informan).
 	"q-item-item-dotted": {residualIn: map[string][]ukIssue{"4.0.1": {{"CONSTRAINT_FAILED:que-1", "Questionnaire.item[0]"}}}},
 	// r2/summary-hl7.txt, ext-known-dotted: "Patient | The extension ... patient-birthTime ... is not allowed".
 	"ext-known-dotted": {residual: []ukIssue{{"EXTENSION_INVALID_CONTEXT", "Patient"}}},
-	// r2/summary-hl7.txt, bundle-entry-dotted: "Bundle.entry[0] | Constraint failed: bdl-5" (y bdl-3a en "Bundle" en
-	// 5.0.0). Gofhir no los informa aquí (otro paso).
-	"bundle-entry-dotted": {diffs: []ukDiff{
-		{"", "hl7", ukIssue{"CONSTRAINT_FAILED:bdl-5", "Bundle.entry[0]"}, "bdl-5: out of scope"},
-		{"5.0.0", "hl7", ukIssue{"CONSTRAINT_FAILED:bdl-3a", "Bundle"}, "bdl-3a: out of scope"},
-	}},
+	// r2/summary-hl7.txt, bundle-entry-dotted (líneas 3-6 en R4, 44-47 en R4B, 85-89 en R5): "Bundle.entry[0] | Constraint failed:
+	// bdl-5" (y bdl-3a en "Bundle" en 5.0.0). Con la desconocida quitada, el recurso de la entrada queda sin contenido y gofhir
+	// los informa también (plan ele1-unknown-only).
+	"bundle-entry-dotted": {
+		residual:   []ukIssue{{"CONSTRAINT_FAILED:bdl-5", "Bundle.entry[0]"}},
+		residualIn: map[string][]ukIssue{"5.0.0": {{"CONSTRAINT_FAILED:bdl-3a", "Bundle"}}},
+	},
 	// r2/summary-hl7.txt, bundle-entry-key-dotted: bdl-5 en Bundle.entry[0], y bdl-3a en Bundle en 5.0.0; gofhir los
 	// informa los dos.
 	"bundle-entry-key-dotted": {

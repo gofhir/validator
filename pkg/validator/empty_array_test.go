@@ -92,9 +92,11 @@ var eaCases = []eaCase{
 	{file: "f05-wrapped-coding", all: []string{"Patient.name.extension (extension)"},
 		other: []string{"STRUCTURE_ARRAY_EXPECTED @ Patient.name"}},
 	{file: "f06-given-short-r5"},
-	// Sondas de control: la propiedad omitida en vez de escrita como [].
-	{file: "f07-pat1-omit", other: []string{"STRUCTURE_EMPTY_OBJECT @ Patient.contact[0].name", "pat-1 @ Patient.contact[0]"}},
-	{file: "f08-type-omit", other: []string{"STRUCTURE_EMPTY_OBJECT @ Patient.identifier[0].type"}},
+	// Sondas de control: la propiedad omitida en vez de escrita como []. El objeto vacío recibe ele-1, una vez en R4 y R5 y dos en
+	// R4B, como HL7 7.0.8 (docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/empty-array-omit/hl7-*.json).
+	{file: "f07-pat1-omit", other: []string{"STRUCTURE_EMPTY_OBJECT @ Patient.contact[0].name", "pat-1 @ Patient.contact[0]",
+		"ele-1 @ Patient.contact[0].name"}},
+	{file: "f08-type-omit", other: []string{"STRUCTURE_EMPTY_OBJECT @ Patient.identifier[0].type", "ele-1 @ Patient.identifier[0].type"}},
 }
 
 var (

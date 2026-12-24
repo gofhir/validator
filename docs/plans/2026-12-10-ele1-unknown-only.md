@@ -1,0 +1,1195 @@
+# Plan: `ele-1` en un elemento con solo propiedades desconocidas (10-12-2026)
+
+Revisión previa: `evidence/2026-12-10-ele1-unknown-only/prior-review.md` (sondas en `probes/`, HL7 7.0.8, R4, R4B y R5).
+
+## 1. Alcance
+
+- Un elemento cuyo contenido son solo propiedades desconocidas no tiene propiedades definidas para su tipo (json.html) ni
+  nodos FHIRPath (fhirpath.html §2.9.1), así que **falla `ele-1`, como en HL7**. Esto vale para las tres formas:
+  - dentro de un arreglo;
+  - un objeto escrito donde va un arreglo (se juzga como `[0]`, como gofhir ya hace con su contenido);
+  - un elemento que no repite.
+- **El error de la propiedad desconocida no cambia:** se sigue informando, como hoy.
+- **Fuera de alcance:**
+  - el «Coding has no system» de más que da gofhir en un Coding sin contenido conocido (diferencia aparte, se registra);
+  - el `ident-1` de R5;
+  - ignorar las propiedades desconocidas sin informarlas (json.html lo permite, pero ni HL7 ni gofhir lo hacen).
+
+## 2. Diseño (a decidir en la ronda adversarial)
+
+- **A (propuesto):** `Normalize` quita del modelo cada propiedad desconocida que el chequeo de forma ya informó, en el mapa y
+  en el gemelo exacto, con la misma maquinaria de drop de #235. Así las demás fases ven el modelo de HL7, que descarta la
+  propiedad al parsear: `ele-1`, las invariantes, los slices y los patterns.
+  - Riesgo: una fase que hoy lee una propiedad desconocida (un discriminador, un pattern, `rawJSON`) cambia de resultado.
+    Se mide con los ejemplos oficiales y la puerta.
+  - Un objeto que queda vacío por el drop no se juzga como «objeto vacío» en la forma (eso se juzga sobre la fuente), sino
+    por `ele-1`, como en HL7: la propiedad no reconocida más `ele-1`, sin «Object must have some content».
+- **B:** solo `ele-1` deja de contar las propiedades desconocidas (al evaluar sobre una vista sin ellas). Es más acotado, pero
+  deja las demás fases con un modelo distinto del de HL7.
+
+## 3. Criterio de salida
+
+- Las sondas de `probes/` dan en gofhir, en R4, R4B y R5, los mismos `ele-1` que HL7: ruta y cantidad. HL7 da dos en R4B;
+  se define en la ronda si gofhir da hoy dos `ele-1` en R4B en los casos que ya coinciden (`arr-empty`).
+- 0 diferencias con `main` en los ejemplos oficiales, salvo las clasificadas contra HL7.
+- El grupo 04 de la puerta desaparece. No aparecen grupos nuevos.
+- `make check` verde. Costo en las cuatro cargas de §9.4 del plan anterior, con el mismo criterio.
+
+## 4. Tests (paso 5), esperados de HL7
+
+- Las seis sondas.
+- Posiciones nuevas, a medir en HL7 antes de escribirlas:
+  - un BackboneElement;
+  - una extensión con una propiedad desconocida (`{"url":…,"x":1}`) y una sin `url`;
+  - el hermano `_x` de un primitivo con solo una propiedad desconocida (`"_birthDate": {"x": 1}`);
+  - una propiedad desconocida junto a una conocida (no falla `ele-1`);
+  - un objeto anidado desconocido (`{"x": {"y": 1}}`);
+  - un recurso contenido y una entry de un Bundle;
+  - una propiedad desconocida en la raíz del recurso (sin `ele-1`: un recurso no lo tiene);
+  - `modifierExtension`;
+  - `resourceType` mal escrito dentro de un contenido.
+- **Si el diseño es A:** que el drop no cambie un discriminador, un pattern ni una invariante que lea la propiedad, con un
+  caso por cada uno medido en HL7.
+
+## 5. Mutaciones (paso 7)
+
+- no quitar la propiedad (o no excluirla de `ele-1`);
+- quitarla también cuando es conocida;
+- no quitarla del gemelo exacto;
+- juzgar el objeto vacío por la forma y no por `ele-1` (issue de más);
+- quitar el error de la propiedad desconocida.
+
+## 6. Regla 5 y dependencias
+
+- Nada hardcodeado: «desconocida» sale de la definición (`ChildrenOf`), y `ele-1`, del registro.
+- Sin dependencias nuevas.
+
+## 7. Riesgos
+
+- `Normalize` corre una vez por recurso. Si el drop cambia lo que leen los slices, puede mover la conformidad. Se mide con
+  la puerta y los ejemplos oficiales.
+
+## 8. Ronda 1 (Codex, 10-12-2026): 2 altas, 3 medias y 1 baja, todas aceptadas. Plan v2
+
+Evidencia nueva: `evidence/…/probes-r1/`. Son las sondas de Codex medidas en HL7 7.0.8 en R4, R4B y R5 (`summary-hl7.txt`):
+los perfiles van en `ig-<versión>/`, las corridas con perfil en `profiled/`, dos sondas mías en `extra/`, y la salida de gofhir
+en R4 en `gofhir-4.0.1-summary.txt`.
+
+**Lo que mide HL7** (igual en las tres versiones, salvo el `ele-1` doble de R4B):
+
+| Caso | `ele-1` en el elemento | Fuente |
+|---|---|---|
+| solo propiedades desconocidas: `x`, `_x`, un objeto o arreglo desconocido, `fhir_comments` | sí | `arr-unknown`, `underscore-unknown`, `nested-unknown`, `unknown-array`, `comments-only` |
+| `id` y una desconocida; solo `id` | sí | `id-and-unknown`, `extra/id-only` |
+| una conocida y una desconocida | no | `known-and-unknown`, `comments-known` |
+| desconocida y un hijo vacío (`period:{}`) | no en el padre; sí en `period` | `unknown-plus-empty` |
+| desconocida y un hijo mal formado (`period:"x"`) | sí en el padre | `unknown-plus-misshapen` |
+| **solo un hijo mal formado, sin desconocidas** | **sí en el padre** | `extra/misshapen-only` |
+| BackboneElement, entry de un Bundle, `name` en un recurso de una entry | sí | `backbone`, `bundle` |
+| una extensión sin `url` (y su `modifierExtension`) | sí | `extension-no-url`, `modifier-no-url` |
+| una extensión con `url` y una desconocida | no (`url` cuenta) | `extension-url`, `modifier-url` |
+| `_birthDate:{x}`, con o sin valor | sí sin valor (y `Primitive_ValueExt`); no con valor | `primitive-unknown`, `primitive-value-unknown` |
+| raíz del recurso; un contenido con `x` y contenido | no | `root-unknown`, `contained-valid-type` |
+| con perfil: fixed, slice por valor, pattern, invariante | **calzan como si `x` no estuviera** | `profiled/` |
+
+**Diferencia de gofhir hoy:** no da ninguno de esos `ele-1`, y tampoco el de `misshapen-only`.
+
+**Hallazgos:**
+1. **Alta, aceptada: reusar el drop de #235 suprime el `ele-1` buscado.** `Normalize` marca como `hadContent` al padre de un
+   valor quitado (`normalize.go:201`), y el árbol de invariantes quita `ele-1` de esos padres (`constraint/tree.go:810`).
+   Pero HL7 da `ele-1` en `misshapen-only`, así que la marca ya es incorrecta para un valor mal formado quitado; con `x`,
+   también. **Cambio:** ni un valor mal formado quitado ni una propiedad desconocida quitada cuentan como contenido del
+   padre. Sí cuenta un hijo vacío (`period:{}`), que HL7 conserva. Los tests de #154 que hoy dependen de `HadContent` se
+   vuelven a medir en HL7 7.0.8 antes de cambiarlos.
+2. **Alta, aceptada: el diagnóstico de la propiedad desconocida se perdería.** Hoy lo da la fase estructural sobre los datos
+   (`structural.go:303`, `:327`). **Cambio:** cuando `Normalize` quita una propiedad desconocida, informa su diagnóstico una
+   vez, en la ruta de la fuente, y la fase estructural ya no lo encuentra.
+3. **Media, aceptada: falta probar que no cambia nada correcto.** **Cambio:** el criterio pasa a ser los resultados medidos
+   en HL7, antes y después (`profiled/`: fixed, slice, pattern e invariante calzan sin `x`), y no «el drop no cambia
+   resultados».
+4. **Media, aceptada: el criterio incluía una diferencia que ya existe.** `arr-empty` y `obj-empty` hoy dan en gofhir un
+   issue de objeto vacío, que el mapeo de familias empareja con los dos de HL7. **Cambio:** el criterio es el multiconjunto de
+   issues por caso y versión, a través de `families.json`. El objeto vacío no cambia y queda fuera de alcance. Para el `ele-1`
+   doble de R4B, gofhir ya da dos en `id-only` (lo observó Codex), igual que HL7.
+5. **Media, aceptada: bordes.** Están todos en la tabla, medidos. Falta medir en la ronda 2:
+   - arreglos alineados de un primitivo con un `_x` desconocido;
+   - un contenido con `resourceType` inválido (sigue ADR-005; no es una propiedad desconocida);
+   - la propiedad de una versión posterior (`Encounter.admission` en R4).
+6. **Baja, aceptada: costo.** Se agrega una carga con muchas propiedades desconocidas. Quitar una propiedad activa la
+   reescritura del gemelo exacto en recursos que hoy no se tocan: se mide.
+
+**Plan v2:**
+- `Normalize` quita cada propiedad desconocida, como el parser de HL7, en el mapa y en el gemelo exacto, con un tipo de
+  edición propio que informa el diagnóstico (punto 2) y no marca contenido en el padre.
+- Un valor mal formado quitado tampoco marca contenido (punto 1).
+- El objeto vacío sigue juzgándose sobre la fuente, como hoy.
+- Con eso, `ele-1` se evalúa sobre el modelo de HL7 sin una regla especial. La regla 5 no cambia: «desconocida» sale de la
+  definición.
+
+## 9. Ronda 2 (Codex, 10-12-2026): 3 medias, aceptadas con evidencia. Plan v3
+
+Evidencia: `evidence/…/probes-r2/`. Son 57 sondas de Codex medidas en HL7 7.0.8 en R4, R4B y R5 (`summary-hl7.txt`; perfiles
+del discriminador en `ig-<versión>/`). Entre versiones solo cambia el contenido propio de cada una (las constantes `bdl-3a` y
+`bdl-15` de R5, y `Encounter.admission`, que solo existe en R5), además del `ele-1` doble de R4B.
+
+1. **Media: el cambio de contenido abarca más que el caso medido.** Codex quitó en una copia la marca de `Normalize` y
+   aparecieron 8 `ele-1` en 7 sondas de #154: a7, b1, b7, b9 (dos), c2, d2 y d3. **HL7 7.0.8 los da todos, en esas mismas
+   rutas.** También, en los discriminadores por perfil, el `ele-1` hace que el slice no calce (`Minimum_SLICE` en
+   `profile-discriminator-misshapen`, `-unknown` y `-empty-child`).
+   
+   **Cambio:**
+   - se quita la marca de contenido por un valor quitado;
+   - los esperados de esos tests se actualizan con las sondas de `probes-r2` (hoy solo d2 los afirmaba, con una medición
+     vieja);
+   - se mantiene la marca del objeto vacío de la fuente, que HL7 conserva: `ele-1` va en el hijo vacío y no en el padre
+     (`js_e1`, `empty-child-and-dropped-sibling`);
+   - el reemplazo de un recurso inválido (ADR-005) no es un valor quitado: `contained-invalid` y `bundle-invalid` no dan
+     `ele-1` en el marcador.
+2. **Media: no está definido cuándo sobrevive el diagnóstico de una desconocida.** HL7 no informa una desconocida bajo un
+   ancestro quitado (`unknown-shadow-dropped-ancestor`, `unknown-shadow-dropped-array-item`). **Cambio:** se informa solo si
+   es alcanzable, con la misma maquinaria `reachable` de #235.
+3. **Media: falta probar el orden y la aplicación fallida.** **Cambio:**
+   - tests con los diagnósticos en orden, sus expresiones y sus ubicaciones de la fuente, para casos que mezclan desconocida,
+     arreglo envuelto y valor quitado (`unknown-wrapped-renumbered`, `unknown-diagnostic-order`);
+   - si la edición del gemelo exacto no se aplica, los datos quedan como se escribieron y la fase estructural informa como
+     hoy, una sola vez.
+
+**Verificado por Codex:**
+- `Normalize` y la fase estructural comparten el recorrido y el resolver: la desconocida se determina con el índice
+  `byPath` y las opciones de los choice, que se mantienen;
+- dentro de `_given[i]` se quita solo la clave y se conserva el lugar en el arreglo.
+
+**Defecto de HL7 encontrado (borrador E, lo publica el usuario):** un `parameter` sin `name` cuyo `resource` es inválido o
+mal formado hace caer el validador con un NullPointerException (`ParametersValidator.java:191`, `ImmutableCollections.get`
+con clave nula). Las entradas están en `probes-r2/crash/in/` y la salida en `crash/`. gofhir no se ve afectado.
+
+## 10. Ronda 3 (Codex, 18-12-2026, la última): no converge. Se para y se consulta al usuario
+
+El primer intento (10-12) se cortó por el límite de uso de Codex. Hallazgos del segundo intento, todos medios y abiertos:
+
+1. **El resolver deja pasar claves desconocidas.**
+   - Afecta a las claves literales `"value[x]"` en Observation y `"contact.name"` en Patient: dan 0 errores en gofhir (verificado el 18-12 con la CLI, R4).
+   - Causa: `structural.go:127` indexa las rutas completas del snapshot, y `:392` acepta la coincidencia exacta antes de mirar los sufijos de los choice.
+   - Es un defecto de `main`, anterior a este incremento.
+   - Propuesta: resolver solo los nombres de los hijos directos y las variantes concretas de cada choice, con sondas en R4, R4B y R5.
+2. **El criterio de salida multiconjunto no puede cumplirse tal como está escrito.**
+   - Objeto vacío de la fuente (`arr-empty`):
+     - HL7 da el error de objeto vacío y además `ele-1` (uno en R4 y R5, dos en R4B);
+     - gofhir lo suprime a propósito (`shape.go:124`, `tree.go:810`), y `families.json:177` empareja solo el error.
+   - `unknown-shadow-null`: HL7 da además `Primitive_ValueExt` (`summary-hl7.txt:235`).
+   - Propuesta: registrar los residuos esperados por versión, o implementar esos diagnósticos.
+3. **Falta especificar el oráculo de orden.**
+   - En `unknown-diagnostic-order`:
+     - gofhir da el envoltorio, luego `aaa` y después `x`;
+     - HL7 da el envoltorio, luego `x` y después `aaa`, con expresiones del padre (`summary-hl7.txt:217`).
+   - Propuesta: fijar en el plan la secuencia, las expresiones y las coordenadas esperadas.
+4. **La vuelta atrás no es atómica.**
+   - `normalize.go:611` edita los datos parseados antes de que la codificación pueda fallar en `:617`.
+   - `:194` publica los metadatos del recurso perdido antes de saber si la edición salió bien.
+   - Propuesta: codificar primero el gemelo editado y confirmar juntos las ediciones, los metadatos y los diagnósticos.
+
+**Confirmado por Codex:**
+- las 8 ubicaciones de #154, el silencio bajo un ancestro quitado y los marcadores de ADR-005, en las tres versiones;
+- los mínimos del discriminador con un overlay que conserva las marcas de vacío.
+
+**Corrección de conteo:** son 55 sondas resumidas por versión, más 2 que hacen caer a HL7 en R4.
+
+## 11. Plan v4 (20-12-2026): hallazgos 2–4 de la ronda 3, con evidencia nueva. Ciclo adversarial nuevo
+
+El usuario eligió hacer primero la pieza del resolver y después reescribir el plan con un ciclo de rondas nuevo (máximo 3).
+Evidencia en `evidence/…/v4/`:
+- `cmp.py` compara, por sonda y versión, los `ele-1` y los `Primitive_ValueExt` de gofhir con los de `summary-hl7.txt`;
+- `cmp-main.txt` es gofhir en `main` (`d3a6530f`);
+- `cmp-without-content-judged.txt` es una copia sin el filtro de §11.2;
+- `primitive-value/` tiene sondas de un primitivo sin valor, medidas en HL7 7.0.8 en R4.
+
+Para reproducir: compilar la CLI, correrla con `-output json` sobre `probes*/in/*.json` en cada versión y pasarle las salidas a
+`cmp.py`.
+
+### 11.1 Hallazgo 1 (el resolver): resuelto en #237
+
+Lo resolvió `d3a6530f`. Las claves `"value[x]"` y `"contact.name"` ahora dan `Unknown element` en el padre, en R4, R4B y R5:
+están en la tabla de `pkg/validator/unknown_key_resolver_test.go`. Este incremento parte de ese resolver y no lo toca.
+
+### 11.2 Hallazgo 2 (el criterio multiconjunto): se quita la supresión de `ele-1`, y `Primitive_ValueExt` queda como residuo explícito
+
+**Lo medido:**
+- **HL7 7.0.8 da `ele-1` en todo objeto vacío de la fuente que ocupa un elemento**, junto con «Object must have some
+  content», en las tres versiones (en R4B, dos veces). Vale para un complejo, un BackboneElement, el valor de una extensión y
+  la sombra `_x` de un primitivo. Hay 9 sondas: `arr-empty`, `obj-empty`, `unknown-plus-empty`,
+  `empty-child-and-dropped-sibling`, `js_e1`, `js_e2`, `profile-discriminator-empty-child`, `pv-empty` y `pv-array-empty`.
+- No lo da en la posición de un recurso (`js_e3` `contained[0]`, `js_e4` `entry[0].resource`), porque un recurso no tiene
+  `ele-1`.
+- El comentario de `constraint/tree.go:811` («as the HL7 validator judges it») no se cumple con HL7 7.0.8. Viene de #154,
+  medido con una versión anterior.
+- **Prueba en una copia sin el filtro** (`validator.go:1102` con `ContentJudged = nil`): las diferencias de
+  `ele-1`/`Primitive_ValueExt` (caso × versión) bajan de 134 a 86, y no aparece ninguna nueva.
+  - Desaparecen 16 por versión: los objetos vacíos y los valores quitados de #154, con el doble de R4B incluido.
+  - Las 86 que quedan son:
+    - los casos con solo propiedades desconocidas (el objetivo de este incremento);
+    - `Primitive_ValueExt`;
+    - 2 de notación de choice (`value.ofType(Address)` frente a `valueAddress`), que `hl7diff/location.go` ya normaliza.
+- **`Primitive_ValueExt` es una regla que falta en gofhir y no depende de las desconocidas.**
+  - HL7 la da en `_birthDate: {}` y en `_given: [null, {}]`; gofhir hoy no la da en ninguno de los dos.
+  - HL7 no la da con solo `id` (`pv-id-only`, `pv-array-id`: solo `ele-1`) ni con una extensión.
+
+**Cambio de diseño:**
+- Se elimina la supresión de `ele-1` por «contenido juzgado en la fuente»: el filtro de `tree.go:810`, `contentJudged` de
+  `validator.go:1043` y la marca de contenido (`holders`) de `Normalize`. `ele-1` se evalúa sobre el modelo tal como lo deja
+  `Normalize`, sin excepciones. Esto cubre el punto 1 de la ronda 1 y el 1 de la ronda 2: ya no hay marca que quitar solo a
+  medias.
+- **API exportada** (publicada en v2.1.0 y v2.2.0): `constraint.ValidateOptions.ContentJudged`,
+  `structural.Normalized.ContentJudged` y `structural.Normalized.HadContent`. Quitarlas rompe la compatibilidad del módulo v2.
+  Se decide en la aprobación.
+  - **Recomendación:**
+    - conservar las tres, marcadas `Deprecated`;
+    - `ValidateOptions.ContentJudged` sigue funcionando si un llamador externo la pone, pero el validador deja de ponerla;
+    - `Normalized.ContentJudged` responde solo por los objetos vacíos de la fuente, que `Normalize` sigue registrando para
+      la forma;
+    - `HadContent` responde `false`, documentado.
+  - **Alternativa:** quitarlas y anotarlo como cambio incompatible en el CHANGELOG.
+- La familia `empty-object` de `families.json` no cambia: el `ele-1` nuevo se empareja por la familia de `ele-1`.
+
+**Criterio de salida reescrito** (reemplaza el punto 4 de la ronda 1):
+- Por sonda y por versión, el multiconjunto de issues de las familias que este incremento mueve tiene que ser igual al de
+  HL7, emparejado con `families.json` y la normalización de ubicaciones de `hl7diff`. Esas familias son `ele-1`,
+  `unknown-element`, `empty-object`, las de forma JSON y `Primitive_ValueExt`.
+- Se exceptúa una lista de residuos explícita, que es un dato del test.
+- Las demás familias quedan idénticas a `main` (`compare-baseline`).
+- **Residuos:** solo los `Primitive_ValueExt` de HL7.
+  - Sondas: `primitive-unknown`, `primitive-array-unknown` y `unknown-shadow-null`, en R4, R4B y R5.
+  - Cada residuo lleva su línea de `summary-hl7.txt`.
+  - El test falla si gofhir da uno de esos issues (el residuo se cerró y hay que quitarlo de la lista) o si falta un issue
+    que no es residuo. Es el mismo esquema que `ukResiduals` de #237.
+- `Primitive_ValueExt` se agrega al punto de reanudación como el incremento siguiente, con las sondas de
+  `primitive-value/`.
+
+### 11.3 Hallazgo 3 (el oráculo de orden): el orden no se compara con HL7; el de gofhir se define y se prueba
+
+- `OperationOutcome.issue` no le da significado al orden (operationoutcome.html), y `hl7diff` compara multiconjuntos.
+- El orden de HL7 sale de su parser: en cada objeto recorre los hijos conocidos en el orden de la definición (con las
+  desconocidas de cada uno dentro) y deja las desconocidas propias del objeto para el final. En `unknown-diagnostic-order`
+  da: envoltorio, `x` y después `aaa`. Copiar ese orden exigiría recorrer en el orden de la definición. Eso cambia todas las
+  salidas y no gana conformidad, así que queda fuera.
+- **El orden de gofhir:**
+  - `Normalize` recorre en profundidad con las claves en orden lexicográfico (`objectkeys.Sorted`, `structural.go:274`), y
+    el padre va antes que sus hijos;
+  - los diagnósticos de forma y los de las desconocidas que `Normalize` quita salen en ese orden;
+  - las invariantes van después.
+  - En `unknown-diagnostic-order` la secuencia esperada es:
+    1. el envoltorio en `Patient.name`;
+    2. `aaa` en `Patient.aaa`;
+    3. `x` en `Patient.name.x`, con la ruta escrita (#237);
+    4. `ele-1` en `Patient.name[0]`.
+- **El oráculo, por issue:**
+  - el ID, la severidad y la expresión salen de HL7, con la normalización de `hl7diff`;
+  - la línea y la columna salen del archivo fuente, con la convención de gofhir (el inicio de la clave), fijadas a mano en
+    el test. HL7 usa otra columna (5:11, el final del valor de `x`), así que las coordenadas no se comparan con HL7.
+- **Tests:**
+  - la secuencia exacta para `unknown-diagnostic-order` y `unknown-wrapped-renumbered`;
+  - una variante metamórfica de cada una con las claves de la fuente reordenadas, que tiene que dar la misma secuencia y las
+    mismas expresiones, con las coordenadas del nuevo archivo;
+  - una mutación que ordena por inserción en vez de por clave tiene que fallar.
+
+### 11.4 Hallazgo 4 (la vuelta atrás no es atómica): primero el gemelo, después el modelo
+
+**El problema:**
+- En `edits.apply` (`normalize.go:~600`), `x.on(targets[i].parsed, …)` edita los datos parseados y registra los
+  placeholders antes de que `enc.Encode(root)` pueda fallar.
+- `Normalize` publica `n.empty`, `n.hadContent` y `n.lost` (`normalize.go:192–194`) antes de saber si las ediciones se
+  aplicaron.
+- Si la codificación falla, el modelo queda editado a medias, mientras la fase estructural informa sobre «los datos como se
+  escribieron».
+
+**Cambio:**
+1. `apply` edita y codifica primero solo el gemelo exacto, que es una copia descartable de `exactjson.New`. Si la
+   codificación falla, devuelve `raw, false` sin haber tocado `data` ni registrado placeholders.
+2. Solo con el gemelo codificado aplica las mismas ediciones al modelo parseado y registra los placeholders.
+3. `Normalize` publica `edits`, `lost`, `placeholders` y los diagnósticos de las desconocidas quitadas solo si `applied`. Si
+   no, los datos quedan como se escribieron y la fase estructural informa como hoy, una sola vez: sin issues dobles y sin
+   ninguno perdido.
+- **Test:** la falla de codificación no se provoca con JSON real, así que el codificador del gemelo queda detrás de una
+  variable del paquete que el test reemplaza por una que falla. El test comprueba que:
+  - `data` es igual (`reflect.DeepEqual`) a una copia profunda tomada antes;
+  - no hay placeholders ni `LostResource`;
+  - las desconocidas se informan una vez, por la fase estructural, en las mismas rutas que sin la falla.
+- **Mutaciones:**
+  - editar el modelo antes de codificar;
+  - publicar `lost` antes de `applied`;
+  - informar las desconocidas también cuando la edición no se aplicó (doble).
+
+### 11.5 Lo que no cambia del plan v3
+
+- El diseño A: `Normalize` quita la desconocida en el mapa y en el gemelo, y la informa una vez en la ruta escrita, solo si
+  es alcanzable (§9.2).
+- Los marcadores de ADR-005 no cuentan como valores quitados.
+- Las ocho ubicaciones de #154, con los esperados de `probes-r2`.
+- Las mutaciones de §5 y §9, más las de §11.3 y §11.4.
+- Se agregan dos mutaciones por §11.2:
+  - volver a suprimir `ele-1` en un objeto vacío de la fuente;
+  - dar `ele-1` en la posición de un recurso vacío.
+- El costo se mide en las cuatro cargas, más la de muchas desconocidas (§8.6).
+
+## 12. Ciclo v4, ronda 1 (Codex, 20-12-2026): 3 altas y 4 medias, todas aceptadas. Plan v5
+
+Evidencia de Codex en `v4/probes-codex/` (entradas en `in/`, HL7 7.0.8 en las tres versiones, `comparison.txt`). La mía, en
+`v4/choice-order/`.
+
+1. **Alta, aceptada: variantes de un choice en competencia.**
+   - En `competing-choices`, sin el filtro, gofhir da 5 `ele-1` de más por versión, en variantes que HL7 descartó.
+   - Verificado:
+     - HL7 conserva una variante e informa las demás como «Unrecognized property»;
+     - gofhir las informa (`STRUCTURE_CHOICE_MUTUAL_EXCLUSION`, ya emparejado con la familia `unknown-element`), pero las
+       deja en el modelo y las valida.
+   - **Cuál conserva HL7** (`choice-order/`, R4 y R5, con las claves permutadas): la primera según el orden de
+     `ElementDefinition.type`, no la del JSON. Casos medidos:
+     - `string` gana a `Period` en los dos órdenes;
+     - `Quantity` gana a `CodeableConcept`;
+     - `string` gana a `boolean` e `integer`;
+     - `time` gana a `dateTime` en los dos órdenes;
+     - en `Extension.value[x]`, `string` gana a `Reference`.
+   - **Cambio:** `Normalize` también quita las variantes descartadas, con la misma edición que una desconocida. La variante
+     que queda es la primera según el orden de los tipos de la definición. El diagnóstico de exclusión mutua no cambia.
+     Tests: `competing-choices` y `choice-permuted`, en las tres versiones.
+2. **Alta, aceptada: el criterio absoluto choca con diferencias que ya existen.** Los casos:
+   - el doble de HL7 en `telecom` (`probes-r2/summary-hl7.txt:33–34`);
+   - el dueño de `_given[0].x` frente a `given`;
+   - `given: []` en R5 (ADR-003).
+   
+   **Cambio:** el criterio pasa a ser un delta contra `main`.
+   - Las diferencias con HL7 después del cambio (con `hl7diff`, por caso, versión y perfil) tienen que ser un subconjunto
+     de las de `main`.
+   - Las de la lista objetivo tienen que desaparecer: `ele-1` en solo desconocidas, objeto vacío, valor quitado y variante
+     descartada.
+   - Las que quedan se listan una por una y se clasifican como anteriores a este incremento (con su causa) o como
+     `Primitive_ValueExt`.
+3. **Alta, aceptada: congelar las otras familias contradice a HL7.**
+   - Con el perfil cargado, `profile-discriminator-misshapen` gana el mínimo de slice que HL7 exige
+     (`summary-hl7.txt:212`).
+   - **Cambio:** los cambios fuera de las familias tocadas se enumeran con su línea de HL7, y lo demás queda igual a `main`.
+     Una corrida con perfil solo cuenta si el perfil se cargó (comprobado en la salida).
+4. **Media, aceptada: residuos incompletos y `cmp.py` débil.**
+   - **Cambio:** un manifiesto de caso × versión × perfil, con las tuplas exactas de HL7 (ID, severidad y ubicación). Falla
+     si falta una salida, si sobra un issue de gofhir o si una excepción quedó obsoleta.
+   - Se agregan `pv-empty` y `pv-array-empty` a los residuos de `Primitive_ValueExt`.
+5. **Media, aceptada: la secuencia de §11.3 estaba mal.**
+   - Con las desconocidas en el recorrido ordenado, el orden es `aaa`, envoltorio, `x`, después las invariantes. Además, R4B
+     tiene un segundo `ele-1`.
+   - **Cambio:** la secuencia afirmada es la del recorrido de `Normalize` (claves en orden lexicográfico, el padre antes que
+     los hijos), solo para los diagnósticos que emite `Normalize`. Para el resto se afirma el multiconjunto, con las
+     advertencias incluidas.
+   - Las coordenadas se prueban contra la fuente, independientes de las expresiones de HL7.
+6. **Media, aceptada: la vuelta atrás no es lo mismo que un éxito.** Con `apply=false`, la fase estructural ve
+   `Patient._birthDate.x` bajo un ancestro que el éxito habría quitado.
+   - **Cambio:** el contrato de la vuelta atrás es «idéntico a `main`»: la salida de la fase estructural sobre los datos como
+     se escribieron, no la de HL7. El test compara contra esa salida, con un codificador que falla inyectado por llamada.
+   - La equivalencia entre el mapa y el gemelo en el éxito se prueba aparte.
+   - Queda documentada la precondición de que `data` sea el parseo de `raw`.
+   - `emptyResources` y los diagnósticos de forma de la fuente se publican igual que hoy, porque no dependen de las ediciones.
+7. **Media, aceptada: deprecar no puede cambiar el comportamiento.**
+   - **Cambio:** v2 conserva `ValidateOptions.ContentJudged` con su efecto (el filtro de `tree.go:810` se queda), y
+     `Normalized.ContentJudged` y `HadContent` conservan su semántica (sigue la marca `holders`). Las tres se marcan
+     `Deprecated`.
+   - Solo se desconecta la asignación interna de `validator.go:1102`.
+   - Se mide el costo de mantener la marca; si es significativo, se discute con el usuario.
+
+**Verificado por Codex:** sin el filtro, `ele-1` calza con HL7 en las posiciones de recursos vacíos o inválidos (contained,
+Bundle y Parameters con nombre), en el primitivo `{}` en posición de valor y en la sombra vacía junto a un valor válido.
+
+## 13. Ciclo v4, ronda 2 (Codex, 20-12-2026): 4 altas y 1 media, todas aceptadas. Plan v6
+
+Codex no pudo escribir en la copia: respondió con la evidencia ya registrada, el bytecode de 7.0.8 (`JsonParser.parseChildItem`)
+y los snapshots. Lo que se pudo, lo verifiqué contra las salidas de HL7 de `v4/`.
+
+1. **Alta, aceptada: la variante se elige con la definición base y por la presencia de la clave.**
+   - En `choice-permuted` (R4), el perfil de `workflow-episodeOfCare` exige `Reference`. Aun así, HL7 conserva `valueString`
+     (orden de la base de `Extension`), descarta `valueReference` y después informa el tipo como no permitido por el perfil.
+   - HL7 recorre los tipos de la definición y se queda con el primero cuya clave está presente: el valor o la sombra `_x`.
+     Esa variante gana aunque esté mal formada; no se prueba la siguiente (`competing-choices` [4]: `valueQuantity` con
+     `value: {}` gana a `valueString`).
+   - **Cambio:** `Normalize`, que ya mira solo la base, elige así la variante: la primera de `ElementDefinition.type` de la
+     base cuya clave (`valueX` o `_valueX`) está en la fuente, sin pasar a otra si la ganadora está mal formada.
+   - **Tests:**
+     - ganadora mal formada;
+     - ganadora solo con sombra;
+     - perdedora primitiva con las dos claves;
+     - `Parameters.parameter.valueCodeableReference` frente a `valueReference` (el tipo existe solo en R5, y va antes);
+     - perfil que restringe los tipos.
+     
+     Los casos sin medir se miden en HL7 antes de escribir el test.
+2. **Alta, aceptada: un único diagnóstico no identifica cada variante descartada.**
+   - HL7 da un «Unrecognized property» por cada variante descartada (`choice-permuted` [3]: `valueBoolean` y
+     `valueInteger`). gofhir da uno solo, que las lista todas (`structural.go:255`).
+   - **Cambio:**
+     - gofhir da un `STRUCTURE_CHOICE_MUTUAL_EXCLUSION` por cada propiedad descartada, en el padre, con su clave literal y el
+       nombre de la variante que quedó;
+     - el oráculo registra cada clave descartada;
+     - el test afirma las claves que sobreviven en el mapa y en el gemelo exacto.
+3. **Alta, aceptada: elegir la variante antes de bajar.**
+   - HL7 no informa la forma de una perdedora: `competing-choices` [1] y [2] dan solo «Unrecognized», sin el objeto vacío.
+   - **Cambio:** la elección ocurre antes de recorrer los hijos, y las perdedoras no se recorren.
+   - **Tests:** los dos componentes, también con la vuelta atrás inyectada.
+   - `choice_variants_test.go:174–176`, que espera errores de slicing sobre valores descartados, se vuelve a medir en HL7 y se
+     actualiza con esa medición.
+4. **Alta, aceptada: el gate de delta no veía la severidad.**
+   - `hl7diff` excluye las advertencias (`issues.go:47,70,157`) y empareja sin mirar la severidad (`match.go:259`).
+   - **Cambio:** el manifiesto compara multiconjuntos con signo de tuplas (ID o familia, severidad, expresión), con las
+     advertencias incluidas y la multiplicidad. La revisión de `main` y las salidas de HL7 se fijan aparte del candidato.
+   - **Mutación:** pasar un `ele-1` de error a fatal tiene que hacer fallar el gate.
+5. **Media, aceptada: conservar `holders` tal cual cambia la API deprecada.** Reusar la edición para una desconocida
+   marcaría a su padre, y `HadContent` daría `true` donde hoy da `false`.
+   - **Cambio:** la marca vieja se lleva solo por sus motivos de hoy (valor mal formado quitado y objeto vacío de la fuente).
+     Una desconocida o una variante descartada no marca.
+   - **Test:** directo de los tres métodos exportados, con los esperados de `main`.
+
+**Verificado por Codex:**
+- desconectar `validator.go:1102` conserva la supresión opcional externa en `tree.go:810`;
+- una ganadora vacía sigue dando `ele-1`;
+- un sufijo de tipo desconocido sigue siendo desconocido (`probes-r1/summary-hl7.txt:25,162,312`).
+
+## 14. Ciclo v4, ronda 3 (Codex, 20-12-2026, la última): no converge. Se para y se consulta al usuario
+
+Evidencia en `v4/probes-codex-r3/`: entradas, salidas de HL7 7.0.8 en R4 (y R5 para Parameters) y `legacy.log`, que registra
+la API vieja medida en `main`. Todos los hallazgos están abiertos y tienen una corrección concreta:
+
+1. **Alta: la sombra de un tipo complejo no cuenta como presencia.**
+   - Con `_valueQuantity: {"id": …}` y `valueString`, HL7 descarta solo `_valueQuantity` y conserva el string
+     (`obs-out.json`, componentes [0] y [7]).
+   - Corrección: `_valueX` cuenta como presencia de la variante solo si `X` es un primitivo en la base.
+2. **Media: no recorrer las perdedoras hace perder un diagnóstico en la vuelta atrás.**
+   - Con `valueString` y `valuePeriod: {}`, hoy `Normalize` da `STRUCTURE_EMPTY_OBJECT` y la fase estructural no lo da.
+   - Corrección: si la edición falla, volver a recorrer la forma de la fuente como hoy y afirmar el multiconjunto combinado.
+3. **Media: la marca vieja tiene dos casos más.**
+   - En `main`, una perdedora vacía marca a su dueño (`HadContent` y `ContentJudged` dan `true`).
+   - El reemplazo de ADR-005 en `contained: [{"id": "bad"}]` también lo marca, pero el singleton envuelto no.
+   - Corrección: llevar esa marca aparte y fijar los tres casos con test.
+4. **Media: un diagnóstico por propiedad necesita su propia ubicación.**
+   - HL7 da `valueString` y `_valueString` en el mismo padre, pero en las líneas 33 y 34.
+   - La ubicación de gofhir sale de la expresión (`validator.go:1254`).
+   - Corrección: pasar la ruta literal de la propiedad al enriquecimiento de ubicaciones y probar las dos coordenadas con
+     las claves permutadas.
+5. **Media: más esperados viejos contradicen v6.**
+   - `choice_variants_test.go:132–134` espera un error de perfil sobre un `valueString` descartado, pero HL7 con el perfil
+     cargado da solo el descarte, en los dos órdenes (`profile-out.json`).
+   - `issue_order_test.go:194–211` espera un mensaje agregado.
+   - Corrección: actualizarlos con las mediciones.
+
+**Verificado por Codex en HL7:**
+- la ganadora solo con sombra primitiva;
+- un descarte por cada clave literal perdedora;
+- sin pasar a otra variante si la ganadora es `null` o un arreglo;
+- en R5, `valueCodeableReference` gana a `valueReference` en Parameters;
+- en un componente envuelto, la perdedora se informa en el padre escrito, sin índice;
+- el multiconjunto con signo distingue la severidad y la multiplicidad.
+
+**Lectura:** las rondas 2 y 3 atacaron casi solo la elección de la variante de un choice, que entró en la ronda 1. Es una
+pieza con reglas propias (base, presencia, sombras primitivas, ubicaciones, la API vieja).
+
+**Decisión del usuario (20-12-2026):** la elección de la variante de un choice pasa a ser una pieza previa, con su plan
+(`2026-12-20-choice-variant-selection.md`) y su propio ciclo de rondas, que parte de los hallazgos de §12.1, §13.1–3 y §14.
+Después vuelve `ele-1` con un plan más chico, que no incluye los choices.
+
+## 15. Plan v7 (23-12-2026): ele-1 sin los choices. Ciclo adversarial nuevo (máximo 3 rondas)
+
+La elección de la variante de un choice se mergeó como #238 (`130aabf6`). Este plan quita del v6 todo lo que esa pieza
+resolvió y conserva lo demás. Lo aprobado por el usuario (vía planes-44, 23-12) es preparar el plan y su revisión; la
+implementación espera aprobación.
+
+### 15.1 Lo que ya está en `main` y este plan no vuelve a hacer
+
+- **#237:** las claves que no son nombres de elementos (`"value[x]"`, `"contact.name"`) dan `Unknown element` en el padre.
+- **#238:**
+  - la variante que se lee y el descarte de las demás, con un diagnóstico por clave (§12.1, §13.1–3, §14.1 y §14.4);
+  - la edición atómica: `encodeTwin` codifica el gemelo antes de tocar el mapa, y si falla no se toca nada
+    (`normalize.go`, `edits.apply`; §11.4 y §12.6);
+  - la regla de la marca vieja para una variante descartada (`markLoser`; §13.5 y §14.3);
+  - los esperados viejos de `choice_variants_test.go` y `issue_order_test.go` (§14.5).
+
+### 15.2 Medición en `main` nuevo (evidencia en `v7/`)
+
+Las mismas sondas y el mismo `cmp.py` de §11, con la CLI de `130aabf6`:
+- `v7/cmp-main-130aabf6.txt`: 134 diferencias de `ele-1`/`Primitive_ValueExt` (caso × versión), las mismas que en
+  `d3a6530f`;
+- `v7/cmp-nf-130aabf6.txt`: una copia con la línea `validator.go:1102` desconectada (sin la supresión de `ele-1`) baja a
+  86, y no aparece ninguna nueva. La lista es la misma que `v4/cmp-without-content-judged.txt`.
+
+Las 86 se reparten así:
+- **objetos con solo desconocidas** (el objetivo): `arr-unknown`, `backbone`, `bundle`, `comments-only`,
+  `extension-no-url`, `id-and-unknown`, `modifier-no-url`, `nested-unknown`, `obj-identifier-unknown`, `obj-unknown`,
+  `underscore-unknown`, `unknown-array`, `unknown-plus-misshapen`, `bundle-invalid`, `contained-invalid`,
+  `extension-nested-unknown`, `parameters-invalid`, `profile-discriminator-unknown`, `unknown-diagnostic-order`,
+  `unknown-wrapped-renumbered` (R4, R4B y R5) y `later-version`/`later-release` (solo R5: `Encounter.admission`);
+- **`Primitive_ValueExt`** (residuo, el incremento siguiente): `primitive-unknown`, `primitive-array-unknown` y
+  `unknown-shadow-null`;
+- **notación de choice** (`value.ofType(Address)` frente a `valueAddress`; `js_e1`, `js_d3`): `cmp.py` no normaliza la
+  ubicación; `hl7diff/location.go` sí. No es una diferencia.
+
+### 15.3 Alcance
+
+1. **`Normalize` quita las propiedades desconocidas** (diseño A, §9.2):
+   - la quita del mapa y del gemelo exacto con las mismas ediciones que usa #238 para una variante descartada;
+   - la informa una sola vez, con el ID, la severidad y la ubicación de hoy (la de #237: en el padre si la clave no es un
+     nombre, en padre + clave si lo es), y solo si es alcanzable;
+   - vale para la desconocida de un objeto, la de la sombra `_x` (bajo la ruta escrita, `writtenOwner`) y la sombra de algo
+     que no es un primitivo;
+   - no marca al dueño en la marca vieja (`holders`), igual que una variante descartada (§13.5);
+   - sin `Normalize` (`ValidateData` directo), todo sigue como hoy.
+2. **`ele-1` sin la supresión:** se desconecta solo la asignación de `validator.go:1102`. `ele-1` se evalúa sobre el
+   modelo como lo deja `Normalize`.
+3. **API vieja** (§12.7): `ValidateOptions.ContentJudged`, `Normalized.ContentJudged` y `Normalized.HadContent` se
+   marcan `Deprecated` y conservan su comportamiento (el filtro de `tree.go:810` sigue para un llamador externo). Se mide el
+   costo de seguir llevando la marca.
+
+**Fuera:** la elección de la variante (#238), `Primitive_ValueExt` (incremento siguiente), el orden de HL7 (§11.3) y la
+notación de choice.
+
+### 15.4 Criterio de salida
+
+- **Delta contra `main`** (§12.2, §13.4): un manifiesto por caso × versión × perfil con multiconjuntos con signo de tuplas
+  (ID o familia, severidad, expresión normalizada por `hl7diff`), con advertencias y multiplicidad. La revisión de `main`
+  (`130aabf6`) y las salidas de HL7 7.0.8 quedan fijadas aparte del candidato.
+  - Tienen que desaparecer: las diferencias de `ele-1` de §15.2 en objetos con solo desconocidas y las 16 por versión de
+    objeto vacío y valor quitado (§11.2).
+  - No puede aparecer ninguna diferencia nueva.
+  - **Residuos:** solo `Primitive_ValueExt` en `primitive-unknown`, `primitive-array-unknown`, `unknown-shadow-null`,
+    `pv-empty` y `pv-array-empty`, cada uno con su línea de `summary-hl7.txt`. El test falla si un residuo se cierra o si
+    aparece uno que no está en la lista.
+  - Una corrida con perfil cuenta solo si el perfil se cargó.
+- **compare-baseline:** fuera de las familias de `ele-1`, `unknown-element`, `empty-object` y forma JSON, idéntico a
+  `main`; todo cambio se enumera con su línea de HL7.
+- `hl7diff` sobre los grupos que cambian: PASS sin divergencias nuevas.
+
+### 15.5 Orden de los diagnósticos (§12.5)
+
+Para los que emite `Normalize`: la secuencia de su recorrido (claves en orden lexicográfico, el padre antes que los hijos),
+que ahora incluye las desconocidas. Para el resto, el multiconjunto. Las coordenadas se prueban contra la fuente, con la
+convención de gofhir. Variante metamórfica de cada caso con las claves permutadas.
+
+### 15.6 Vuelta atrás
+
+Con el codificador del gemelo que falla (la variable `encodeTwin` de #238), la salida es idéntica a la de `main` sobre los
+datos como se escribieron: las desconocidas se informan una vez, por la fase estructural, `data` no cambia
+(`reflect.DeepEqual` contra una copia profunda) y no hay placeholders ni `LostResource`.
+
+### 15.7 Tests (paso 5), en R4, R4B y R5, esperados de HL7 7.0.8
+
+- El manifiesto de §15.4 sobre `probes`, `probes-r1`, `probes-r2`, `v4/probes-codex` y `v4/primitive-value`.
+- Las ocho ubicaciones de #154 (`probes-r2`).
+- Desconocida bajo la sombra de un primitivo repetido (`_given[1].x`), desconocida dentro de un recurso `contained` o de
+  `Bundle.entry.resource`, y dentro de un recurso roto que ADR-005 reemplaza (los marcadores no cuentan como valores
+  quitados).
+- Desconocida junto a una variante descartada en el mismo objeto (las dos ediciones juntas).
+- Desconocida en una posición que no se alcanza (bajo un valor mal formado): no se informa dos veces ni se quita.
+- La API vieja: los tres métodos con los esperados medidos en `main`, con desconocidas presentes (no marcan).
+- La vuelta atrás de §15.6 y la secuencia de §15.5.
+
+### 15.8 Mutaciones (paso 7)
+
+- no quitar la desconocida del mapa (o solo del gemelo);
+- informarla dos veces, o también cuando la edición no se aplicó;
+- marcar al dueño en `holders` por una desconocida;
+- volver a conectar `validator.go:1102`;
+- dar `ele-1` en la posición de un recurso vacío;
+- pasar un `ele-1` de error a fatal (el manifiesto tiene que fallar);
+- ordenar por inserción en vez de por clave;
+- borrar un residuo de la lista, o agregar uno que no está.
+
+### 15.9 Costo
+
+`bench-compare` contra `main` en las cuatro cargas, más una de muchas desconocidas (§8.6). Si el costo de la marca vieja
+es significativo, se discute con el usuario.
+
+### 15.10 Riesgos
+
+- Una desconocida que hoy no se alcanza porque el padre está mal formado: quitarla cambiaría el informe. Solo se quita si
+  la fase estructural la habría informado.
+- R4B duplica algunos `ele-1` en HL7: es una diferencia anterior de HL7 que queda como está en el delta.
+- Regla 5: nada nuevo hardcodeado; el carácter de desconocida sale del registro, como hoy.
+
+## 16. Ciclo v7, ronda 1 (Codex, 23-12-2026): 6 altas y 2 medias, todas aceptadas. Plan v8
+
+Evidencia nueva en `v7/`:
+- `probes-codex-v7/`: `dom3-unknown` y `dom3-deleted`, medidos en HL7 7.0.8 en R4, R4B y R5;
+- `primitive-value/`: las cinco sondas `pv-*` medidas en R4B y R5 (en `v4/` solo estaba R4).
+
+1. **Alta, aceptada: el criterio «ninguna diferencia nueva» conserva errores de `main` que HL7 no da.**
+   - Verificado en `main` con los perfiles de `probes-r1/ig-*` (cargados como paquete):
+     - `fixed-and-slice` con `probe-fixed` da «the fixed value the profile requires has none» en `identifier[0].x`, en
+       R4 y R5;
+     - con `probe-slice` da «does not match any defined slice (closed)» y el mínimo de `identifier:test`;
+     - `invariant-known-unknown` con `probe-invariant` da `probe-1`.
+   - HL7 da solo la desconocida y `dom-6` en los tres (`probes-r1/profiled/hl7-*.json`). El perfil de patrón ya coincide.
+   - **Cambio:** esos errores entran en la lista de los que tienen que desaparecer, en las tres versiones. El patrón queda
+     como control negativo.
+2. **Alta, aceptada, y a favor del plan: quitar la desconocida cambia `dom-3`.**
+   - En `main`, `x: {"reference": "#c"}` (desconocida) cuenta como referencia al recurso `contained`, y no sale `dom-3`.
+   - HL7 7.0.8 informa el recurso huérfano en `Patient.contained[0]` en las dos sondas y en las tres versiones: no lee la
+     desconocida.
+   - **Cambio:**
+     - el `dom-3` nuevo es un esperado, con su línea de HL7;
+     - la tolerancia de `choice_key_sweep_test.go:293` se quita para las desconocidas alcanzables.
+3. **Alta, aceptada: la lista de residuos estaba incompleta.**
+   - `cmp.py` no mira `v4/probes-codex`, donde HL7 da `Primitive_ValueExt` dos veces en `primitive-present` y en
+     `patient-mixed` por versión, y `main` no da ninguno.
+   - **Cambio:**
+     - el manifiesto se arma con los OperationOutcome completos de todos los corpus: `probes`, `probes-r1` (con
+       `profiled`), `probes-r2`, `v4/probes-codex`, `v4/probes-codex-r3`, `v4/primitive-value` y `v7/`;
+     - exige una fila por caso × versión × perfil, y las diferencias con signo se fijan por índice;
+     - `pv-*` ya está medido en las tres versiones. HL7 da `ele-1` dos veces en R4B, como en el resto.
+4. **Alta, aceptada: la vuelta atrás no definía todo lo que se publica.**
+   - `LostResource` se registra en `shape.go:135–137`, y `normalize.go:208` lo publica antes de codificar.
+   - **Cambio:**
+     - todo lo que dependa de las ediciones (`lost`, los placeholders, los diagnósticos de las desconocidas quitadas) se
+       publica solo si se aplicaron;
+     - la vuelta atrás vuelve a conectar el filtro de `ContentJudged`, porque sin ediciones el modelo es el de `main` y la
+       salida tiene que ser la de `main`;
+     - test con la falla inyectada sobre la salida completa del validador, con `LostResource(entry, "resource")` y con una
+       desconocida junto a un objeto vacío de la fuente.
+5. **Alta, aceptada: la tupla normalizada pierde la identidad de la propiedad.**
+   - Dos desconocidas que no son nombres van al mismo padre (`contact.name` y `other.dot` en `Patient`).
+   - `ComparableGoLocation` junta `_x` y `x`, y HL7 las nombra por separado.
+   - **Cambio:**
+     - la tupla del manifiesto lleva también la clave literal y el ID del diagnóstico de gofhir;
+     - la ubicación de cada propiedad se prueba por sus segmentos literales del JSON (no por la expresión, que
+       `location.go` interpreta);
+     - mutación: cambiar la clave informada sin cambiar la cantidad, la severidad ni el dueño.
+6. **Alta, aceptada: la alcanzabilidad bajo una sombra.**
+   - `settle` no revisa la alcanzabilidad si no hay coerciones pendientes (`normalize.go:306`).
+   - En `unknown-shadow-after-drop` se informa `Patient.name[0]._given[1].x`; en `unknown-shadow-dropped-array-item`, solo
+     el error de forma.
+   - **Cambio:**
+     - la supervivencia de una desconocida se decide después de todas las ediciones de su padre y de su ítem;
+     - los tests afirman la expresión cruda, los ítems alineados y los dos mapas que quedan (modelo y gemelo);
+     - una mutación por representación;
+     - `unknown-exact-numbers` conserva `1.500e+2` y `0.0100` en el gemelo.
+7. **Media, aceptada: el orden lexicográfico choca con el orden de hoy.**
+   - Los descartes de un choice salen antes del recorrido de claves (`structural.go:283–293`).
+   - Las coerciones salen antes que los issues del recorrido (`normalize.go:222–237`).
+   - **Cambio:** el orden afirmado es:
+     1. coerciones;
+     2. descartes de choice del objeto;
+     3. las demás claves en orden lexicográfico, con sus desconocidas.
+     
+     Hay tests de las dos mezclas, con las claves permutadas.
+8. **Media, aceptada: dos contratos más que se prueban con mutaciones.**
+   - Quitar el filtro externo de `tree.go:810` tiene que hacer fallar un test directo de `ValidateOptions.ContentJudged`,
+     con el objeto marcado y sin marcar.
+   - Resolver con el registro de R4 en todas las versiones tiene que fallar. En `Encounter.admission`, HL7 rechaza el
+     elemento en R4 y R4B y su hijo `x` en R5 (`probes-r1/summary-hl7.txt:69,209,356`). Se afirma la clave que queda en las
+     dos representaciones.
+   - En `extension` y `modifierExtension` con solo desconocidas, junto a `ele-1` se conservan `ext-1` y los dos
+     diagnósticos de `url` (`:49–54,72–77`).
+
+## 17. Ciclo v7, ronda 2 (Codex, 23-12-2026): 5 altas y 3 medias, todas aceptadas. Plan v9
+
+1. **Alta, aceptada (verificada en `main`): una «desconocida» puede ser el discriminador de un recurso.**
+   - En `invalid_resource/cases/b-ref-HumanName.json`, `main` informa `resourceType` y `name` como desconocidos en
+     `entry[0].resource` (`HumanName` es un tipo registrado, no un recurso) y, en la referencia,
+     «Invalid reference target type 'HumanName'».
+   - HL7 rechaza `name`, da `ele-1` y también nombra el tipo de destino.
+   - **Cambio:** `resourceType` en la posición de un recurso (según la definición) nunca se quita. Se afirma en las dos
+     representaciones, junto con los diagnósticos de referencia de los fixtures de Bundle y `contained`.
+2. **Alta, aceptada: la granularidad de `dom-3`.**
+   - gofhir da un `dom-3` en `Patient`; HL7 informa cada recurso huérfano en `Patient.contained[n]`, y la regla del
+     padre de `hl7diff` (`location.go:82–86`) no los empareja.
+   - **Cambio:**
+     - el manifiesto fija los dos lados de esa diferencia como anterior a este incremento (con su línea de HL7);
+     - lo nuevo es solo que el `dom-3` de gofhir aparece donde HL7 informa el huérfano;
+     - el barrido de `choice_key_sweep_test.go` corre con su bandera activada como parte del criterio de salida.
+3. **Alta, aceptada: no toda entrada tiene un OperationOutcome de HL7.**
+   - `v4/probes-codex/in/primitive-pairs.json` hace caer a HL7 en las tres versiones (borrador F).
+   - **Cambio:**
+     - el manifiesto tiene un estado explícito «HL7 se cae» por versión, y rechaza una fila vacía marcada como éxito;
+     - los fixtures `obs`, `params` y `profile` se unen con sus salidas completas por versión y perfil.
+4. **Alta, aceptada: hay tests que exigen el estado contrario.**
+   - `TestNormalizeChoiceSurvivors` (`choice_selection_test.go:93,95,105,122–126`) exige que `_valueQuantity` o
+     `valueFoo` sobrevivan en las dos representaciones; HL7 los rechaza.
+   - **Cambio:**
+     - esos esperados se reemplazan: queda la variante ganadora, y la identidad del diagnóstico no cambia;
+     - se quitan las exclusiones `pat-name-given` de `unknown_key_resolver_test.go:158–165`. Los dos `ele-1` de R4B, con
+       textos distintos, se afirman una vez cada uno.
+5. **Alta, aceptada: el reintento de `Normalize` puede aplicar ediciones.**
+   - Si `apply` falla con descartes, `Normalize` repite el recorrido sin elegir (`normalize.go:188–193`), y ese segundo
+     recorrido puede aplicar ediciones de forma si el codificador ya no falla.
+   - **Cambio:**
+     - el segundo recorrido solo produce diagnósticos (no aplica ediciones);
+     - el test usa un codificador que falla una sola vez y afirma: el JSON crudo idéntico byte a byte, `data` sin cambios y
+       la marca vieja;
+     - restaurar el filtro de `ContentJudged` depende de «las ediciones fallaron», no de «no hubo ediciones» (un éxito sin
+       ediciones no lo restaura), y se prueba `HadContent` en los dos casos.
+6. **Media, aceptada: §15.3 y §16.6 prescriben expresiones distintas para la sombra.**
+   - **Cambio:** se especifican por separado, cada una con su test:
+     - la expresión cruda de gofhir (hoy `Patient.name[0]._given[1].x`);
+     - las coordenadas de la clave literal en la fuente;
+     - la ubicación con la que se compara con HL7 (`Patient.name[0].given`).
+     
+     El orden de los diagnósticos que quedan conserva el índice de la fuente.
+7. **Media, aceptada: la mutación de registro de §16.8 no separa R4 de R4B.**
+   - En `refcr-ext`, HL7 rechaza `valueCodeableReference` en R4 y `valueReference` en R4B.
+   - **Cambio:** la mutación usa el registro equivocado solo en R4B, y se afirma la clave que queda en las dos
+     representaciones.
+8. **Media, aceptada: §16.1 pasa aunque el perfil no se aplique.**
+   - **Cambio:** controles que deben fallar con el perfil cargado:
+     - `obj-identifier-unknown` con `probe-fixed`, porque sin `x` al identificador le siguen faltando `system` y `value`
+       fijos (`ig-4.0.1/fixed-r4.json:22–25`);
+     - uno análogo para el slicing cerrado;
+     - uno análogo para `probe-1`.
+     
+     Se miden en HL7 antes de escribir los tests.
+
+## 18. Ciclo v7, ronda 3 (Codex, 23-12-2026, la última): no converge. Se para y se consulta al usuario
+
+Todos los hallazgos tienen una corrección concreta. Ninguno contradice el diseño (quitar las desconocidas en `Normalize` y
+evaluar `ele-1` sin la supresión). Tres son oráculos viejos que esperan el estado de `main`.
+
+1. **Alta: `Normalize` con una definición sin snapshot.**
+   - `buildElementIndex` (`structural.go:118`) devuelve un índice vacío sin snapshot, y entonces todo hijo sería
+     desconocido y se quitaría.
+   - El validador le pasa siempre la definición core, con snapshot (`validator.go:943`). Pero `Normalize` es exportado.
+   - **Corrección:** no quitar nada si la definición no tiene snapshot, y probarlo con el SD diferencial de
+     `ig-4.0.1/fixed-r4.json`: `identifier`, `system` y `value` sobreviven en las dos representaciones.
+2. **Alta: `b-ref-HumanName` tiene que dar también `ele-1`.**
+   - HL7 da `name` desconocido, `ele-1` en `Bundle.entry[0].resource` y el destino inválido, en las tres versiones
+     (`invalid_resource/expected.json:206–248`). Hoy `invalid_resource_test.go:49–53,159–165` resta ese `ele-1`.
+   - **Corrección:**
+     - el multiconjunto completo de errores para los fixtures de Bundle y `contained`, sin esas exclusiones;
+     - el `resourceType` que se conserva es metadato del parser: no cuenta como contenido al validar el tipo de dato.
+3. **Alta: dos oráculos más esperan el estado de `main`.**
+   - `json_shape_test.go:209–225` exige solo `ext-1` y `pat-1` en `js_e1`, y HL7 da además `ele-1` en el Address vacío y
+     en `contact[0].name` (`probes-r2/summary-hl7.txt:163–169`).
+   - `empty_array_metamorphic_test.go:405–433` suma dos veces el `ele-1` compartido.
+   - **Corrección:**
+     - los esperados salen de HL7;
+     - la comparación metamórfica cuenta una sola vez la multiplicidad compartida;
+     - ese test corre también fuera del modo corto.
+4. **Media: un residuo de índice sin declarar.**
+   - En `primitive-present`, `name[43]`, gofhir da `ele-1` en `given[1]` y HL7 en `given[0]`, en las tres versiones.
+   - **Corrección:**
+     - fijar las dos ubicaciones con signo como residuo anterior (dos veces en R4B);
+     - exigir las demás ocurrencias en sus índices de HL7.
+5. **Media: `probe-pattern` no tiene un control que falle.**
+   - **Corrección:** usar `probes-r2/in/unknown-twins.json` (`family: "A"`) con el perfil, medir en HL7 en las tres
+     versiones y exigir el error de patrón junto a las dos desconocidas.
+
+**Lectura:** las tres rondas bajaron de 8 a 8 y a 5 hallazgos. Los de esta ronda son de oráculo y de borde, no de
+diseño.
+
+**Opciones para el usuario:**
+- incorporar §18 y aprobar (plan v10) — **recomendada**;
+- incorporar §18 y abrir otro ciclo adversarial;
+- partir el incremento: primero `Normalize` quita las desconocidas, después se desconecta la supresión de `ele-1`.
+
+## 19. Plan v10 (23-12-2026): aprobado
+
+**Decisión del usuario (vía planes-44, 23-12-2026):** opción (a). Se incorpora §18 y se implementa, sin cuarta ronda. Commit,
+push, PR y merge se piden al cerrar.
+
+El plan v10 es §15 con los cambios de §16 (v8), §17 (v9) y §18, más tres condiciones del usuario:
+
+1. **Sin snapshot no se quita nada, en ningún nivel.**
+   - La protección vale para cada objeto cuya definición no tiene snapshot: la raíz y también los tipos anidados que se
+     resuelven durante el recorrido (tipo de dato, recurso `contained` o de `Bundle.entry`, perfil de tipo).
+   - Las desconocidas de ese objeto se informan como hoy, pero no se quitan del mapa ni del gemelo, y su dueño no cambia
+     para `ele-1`.
+   - **Tests:**
+     - la raíz con el SD diferencial de `ig-4.0.1/fixed-r4.json`;
+     - un tipo anidado sin snapshot (registro sintético) y su hermano con snapshot en la misma entrada.
+     
+     En los dos tests, las claves sobreviven en las dos representaciones.
+   - **Mutación:** aplicar la protección solo en la raíz.
+2. **El cierre cuenta las 86 diferencias de §15.2:** cuántas se resolvieron, cuántas quedan y por qué, con el mismo
+   `cmp.py` (y el manifiesto).
+3. **Notas del cambio** (CHANGELOG y PR):
+   - **errores que aparecen:** `ele-1` en objetos con solo desconocidas (y en los objetos vacíos o con valores quitados
+     de #154), y `dom-3` por recursos `contained` huérfanos cuya única referencia estaba en una desconocida;
+   - **errores que desaparecen:** los de perfil de §16.1 (valor fijo, slicing cerrado, mínimo de slice y `probe-1` sobre
+     una desconocida).
+
+**Orden de trabajo:**
+- paso 5: tests primero, que fallan contra `main` donde el plan cambia el comportamiento, con esperados de HL7;
+- paso 6: implementación (subagente Sonnet);
+- paso 7: mutaciones, `compare-baseline`, `hl7diff` y costo;
+- paso 8: code review, máximo 3 rondas;
+- paso 9: cierre.
+
+Rama `fix/ele1-unknown-only` desde `main` (`130aabf6`).
+
+## 20. Paso 5 (24-12-2026): tests primero
+
+Lista de fallas: `v10/step5-failing.txt`. Corrida de verificación: `v10/step5-verify-main.txt` (`structural`, `constraint` y
+`validator` contra `main`: 279 subtests fallan; `constraint` pasa, porque su test es el contrato que no cambia; 50 s,
+1,8 GB de RSS).
+
+**Tests escritos:**
+- un manifiesto de 365 entradas (`pkg/validator/testdata/ele1_unknown_only/`), con línea base congelada de `main` y la
+  línea base de la vuelta atrás;
+- tests de quitar desconocidas, de la API deprecada, de la vuelta atrás, de `ContentJudged` y de la falta de snapshot;
+- los oráculos viejos de §17.4 y §18.3, actualizados a HL7;
+- `TestChoiceKeySweep`, sin la tolerancia: da 145 DIFF, todos `dom-3`.
+
+**Mediciones de HL7 nuevas:** `v10/` (5 sondas de control × 3 versiones).
+
+**Validación del oráculo:** en una copia de `main` con `validator.go:1102` desconectado, el manifiesto falla solo en las
+entradas de desconocidas, los 4 perfiles y `dom3-unknown`. De 158 filas `ele-1` distintas de HL7 en `main`, el cambio
+resolvería 155; quedan 3 (el residuo de índice de `name[43]`).
+
+**Observaciones del subagente y su resolución:**
+1. **`SLICING_CARDINALITY_MIN` en `profile-discriminator-misshapen`.** Aparece al quitar la supresión. HL7 lo da
+   (§12.3, ya aceptado), y queda como `add` del manifiesto.
+2. **`ele-1` en `json_shape` d2 y e2.** También lo ganan (`contact[0]` y `name[0]`). HL7 lo da, así que se agrega a §18.3.
+3. **`LostResource` en la vuelta atrás.** En `main`, con el codificador que falla, `LostResource` se publica igual. §16.4
+   lo cambia, pero solo se prueba en el nivel estructural; la línea base de la vuelta atrás del validador excluye esos
+   casos. Es una diferencia deliberada con `main` en la vuelta atrás, cubierta por el test estructural.
+4. **El `dom-3` de `dom3-unknown`.** Se afirma con la granularidad de gofhir (`Patient`). HL7 lo da en
+   `Patient.contained[0]`, medido en `v7/probes-codex-v7`. Es el residuo de granularidad de §17.2.
+5. **`primitive-pairs`.** HL7 se cae en esta entrada. Se afirma el resto igual a la línea base, y los `ele-1` como
+   superconjunto de los de `main`.
+6. **`probes-codex-r3/profile.json`.** Necesita el perfil `p-code`, que no está en la evidencia, así que queda fuera del
+   manifiesto.
+7. **El orden de `unknown-diagnostic-order`.** Es distinto del de HL7; está fuera de alcance (§11.3).
+8. **Una desconocida dentro de un recurso roto que ADR-005 reemplaza.** No se informa, como en `main`, y se afirma así.
+
+## 21. Paso 6 (24-12-2026): implementación
+
+**Cambios:**
+- **`structural.go`:**
+  - `reportUnknown` y `removesUnknown`, llamados desde `validateKey` y `validateShadow`;
+  - `validationContext.resource`, que protege el `resourceType` de la raíz, de un recurso `contained` y de
+    `Bundle.entry.resource`.
+  
+  Sin snapshot en la definición del objeto (raíz o tipo anidado) no se quita nada.
+- **`normalize.go`:**
+  - `edits.unknown`, `settleUnknowns` (la supervivencia se decide después de las demás ediciones) y `reach`;
+  - `Normalized.publish` y `RolledBack()`.
+  
+  El reintento ya no aplica ediciones, y ahora corre ante cualquier falla de `apply`, no solo con descartes (§17.5). `lost`
+  y las desconocidas quitadas se publican solo si se aplicaron.
+- **`validator.go`:** el filtro de `ContentJudged` vuelve a usarse solo si `RolledBack()`.
+- **API vieja:** `Deprecated:` en las tres.
+- **`CHANGELOG.md`:** errores que aparecen y que desaparecen (§19.3), más `bdl-5`, `ext-1`, `inv-1` y `pat-1`.
+
+**Oráculos corregidos después de la implementación**, cada uno con su línea de HL7:
+- le faltaban al manifiesto invariantes que HL7 da: `bdl-5`, `ext-1`, `inv-1` y `pat-1`;
+- tres tests de `structural` tenían el oráculo mal armado;
+- `TestChoiceSelection`, `TestPrimitiveWrongJSONTypeMatchesHL7` y `bundle-entry-dotted` tenían esperados anteriores al
+  incremento;
+- `TestResourceElementsByDefinition/02` se midió en HL7 7.0.8, en las tres versiones (`v10/re02/`): `ele-1` en
+  `Observation.subject`.
+
+**Desviación consultada al usuario:** `TestContentReferencePrimitivesProfiles` (10 casos) usa un perfil de restricción que
+agrega elementos a Observation, y profiling.html no lo permite. HL7 7.0.8 da «Unrecognized property 'chainA'»
+(`v10/cref-profile/`), y `Normalize` ahora los quita igual que HL7. Opciones:
+1. rehacer el fixture como especialización o como test de `registry` (recomendada);
+2. quitar los casos;
+3. no quitar los elementos de un perfil.
+
+**Decisión (24-12-2026, usuario vía planes-44): opción 1**, con cuatro condiciones: conservar todos los casos, incluidos los
+válidos; probar con mutaciones; conservar un caso con el perfil inválido que afirme el resultado de HL7; y anotarlo en las
+notas del cambio. Hecho así:
+- **`pkg/primitive/content_reference_specialization_test.go`:** los 10 casos de la tabla más 9 válidos (19 subtests), sobre
+  `testdata/content-reference/StructureDefinition-cref-chain.json`.
+  - Es un modelo lógico (`derivation=specialization` de Element) con los mismos elementos de `cref-profile`, renombrados a
+    `CrefChain.*`.
+  - Una especialización sí puede definir elementos. No pasa por `Validator.Validate`, porque una instancia no puede
+    declarar un tipo de recurso propio: gofhir responde «Unknown resourceType», como corresponde en R4.
+  - Llama a `primitive.ValidateData` con la definición, el mismo camino (`validateContentReference`) que ejercía el test
+    viejo.
+- **`TestContentReferencePrimitivesProfiles`:** queda con el perfil inválido y afirma lo de HL7 7.0.8
+  (`v10/cref-profile/hl7-chain.json`): un error de propiedad desconocida en `Observation.chainA`, nada dentro de ella y
+  ningún issue de primitivos.
+  - Diferencia previa, que ya está en main `130aabf6` (medida): `meta`, `status` y `code` salen como desconocidos porque
+    el snapshot del perfil no los declara. HL7 los informa en el mismo path y con la misma severidad, con otro mensaje
+    («not allowed by the profile»).
+- **Mutaciones** (en una copia, `scratchpad/mut-cref`):
+
+  | Mutación | Resultado |
+  |---|---|
+  | M1: sin hijos desenrollados | 6 subtests fallan |
+  | M2: cota un salto antes | 1 falla (k0) |
+  | M3: cota 1e6 | equivalente con estos fixtures |
+  | M3b: sin cota | se detecta por timeout |
+  | M4: no sigue cadenas | falla por desbordamiento de pila |
+  | M4b: un solo salto | 4 fallan |
+  | M5: el destino nunca resuelve | 8 fallan |
+  | M6: no se quitan las desconocidas | falla `TestContentReferencePrimitivesProfiles` |
+- **`CHANGELOG.md`:** un perfil de restricción que agrega elementos recibe ahora un error de propiedad desconocida, y no
+  se valida su contenido.
+- **`make check`:** en verde (`v10/make-check-step6.txt`). Fin del paso 6.
+
+## 22. Paso 7 (24-12-2026): validación
+
+Evidencia en `evidence/2026-12-10-ele1-unknown-only/v10/`.
+
+### 22.1 Las 86 de §15.2 (condición 2 de §19), con el mismo `cmp.py`
+
+Se compilaron las CLI de `130aabf6` y del candidato y se corrieron sobre `probes*/in` en las tres versiones. Main
+reproduce las 134 de `v7/cmp-main-130aabf6.txt`.
+- **El candidato deja 27:** ninguna nueva respecto de main y ninguna fuera de las 86. Se resolvieron 59 de las 86.
+- **Las 27 que quedan:**
+  - **9 de `Primitive_ValueExt`:** `primitive-unknown`, `primitive-array-unknown` y `unknown-shadow-null`, en las tres
+    versiones. Su `ele-1` ya coincide con HL7, y falta el `Primitive_ValueExt`: es el residuo declarado, y el incremento
+    siguiente.
+  - **18 de notación, sin diferencia real:** `bundle`, `bundle-invalid`, `contained-invalid`, `parameters-invalid`,
+    `js_d3` y `js_e1` en las tres versiones. Los `ele-1` son los mismos; `cmp.py` no normaliza `/*Patient/null*/` ni
+    `.ofType(X)`, y `hl7diff/location.go` sí.
+
+### 22.2 Las 158 del manifiesto, medidas
+
+Antes, `TestEle1UnknownOnlyClosingCount` calculaba las resueltas como «main menos los residuos declarados». Ahora cuenta
+sobre la salida real del candidato, y falla si una fila distinta de HL7 no tiene residuo declarado.
+- **Resultado:** main 158 filas, candidato 3, resueltas 155. Las 3 son el residuo de índice `name[43]`.
+
+### 22.3 `probes-codex-r3/profile.json`, recuperado
+
+Se descartaba porque el perfil `p-code` parecía faltar en la evidencia. No faltaba:
+- la entrada es idéntica a `in-profiled/profile.json` del manifiesto de #238;
+- HL7 7.0.8 la midió en las tres versiones con `pkg-<versión>`, que incluye `p-code`.
+
+Cambios:
+- `gen_hl7.py` toma esas salidas y copia el paquete a `testdata/ele1_unknown_only/ig-r3/<versión>/`;
+- `eoValidator` lo carga para `probes-codex-r3`;
+- la cobertura pasa a 2 + 3;
+- `main-baseline.json` se regeneró en una copia de `130aabf6`: las 365 filas anteriores quedaron idénticas, y se
+  agregaron 3.
+
+En main y en el candidato, esa entrada da lo mismo que HL7: 3 descartes y el error de tipo de `p-code`, sin delta.
+
+### 22.4 `compare-baseline BASE=130aabf6` (`compare-baseline.txt`, 1576 s con la batería de mutaciones en paralelo; RSS 671 MB)
+
+- **Idénticos:** 55 de 62 grupos, incluidos los ejemplos core de R4, R4B y R5 y los IG.
+- **Los 7 que cambian:** `json-shape-probes`, `binding-probes`, `held-resource-probes`, `empty-array-probes` (R4, R4B y
+  R5) y `resource-element-probes`.
+- **Delta exacto** (`compare-baseline-delta.txt`): las CLI de main y del candidato sobre los archivos de esos grupos, con
+  sus versiones y paquetes.
+  - **Solo se agregan `ele-1`: 23 errores (11 + 2 + 1 + 2 + 4 + 2 + 1).** No se va ningún issue y no cambia nada más; el
+    resto de las líneas distintas del informe de `same` son reordenamientos.
+  - Ejemplos: `js_a7`, `js_b1`, `js_b7`, `js_b9`, `js_c2`, `js_d2`, `js_d3`, `js_e1` y `js_e2`; `bn_cc_empty` y
+    `bn_cc_text_misshapen`; `hr_z5`; `ea_f07` y `ea_f08`; `re_02`.
+
+### 22.5 `hl7diff run` contra HL7 7.0.8 en los 7 grupos (`hl7run-changed-groups.txt`, 926 s)
+
+- **Resultado:** PASS en los 7, con 0 hallazgos.
+- **«Unexplained errors removed»:** 11, 2, 1, 2, 4, 2 y 1, los mismos 23 de §22.4. HL7 da cada uno de esos `ele-1`.
+- **Declaradas:** las divergencias declaradas de antes no cambian (8 en `held-resource`; 4, 4 y 2 en `empty-array`).
+
+### 22.6 Mutaciones (`scratchpad/mut-ele1`, Sonnet; tabla en `scratchpad/mut-ele1-results.md`)
+
+Se probaron las 21 de §5, §11, §15.8, §16, §17 y §19.1, con las variantes 15a/15b y 21a/21b/21c. Las primeras 6 de la
+opción 1 están en §21.
+
+| Mutación | Lo detecta |
+|---|---|
+| 1, 2, 3, 5, 6 y 11 | `TestNormalizeRemovesUnknownProperties` |
+| 4 | `TestNormalizeLegacyContentMethods` |
+| 7 y 12 | `TestNormalizeUnknownRollsBackWhenTheTwinCannotBeEncoded` |
+| 8 | `TestNormalizeLegacyContentMethodsWithUnknowns` |
+| 9 | `TestNoEditsDoNotRestoreTheContentJudgedFilter` |
+| 13 | `TestNormalizeLostResourceIsPublishedOnlyWhenTheEditsApply` |
+| 14 | `TestValidateUnknownElement` |
+| 15a y 15b | `TestNormalizeUnknownUnderRepeatedPrimitiveShadow` |
+| 16 | `TestValidateOptionsContentJudgedFiltersEle1` |
+| 17 | `TestNormalizeUnknownResolvesWithTheRegistryOfTheRelease` |
+| 18 (protección sin snapshot solo en la raíz) | `TestNormalizeWithoutSnapshotNestedLevel` |
+| 19 | `TestNormalizeKeepsResourceTypeInAResourcePosition` |
+| 20, 21a, 21b y 21c | `TestEle1UnknownOnlyManifest` |
+
+- **Resultado: 22 detectadas de 23; la 10 se creyó equivalente, y no lo es (corrección en §23.10).**
+- **La 10** (recorrer como elemento un objeto sin `resourceType` en la posición de un recurso, `tree.go:488`):
+  - El subagente la dio por detectada con `TestIdentifierSystemAbsoluteIsInAFamilyWithHL7`, pero era una falsa detección:
+    la copia excluyó `internal/tools/hl7diff`, y ese test falla en la copia de todos modos. Lo verifiqué.
+  - **Es equivalente para `ele-1`.** En R4, R4B y R5, `Resource` declara `ele-1` solo en sus hijos, y ni `contained` ni
+    `Bundle.entry.resource` la declaran. Recorrer `{}` como `Resource` no evalúa nada, y con Normalize, ADR-005 reemplaza
+    antes el recurso roto.
+  - Se agregó igual `pkg/constraint/empty_resource_position_test.go`, que fija lo que mide HL7 en `js_e3` y `js_e4`: sin
+    `ele-1` en `contained[0]` ni en `entry[0].resource`, en las tres versiones, llamando a la fase sin Normalize.
+
+### 22.7 Costo
+
+- **`bench-compare BASE=130aabf6`** (`bench-compare.txt`, carpeta `evidence/2026-12-24-0850-bench-compare-130aabf6cf99/`):
+  ningún benchmark cambia de forma significativa en tiempo; todos marcan «~». El geomean (+6,5 %) es varianza alta, con
+  la máquina compartida. En memoria, B/op +0,01 % y allocs −0,02 %.
+- **Carga de muchas desconocidas** (`BenchmarkValidateManyUnknowns`, nuevo: 3·n desconocidas, n = 10 y 100; intercalado
+  10 × 2 contra `130aabf6`, `bench-many-unknowns.txt`):
+
+  | Medida | Cambio |
+  |---|---|
+  | Tiempo | sin cambio significativo (p = 0,12 y 0,25) |
+  | B/op | +7,2 % y +6,8 % |
+  | allocs | −0,6 % y −1,6 % |
+
+  - **De dónde sale el 7 %** (perfil de memoria): en `Normalize`, el índice del gemelo exacto que arma `edits.apply` para
+    editarlo (`exactjson.Index.Of`/`pairAll`) y `settleUnknowns`. La fase de invariantes asigna menos, porque recorre
+    menos.
+  - **Por qué se acepta:** el índice es el diseño atómico de #238 (primero el gemelo) y se arma solo cuando hay
+    ediciones. Se acepta como costo medido.
+
+### 22.8 Cierre del paso
+
+`make check` en verde (`make-check-step7.txt`). Archivos nuevos del paso:
+- `pkg/constraint/empty_resource_position_test.go`;
+- `pkg/validator/unknown_properties_bench_test.go`;
+- `testdata/ele1_unknown_only/ig-r3/`;
+- `TestEle1UnknownOnlyClosingCount`, que ahora mide.
+
+## 23. Paso 8, ronda 1 de code review (Codex, 24-12-2026): no converge, con 3 altas, 4 medias y 2 bajas
+
+Copia `scratchpad/cr1`, con binarios de test. Cada hallazgo se verificó así:
+
+1. **Alta, aceptada: una `contentReference` que la fase estructural no resuelve hace que se quiten hijos definidos.**
+   - **Qué pasa:** `validateComplexElement` sigue un solo salto y busca en el índice actual (`structural.go:~725`).
+   - **Verificado con `Normalize` sobre `cref-chain`:** se quitan `chainA.flag` (cadena), `chainOut.flag` y
+     `viaModel[0].value` (`url#id` a otra definición), `viaSlice[0].flag` (destino que es un slice) y `missingRef.flag`
+     (hijo propio con el destino no cargado). Sobreviven solo `ownFirst` y `midA`.
+   - **Origen:** en main ya se informaban como desconocidos, un issue de más (`chainA.flag` con cref-profile, §21). Ahora,
+     además, se borran, y se pierde el error de primitivo.
+   - **Corrección:** la fase estructural resuelve la `contentReference` como `registry.ChildrenOf` y
+     `primitive.validateContentReference`:
+     - en cada salto, primero los hijos propios desenrollados;
+     - `ContentReferenceTarget` para `#id`, `url#id` y slices;
+     - cadenas hasta `MaxContentReferenceHops`.
+     
+     Lo que no resuelve (destino no cargado sin hijos propios, o un ciclo) no se juzga: no se informa ni se quita.
+2. **Alta, aceptada: el índice de elementos se guarda en caché por URL, y la guarda del snapshot puede mirar uno viejo.**
+   - **Verificado:** un SD sin snapshot deja en caché un índice vacío. Cuando después tiene snapshot en el mismo puntero
+     (como hace `EnsureSnapshot`), `Normalize` quita `gender`, que es conocido.
+   - **Corrección:** solo se guarda en caché un índice armado desde un snapshot, y un índice del caché que es de otra
+     definición (otro puntero con la misma URL) no se usa.
+3. **Alta, rechazada: perfiles de tipo anidados.**
+   - La fase estructural juzga qué es desconocido con el tipo base (`GetByType`, que en el núcleo siempre tiene snapshot),
+     no con el perfil del tipo. HL7 hace lo mismo: rechaza `chainA` aunque cref-profile lo declare
+     (`v10/cref-profile/hl7-chain.json`).
+   - Un perfil no puede agregar elementos (profiling.html), así que una propiedad desconocida para la base también lo es
+     para cualquier perfil válido. Quitarla contra la base es lo que hace HL7, y que el perfil no tenga snapshot no cambia
+     qué es desconocido.
+   - **Se precisa §19.1:** la protección vale para la definición con la que se juzga (raíz, tipo de dato, recurso
+     contenido o de una entrada).
+4. **Media, aceptada: las citas de `invalid_resource_test.go` son de HL7 7.0.4.**
+   - **Medido en 7.0.8** (`v10/humanname-708/`, R4, R4B y R5): `c-ref-HumanName` y `b-ref-HumanName` dan lo mismo que la
+     grabación de 7.0.4 (`Unrecognized property 'name'`, `ele-1` en el objeto, `BadTargetType`).
+   - Se cita 7.0.8, y el comentario deja de hablar del «multiconjunto completo»: se comparan las familias de `irCompared`.
+     El `Unknown element 'resourceType'` de gofhir frente al `name` de HL7 queda fuera de esas familias, como diferencia
+     previa.
+5. **Media, aceptada: la tupla del manifiesto no lleva la clave literal de la desconocida (§16.5).**
+   - Se agrega la clave a las tuplas de `STRUCTURE_UNKNOWN_ELEMENT`, y la línea base se regenera en main.
+   - La mutación 14 (informar la clave de un hermano) tiene que hacer fallar el manifiesto.
+6. **Media, aceptada: faltaba registrar el barrido con el flag en el candidato.**
+   - **Resultado:** `TOTAL differences 0` (`v10/choice-key-sweep-candidate.txt`).
+   - En main eran 146: los 145 `dom-3` y una diferencia previa distinta, que el candidato también resuelve.
+7. **Media, aceptada: el caso del perfil inválido admite issues de más.**
+   - Ahora se exige exactamente un error de desconocida en `Observation.chainA` y ningún issue debajo de
+     `Observation.chainA`.
+8. **Baja, aceptada: la cobertura no exige las 6 filas de `probes-r1-extra`.**
+9. **Baja, rechazada: el conteo de `ele-1` de R4B en `empty_array_metamorphic`.**
+   - El test es metamórfico, entre la entrada escrita y la omitida. El número exacto por versión lo fija el gate de
+     `hl7diff` contra HL7 7.0.8 en `empty-array-probes-r4b` (PASS, §22.5).
+
+**Confirmado por Codex:**
+- los oráculos del grupo A;
+- las 368 filas del manifiesto, reproducidas desde las grabaciones;
+- la cuenta 158 → 3;
+- que conservar y deprecar `ValidateOptions.ContentJudged` es correcto;
+- la atomicidad de `apply`.
+
+10. **La mutación 10 no era equivalente (corrige §22.6).**
+    - Con `{"meta":{}}` en la posición de un recurso, la mutación da `ele-1` en `contained[0].meta`.
+    - **HL7 7.0.8 no lo da**, en R4, R4B y R5 (`v10/resource-position/`), y el candidato tampoco. HL7 informa la falta de
+      `resourceType` y no lee el objeto.
+    - Se agregaron los dos casos (`contained` y `Bundle.entry.resource`) a `TestEmptyResourcePositionHasNoEle1`, y ahora la
+      detectan en las tres versiones.
+
+### 23.11 Corrección y verificación antes de la ronda 2
+
+**Corrección** (Sonnet, tests primero):
+- **Alta 1:** `validateContentReference` y `resolveContentTarget` en `structural.go`, con el patrón de `pkg/primitive`. El
+  test nuevo `content_reference_unknown_test.go` (17 casos) fallaba en 14 antes de la corrección.
+- **Alta 2:** `getOrBuildIndex` guarda en caché solo un índice armado desde un snapshot, y solo lo usa si `idx.sd == sd`.
+  Test nuevo `index_cache_test.go`, que fallaba antes.
+- **Media 4:** cita de 7.0.8.
+- **Media 5:** la clave literal entra en las tuplas de desconocida. `main-baseline.json` se regeneró en main: 368 filas,
+  2815 tuplas, y solo cambiaron las 213 de desconocida, que ahora llevan su clave. Con la mutación de clave, el manifiesto
+  falla (183 FAIL).
+- **Media 7 y baja 8:** las aserciones más estrictas.
+
+**Verificación:**
+- **`make check`:** en verde (`v10/make-check-cr1.txt`).
+- **`compare-baseline BASE=130aabf6`** (`v10/compare-baseline-cr1.txt`, 158 s): idéntico línea por línea al de §22.4.
+  Resolver la `contentReference` no cambia ninguna salida del corpus.
+- **Mutaciones completas** (`v10/mutations-before-r2.md`): 32 detectadas de 33, es decir, las 23 de §22.6 más N1–N7. Cada
+  test que detecta pasa sin la mutación.
+  - **N7a, equivalente:** un segundo informe idéntico de la desconocida que se quita no sale, porque `publish` copia solo
+    el issue anotado.
+  - **Su variante N7c**, que duplica toda desconocida, la detectan cuatro tests (vuelta atrás y validador).
+
+**Encargo de la ronda 2** (24-12):
+- el delta desde la ronda 1, más el diff completo;
+- la lista de hallazgos de la ronda 1 con su resolución;
+- revisar expresamente los dos rechazos: la alta 3 (perfiles de tipo) y la baja 9, con su evidencia (§23.3 y §23.9), e
+  impugnarlos si la evidencia no se sostiene.
+
+Si Codex mantiene la alta 3, se lleva al usuario como desacuerdo, sin resolverlo aquí. Para el commit, los archivos se
+agregan por nombre: ni los binarios `hl7diff` ni la evidencia de otros planes.
+
+### 23.12 Ronda 2 de code review (Codex, 24-12-2026): no converge
+
+Codex cierra la alta 3 (acepta el rechazo), y también las medias 4–7 y la baja 8. Deja abiertas la alta 1 y la alta 2 de la
+ronda 1, y la baja 9. Cada hallazgo se verificó con sondas en la copia `scratchpad/verify-cr2`.
+
+1. **Alta, confirmada: no se miran los hijos propios del destino final.**
+   - Con `viaRoot → #CrefChain`, `{"viaRoot":{"zz":1}}` no da ningún issue. Main daba `CrefChain.viaRoot.zz`.
+   - **Corrección:** en cada nodo, también en el último, se miran primero los hijos propios, después la referencia y al
+     final el tipo.
+2. **Alta, confirmada: un destino que es un slice se juzga con la entrada de un slice hermano.**
+   - Con `two:one.detail` Quantity y `two:second.detail` HumanName, `viaSecond → #two:second` da `given` como desconocida y
+     la quita.
+   - Solo ocurre en especializaciones cuyos slices tienen hijos que la base no tiene. En un perfil de restricción, la base
+     ya trae todos los hijos.
+   - **Corrección:** a un destino que es un slice, o que está dentro de uno, se le arma un índice de su subárbol.
+3. **Alta, confirmada: un destino no resuelto queda en caché.**
+   - Con un mismo validador, `late` sigue sin resolverse después de `EnsureSnapshot` del perfil al que apunta.
+   - **Corrección:** solo se guardan en caché los destinos resueltos. Se mide el costo de recalcular los que no resuelven.
+4. **Alta, confirmada con `go test -race`: lectura de `sd.Snapshot` en carrera con `EnsureSnapshot`.**
+   - La carrera está entre `structural.go:126` (`removesUnknown`) y `registry/snapshot.go:163`.
+   - La misma sonda en main no da ninguna carrera: es la lectura nueva.
+   - **Corrección:** el índice registra el snapshot que se leyó, una sola vez, al armarse. El caché y `removesUnknown` usan
+     ese dato.
+5. **Bajas, aceptadas:**
+   - el conteo exacto de R4B, tomado de la grabación de HL7 (reabre la baja 9);
+   - `t.TempDir` dentro de `sync.Once`;
+   - la equivalencia de N7a vale solo para `Validate`, así que se agrega una aserción por `ValidateData`.
+
+**Salida si la ronda 3 no converge** (los altos 1–3 vienen de resolver la `contentReference`): separar esa resolución en otro
+incremento, y que bajo una `contentReference` no se quite nada, solo se informe como en main. compare-baseline (§23.11) mostró
+que la resolución no cambia ninguna salida del corpus.
+
+### 23.13 Corrección de la ronda 2 y verificación antes de la ronda 3
+
+**Correcciones** (Sonnet, con tests primero; cada test falló antes del cambio):
+1. **Hijos propios en cada nodo.** En `validateContentReference`, cada nodo, el último incluido, se juzga en este orden: hijos
+   propios, después la referencia, después el tipo.
+2. **Índice por subárbol.** Un destino que es un slice, o que está dentro de uno, se juzga con un índice armado solo con su
+   subárbol. Los casos nuevos cubren `viaSecond` (un slice) y `viaSub` (dentro de un slice). Este último lo agregué después
+   de que la mutación R2a sobreviviera.
+3. **Solo se guardan los destinos resueltos.** El benchmark `BenchmarkNormalizeDanglingMany` (n=1000) da 577 µs sin guardar
+   los fallos, contra 492 µs guardándolos: +17 % en ese caso extremo.
+4. **Snapshot leído una vez.** El índice lee el snapshot una sola vez, con `StructureDefinition.CurrentSnapshot()`. Es un
+   accesor nuevo y exportado de `pkg/registry` (compatible), que lo lee bajo el lock con que `EnsureSnapshot` lo publica.
+   - La lectura directa de `sd.Snapshot` ya existía en main. La corrección la deja más frecuente, porque ya no se guarda el
+     índice sin snapshot.
+   - El test concurrente corre completo con `-race` y pasa en 5 de 5 corridas, sin el `Skip` que había propuesto el
+     subagente.
+5. **Bajas:**
+   - `crefRegistry` ya no usa `t.TempDir` dentro de `sync.Once`;
+   - hay una aserción por `ValidateData`, que detecta N7a;
+   - el conteo exacto de `ele-1` en los controles f07 y f08 (1, 2 y 1 en R4, R4B y R5) está medido en HL7 7.0.8
+     (`v10/empty-array-omit/`). Pasa en el candidato y falla en main (12 fallos).
+
+**Verificación:**
+- **`make check`:** en verde (`v10/make-check-cr2.txt`). La primera corrida se cortó a los 10 minutos por la carga de la
+  máquina, con la batería de mutaciones en paralelo.
+- **Tiempo de `pkg/validator` y `pkg/structural` sin `-race`,** corridos alternados con main: 56 s en main contra 61 s en
+  el candidato. La diferencia corresponde a los tests nuevos.
+- **compare-baseline contra 130aabf6** (`v10/compare-baseline-cr2.txt`): idéntico al de §23.11.
+- **Mutaciones** (`v10/mutations-before-r3.md`): se detectan 41 de 43, más R2a después del caso nuevo.
+  - R4a es probabilística: falla en 11 de 20 corridas.
+  - R5 la detecta solo `-race`, en 5 de 5 corridas.
+  - R3b es equivalente: un destino resuelto siempre tiene snapshot.

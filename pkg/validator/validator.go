@@ -1045,9 +1045,9 @@ func (v *Validator) typeRulesPhase(ctx context.Context, data map[string]any, sd 
 // conformance (vs) is judged on its content as written: an empty one has none.
 func contentJudged(ctx context.Context, vs *valueScope) func(map[string]any) bool {
 	if vs != nil {
-		return normalizedIn(ctx).HadContent
+		return normalizedIn(ctx).HadContent //nolint:staticcheck // la vuelta atrás conserva el filtro viejo
 	}
-	return normalizedIn(ctx).ContentJudged
+	return normalizedIn(ctx).ContentJudged //nolint:staticcheck // la vuelta atrás conserva el filtro viejo
 }
 
 // ValidateAgainstProfile runs all validation phases against a single profile.
@@ -1099,7 +1099,11 @@ func (v *Validator) validateAgainstProfile(ctx context.Context, data map[string]
 	constraintOpts.Data = data
 	constraintOpts.Exact = exactIn(ctx)
 	constraintOpts.Resolver, constraintOpts.Containment = referenceResolver{ctx: ctx}, constraint.IsContainedIn
-	constraintOpts.ContentJudged = contentJudged(ctx, vs)
+	// ele-1 se evalúa sobre el modelo como lo deja Normalize, que ya quitó las desconocidas: un objeto sin hijos ni valor da ele-1,
+	// como en HL7. Solo si las ediciones no se aplicaron el modelo es el escrito, y el filtro de siempre sigue en pie.
+	if normalizedIn(ctx).RolledBack() {
+		constraintOpts.ContentJudged = contentJudged(ctx, vs) //nolint:staticcheck // la vuelta atrás conserva el filtro viejo
+	}
 	constraintOpts.ExplicitProfile = vs == nil && isExplicitProfile(ctx, sd.URL)
 	v.constraintValidator.Validate(ctx, rawJSON, sd, constraintOpts, result)
 	result.Stats.PhasesRun++

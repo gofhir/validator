@@ -26,7 +26,10 @@ func TestResourceElementsByDefinition(t *testing.T) {
 			"error BINDING_REQUIRED @ ExampleScenario.instance[1].resourceType",
 			"error CARDINALITY_MIN @ ExampleScenario.instance[0].resourceId",
 		}},
+		// Sin sus desconocidas, subject queda vacío: ele-1, como HL7 7.0.8 (docs/plans/evidence/
+		// 2026-12-10-ele1-unknown-only/v10/re02/hl7-4.0.1.json).
 		{"02_misplaced_resource", []string{
+			"error CONSTRAINT_FAILED @ Observation.subject",
 			"error STRUCTURE_UNKNOWN_ELEMENT @ Observation._status.resourceType",
 			"error STRUCTURE_UNKNOWN_ELEMENT @ Observation.code.birthDate",
 			"error STRUCTURE_UNKNOWN_ELEMENT @ Observation.code.resourceType",

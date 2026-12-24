@@ -1,0 +1,88 @@
+Base and no-filter are the same CLI. The latter sets constraintOpts.ContentJudged = nil at validator.go:1102.
+
+FHIR 4.0.1
+competing-choices.json
+  base       HL7=3 go=0 surplus={} deficit={'Observation.component[0].valueQuantity': 1, 'Observation.component[3].valueRange': 1, 'Observation.component[4].valueQuantity': 1}
+  no-filter  HL7=3 go=8 surplus={'Observation.component[1].valueCodeableConcept': 1, 'Observation.component[2].valuePeriod': 1, 'Observation.component[3].valuePeriod': 1, 'Observation.component[5].valueRange.high': 1, 'Observation.component[6].valuePeriod': 1} deficit={}
+primitive-present.json
+  base       HL7=161 go=11
+  no-filter  HL7=161 go=161 surplus={'Patient.name[43].given[1]': 1} deficit={'Patient.name[43].given[0]': 1}
+patient-mixed.json
+  base       HL7=14 go=3 surplus={} deficit={'Patient.contained[2].name[0]': 1, 'Patient.name[0]': 1, 'Patient.name[1]': 1, 'Patient.name[2]': 1, 'Patient.name[3]': 1, 'Patient.name[4]': 1, 'Patient.name[7]': 1, 'Patient.name[8]': 1, 'Patient.name[9]': 1, 'Patient.name[11].period': 1, 'Patient.name[13]': 1}
+  no-filter  HL7=14 go=14 surplus={} deficit={}
+  HL7 empty array Patient.name[7].given
+  HL7 empty array Patient.name[8].given
+bundle-resources.json
+  base       HL7=1 go=0 surplus={} deficit={'Bundle.entry[2]': 1}
+  no-filter  HL7=1 go=1 surplus={} deficit={}
+parameters-resources.json
+  base       HL7=1 go=0 surplus={} deficit={'Parameters.parameter[3].valueAddress': 1}
+  no-filter  HL7=1 go=1 surplus={} deficit={}
+
+FHIR 4.3.0
+competing-choices.json
+  base       HL7=6 go=0 surplus={} deficit={'Observation.component[0].valueQuantity': 2, 'Observation.component[3].valueRange': 2, 'Observation.component[4].valueQuantity': 2}
+  no-filter  HL7=6 go=16 surplus={'Observation.component[1].valueCodeableConcept': 2, 'Observation.component[2].valuePeriod': 2, 'Observation.component[3].valuePeriod': 2, 'Observation.component[5].valueRange.high': 2, 'Observation.component[6].valuePeriod': 2} deficit={}
+primitive-present.json
+  base       HL7=322 go=22
+  no-filter  HL7=322 go=322 surplus={'Patient.name[43].given[1]': 2} deficit={'Patient.name[43].given[0]': 2}
+patient-mixed.json
+  base       HL7=28 go=6 surplus={} deficit={'Patient.contained[2].name[0]': 2, 'Patient.name[0]': 2, 'Patient.name[1]': 2, 'Patient.name[2]': 2, 'Patient.name[3]': 2, 'Patient.name[4]': 2, 'Patient.name[7]': 2, 'Patient.name[8]': 2, 'Patient.name[9]': 2, 'Patient.name[11].period': 2, 'Patient.name[13]': 2}
+  no-filter  HL7=28 go=28 surplus={} deficit={}
+  HL7 empty array Patient.name[7].given
+  HL7 empty array Patient.name[8].given
+bundle-resources.json
+  base       HL7=1 go=0 surplus={} deficit={'Bundle.entry[2]': 1}
+  no-filter  HL7=1 go=1 surplus={} deficit={}
+parameters-resources.json
+  base       HL7=2 go=0 surplus={} deficit={'Parameters.parameter[3].valueAddress': 2}
+  no-filter  HL7=2 go=2 surplus={} deficit={}
+
+FHIR 5.0.0
+competing-choices.json
+  base       HL7=3 go=0 surplus={} deficit={'Observation.component[0].valueQuantity': 1, 'Observation.component[3].valueRange': 1, 'Observation.component[4].valueQuantity': 1}
+  no-filter  HL7=3 go=8 surplus={'Observation.component[1].valueCodeableConcept': 1, 'Observation.component[2].valuePeriod': 1, 'Observation.component[3].valuePeriod': 1, 'Observation.component[5].valueRange.high': 1, 'Observation.component[6].valuePeriod': 1} deficit={}
+primitive-present.json
+  base       HL7=161 go=11
+  no-filter  HL7=161 go=161 surplus={'Patient.name[43].given[1]': 1} deficit={'Patient.name[43].given[0]': 1}
+patient-mixed.json
+  base       HL7=14 go=3 surplus={} deficit={'Patient.contained[2].name[0]': 1, 'Patient.name[0]': 1, 'Patient.name[1]': 1, 'Patient.name[2]': 1, 'Patient.name[3]': 1, 'Patient.name[4]': 1, 'Patient.name[7]': 1, 'Patient.name[8]': 1, 'Patient.name[9]': 1, 'Patient.name[11].period': 1, 'Patient.name[13]': 1}
+  no-filter  HL7=14 go=14 surplus={} deficit={}
+  HL7 empty array Patient.name[7].given
+  HL7 empty array Patient.name[8].given
+bundle-resources.json
+  base       HL7=1 go=0 surplus={} deficit={'Bundle.entry[2]': 1}
+  no-filter  HL7=1 go=1 surplus={} deficit={}
+parameters-resources.json
+  base       HL7=1 go=0 surplus={} deficit={'Parameters.parameter[3].valueAddress': 1}
+  no-filter  HL7=1 go=1 surplus={} deficit={}
+
+R4. Probe-only overlay emitting unknowns during the sorted Normalize walk, without a separate ordering pass:
+unknown-diagnostic-order.json
+  error Patient.aaa Unknown element 'aaa'
+  error Patient.name 'name' repeats: it must be a JSON array, not an object
+  error Patient.name.x Unknown element 'x'
+  warning Patient Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+  error Patient.name[0] Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+unknown-shadow-aligned.json
+  error Patient.name[0]._given[0].x Unknown element 'x'
+  warning Patient Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+empty-child-and-dropped-sibling.json
+  error Patient.contact[0].name 'name' is an empty object: an element must have a value or children
+  error Patient.contact[0].telecom 'telecom' repeats: it must be a JSON array, not a primitive value
+  warning Patient Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+  error Patient.contact[0] Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an organization'
+  error Patient.contact[0].name Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+
+R4. Profile discriminator with the two R2 SDs loaded from a local package:
+base ["'period' must be a JSON object, not a primitive value"]
+no-filter ["'period' must be a JSON object, not a primitive value", "Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)", "Minimum cardinality of 'Patient.name:target' is 1, but found 0"]
+
+R4 structural.Normalize failure and caller-contract checks.
+=== RUN   TestReviewCommit
+    review_test.go:10: parsed={"active":true,"name":[{"family":"keep"}],"resourceType":"Patient"} exact={"active":true,"name":[],"resourceType":"Patient"}
+    review_test.go:13: Unknown element 'x' [Patient._birthDate.x]
+    review_test.go:13: 'birthDate' is a primitive: it must be a simple value, not an object [Patient.birthDate]
+--- PASS: TestReviewCommit (1.33s)
+PASS
+ok  	github.com/gofhir/validator/v2/pkg/structural	1.629s

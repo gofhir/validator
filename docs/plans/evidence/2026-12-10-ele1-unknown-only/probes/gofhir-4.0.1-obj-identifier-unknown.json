@@ -1,0 +1,28 @@
+[
+  {
+    "resource": "/Volumes/dev/tmp/claude/claude-501/-Users-robertoaraneda-projects-personal-opensource-go-validator/11d0cc65-98da-4af5-bcc8-65c4743d06bd/scratchpad/ele1/in/obj-identifier-unknown.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 0,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'identifier' repeats: it must be a JSON array, not an object",
+        "expression": [
+          "Patient.identifier"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "Unknown element 'x'",
+        "expression": [
+          "Patient.identifier.x"
+        ]
+      }
+    ],
+    "duration": "4.609ms"
+  }
+]

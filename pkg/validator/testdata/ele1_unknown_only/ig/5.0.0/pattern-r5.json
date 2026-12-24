@@ -1,0 +1,28 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "probe-pattern-r5",
+  "url": "http://example.org/StructureDefinition/probe-pattern-r5",
+  "name": "ProbePatternR5",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.name",
+        "path": "Patient.name",
+        "patternHumanName": {
+          "family": "Smith"
+        }
+      }
+    ]
+  }
+}

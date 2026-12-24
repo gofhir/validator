@@ -47,10 +47,14 @@ func irCompared(kind string) bool {
 // irKnown son los errores de HL7 que gofhir no da por divergencias previas, que este incremento no cambia y que van a
 // la cola (plan §10). Se quitan del esperado en R4, R4B y R5, uno por entrada.
 var irKnown = map[string][]string{
-	// HL7 lee el objeto como el tipo de dato HumanName (no lo quita: el registro conoce el nombre) y da ele-1;
-	// gofhir da «Unknown element 'resourceType'». Es previo y no depende del recurso roto.
-	"c-ref-HumanName": {"constraint:ele-1 @ Patient.contained[0]"},
-	"b-ref-HumanName": {"constraint:ele-1 @ Bundle.entry[0].resource"},
+	// c-ref-HumanName y b-ref-HumanName ya no se excluyen (plan ele1-unknown-only §18.2): HL7 lee el objeto como el tipo de
+	// dato HumanName, rechaza `name` (desconocida) y da ele-1 en Bundle.entry[0].resource y en Patient.contained[0]
+	// (expected.json; HL7 7.0.8 da lo mismo que 7.0.4 para estos errores: Unrecognized property 'name', ele-1 en el objeto y
+	// BadTargetType, grabaciones docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/humanname-708/hl7-{4.0.1,4.3.0,5.0.0}.json).
+	// El `resourceType` en la posición de un recurso nunca se quita (§17.1): es metadato del parser y no cuenta como contenido al
+	// validar el tipo de dato, y los errores de las familias de irCompared, ele-1 incluido, tienen que ser los de HL7. Solo se
+	// comparan esas familias: el `Unknown element 'resourceType'` de gofhir frente al `Unrecognized property 'name'` de HL7 es una
+	// diferencia previa, fuera de ellas.
 	// Con dos perfiles cerrados, HL7 da un NotSlice por perfil; gofhir los junta porque su texto no nombra el perfil.
 	"two-profiles": {"not-slice @ Bundle.entry[0]"},
 }

@@ -1,0 +1,22 @@
+{
+  "resourceType": "Patient",
+  "contained": [
+    {
+      "resourceType": "NoSuchResource",
+      "id": "bad",
+      "x": 1
+    },
+    {
+      "resourceType": "Patient",
+      "id": "ok",
+      "name": [
+        {
+          "x": 1
+        }
+      ]
+    }
+  ],
+  "managingOrganization": {
+    "reference": "#bad"
+  }
+}

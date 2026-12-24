@@ -65,6 +65,9 @@ type ValidateOptions struct {
 	// ContentJudged reports whether the content of an object of Data was judged on the source, as a
 	// parser judges it (structural.Normalized.ContentJudged): the invariant that an element have
 	// content is not judged again on it. Nil means none was.
+	//
+	// Deprecated: el validador ya no lo usa (salvo si las ediciones de Normalize no se aplicaron): Normalize quita las
+	// propiedades desconocidas del modelo y ele-1 se evalúa sobre lo que queda. Conserva su comportamiento para quien lo use.
 	ContentJudged func(map[string]any) bool
 
 	// ExplicitProfile dice que el perfil se pidió expresamente (ValidateWithProfile, WithProfile, el perfil de un IG), no

@@ -25,6 +25,9 @@ type Normalized struct {
 	Raw []byte
 
 	edits *edits
+	// rolledBack es que las ediciones no se aplicaron (el gemelo exacto no se pudo leer o escribir): el modelo y Raw son los de
+	// la fuente y las fases posteriores informan lo que Normalize no
+	rolledBack bool
 	// lost son las posiciones en que un nodo vacío reemplazó a un objeto que no es un recurso (LostResource)
 	lost map[elementKey]lostResource
 	// empty are the objects written empty, reported; hadContent the objects that, as written, held
@@ -163,6 +166,9 @@ func (n *Normalized) WrittenResources(path string) string {
 // the source, as HL7's parser judges it, and is not to be judged again on m: an empty object
 // (reported), or one that had content as written (HadContent). An element has a value or children
 // (ele-1): the source says whether it has.
+//
+// Deprecated: el validador ya no la usa para ele-1 (salvo si las ediciones no se aplicaron, RolledBack): Normalize quita las
+// propiedades desconocidas y ele-1 se evalúa sobre el modelo que deja, como lo evalúa HL7. Conserva su comportamiento.
 func (n *Normalized) ContentJudged(m map[string]any) bool {
 	return n != nil && (n.empty.has(m) || n.hadContent.has(m))
 }
@@ -170,8 +176,18 @@ func (n *Normalized) ContentJudged(m map[string]any) bool {
 // HadContent reports whether m, an object of the resource as left, held as written content that it
 // does not hold for FHIRPath: an empty object, or a value written otherwise than its element says,
 // dropped. Judged on its content as written, it has content.
+//
+// Deprecated: el validador ya no la usa para ele-1 (salvo si las ediciones no se aplicaron, RolledBack): Normalize quita las
+// propiedades desconocidas y ele-1 se evalúa sobre el modelo que deja, como lo evalúa HL7. Conserva su comportamiento.
 func (n *Normalized) HadContent(m map[string]any) bool {
 	return n != nil && n.hadContent.has(m)
+}
+
+// RolledBack dice si las ediciones de Normalize no se aplicaron (no se pudo escribir el gemelo exacto): el modelo y Raw son los
+// de la fuente, sin las propiedades desconocidas quitadas, y quien dependa de ellas tiene que juzgar sobre lo escrito. Es seguro
+// sobre un *Normalized nil.
+func (n *Normalized) RolledBack() bool {
+	return n != nil && n.rolledBack
 }
 
 // Normalize checks the shape of every value of data, a resource of definition sd parsed from raw,
@@ -187,33 +203,43 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 	}
 	n, ok := v.normalize(data, raw, sd, true)
 	if !ok {
-		// Las ediciones con descartes no se aplicaron: la entrada sigue intacta y se repite el recorrido de siempre,
-		// con las perdedoras (el agregado lo informa después ValidateData)
+		// Las ediciones no se aplicaron: la entrada sigue intacta y se repite el recorrido de siempre, sin elegir alternativas ni
+		// quitar nada y sin aplicar ediciones: solo produce los diagnósticos que dependen de la fuente (las perdedoras, las
+		// desconocidas y las formas las informa después la fase estructural sobre lo escrito)
 		n, _ = v.normalize(data, raw, sd, false)
+		n.rolledBack = true
 	}
 	return n
 }
 
-// normalize es el recorrido de Normalize. Con selecting, se queda con una variante por elemento de elección y
-// descarta las demás (plan 2026-12-20-choice-variant-selection): ok es falso, sin tocar data ni raw, si había
-// descartes y las ediciones no se pudieron aplicar, para que el llamador repita el recorrido sin elegir.
+// normalize es el recorrido de Normalize. Con selecting, se queda con una variante por elemento de elección y descarta las demás
+// (plan 2026-12-20-choice-variant-selection), quita las propiedades desconocidas alcanzables (plan 2026-12-10-ele1-unknown-only) y
+// aplica las ediciones: ok es falso, sin tocar data ni raw, si no se pudieron aplicar, para que el llamador repita el recorrido sin
+// elegir. Sin selecting no aplica nada: solo produce los diagnósticos que dependen de la fuente.
 func (v *Validator) normalize(data map[string]any, raw []byte, sd *registry.StructureDefinition, selecting bool) (n *Normalized, ok bool) {
 	n = &Normalized{Issues: issue.GetPooledResult(), Raw: raw}
 	idx := v.getOrBuildIndex(sd)
-	ctx := &validationContext{rootSD: sd, rootIdx: idx, edits: &edits{}, selecting: selecting}
+	ctx := &validationContext{rootSD: sd, rootIdx: idx, edits: &edits{}, selecting: selecting, resource: data}
 	all := issue.GetPooledResult()
 	defer issue.ReleaseResult(all)
 	v.validateElement(data, sd.Type, sd.Type, idx, ctx, all)
 	n.empty, n.hadContent = ctx.edits.empties, ctx.edits.holders
-	n.lost = ctx.edits.lost
-	survivors := ctx.edits.settle(data)
-	applied := len(ctx.edits.byElement) == 0
-	if !applied {
-		var left []byte
-		if left, applied = ctx.edits.apply(data, raw); applied {
+	applied := false
+	var kept map[int]struct{}
+	if selecting {
+		survivors := ctx.edits.settle(data)
+		// La supervivencia de una desconocida se decide después de todas las ediciones de su padre y de su ítem
+		kept = ctx.edits.settleUnknowns(data)
+		applied = len(ctx.edits.byElement) == 0
+		if !applied {
+			var left []byte
+			if left, applied = ctx.edits.apply(data, raw); !applied {
+				issue.ReleaseResult(n.Issues)
+				return nil, false
+			}
 			n.Raw, n.edits = left, ctx.edits
 			for _, x := range ctx.edits.byElement {
-				// Un descarte de una variante no marca a su dueño: solo lo marcan los motivos de siempre (v.markLoser)
+				// Un descarte, o una desconocida quitada, no marca a su dueño: solo lo marcan los motivos de siempre (v.markLoser)
 				if !x.wrapped && !x.onlyCoerces() && !x.discard {
 					n.hadContent.add(x.parent)
 				}
@@ -227,14 +253,20 @@ func (v *Validator) normalize(data map[string]any, raw []byte, sd *registry.Stru
 				n.coerced[coerceKey{reflect.ValueOf(c.parent).Pointer(), c.key, c.final}] = c.parent
 			}
 			ctx.edits.locateDiscards(raw, all)
-		} else if len(ctx.edits.discards) > 0 {
-			issue.ReleaseResult(n.Issues)
-			return nil, false
 		}
+		// Lo que depende de las ediciones se publica solo si se aplicaron (vuelta atrás)
+		n.lost = ctx.edits.lost
 	}
 	n.placeholders = ctx.edits.placeholders // apply los pone
 	n.emptyResources = ctx.edits.emptyResources
-	for _, is := range all.Issues {
+	n.publish(all, kept, applied, selecting)
+	return n, true
+}
+
+// publish copia a n.Issues los informes del recorrido que Normalize publica, en el orden del recorrido: kept son los índices de
+// las desconocidas que se quitaron y applied dice si las ediciones se aplicaron.
+func (n *Normalized) publish(all *issue.Result, kept map[int]struct{}, applied, selecting bool) {
+	for i, is := range all.Issues {
 		switch issue.DiagnosticID(is.MessageID) {
 		case issue.DiagStructureEmptyObject, issue.DiagStructureArrayEmpty:
 			n.Issues.AddIssue(is)
@@ -248,9 +280,14 @@ func (v *Validator) normalize(data map[string]any, raw []byte, sd *registry.Stru
 			if applied && selecting {
 				n.Issues.AddIssue(is)
 			}
+		case issue.DiagStructureUnknownElement:
+			// Solo la que se quitó: las demás (de un objeto sin snapshot, o sin que las ediciones se apliquen) las informa la
+			// fase estructural, sobre lo que queda
+			if _, removed := kept[i]; removed {
+				n.Issues.AddIssue(is)
+			}
 		}
 	}
-	return n, true
 }
 
 // edits are how a parser that drops misshapen values leaves an instance, by element: its parent
@@ -272,6 +309,10 @@ type edits struct {
 	// discards son las claves de alternativas que no se leen, en el orden en que se informan (Normalize elige una variante
 	// por elemento de elección)
 	discards []discard
+	// unknowns son las propiedades desconocidas que Normalize quita si siguen en la instancia (settleUnknowns)
+	unknowns []unknownProp
+	// reached son los objetos que quedan bajo la raíz tras los borrados (reach), calculados una vez
+	reached map[uintptr]bool
 	// pending son los valores de otro tipo JSON que el de su primitivo, anotados al recorrer: un borrado de
 	// cualquier otra propiedad del mismo valor prevalece (settle)
 	pending []*coercion
@@ -283,6 +324,13 @@ type edits struct {
 type discard struct {
 	issueAt int
 	path    string
+}
+
+// unknownProp es una propiedad desconocida de parent: su informe es el all.Issues[issueAt] del recorrido.
+type unknownProp struct {
+	parent  map[string]any
+	key     string
+	issueAt int
 }
 
 // coercion es un valor, de otro tipo JSON que el de su primitivo, que Normalize informa y coacciona (ADR-006).
@@ -307,10 +355,7 @@ func (e *edits) settle(root map[string]any) []*coercion {
 	if len(e.pending) == 0 {
 		return nil
 	}
-	var reached map[uintptr]bool
-	if len(e.byElement) > 0 { // sin ediciones, nada se quita y todo padre sigue en la instancia
-		reached = e.reachable(root)
-	}
+	reached := e.reach(root)
 	var survivors []*coercion
 	// los índices borrados de cada elemento, ordenados y sin repetir, una sola vez por elemento: con muchas
 	// coerciones en un arreglo, ordenarlos por cada una sería cuadrático
@@ -341,6 +386,46 @@ func (e *edits) settle(root map[string]any) []*coercion {
 		survivors = append(survivors, c)
 	}
 	return survivors
+}
+
+// settleUnknowns decide qué desconocidas anotadas (unknown) se quitan: las que siguen en la instancia una vez aplicados todos los
+// borrados y reemplazos de su padre y de sus ancestros (una bajo un valor mal formado que se quita no se alcanza: no se informa ni se
+// quita). Registra su quita, que no marca al dueño (discard), y devuelve los índices de sus informes en el recorrido.
+func (e *edits) settleUnknowns(root map[string]any) map[int]struct{} {
+	if len(e.unknowns) == 0 {
+		return nil
+	}
+	reached := e.reach(root)
+	kept := make(map[int]struct{}, len(e.unknowns))
+	for _, u := range e.unknowns {
+		if reached != nil && !reached[reflect.ValueOf(u.parent).Pointer()] {
+			continue
+		}
+		x := e.at(u.parent, u.key)
+		x.dropped, x.discard = true, true
+		kept[u.issueAt] = struct{}{}
+	}
+	return kept
+}
+
+// unknown anota key, una propiedad desconocida de parent cuyo informe es all.Issues[issueAt], para quitarla si se alcanza.
+func (e *edits) unknown(parent map[string]any, key string, issueAt int) {
+	if e == nil {
+		return
+	}
+	e.unknowns = append(e.unknowns, unknownProp{parent, key, issueAt})
+}
+
+// reach son los objetos que quedan bajo root (reachable), o nil si no hay ediciones: sin ellas, nada se quita y todo padre sigue en
+// la instancia. Se calcula una vez; las ediciones que se registran después (coerciones, desconocidas) no quitan nada que alcance.
+func (e *edits) reach(root map[string]any) map[uintptr]bool {
+	if len(e.byElement) == 0 {
+		return nil
+	}
+	if e.reached == nil {
+		e.reached = e.reachable(root)
+	}
+	return e.reached
 }
 
 // reachable son los objetos que quedan en la instancia bajo root una vez aplicados los borrados y reemplazos
@@ -441,7 +526,8 @@ type edit struct {
 	parent  map[string]any
 	key     string
 	dropped bool
-	// discard es que dropped quita la clave de una variante que no se lee (edits.discard), no un valor mal escrito
+	// discard es que dropped quita la clave de una variante que no se lee (edits.discard) o una propiedad desconocida
+	// (settleUnknowns), no un valor mal escrito: no marca a su dueño
 	discard bool
 	wrapped bool
 	drop    []int

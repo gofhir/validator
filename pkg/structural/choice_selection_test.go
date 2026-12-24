@@ -89,10 +89,11 @@ func TestNormalizeChoiceSurvivors(t *testing.T) {
 		{"time wins over dateTime, time first", obs + `"valueTime":"10:00:00","valueDateTime":"2020-01-01T10:00:00Z"}`, nil, []string{"code", "resourceType", "status", "valueTime"}},
 		// shadow-winner: la ganadora solo trae su sombra; la perdedora, el valor y la sombra
 		{"a shadow alone wins", obs + `"_valueString":{"id":"s"},"valueBoolean":true,"_valueBoolean":{"id":"b"}}`, nil, []string{"_valueString", "code", "resourceType", "status"}},
-		// obs [0]: _valueQuantity no es variante (Quantity no es primitivo): sigue como desconocida y valueString queda
-		{"the shadow of a complex type is not a variant", obs + `"_valueQuantity":{"id":"q"},"valueString":"a"}`, nil, []string{"_valueQuantity", "code", "resourceType", "status", "valueString"}},
-		// obs [7]: gana valueQuantity; _valueQuantity no es de ninguna variante y sigue; valueString se va
-		{"the shadow of the complex winner stays", obs + `"valueQuantity":{"value":1},"_valueQuantity":{"id":"q"},"valueString":"a"}`, nil, []string{"_valueQuantity", "code", "resourceType", "status", "valueQuantity"}},
+		// obs [0]: _valueQuantity no es variante (Quantity no es primitivo): es una desconocida, y HL7 la rechaza («Unrecognized property
+		// '_valueQuantity'», probes-codex-r3/obs-out.json) y no la lee: sale del mapa y del gemelo (plan ele1-unknown-only §17.4); valueString queda
+		{"the shadow of a complex type is not a variant and is removed", obs + `"_valueQuantity":{"id":"q"},"valueString":"a"}`, nil, []string{"code", "resourceType", "status", "valueString"}},
+		// obs [7]: gana valueQuantity; _valueQuantity no es de ninguna variante: una desconocida, que HL7 rechaza y no lee (plan §17.4); valueString se va
+		{"the shadow of the complex winner is removed", obs + `"valueQuantity":{"value":1},"_valueQuantity":{"id":"q"},"valueString":"a"}`, nil, []string{"code", "resourceType", "status", "valueQuantity"}},
 		// obs [3]: gana valueString null, mal formada; HL7 no prueba la siguiente variante (valueBoolean): no queda ninguna
 		{"no fallback when the winner is null", obs + `"valueString":null,"valueBoolean":true}`, nil, []string{"code", "resourceType", "status"}},
 		// obs [4]: gana valueQuantity [] (un arreglo donde va un objeto); valueBoolean no la reemplaza
@@ -101,8 +102,9 @@ func TestNormalizeChoiceSurvivors(t *testing.T) {
 		{"an empty winner stays", obs + `"valueQuantity":{},"valueString":"a"}`, nil, []string{"code", "resourceType", "status", "valueQuantity"}},
 		// competing-choices [2]: una perdedora vacía sale
 		{"an empty loser goes", obs + `"valueString":"a","valuePeriod":{}}`, nil, []string{"code", "resourceType", "status", "valueString"}},
-		// unknown-suffix, comp[1]: valueFoo no es una variante (no es un tipo de la base): no compite y sigue
-		{"valueFoo is not a variant", obs + `"valueFoo":1,"valueString":"a","valuePeriod":{}}`, nil, []string{"code", "resourceType", "status", "valueFoo", "valueString"}},
+		// unknown-suffix, comp[1]: valueFoo no es una variante (no es un tipo de la base): no compite; es una desconocida que HL7
+		// rechaza («Unrecognized property 'valueFoo'») y no lee: sale del mapa y del gemelo (plan ele1-unknown-only §17.4)
+		{"valueFoo is not a variant and is removed", obs + `"valueFoo":1,"valueString":"a","valuePeriod":{}}`, nil, []string{"code", "resourceType", "status", "valueString"}},
 		// extension-order: Extension.value[x], valueCode antes que valueString, en los dos órdenes
 		{"Extension valueCode wins over valueString", `{"resourceType":"Patient","extension":[{"url":"http://example.org/a","valueString":"x","valueCode":"y"}]}`,
 			[]any{"extension", 0}, []string{"url", "valueCode"}},

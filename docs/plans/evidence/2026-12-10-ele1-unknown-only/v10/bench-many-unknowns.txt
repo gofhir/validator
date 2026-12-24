@@ -1,0 +1,21 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+                           │ main-130aabf6 │             candidate              │
+                           │    sec/op     │   sec/op     vs base               │
+ValidateManyUnknowns/n=10      348.8µ ± 5%   356.5µ ± 8%       ~ (p=0.123 n=10)
+ValidateManyUnknowns/n=100     3.036m ± 7%   3.140m ± 3%       ~ (p=0.247 n=10)
+geomean                        1.029m        1.058m       +2.82%
+
+                           │ main-130aabf6 │              candidate              │
+                           │     B/op      │     B/op      vs base               │
+ValidateManyUnknowns/n=10     256.2Ki ± 0%   274.6Ki ± 0%  +7.17% (p=0.000 n=10)
+ValidateManyUnknowns/n=100    2.306Mi ± 0%   2.462Mi ± 0%  +6.78% (p=0.000 n=10)
+geomean                       777.8Ki        832.0Ki       +6.97%
+
+                           │ main-130aabf6 │             candidate              │
+                           │   allocs/op   │  allocs/op   vs base               │
+ValidateManyUnknowns/n=10      5.660k ± 0%   5.629k ± 0%  -0.55% (p=0.000 n=10)
+ValidateManyUnknowns/n=100     53.83k ± 0%   52.99k ± 0%  -1.56% (p=0.000 n=10)
+geomean                        17.45k        17.27k       -1.05%

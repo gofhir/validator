@@ -4,6 +4,7 @@ package structural
 import (
 	"encoding/json"
 	"fmt"
+	"reflect"
 	"slices"
 	"strings"
 	"sync"
@@ -69,11 +70,28 @@ type elementIndex struct {
 	// sd es la definición de la que sale el índice: su árbol da el nodo de un elemento de elección,
 	// desde el que el registro decide los tipos de su base (Registry.ChoiceType)
 	sd *registry.StructureDefinition
+	// snapshot es el snapshot de sd que leyó buildElementIndex, nil si sd no tenía: de él salió el índice. Es lo único que se mira
+	// para saber si el índice puede juzgar o guardarse; sd.Snapshot se lee una vez, al armarlo, porque EnsureSnapshot lo publica
+	// mientras otros recorridos leen.
+	snapshot *registry.Snapshot
 	// byPath maps exact paths to ElementDefinitions
 	byPath map[string]*registry.ElementDefinition
 	// choiceTypes maps choice type base paths (without [x]) to their ElementDefinitions
 	// e.g., "Patient.deceased" -> ElementDefinition for "Patient.deceased[x]"
 	choiceTypes map[string]*registry.ElementDefinition
+	// parents son las rutas que tienen hijos en el snapshot (los hijos propios van antes que la contentReference, como en
+	// Registry.ChildrenOf)
+	parents map[string]bool
+	// targets guarda, por elemento con contentReference, adonde apunta (*contentTarget): se resuelve una vez, no por objeto.
+	// Los índices se comparten entre goroutines.
+	targets sync.Map // map[*registry.ElementDefinition]*contentTarget
+}
+
+// contentTarget es el elemento al que apunta una contentReference y el índice de su definición; def es nil si la referencia no
+// resuelve (destino no cargado): lo que cuelga de ella no se juzga.
+type contentTarget struct {
+	def *registry.ElementDefinition
+	idx *elementIndex
 }
 
 // resolvedElement contains the ElementDefinition and the resolved type name (for choice types).
@@ -100,6 +118,29 @@ type validationContext struct {
 	// selecting, con edits, es que se elige una variante por elemento de elección y se descartan las demás (Normalize);
 	// sin él, todas se recorren y el objeto informa el agregado (reportCompetingVariants)
 	selecting bool
+	// resource es el objeto que está en la posición de un recurso (la raíz, uno contenido, el de Bundle.entry.resource): su
+	// resourceType es el discriminador del parser, no una propiedad que Normalize pueda quitar como desconocida
+	resource map[string]any
+}
+
+// removesUnknown dice si Normalize quita de data la propiedad key, que ningún elemento del índice idx nombra: solo en un recorrido
+// que elige (selecting), nunca el resourceType de un recurso, y nunca de un objeto cuya definición no tiene snapshot (su índice
+// está vacío: no puede juzgar qué es desconocido y todo lo que trae parecería serlo).
+func (c *validationContext) removesUnknown(data map[string]any, key string, idx *elementIndex) bool {
+	if !c.selecting || c.edits == nil || idx.snapshot == nil {
+		return false
+	}
+	return key != resourceTypeKey || c.resource == nil || reflect.ValueOf(data).Pointer() != reflect.ValueOf(c.resource).Pointer()
+}
+
+// reportUnknown informa key, una propiedad de data (en la definición sdPath, de índice idx) que ningún elemento nombra, en
+// expression, y anota que Normalize la quita si puede (removesUnknown). El informe es el del recorrido de siempre: el mismo ID,
+// severidad y ubicación; solo cambia que Normalize lo publica una vez, si la edición se aplica.
+func (v *Validator) reportUnknown(data map[string]any, key, expression string, idx *elementIndex, ctx *validationContext, result *issue.Result) {
+	result.AddErrorWithID(issue.DiagStructureUnknownElement, map[string]any{"element": key}, expression)
+	if ctx.removesUnknown(data, key, idx) {
+		ctx.edits.unknown(data, key, len(result.Issues)-1)
+	}
 }
 
 // skips dice si m es un nodo vacío puesto por Normalize (placeholder).
@@ -113,33 +154,81 @@ func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
 		sd:          sd,
 		byPath:      make(map[string]*registry.ElementDefinition),
 		choiceTypes: make(map[string]*registry.ElementDefinition),
+		parents:     make(map[string]bool),
 	}
 
-	if sd.Snapshot == nil {
+	snap := sd.CurrentSnapshot() // única lectura, bajo el cerrojo del registro: ver elementIndex.snapshot
+	if snap == nil {
 		return idx
 	}
+	idx.snapshot = snap
 
-	for i := range sd.Snapshot.Element {
-		elem := &sd.Snapshot.Element[i]
-		// The element itself, not a slice's: a snapshot lists an element before its slices, whose
-		// elements share its paths and may allow fewer types (a slice of Parameters.parameter whose
-		// value[x] is a boolean leaves another parameter's valueString the element's).
-		if _, seen := idx.byPath[elem.Path]; seen {
-			continue
-		}
-		idx.byPath[elem.Path] = elem
-
-		// Index choice types by their base path (without [x])
-		if strings.HasSuffix(elem.Path, "[x]") {
-			basePath := strings.TrimSuffix(elem.Path, "[x]")
-			idx.choiceTypes[basePath] = elem
-		}
+	for i := range snap.Element {
+		idx.add(&snap.Element[i])
 	}
 
 	return idx
 }
 
-// getOrBuildIndex returns a cached element index or builds and caches a new one.
+// add indexa elem: su ruta y la de su padre, y la base de un elemento de elección.
+func (idx *elementIndex) add(elem *registry.ElementDefinition) {
+	if dot := strings.LastIndexByte(elem.Path, '.'); dot >= 0 {
+		idx.parents[elem.Path[:dot]] = true
+	}
+	// The element itself, not a slice's: a snapshot lists an element before its slices, whose
+	// elements share its paths and may allow fewer types (a slice of Parameters.parameter whose
+	// value[x] is a boolean leaves another parameter's valueString the element's).
+	if _, seen := idx.byPath[elem.Path]; seen {
+		return
+	}
+	idx.byPath[elem.Path] = elem
+
+	// Index choice types by their base path (without [x])
+	if strings.HasSuffix(elem.Path, "[x]") {
+		basePath := strings.TrimSuffix(elem.Path, "[x]")
+		idx.choiceTypes[basePath] = elem
+	}
+}
+
+// buildSubtreeIndex arma el índice del subárbol de node, un slice o un elemento dentro de uno, de la definición de full: sus
+// descendientes, con sus slices, en el orden del snapshot, por ruta como el índice de la definición. Un slice hermano tiene las
+// rutas de node pero no su definición (otro tipo en detail): con el índice de la definición entera, el primer elemento de cada ruta
+// gana, y ese puede ser el del hermano. Hereda el snapshot de full.
+func buildSubtreeIndex(full *elementIndex, node *registry.ElementNode) *elementIndex {
+	idx := &elementIndex{
+		sd:          full.sd,
+		snapshot:    full.snapshot,
+		byPath:      make(map[string]*registry.ElementDefinition),
+		choiceTypes: make(map[string]*registry.ElementDefinition),
+		parents:     make(map[string]bool),
+	}
+	var visit func(n *registry.ElementNode)
+	visit = func(n *registry.ElementNode) {
+		idx.add(n.Def)
+		for _, c := range n.Children {
+			visit(c)
+		}
+		for _, s := range n.Slices {
+			visit(s)
+		}
+	}
+	visit(node)
+	return idx
+}
+
+// inSlice dice si node es un slice o está dentro de uno.
+func inSlice(node *registry.ElementNode) bool {
+	for n := node; n != nil; n = n.Parent {
+		if n.SliceOf != nil {
+			return true
+		}
+	}
+	return false
+}
+
+// getOrBuildIndex returns a cached element index or builds and caches a new one. Solo se guarda el índice de una definición con
+// snapshot (sin él el índice está vacío, y el mismo puntero puede recibirlo después), y el del caché solo vale para la definición
+// de la que salió: otra con la misma URL (otro puntero) arma el suyo, sin tocar el guardado.
 func (v *Validator) getOrBuildIndex(sd *registry.StructureDefinition) *elementIndex {
 	if sd == nil || sd.URL == "" {
 		return buildElementIndex(sd)
@@ -147,14 +236,16 @@ func (v *Validator) getOrBuildIndex(sd *registry.StructureDefinition) *elementIn
 
 	// Check cache
 	if cached, ok := v.idxCache.Load(sd.URL); ok {
-		if idx, ok := cached.(*elementIndex); ok {
+		if idx, ok := cached.(*elementIndex); ok && idx.sd == sd {
 			return idx
 		}
 	}
 
 	// Build and cache
 	idx := buildElementIndex(sd)
-	v.idxCache.Store(sd.URL, idx)
+	if idx.snapshot != nil {
+		v.idxCache.LoadOrStore(sd.URL, idx)
+	}
 	return idx
 }
 
@@ -319,11 +410,7 @@ func (v *Validator) validateKey(data map[string]any, key, sdPath, fhirPath strin
 
 	if resolved == nil {
 		// Unknown element - report error
-		result.AddErrorWithID(
-			issue.DiagStructureUnknownElement,
-			map[string]any{"element": key},
-			unknownExpression(key, sdPath, fhirPath, idx),
-		)
+		v.reportUnknown(data, key, unknownExpression(key, sdPath, fhirPath, idx), idx, ctx, result)
 		return
 	}
 
@@ -409,7 +496,7 @@ func (v *Validator) validateShadow(data map[string]any, key string, value any, s
 	base := v.shadowedElement(baseKey, sdPath, idx)
 	if base == nil {
 		// The base element doesn't exist or isn't a primitive
-		result.AddErrorWithID(issue.DiagStructureUnknownElement, map[string]any{"element": key}, unknownExpression(key, sdPath, fhirPath, idx))
+		v.reportUnknown(data, key, unknownExpression(key, sdPath, fhirPath, idx), idx, ctx, result)
 		return
 	}
 	if _, isArray := data[baseKey].([]any); isArray && !base.elemDef.Repeats() {
@@ -633,9 +720,10 @@ func (v *Validator) validateContainedResources(contained []any, baseFhirPath str
 		// Build index and context for the contained resource (cached)
 		containedIdx := v.getOrBuildIndex(containedSD)
 		containedCtx := &validationContext{
-			rootSD:  containedSD,
-			rootIdx: containedIdx,
-			edits:   ctx.edits,
+			rootSD:   containedSD,
+			rootIdx:  containedIdx,
+			edits:    ctx.edits,
+			resource: resourceMap,
 
 			placeholder: ctx.placeholder,
 			selecting:   ctx.selecting,
@@ -673,9 +761,10 @@ func (v *Validator) validateResourceElement(data map[string]any, fhirPath string
 	// Build index and context for the resource (cached)
 	resourceIdx := v.getOrBuildIndex(resourceSD)
 	resourceCtx := &validationContext{
-		rootSD:  resourceSD,
-		rootIdx: resourceIdx,
-		edits:   ctx.edits,
+		rootSD:   resourceSD,
+		rootIdx:  resourceIdx,
+		edits:    ctx.edits,
+		resource: data,
 
 		placeholder: ctx.placeholder,
 		selecting:   ctx.selecting,
@@ -698,9 +787,7 @@ func (v *Validator) validateComplexElement(
 	// Handle contentReference - for recursive structures like Questionnaire.item.item
 	// The contentReference points to another element whose definition should be used
 	if resolved.contentRefPath != "" {
-		// Use the referenced path for looking up child elements
-		// e.g., for Questionnaire.item.item, use Questionnaire.item as the base path
-		v.validateElement(data, resolved.contentRefPath, fhirPath, currentIdx, ctx, result)
+		v.validateContentReference(data, resolved.elemDef, fhirPath, currentIdx, ctx, result)
 		return
 	}
 
@@ -755,6 +842,71 @@ func (v *Validator) validateComplexElement(
 
 	// Validate children against the type's SD
 	v.validateElement(data, typeName, fhirPath, typeIdx, ctx, result)
+}
+
+// validateContentReference sigue data, el valor de un elemento con contentReference, con la definición del elemento al que apunta:
+// la misma u otra (url#id), de un contenedor en línea o de un tipo de datos, que a su vez puede ser una contentReference. Si el
+// snapshot desenrolla hijos bajo el elemento, esos van primero, como en Registry.ChildrenOf. Una referencia que no resuelve, o una
+// cadena que no termina, no se juzga: ni se informa ni se quita lo que cuelga de ella.
+func (v *Validator) validateContentReference(
+	data map[string]any,
+	elemDef *registry.ElementDefinition,
+	fhirPath string,
+	idx *elementIndex,
+	ctx *validationContext,
+	result *issue.Result,
+) {
+	for hops := 0; ; hops++ {
+		// En cada nodo, el destino final incluido: los hijos propios, luego la contentReference, luego el tipo.
+		if idx.parents[elemDef.Path] {
+			v.validateElement(data, elemDef.Path, fhirPath, idx, ctx, result)
+			return
+		}
+		if elemDef.ContentReference == nil {
+			v.validateComplexElement(data, &resolvedElement{elemDef: elemDef}, elemDef.Path, fhirPath, idx, ctx, result)
+			return
+		}
+		if hops >= registry.MaxContentReferenceHops {
+			return
+		}
+		target := v.resolveContentTarget(idx, elemDef)
+		if target.def == nil {
+			return
+		}
+		elemDef, idx = target.def, target.idx
+	}
+}
+
+// resolveContentTarget resuelve la contentReference de elemDef, un elemento de idx, una vez por elemento. Solo guarda la
+// resolución que tuvo éxito, con el índice de un snapshot: un destino que aún no resuelve (definición sin snapshot, que otro
+// recibe después con EnsureSnapshot) se calcula de nuevo cada vez. Un destino que es un slice, o está dentro de uno, se juzga con
+// el índice de su subárbol, no con el de la definición, donde un slice hermano tiene sus rutas.
+func (v *Validator) resolveContentTarget(idx *elementIndex, elemDef *registry.ElementDefinition) *contentTarget {
+	if cached, ok := idx.targets.Load(elemDef); ok {
+		if t, ok := cached.(*contentTarget); ok {
+			return t
+		}
+	}
+	target := &contentTarget{}
+	if idx.sd != nil {
+		if node := idx.sd.Tree().ByID(elemDef.ID); node != nil {
+			if tsd, tnode, _ := v.registry.ContentReferenceTarget(idx.sd, node); tnode != nil {
+				target.def, target.idx = tnode.Def, v.getOrBuildIndex(tsd)
+				if inSlice(tnode) {
+					target.idx = buildSubtreeIndex(target.idx, tnode)
+				}
+			}
+		}
+	}
+	if target.def == nil || target.idx.snapshot == nil {
+		return &contentTarget{}
+	}
+	if actual, loaded := idx.targets.LoadOrStore(elemDef, target); loaded {
+		if t, ok := actual.(*contentTarget); ok {
+			return t
+		}
+	}
+	return target
 }
 
 // GetElementsChecked returns the number of elements that were checked.

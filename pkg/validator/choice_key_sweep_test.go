@@ -30,10 +30,9 @@ const sweepKeysPerResource = 3
 // esa clave, más el elemento desconocido en cada clave alterada. Las claves salen de los tipos de
 // value[x] en el snapshot del recurso, sin el código del validador.
 //
-// Pérdida conocida (plan §9): FHIRPath navega las propiedades que el modelo no define, así que una
-// referencia local ("#id") dentro de la clave alterada todavía cuenta para dom-3 (gofhir/fhirpath, issue
-// redactado en docs/plans/evidence/2026-10-27-choice-key-case/dom3/). Esa diferencia, y solo esa,
-// se escribe como KNOWN y no falla. Escribe cuántas claves cubrió y las diferencias:
+// Sin tolerancia (plan ele1-unknown-only §16.2): Normalize quita del modelo la clave alterada (una desconocida alcanzable), así
+// que una referencia local ("#id") dentro de ella ya no cuenta para dom-3, como en HL7 (v7/probes-codex-v7: dom3-unknown), y
+// borrar y alterar dan los mismos issues. Escribe cuántas claves cubrió y las diferencias:
 //
 //	go test ./pkg/validator -run TestChoiceKeySweep -choice-key-sweep=/ruta/sweep.txt -timeout 60m
 //
@@ -53,7 +52,7 @@ func TestChoiceKeySweep(t *testing.T) {
 		{"4.3.0", filepath.Join(packages, "hl7.fhir.r4b.examples#4.3.0", "package")},
 		{"5.0.0", filepath.Join(packages, "hl7.fhir.r5.examples#5.0.0", "package")},
 	}
-	failed, known := 0, 0
+	failed := 0
 	for _, src := range sources {
 		files := resourceFiles(t, src.dir)
 		if len(files) == 0 {
@@ -91,9 +90,6 @@ func TestChoiceKeySweep(t *testing.T) {
 				slices.Sort(rest)
 				switch {
 				case len(missing) == 0 && slices.Equal(rest, want):
-				case len(missing) == 0 && onlyDom3Lost(want, rest) && holdsLocalReference(root, k):
-					known++
-					fmt.Fprintf(out, "KNOWN %s %s %s.%s -> %s\n", src.version, f, k.instance, k.base+k.suffix, altered)
 				default:
 					failed++
 					fmt.Fprintf(out, "DIFF %s %s %s.%s -> %s\n  no unknown at %q\n  deleted %q\n  altered %q\n", src.version, f, k.instance, k.base+k.suffix, altered, missing, want, rest)
@@ -102,7 +98,7 @@ func TestChoiceKeySweep(t *testing.T) {
 		}
 		fmt.Fprintf(out, "%s %s: %d resources, %d keys\n", src.version, src.dir, resources, keys)
 	}
-	fmt.Fprintf(out, "TOTAL differences %d, known %d\n", failed, known)
+	fmt.Fprintf(out, "TOTAL differences %d\n", failed)
 	if failed > 0 {
 		t.Errorf("%d altered keys differ from the deleted key (see %s)", failed, *choiceKeySweep)
 	}
@@ -288,38 +284,4 @@ func withoutUnknown(res *issue.Result, paths []string) (missing, rest []string) 
 		}
 	}
 	return missing, issueLines(kept, false)
-}
-
-// onlyDom3Lost dice si la única diferencia entre borrar la clave (deleted) y alterarla (altered) es que
-// la alterada no da los dom-3 que da la borrada.
-func onlyDom3Lost(deleted, altered []string) bool {
-	extra := map[string]int{}
-	for _, line := range deleted {
-		extra[line]++
-	}
-	for _, line := range altered {
-		if extra[line] == 0 {
-			return false
-		}
-		extra[line]--
-	}
-	lost := 0
-	for line, n := range extra {
-		if n > 0 && !strings.Contains(line, "CONSTRAINT_FAILED | Constraint failed: dom-3:") {
-			return false
-		}
-		lost += n
-	}
-	return lost > 0
-}
-
-// holdsLocalReference dice si el valor de la clave k (o su "_") contiene una referencia a un recurso
-// contenido: un Reference.reference o un canonical "#id" (references.html#contained), que dom-3 cuenta.
-func holdsLocalReference(root map[string]any, k choiceKey) bool {
-	full, err := json.Marshal(root)
-	if err != nil {
-		panic(err)
-	}
-	// La instancia sin la clave: lo que falta es lo que la clave tiene
-	return strings.Count(string(full), `":"#`) > strings.Count(string(rewriteKey(root, k, "")), `":"#`)
 }

@@ -16,6 +16,7 @@ import (
 
 	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/registry"
+	"github.com/gofhir/validator/v2/pkg/structural"
 )
 
 // Plan: docs/plans/2026-11-02-content-reference-primitives.md (§2 y §3 «Plan ajustado»), issue #189.
@@ -433,64 +434,58 @@ func crTestdata(t *testing.T) [][]byte {
 	return defs
 }
 
-// Perfiles cuyos elementos usan contentReference como no lo hacen los recursos del núcleo: "url#id" a un
-// elemento de otra StructureDefinition de tipo datatype, una cadena de contentReferences y un destino que
-// es un slice (R4). Lo esperado son los formatos de las propiedades (datatypes.html), en el path de la instancia.
+// Un perfil (derivation=constraint) no puede agregar elementos (profiling.html#2.11.0.2: «profiles cannot add new
+// elements»): cref-profile declara chainA en Observation, y HL7 7.0.8 lo informa como propiedad no reconocida sin
+// revisar lo que lleva dentro (docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/cref-profile/hl7-chain.json:
+// «Unrecognized property 'chainA'» en Observation). La resolución de contentReference en elementos que no usan los
+// recursos del núcleo se prueba con la especialización cref-chain, en pkg/primitive
+// (TestContentReferenceSpecialization).
 func TestContentReferencePrimitivesProfiles(t *testing.T) {
 	const profile = "http://example.org/fhir/StructureDefinition/cref-profile"
 	v := crValidator(t, "4.0.1", crTestdata(t)...)
-	obs := func(extra string) string {
-		return `{"resourceType":"Observation","meta":{"profile":["` + profile + `"]},"status":"final","code":{"text":"x"},` + extra + `}`
+	raw := `{"resourceType":"Observation","meta":{"profile":["` + profile + `"]},"status":"final","code":{"text":"x"},"chainA":{"flag":"yes"}}`
+	res, err := v.Validate(context.Background(), []byte(raw))
+	if err != nil {
+		t.Fatal(err)
 	}
-	tests := []struct {
-		name string
-		json string
-		want []string
-	}{
-		// (a) url#id a otra definición, a un elemento de tipo Quantity: sus hijos son los del datatype.
-		{"datatype target, wrong value", obs(`"viaModel":[{"value":"1.5","unit":3}]`),
-			[]string{crWrong + " Observation.viaModel[0].unit", crWrong + " Observation.viaModel[0].value"}},
-		{"datatype target, bad format", obs(`"viaModel":[{"system":"has space"}]`),
-			[]string{crFormat + " Observation.viaModel[0].system"}},
-		{"datatype target, valid", obs(`"viaModel":[{"value":1.5,"unit":"mg","system":"http://unitsofmeasure.org"}]`), nil},
-		// (b) cadena: chainA -> chainB -> chainC, que tiene los hijos.
-		{"chain, wrong boolean", obs(`"chainA":{"flag":"yes"}`),
-			[]string{crWrong + " Observation.chainA.flag"}},
-		{"chain, bad dateTime", obs(`"chainA":{"when":"yesterday"}`),
-			[]string{crFormat + " Observation.chainA.when"}},
-		{"chain, valid", obs(`"chainA":{"flag":true,"when":"2020-01-01"}`), nil},
-		// (b') cadena a través de otra definición: chainOut -> model#chainA -> chainB -> chainC.
-		{"chain through another definition", obs(`"chainOut":{"flag":"yes"}`),
-			[]string{crWrong + " Observation.chainOut.flag"}},
-		// (c) el destino es un slice: sus hijos son los del slice.
-		{"slice target", obs(`"viaSlice":[{"flag":"yes"}]`),
-			[]string{crWrong + " Observation.viaSlice[0].flag"}},
-		{"slice target, valid", obs(`"viaSlice":[{"flag":false}]`), nil},
-		// Un ciclo de contentReferences (definición mal formada) termina sin visitar nada.
-		{"cycle", obs(`"loopA":{"flag":"yes"}`), nil},
-		// (d) destino NO cargado, pero el snapshot desenrolla un hijo boolean bajo el elemento: mandan los
-		// hijos del propio snapshot, como registry.ChildrenOf (elementdefinition.html#ElementDefinition.contentReference).
-		{"unrolled child, target not loaded, wrong", obs(`"missingRef":{"flag":"yes"}`),
-			[]string{crWrong + " Observation.missingRef.flag"}},
-		{"unrolled child, target not loaded, valid", obs(`"missingRef":{"flag":true}`), nil},
-		// (e) el destino carga, pero el elemento tiene un hijo desenrollado string: manda el hijo propio y no el
-		// boolean del destino (registry.ChildrenOf; elementdefinition.html#ElementDefinition.contentReference).
-		{"unrolled child before the target", obs(`"ownFirst":{"flag":true}`),
-			[]string{crWrong + " Observation.ownFirst.flag"}},
-		// (f) lo mismo en un salto intermedio: midA -> midB, y midB tiene el hijo propio string antes de
-		// seguir a chainC (el orden rige en cada salto, no solo en el primero).
-		{"unrolled child at an intermediate hop", obs(`"midA":{"flag":true}`),
-			[]string{crWrong + " Observation.midA.flag"}},
-		// (g) k0 -> ... -> k8 son registry.MaxContentReferenceHops saltos; k8 no resuelve pero tiene el hijo
-		// propio string: se mira antes de la cota, igual que registry.ChildrenOf.
-		{"unrolled child at the node of the last hop", obs(`"k0":{"flag":true}`),
-			[]string{crWrong + " Observation.k0.flag"}},
+	var unknown []string
+	for _, is := range res.Issues {
+		if is.MessageID == string(issue.DiagStructureUnknownElement) && is.Severity == issue.SeverityError {
+			unknown = append(unknown, strings.Join(is.Expression, ","))
+		}
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if got := crValidateRaw(t, v, tt.json); !slices.Equal(got, tt.want) {
-				t.Errorf("primitive issues = %q, want %q", got, tt.want)
+	// meta, status y code también salen como desconocidos, ya en main 130aabf6: el snapshot de cref-profile no los
+	// declara. HL7 los informa en el mismo path y severidad con otro mensaje («This element is not allowed by the
+	// profile»); queda fuera de este caso, que mira chainA.
+	// Exactamente un error de desconocida en chainA (plan ele1-unknown-only §23.7) y ningún issue de ningún tipo debajo de ella:
+	// HL7 no mira dentro de una propiedad que no reconoce.
+	if n := slices.Index(unknown, "Observation.chainA"); n < 0 || slices.Index(unknown[n+1:], "Observation.chainA") >= 0 {
+		t.Errorf("unknown-element errors at %q, want exactly one at Observation.chainA", unknown)
+	}
+	for _, is := range res.Issues {
+		for _, e := range is.Expression {
+			if strings.HasPrefix(e, "Observation.chainA.") {
+				t.Errorf("issue under Observation.chainA: %s %s @ %s: HL7 does not look inside an unrecognized property", is.MessageID, is.Diagnostics, e)
 			}
-		})
+		}
+	}
+	if got := crPrimitiveIssues(res); len(got) != 0 {
+		t.Errorf("primitive issues %q under an unrecognized property, want none", got)
+	}
+
+	// La ruta obsoleta (structural.ValidateData, sin Normalize) sobre el Observation del núcleo da lo mismo: un solo error de
+	// propiedad desconocida en chainA, y nada debajo.
+	var data map[string]any
+	if err := json.Unmarshal([]byte(`{"resourceType":"Observation","status":"final","code":{"text":"x"},"chainA":{"flag":"yes"}}`), &data); err != nil {
+		t.Fatal(err)
+	}
+	var deprecated []string
+	for _, is := range structural.New(v.registry).ValidateData(data, v.registry.GetByType("Observation")).Issues {
+		if is.MessageID == string(issue.DiagStructureUnknownElement) {
+			deprecated = append(deprecated, strings.Join(is.Expression, ","))
+		}
+	}
+	if !slices.Equal(deprecated, []string{"Observation.chainA"}) {
+		t.Errorf("ValidateData on core Observation: unknown-element issues %q, want exactly one at Observation.chainA", deprecated)
 	}
 }

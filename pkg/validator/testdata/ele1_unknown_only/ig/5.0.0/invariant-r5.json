@@ -1,0 +1,29 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "probe-invariant-r5",
+  "url": "http://example.org/StructureDefinition/probe-invariant-r5",
+  "name": "ProbeInvariantR5",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient",
+        "constraint": [
+          {
+            "key": "probe-1",
+            "severity": "error",
+            "human": "Exactly one child of name",
+            "expression": "name.children().count() = 1"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -74,9 +74,11 @@ var csCases = []csCase{
 				gone: []csChange{{"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Bundle.entry[0].resource.component[0]", 714}},
 			},
 		}},
-	{file: "in/bundle-resources", nature: "control (§9.4): recursos rotos en Bundle, sin opciones en competencia; HL7 no informa «Unrecognized»",
+	{file: "in/bundle-resources", nature: "control (§9.4): recursos rotos en Bundle, sin opciones en competencia; HL7 no informa «Unrecognized» pero sí ele-1 del objeto que queda vacío (summary-hl7.txt:20,372,731)",
 		exp: map[string]csExp{
-			"4.0.1 4.3.0 5.0.0": {},
+			"4.0.1": {add: []csChange{{"CONSTRAINT_FAILED:ele-1", "Bundle.entry[2]", 20}}},
+			"4.3.0": {add: []csChange{{"CONSTRAINT_FAILED:ele-1", "Bundle.entry[2]", 372}}},
+			"5.0.0": {add: []csChange{{"CONSTRAINT_FAILED:ele-1", "Bundle.entry[2]", 731}}},
 		}},
 	{file: "in/card-loser", nature: "§9.3 cardinalidad, violación en la perdedora (answerString: null): HL7 solo informa el descarte",
 		exp: map[string]csExp{
@@ -128,14 +130,17 @@ var csCases = []csCase{
 			"4.0.1": {
 				disc: []csDisc{{"Observation.component[0]", "valueString", "valueQuantity", "13:20", 57}, {"Observation.component[1]", "valueCodeableConcept", "valueQuantity", "22:29", 58}, {"Observation.component[2]", "valuePeriod", "valueString", "29:20", 59}, {"Observation.component[3]", "valuePeriod", "valueRange", "36:20", 61}, {"Observation.component[4]", "valueString", "valueQuantity", "45:20", 63}, {"Observation.component[5]", "valueRange", "valueString", "51:19", 64}, {"Observation.component[6]", "valuePeriod", "valueString", "60:20", 65}},
 				gone: []csChange{{"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[0]", 57}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[1]", 58}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[2]", 59}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[3]", 61}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[4]", 63}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[5]", 64}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[6]", 65}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[1].valueCodeableConcept", 58}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[2].valuePeriod", 59}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[3].valuePeriod", 61}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[5].valueRange.high", 64}, {"STRUCTURE_VALUE_EXPECTED", "Observation.component[6].valuePeriod.start", 65}},
+				add:  []csChange{{"CONSTRAINT_FAILED:ele-1", "Observation.component[0].valueQuantity", 66}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[3].valueRange", 67}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[4].valueQuantity", 68}},
 			},
 			"4.3.0": {
 				disc: []csDisc{{"Observation.component[0]", "valueString", "valueQuantity", "13:20", 409}, {"Observation.component[1]", "valueCodeableConcept", "valueQuantity", "22:29", 410}, {"Observation.component[2]", "valuePeriod", "valueString", "29:20", 411}, {"Observation.component[3]", "valuePeriod", "valueRange", "36:20", 413}, {"Observation.component[4]", "valueString", "valueQuantity", "45:20", 415}, {"Observation.component[5]", "valueRange", "valueString", "51:19", 416}, {"Observation.component[6]", "valuePeriod", "valueString", "60:20", 417}},
 				gone: []csChange{{"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[0]", 409}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[1]", 410}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[2]", 411}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[3]", 413}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[4]", 415}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[5]", 416}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[6]", 417}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[1].valueCodeableConcept", 410}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[2].valuePeriod", 411}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[3].valuePeriod", 413}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[5].valueRange.high", 416}, {"STRUCTURE_VALUE_EXPECTED", "Observation.component[6].valuePeriod.start", 417}},
+				add:  []csChange{{"CONSTRAINT_FAILED:ele-1", "Observation.component[0].valueQuantity", 418}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[0].valueQuantity", 419}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[3].valueRange", 420}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[3].valueRange", 421}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[4].valueQuantity", 422}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[4].valueQuantity", 423}},
 			},
 			"5.0.0": {
 				disc: []csDisc{{"Observation.component[0]", "valueString", "valueQuantity", "13:20", 766}, {"Observation.component[1]", "valueCodeableConcept", "valueQuantity", "22:29", 767}, {"Observation.component[2]", "valuePeriod", "valueString", "29:20", 768}, {"Observation.component[3]", "valuePeriod", "valueRange", "36:20", 770}, {"Observation.component[4]", "valueString", "valueQuantity", "45:20", 772}, {"Observation.component[5]", "valueRange", "valueString", "51:19", 773}, {"Observation.component[6]", "valuePeriod", "valueString", "60:20", 774}},
 				gone: []csChange{{"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[0]", 766}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[1]", 767}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[2]", 768}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[3]", 770}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[4]", 772}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[5]", 773}, {"STRUCTURE_CHOICE_MUTUAL_EXCLUSION", "Observation.component[6]", 774}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[1].valueCodeableConcept", 767}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[2].valuePeriod", 768}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[3].valuePeriod", 770}, {"STRUCTURE_EMPTY_OBJECT", "Observation.component[5].valueRange.high", 773}, {"STRUCTURE_VALUE_EXPECTED", "Observation.component[6].valuePeriod.start", 774}},
+				add:  []csChange{{"CONSTRAINT_FAILED:ele-1", "Observation.component[0].valueQuantity", 775}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[3].valueRange", 776}, {"CONSTRAINT_FAILED:ele-1", "Observation.component[4].valueQuantity", 777}},
 			},
 		}},
 	{file: "in/contained", nature: "§9.4: choice dentro de un recurso contenido",
@@ -239,7 +244,9 @@ var csCases = []csCase{
 		}},
 	{file: "in/parameters-resources", nature: "control (§9.4): recursos y valores rotos en Parameters, sin opciones en competencia",
 		exp: map[string]csExp{
-			"4.0.1 4.3.0 5.0.0": {},
+			"4.0.1": {add: []csChange{{"CONSTRAINT_FAILED:ele-1", "Parameters.parameter[3].valueAddress", 150}}},
+			"4.3.0": {add: []csChange{{"CONSTRAINT_FAILED:ele-1", "Parameters.parameter[3].valueAddress", 506}, {"CONSTRAINT_FAILED:ele-1", "Parameters.parameter[3].valueAddress", 507}}},
+			"5.0.0": {add: []csChange{{"CONSTRAINT_FAILED:ele-1", "Parameters.parameter[3].valueAddress", 859}}},
 		}},
 	{file: "in/params-resource", nature: "§9.4: choice dentro de Parameters.parameter.resource",
 		exp: map[string]csExp{

@@ -1,0 +1,36 @@
+[
+  {
+    "resource": "/Volumes/dev/tmp/claude/claude-501/-Users-robertoaraneda-projects-personal-opensource-go-validator/11d0cc65-98da-4af5-bcc8-65c4743d06bd/scratchpad/ele1/in/obj-known.json",
+    "valid": false,
+    "errors": 1,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'coding' repeats: it must be a JSON array, not an object",
+        "expression": [
+          "Patient.maritalStatus.coding"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "None of the codings provided are in the value set 'http://hl7.org/fhir/ValueSet/marital-status', and a coding should come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = M)",
+        "expression": [
+          "Patient.maritalStatus"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+        "expression": [
+          "Patient.maritalStatus.coding[0]"
+        ]
+      }
+    ],
+    "duration": "4.412ms"
+  }
+]

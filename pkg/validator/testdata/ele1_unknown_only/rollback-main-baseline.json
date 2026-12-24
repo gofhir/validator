@@ -1,0 +1,130 @@
+{
+ "4.0.1|coercion-discard": [
+  "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.x",
+  "error TYPE_WRONG_JSON_TYPE @ Patient.active",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.0.1|unknown-alone": [
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.0.1|unknown-and-discard": [
+  "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation",
+  "error STRUCTURE_EMPTY_OBJECT @ Observation.valuePeriod",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.zz",
+  "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+ ],
+ "4.0.1|unknown-and-empty": [
+  "error STRUCTURE_EMPTY_OBJECT @ Patient.name[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.0.1|unknown-and-empty-array": [
+  "error STRUCTURE_ARRAY_EMPTY @ Patient.name[0].given",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.0.1|unknown-and-misshapen": [
+  "error CONSTRAINT_FAILED:cpt-2 @ Patient.telecom[1]",
+  "error STRUCTURE_ARRAY_EXPECTED @ Patient.name[0].given",
+  "error STRUCTURE_OBJECT_EXPECTED @ Patient.telecom[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.0.1|unknown-in-contained": [
+  "error CONSTRAINT_FAILED:org-1 @ Patient.contained[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.contained[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient.contained[0]"
+ ],
+ "4.0.1|unknown-under-shadow": [
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0]._given[1].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.3.0|coercion-discard": [
+  "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.x",
+  "error TYPE_WRONG_JSON_TYPE @ Patient.active",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.3.0|unknown-alone": [
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.3.0|unknown-and-discard": [
+  "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation",
+  "error STRUCTURE_EMPTY_OBJECT @ Observation.valuePeriod",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.zz",
+  "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+ ],
+ "4.3.0|unknown-and-empty": [
+  "error STRUCTURE_EMPTY_OBJECT @ Patient.name[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.3.0|unknown-and-empty-array": [
+  "error STRUCTURE_ARRAY_EMPTY @ Patient.name[0].given",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.3.0|unknown-and-misshapen": [
+  "error CONSTRAINT_FAILED:cpt-2 @ Patient.telecom[1]",
+  "error STRUCTURE_ARRAY_EXPECTED @ Patient.name[0].given",
+  "error STRUCTURE_OBJECT_EXPECTED @ Patient.telecom[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "4.3.0|unknown-in-contained": [
+  "error CONSTRAINT_FAILED:org-1 @ Patient.contained[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.contained[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient.contained[0]"
+ ],
+ "4.3.0|unknown-under-shadow": [
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0]._given[1].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "5.0.0|coercion-discard": [
+  "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Patient",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.x",
+  "error TYPE_WRONG_JSON_TYPE @ Patient.active",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "5.0.0|unknown-alone": [
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "5.0.0|unknown-and-discard": [
+  "error STRUCTURE_CHOICE_MUTUAL_EXCLUSION @ Observation",
+  "error STRUCTURE_EMPTY_OBJECT @ Observation.valuePeriod",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Observation.zz",
+  "warning CONSTRAINT_FAILED:dom-6 @ Observation"
+ ],
+ "5.0.0|unknown-and-empty": [
+  "error STRUCTURE_EMPTY_OBJECT @ Patient.name[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "5.0.0|unknown-and-empty-array": [
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "5.0.0|unknown-and-misshapen": [
+  "error CONSTRAINT_FAILED:cpt-2 @ Patient.telecom[1]",
+  "error STRUCTURE_ARRAY_EXPECTED @ Patient.name[0].given",
+  "error STRUCTURE_OBJECT_EXPECTED @ Patient.telecom[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ],
+ "5.0.0|unknown-in-contained": [
+  "error CONSTRAINT_FAILED:org-1 @ Patient.contained[0]",
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.contained[0].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient.contained[0]"
+ ],
+ "5.0.0|unknown-under-shadow": [
+  "error STRUCTURE_UNKNOWN_ELEMENT @ Patient.name[0]._given[1].x",
+  "warning CONSTRAINT_FAILED:dom-6 @ Patient"
+ ]
+}

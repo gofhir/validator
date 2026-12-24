@@ -37,9 +37,8 @@ import (
 //     HL7 da el recurso y gofhir el slice).
 //
 // DIFERENCIAS CONOCIDAS, fuera de este incremento (no se comparan; una por una):
-//   - Un objeto o un arreglo donde va un primitivo: HL7 da además `ele-1` en el padre que queda vacío (grupo 04 de la
-//     puerta de mhd, incremento aparte). Los casos arr-in-single-string y obj-in-string solo fijan que gofhir sigue
-//     dando la forma y ningún error de tipo.
+//   - (Cerrada por el plan ele1-unknown-only) Un objeto o un arreglo donde va un primitivo: HL7 da además `ele-1` en el padre
+//     que queda vacío; arr-in-single-string y obj-in-string lo fijan ahora, con la forma y ningún error de tipo.
 //   - Reglas de URL de una Extension desconocida o de ejemplo (num-in-ext-valueString): HL7 da «could not be found» y
 //     «Example URLs are not allowed»; gofhir da un warning, que no se compara.
 //   - Identifier.system «must be an absolute reference» (num-in-uri-relative): la regla es de otro incremento
@@ -145,6 +144,7 @@ type pwCase struct {
 	src      string    // de dónde sale lo esperado
 	want     []irIssue // R4, R4B y R5
 	r5       []irIssue // si no es nil, lo esperado en R5
+	r4b      []irIssue // si no es nil, lo esperado en R4B (HL7 informa ele-1 dos veces: con el texto de R4 y el de R5)
 	versions []string  // nil: las tres
 	drop     []string  // IDs de issues que se dejan fuera (diferencia previa declarada)
 }
@@ -152,6 +152,9 @@ type pwCase struct {
 func (c pwCase) wantFor(version string) []irIssue {
 	if version == "5.0.0" && c.r5 != nil {
 		return c.r5
+	}
+	if version == "4.3.0" && c.r4b != nil {
+		return c.r4b
 	}
 	return c.want
 }
@@ -276,11 +279,15 @@ var pwCases = []pwCase{
 	{file: "str-num-big", src: "probes2 str-num-big", want: []irIssue{pwType("Patient.name[0].family")}},
 	{file: "str-num-negzero", src: "probes2 str-num-negzero", want: []irIssue{pwType("Patient.name[0].family")}},
 
-	// Fuera de alcance: un objeto o un arreglo donde va un primitivo. Sin error de tipo; la forma como hoy.
-	{file: "arr-in-single-string", src: "probes arr-in-single-string (ele-1 del padre: ver diferencias)",
-		want: []irIssue{pwShape("Patient.name[0].family")}},
-	{file: "obj-in-string", src: "probes obj-in-string (ele-1 del padre: ver diferencias)",
-		want: []irIssue{pwShape("Patient.name[0].family")}},
+	// Un objeto o un arreglo donde va un primitivo: la forma, y ele-1 en el padre que queda vacío, como HL7 7.0.8
+	// (docs/plans/evidence/2026-12-07-primitive-wrong-json-type/probes/summary-hl7.txt: arr-in-single-string líneas 3-4 (R4), 65-67
+	// (R4B, dos veces: el texto de R4 y el de R5) y 129-130 (R5); obj-in-string líneas 51-52, 114-116 y 177-178). Sin error de tipo.
+	{file: "arr-in-single-string", src: "probes arr-in-single-string: forma + ele-1 del padre (summary-hl7.txt:3-4,65-67,129-130)",
+		want: []irIssue{pwShape("Patient.name[0].family"), {"constraint:ele-1", "Patient.name[0]"}},
+		r4b:  []irIssue{pwShape("Patient.name[0].family"), {"constraint:ele-1", "Patient.name[0]"}, {"constraint:ele-1", "Patient.name[0]"}}},
+	{file: "obj-in-string", src: "probes obj-in-string: forma + ele-1 del padre (summary-hl7.txt:51-52,114-116,177-178)",
+		want: []irIssue{pwShape("Patient.name[0].family"), {"constraint:ele-1", "Patient.name[0]"}},
+		r4b:  []irIssue{pwShape("Patient.name[0].family"), {"constraint:ele-1", "Patient.name[0]"}, {"constraint:ele-1", "Patient.name[0]"}}},
 	{file: "control", src: "probes control", want: pwNone},
 }
 

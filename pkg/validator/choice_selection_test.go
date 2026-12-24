@@ -36,6 +36,9 @@ import (
 
 const csDir = "testdata/choice_selection"
 
+// ofTypeKey es la notación de HL7 para una variante de un choice: `.value.ofType(Quantity)` por la propiedad `.valueQuantity`.
+var ofTypeKey = regexp.MustCompile(`\.(\w+)\.ofType\((\w+)\)`)
+
 // csDiscardText es el texto del descarte (plan v4, §2): la clave descartada, la base de la elección y la variante que queda.
 // La variante que queda es la de la elección (valueString), aunque la ganadora solo traiga su sombra (_valueString).
 var csDiscardText = regexp.MustCompile(`^'(\S+)' is not read: only one variant of choice type '(\w+)\[x\]' is allowed, and '(\w+)' is the one read$`)
@@ -370,6 +373,9 @@ func TestChoiceSelection(t *testing.T) {
 							return h.id == "Validation_VAL_Profile_Minimum" && strings.Contains(h.text, a.expr[strings.LastIndex(a.expr, ".")+1:]+": minimum required")
 						case string(issue.DiagSlicingNoMatch):
 							return h.id == "Validation_VAL_Profile_NotSlice" && h.expr == a.expr
+						case "CONSTRAINT_FAILED:ele-1":
+							// HL7 nombra la elección con su tipo (`value.ofType(Quantity)`): gofhir, con la propiedad (`valueQuantity`)
+							return strings.Contains(h.text, "Constraint failed: ele-1:") && ofTypeKey.ReplaceAllString(h.expr, ".$1$2") == a.expr
 						}
 						return false
 					}, "the HL7 issue of "+a.id+" at "+a.expr)
