@@ -12,6 +12,7 @@ import (
 
 	"github.com/gofhir/validator/v2/internal/exactjson"
 	"github.com/gofhir/validator/v2/pkg/issue"
+	"github.com/gofhir/validator/v2/pkg/location"
 	"github.com/gofhir/validator/v2/pkg/registry"
 )
 
@@ -181,12 +182,25 @@ func (n *Normalized) HadContent(m map[string]any) bool {
 // definitions alone, not on a profile: it is checked once. The phases that validate data afterwards
 // see what the HL7 validator sees: no invariant, cardinality or binding reads a value it dropped.
 func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.StructureDefinition) *Normalized {
-	n := &Normalized{Issues: issue.GetPooledResult(), Raw: raw}
 	if sd == nil || sd.Type == "" {
-		return n
+		return &Normalized{Issues: issue.GetPooledResult(), Raw: raw}
 	}
+	n, ok := v.normalize(data, raw, sd, true)
+	if !ok {
+		// Las ediciones con descartes no se aplicaron: la entrada sigue intacta y se repite el recorrido de siempre,
+		// con las perdedoras (el agregado lo informa después ValidateData)
+		n, _ = v.normalize(data, raw, sd, false)
+	}
+	return n
+}
+
+// normalize es el recorrido de Normalize. Con selecting, se queda con una variante por elemento de elección y
+// descarta las demás (plan 2026-12-20-choice-variant-selection): ok es falso, sin tocar data ni raw, si había
+// descartes y las ediciones no se pudieron aplicar, para que el llamador repita el recorrido sin elegir.
+func (v *Validator) normalize(data map[string]any, raw []byte, sd *registry.StructureDefinition, selecting bool) (n *Normalized, ok bool) {
+	n = &Normalized{Issues: issue.GetPooledResult(), Raw: raw}
 	idx := v.getOrBuildIndex(sd)
-	ctx := &validationContext{rootSD: sd, rootIdx: idx, edits: &edits{}}
+	ctx := &validationContext{rootSD: sd, rootIdx: idx, edits: &edits{}, selecting: selecting}
 	all := issue.GetPooledResult()
 	defer issue.ReleaseResult(all)
 	v.validateElement(data, sd.Type, sd.Type, idx, ctx, all)
@@ -199,7 +213,8 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 		if left, applied = ctx.edits.apply(data, raw); applied {
 			n.Raw, n.edits = left, ctx.edits
 			for _, x := range ctx.edits.byElement {
-				if !x.wrapped && !x.onlyCoerces() {
+				// Un descarte de una variante no marca a su dueño: solo lo marcan los motivos de siempre (v.markLoser)
+				if !x.wrapped && !x.onlyCoerces() && !x.discard {
 					n.hadContent.add(x.parent)
 				}
 			}
@@ -211,6 +226,10 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 				}
 				n.coerced[coerceKey{reflect.ValueOf(c.parent).Pointer(), c.key, c.final}] = c.parent
 			}
+			ctx.edits.locateDiscards(raw, all)
+		} else if len(ctx.edits.discards) > 0 {
+			issue.ReleaseResult(n.Issues)
+			return nil, false
 		}
 	}
 	n.placeholders = ctx.edits.placeholders // apply los pone
@@ -224,9 +243,14 @@ func (v *Validator) Normalize(data map[string]any, raw []byte, sd *registry.Stru
 			if applied { // else data is as written, and the structural phase reports them on it
 				n.Issues.AddIssue(is)
 			}
+		case issue.DiagStructureChoiceMutualExclusion:
+			// El descarte de una variante, de un recorrido que elige; el agregado del que no lo hace es de ValidateData
+			if applied && selecting {
+				n.Issues.AddIssue(is)
+			}
 		}
 	}
-	return n
+	return n, true
 }
 
 // edits are how a parser that drops misshapen values leaves an instance, by element: its parent
@@ -245,9 +269,20 @@ type edits struct {
 	placeholders placeholders
 	// emptyResources son los objetos vacíos escritos en la posición de un recurso (Normalized.PositionType)
 	emptyResources placeholders
+	// discards son las claves de alternativas que no se leen, en el orden en que se informan (Normalize elige una variante
+	// por elemento de elección)
+	discards []discard
 	// pending son los valores de otro tipo JSON que el de su primitivo, anotados al recorrer: un borrado de
 	// cualquier otra propiedad del mismo valor prevalece (settle)
 	pending []*coercion
+}
+
+// discard es la clave literal de una variante de un elemento de elección que no se lee: su informe es el
+// all.Issues[issueAt] del recorrido, y path es su ruta literal en la fuente (con el "_" de la sombra de un primitivo), con
+// la que se ubica.
+type discard struct {
+	issueAt int
+	path    string
 }
 
 // coercion es un valor, de otro tipo JSON que el de su primitivo, que Normalize informa y coacciona (ADR-006).
@@ -406,6 +441,8 @@ type edit struct {
 	parent  map[string]any
 	key     string
 	dropped bool
+	// discard es que dropped quita la clave de una variante que no se lee (edits.discard), no un valor mal escrito
+	discard bool
 	wrapped bool
 	drop    []int
 	dropSet map[int]struct{} // los mismos índices de drop, para consultarlos en O(1)
@@ -485,6 +522,35 @@ func (e *edits) drop(parent map[string]any, key string, primitive bool) {
 	e.at(parent, key).dropped = true
 	if _, ok := parent["_"+key]; primitive && ok {
 		e.at(parent, "_"+key).dropped = true
+	}
+}
+
+// discard quita key de parent, la clave literal de una variante que no se lee de un elemento de elección, del mapa y del
+// gemelo exacto. Su informe es all.Issues[issueAt] y path su ruta literal en la fuente.
+func (e *edits) discard(parent map[string]any, key string, issueAt int, path string) {
+	if e == nil {
+		return
+	}
+	x := e.at(parent, key)
+	x.dropped, x.discard = true, true
+	e.discards = append(e.discards, discard{issueAt, path})
+}
+
+// locateDiscards pone en cada descarte informado en all la ubicación de su clave en raw, la fuente, con la
+// convención de pkg/location: el desplazamiento justo después del nombre de la clave.
+func (e *edits) locateDiscards(raw []byte, all *issue.Result) {
+	if len(e.discards) == 0 {
+		return
+	}
+	paths := make([]string, len(e.discards))
+	for i, d := range e.discards {
+		paths[i] = d.path
+	}
+	located := location.FindAll(raw, paths)
+	for _, d := range e.discards {
+		if loc := located[d.path]; loc != nil {
+			all.Issues[d.issueAt].Location = &issue.Location{Line: loc.Line, Column: loc.Column}
+		}
 	}
 }
 
@@ -575,8 +641,19 @@ func (e *edits) wrap(parent map[string]any, key, path string) {
 	e.array(path).wrapped = true
 }
 
-// apply makes the edits on data and on its exact twin decoded from raw, and returns the twin's
-// JSON; data is left as it is when the twin cannot be read or written.
+// encodeTwin codifica root, la raíz del gemelo exacto ya editada. Es una variable para que un test inyecte su falla.
+var encodeTwin = func(root map[string]any) ([]byte, error) {
+	var out bytes.Buffer
+	enc := json.NewEncoder(&out)
+	enc.SetEscapeHTML(false)
+	if err := enc.Encode(root); err != nil {
+		return nil, err
+	}
+	return bytes.TrimRight(out.Bytes(), "\n"), nil
+}
+
+// apply makes the edits on the exact twin decoded from raw, and returns the twin's JSON; only when it is encoded does it
+// make them on data, so that data is left as it is, whole, when the twin cannot be read or written.
 func (e *edits) apply(data map[string]any, raw []byte) ([]byte, bool) {
 	twins := exactjson.New(data, raw)
 	root := twins.Of(data) // pairs every object before any is changed
@@ -607,17 +684,16 @@ func (e *edits) apply(data map[string]any, raw []byte) ([]byte, bool) {
 		}
 	}
 	for i, k := range e.order {
-		x := e.byElement[k]
-		x.on(targets[i].parsed, e.placeholders.add, false)
-		x.on(targets[i].exact, nil, true)
+		e.byElement[k].on(targets[i].exact, nil, true)
 	}
-	var out bytes.Buffer
-	enc := json.NewEncoder(&out)
-	enc.SetEscapeHTML(false)
-	if enc.Encode(root) != nil {
+	left, err := encodeTwin(root)
+	if err != nil {
 		return raw, false
 	}
-	return bytes.TrimRight(out.Bytes(), "\n"), true
+	for i, k := range e.order {
+		e.byElement[k].on(targets[i].parsed, e.placeholders.add, false)
+	}
+	return left, true
 }
 
 // on makes the edit on parent, the parsed object or its exact twin. An array left with no item is

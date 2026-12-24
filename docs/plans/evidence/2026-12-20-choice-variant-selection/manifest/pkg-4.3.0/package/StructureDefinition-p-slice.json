@@ -1,0 +1,50 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "p-slice",
+ "url": "http://example.org/fhir/StructureDefinition/p-slice",
+ "name": "Pslice",
+ "status": "active",
+ "fhirVersion": "4.3.0",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "differential": {
+  "element": [
+   {
+    "id": "Observation",
+    "path": "Observation"
+   },
+   {
+    "id": "Observation.component",
+    "path": "Observation.component",
+    "slicing": {
+     "discriminator": [
+      {
+       "type": "type",
+       "path": "value"
+      }
+     ],
+     "rules": "closed"
+    }
+   },
+   {
+    "id": "Observation.component:str",
+    "path": "Observation.component",
+    "sliceName": "str",
+    "min": 0,
+    "max": "*"
+   },
+   {
+    "id": "Observation.component:str.value[x]",
+    "path": "Observation.component.value[x]",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   }
+  ]
+ }
+}

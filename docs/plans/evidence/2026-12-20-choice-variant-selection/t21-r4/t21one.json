@@ -1,0 +1,155 @@
+{
+  "resourceType" : "OperationOutcome",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Error</td><td>Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration)</td><td>Structural Issue</td><td>The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration</td><td/><td>InstanceValidator</td></tr><tr><td>Error</td><td>Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value</td><td>Content not supported</td><td>This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1</td><td/><td>InstanceValidator</td></tr><tr><td>Error</td><td>Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit</td><td>Content not supported</td><td>This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1</td><td/><td>InstanceValidator</td></tr><tr><td>Error</td><td>Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system</td><td>Content not supported</td><td>This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1</td><td/><td>InstanceValidator</td></tr><tr><td>Error</td><td>Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code</td><td>Content not supported</td><td>This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1</td><td/><td>InstanceValidator</td></tr></table></div>"
+  },
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
+    "valueString" : "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (24 days old)"
+  },
+  {
+    "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+    "valueString" : "/Volumes/dev/tmp/claude/claude-501/-Users-robertoaraneda-projects-personal-opensource-go-validator/11d0cc65-98da-4af5-bcc8-65c4743d06bd/scratchpad/choice/t21/in/t21one.json"
+  }],
+  "issue" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+      "valueInteger" : 13
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+      "valueInteger" : 6
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+      "valueString" : "InstanceValidator"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+      "valueCode" : "Extension_PROF_Type"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://example.org/fhir/StructureDefinition/p-t21"
+    }],
+    "severity" : "error",
+    "code" : "structure",
+    "details" : {
+      "text" : "The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration"
+    },
+    "expression" : ["Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration)"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+      "valueInteger" : 15
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+      "valueInteger" : 17
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+      "valueString" : "InstanceValidator"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+      "valueCode" : "Validation_VAL_Profile_NotAllowed"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://example.org/fhir/StructureDefinition/p-t21"
+    }],
+    "severity" : "error",
+    "code" : "not-supported",
+    "details" : {
+      "text" : "This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1"
+    },
+    "expression" : ["Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+      "valueInteger" : 16
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+      "valueInteger" : 18
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+      "valueString" : "InstanceValidator"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+      "valueCode" : "Validation_VAL_Profile_NotAllowed"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://example.org/fhir/StructureDefinition/p-t21"
+    }],
+    "severity" : "error",
+    "code" : "not-supported",
+    "details" : {
+      "text" : "This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1"
+    },
+    "expression" : ["Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+      "valueInteger" : 17
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+      "valueInteger" : 44
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+      "valueString" : "InstanceValidator"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+      "valueCode" : "Validation_VAL_Profile_NotAllowed"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://example.org/fhir/StructureDefinition/p-t21"
+    }],
+    "severity" : "error",
+    "code" : "not-supported",
+    "details" : {
+      "text" : "This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1"
+    },
+    "expression" : ["Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system"]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+      "valueInteger" : 18
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+      "valueInteger" : 18
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+      "valueString" : "InstanceValidator"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+      "valueCode" : "Validation_VAL_Profile_NotAllowed"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+      "valueString" : "http://example.org/fhir/StructureDefinition/p-t21"
+    }],
+    "severity" : "error",
+    "code" : "not-supported",
+    "details" : {
+      "text" : "This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1"
+    },
+    "expression" : ["Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code"]
+  }]
+}

@@ -1,0 +1,1061 @@
+===== 4.0.1
+== in/bundle-entry.json
+    error | structure |  | Bundle.entry[0].resource.component[0] | 21:8 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/bundle-resources.json
+    error | invalid |  | Bundle.entry[0].resource | 6:20 | Object must have some content
+    fatal | invalid |  | Bundle.entry[0].resource | 6:20 | Unable to find resourceType property
+    fatal | invalid |  | Bundle.entry[1].resource | 9:8 | Contained resource does not appear to be a FHIR resource (unknown name 'Bogus')
+    error | invalid |  | Bundle.entry[2].resource | 14:21 | The property resource must be an Object, not an Array (at Bundle.entry[2].resource)
+    error | invalid |  | Bundle.entry[3].resource.parameter[0].resource | 22:26 | Object must have some content
+    fatal | invalid |  | Bundle.entry[3].resource.parameter[0].resource | 22:26 | Unable to find resourceType property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | 5:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[0].resource/*Resource/null*/ | 6:20 | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[1] | 8:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[1].resource/*Resource/null*/ | 9:8 | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[2] | 13:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Bundle.entry[2] | 13:6 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Bundle.entry[3].resource/*Parameters/null*/.parameter[0] | 20:12 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[0] | 5:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[1] | 8:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[2] | 13:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[3] | 16:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+== in/card-loser.json
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 18:26 | Unrecognized property 'answerString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Questionnaire | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/card-winner.json
+    error | invalid |  | Questionnaire.item[1].enableWhen[0].answer[x] | 17:27 | This property must be a simple value, not a Null (answerBoolean at Questionnaire.item[1].enableWhen[0].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 18:25 | Unrecognized property 'answerString'
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[0] | 14:6 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|4.0.1)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Questionnaire | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/choice-permuted.json
+    error | structure |  | Observation.extension[0] | 103:5 | Unrecognized property 'valueReference'
+    error | structure |  | Observation.component[0] | 26:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 41:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[2] | 54:5 | Unrecognized property 'valueCodeableConcept'
+    error | structure |  | Observation.component[3] | 70:24 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[3] | 71:21 | Unrecognized property 'valueInteger'
+    error | structure |  | Observation.component[4] | 83:27 | Unrecognized property 'valueDateTime'
+    error | structure |  | Observation.component[5] | 96:27 | Unrecognized property 'valueDateTime'
+    error | structure | Extension_EXT_Type | Observation.extension[0] | 100:4 | The Extension 'http://hl7.org/fhir/StructureDefinition/workflow-episodeOfCare' definition allows for the types [Reference] but found type string
+    warning | structure | Reference_REF_NoDisplay | Observation.extension[0].value.ofType(string) | 102:22 | A Reference without an actual reference or identifier should have a display
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.category: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.0.1)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Observation | 1:2 | Slice 'Observation.category:VSCat': a matching slice is required, but not found (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.0.1). Note that other slices are allowed in addition to this required slice
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.0.1)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.effective[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.0.1)
+    warning | code-invalid | Terminology_TX_NoValid_17 | Observation.component[0].value.ofType(string) | 29:22 | The value provided ('a') was not found in the value set 'Vital Signs Units' (http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'a' in the ValueSet 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1'; The provided code '#a' was not found in the value set 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1')
+    warning | code-invalid | Terminology_TX_NoValid_17 | Observation.component[1].value.ofType(string) | 40:22 | The value provided ('a') was not found in the value set 'Vital Signs Units' (http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'a' in the ValueSet 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1'; The provided code '#a' was not found in the value set 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1')
+    warning | code-invalid | Terminology_TX_NoValid_17 | Observation.component[3].value.ofType(string) | 72:22 | The value provided ('a') was not found in the value set 'Vital Signs Units' (http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'a' in the ValueSet 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1'; The provided code '#a' was not found in the value set 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.0.1')
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/competing-choices.json
+    error | invalid |  | Observation.component[0].value[x] | 12:25 | Object must have some content
+    error | structure |  | Observation.component[0] | 13:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[1] | 22:32 | Unrecognized property 'valueCodeableConcept'
+    error | structure |  | Observation.component[2] | 29:23 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[3].value[x] | 35:22 | Object must have some content
+    error | structure |  | Observation.component[3] | 36:23 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[4].value[x].value | 43:19 | This property must be a simple value, not an Object (value at Observation.component[4].value[x].value)
+    error | structure |  | Observation.component[4] | 45:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[5] | 51:8 | Unrecognized property 'valueRange'
+    error | structure |  | Observation.component[6] | 60:8 | Unrecognized property 'valuePeriod'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(Quantity) | 12:25 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[3].value.ofType(Range) | 35:22 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[4].value.ofType(Quantity) | 42:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/contained.json
+    error | structure |  | Observation.contained[0].component[0] | 18:7 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/extension-order.json
+    error | structure |  | Patient.extension[0] | 4:52 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[1] | 5:68 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[2] | 6:52 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[2] | 6:68 | Unrecognized property 'valueCode'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | 4:69 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | 4:34 | Example URLs are not allowed in this context (http://example.org/a)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[1] | 5:69 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[1].url | 5:34 | Example URLs are not allowed in this context (http://example.org/a)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[2] | 6:89 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[2].url | 6:34 | Example URLs are not allowed in this context (http://example.org/a)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/given-multi-distinct.json
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 19:28 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 33:27 | Unrecognized property 'valueInteger'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 13:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | 14:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 27:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 28:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/given-multi.json
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 19:28 | Unrecognized property 'valueString'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 13:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | 14:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 27:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 28:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/nested-choice.json
+    error | structure |  | Observation.component[0].value[x].coding[0].extension[0] | 20:27 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[0] | 28:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[1] | 37:5 | Unrecognized property 'valueCodeableConcept'
+    warning | not-found | UNKNOWN_CODESYSTEM | Observation.component[0].value.ofType(CodeableConcept).coding[0].system | 13:5 | A definition for CodeSystem 'http://example.org/fhir/CodeSystem/cs' could not be found, so the code cannot be validated
+    error | structure | Extension_EXT_Unknown_NotHere | Observation.component[0].value.ofType(CodeableConcept).coding[0].extension[0] | 17:9 | The extension http://example.org/inner could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Observation.component[0].value.ofType(CodeableConcept).coding[0].extension[0].url | 18:42 | Example URLs are not allowed in this context (http://example.org/inner)
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Observation.component[0].value.ofType(CodeableConcept).coding[0].system | 23:56 | Example URLs are not allowed in this context (http://example.org/fhir/CodeSystem/cs)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/obs.json
+    error | structure |  | Observation.component[0] | 12:8 | Unrecognized property '_valueQuantity'
+    error | structure |  | Observation.component[1] | 24:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[2] | 33:27 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[2] | 34:8 | Unrecognized property '_valueString'
+    error | invalid |  | Observation.component[3].value[x] | 42:26 | This property must be a simple value, not a Null (valueString at Observation.component[3].value[x])
+    error | structure |  | Observation.component[3] | 43:27 | Unrecognized property 'valueBoolean'
+    error | invalid |  | Observation.component[4].value[x] | 49:26 | The property valueQuantity must be an Object, not an Array (at Observation.component[4].value[x])
+    error | structure |  | Observation.component[4] | 50:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[5] | 57:8 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[6].value[x] | 65:27 | This property must be an object, not a Null (valueString at Observation.component[6].value[x])
+    error | structure |  | Observation.component[6] | 66:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[7] | 75:26 | Unrecognized property '_valueQuantity'
+    error | structure |  | Observation.component[7] | 76:27 | Unrecognized property 'valueString'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[1].value.ofType(string) | 21:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/parameters-resources.json
+    error | invalid |  | Parameters.parameter[0].resource | 6:20 | Object must have some content
+    fatal | invalid |  | Parameters.parameter[0].resource | 6:20 | Unable to find resourceType property
+    fatal | invalid |  | Parameters.parameter[1].resource | 10:8 | Contained resource does not appear to be a FHIR resource (unknown name 'Bogus')
+    error | invalid |  | Parameters.parameter[2].value[x] | 16:23 | This property must be a simple value, not an Object (valueString at Parameters.parameter[2].value[x])
+    error | invalid |  | Parameters.parameter[3].value[x] | 20:24 | Object must have some content
+    error | invalid |  | Parameters.parameter[4].part | 24:17 | Array cannot be empty - the property should not be present if it has no values
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | 4:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | 8:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | 14:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[3] | 18:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[3].value.ofType(Address) | 20:24 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[4] | 22:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+== in/params-resource.json
+    error | structure |  | Parameters.parameter[0].resource.component[0] | 20:8 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/params.json
+    error | structure |  | Parameters.parameter[0] | 9:8 | Unrecognized property 'valueCodeableReference'
+    error | invalid |  | Parameters.parameter[1].resource.component | 23:10 | The property component must be a JSON Array, not an Object (at Parameters.parameter[1].resource)
+    error | structure |  | Parameters.parameter[1].resource.component | 28:12 | Unrecognized property 'valuePeriod'
+    fatal | invalid |  | Parameters.parameter[2].resource | 36:8 | Unable to find resourceType property
+    warning | invalid | All_observations_should_have_a_subject | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | 34:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)'
+== in/refcr-ext.json
+    error | structure |  | Patient.extension[0] | 10:5 | Unrecognized property 'valueCodeableReference'
+    error | structure |  | Patient.extension[1] | 18:5 | Unrecognized property 'valueCodeableReference'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | 5:4 | The extension http://example.org/ext could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | 6:35 | Example URLs are not allowed in this context (http://example.org/ext)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[1] | 16:4 | The extension http://example.org/ext could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[1].url | 17:35 | Example URLs are not allowed in this context (http://example.org/ext)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/refcr-params.json
+    error | structure |  | Parameters.parameter[0] | 10:5 | Unrecognized property 'valueCodeableReference'
+    error | structure |  | Parameters.parameter[1] | 18:5 | Unrecognized property 'valueCodeableReference'
+== in/required-choice.json
+    error | invalid |  | Questionnaire.item[1].enableWhen[0].answer[x] | 9:58 | This property must be a simple value, not a Null (answerBoolean at Questionnaire.item[1].enableWhen[0].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 9:77 | Unrecognized property 'answerString'
+    error | invalid |  | Questionnaire.item[1].enableWhen[1].answer[x] | 10:56 | This property must be a simple value, not an Array (answerBoolean at Questionnaire.item[1].enableWhen[1].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[1] | 10:75 | Unrecognized property 'answerString'
+    error | structure |  | Questionnaire.item[1].enableWhen[2] | 11:84 | Unrecognized property 'answerString'
+    error | invalid |  | Questionnaire.item[1].enableWhen[3].answer[x] | 12:61 | Error parsing JSON: the primitive value must be a boolean
+    error | structure |  | Questionnaire.item[1].enableWhen[3] | 12:80 | Unrecognized property 'answerString'
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[0] | 9:78 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|4.0.1)
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[1] | 10:76 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|4.0.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Questionnaire.item[1].enableWhen[2].answer.ofType(boolean) | 11:65 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Boolean_Value | Questionnaire.item[1].enableWhen[3].answer.ofType(boolean) | 12:61 | Boolean values must be 'true' or 'false'
+== in/shadow-padding.json
+    error | structure |  | Patient.name[0].given.extension[0] | 18:26 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[1].given.extension[0] | 35:26 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[2].given.extension[0] | 52:26 | Unrecognized property 'valueString'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 15:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 16:37 | Example URLs are not allowed in this context (http://example.org/e)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[1].given[1].extension[0] | 32:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[1].given[1].extension[0].url | 33:37 | Example URLs are not allowed in this context (http://example.org/e)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[2].given[0].extension[0] | 49:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[2].given[0].extension[0].url | 50:37 | Example URLs are not allowed in this context (http://example.org/e)
+== in/shadow-winner.json
+    error | structure |  | Observation.component[0] | 16:24 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[0] | 17:5 | Unrecognized property '_valueBoolean'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(string) | 13:5 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/split-lines.json
+    error | invalid |  | Patient.name[0].given | 4:25 | The JSON array for '0' is invalid at index {1} - must have at least one valid value
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 12:20 | Unrecognized property 'valueString'
+    error | structure |  | Patient | 19:11 | Unrecognized property 'deceasedDateTime'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 6:8 | The extension http://example.com/test could not be found so is not allowed here
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/split-value.json
+    error | structure |  | Observation.component[0] | 10:8 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[0] | 14:11 | Unrecognized property 'valueBoolean'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/three-variants.json
+    error | structure |  | Observation.component[0] | 13:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[0] | 16:24 | Unrecognized property 'valueBoolean'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/unknown-suffix.json
+    error | structure |  | Observation.component[0] | 13:19 | Unrecognized property 'valueFoo'
+    error | structure |  | Observation.component[1] | 20:19 | Unrecognized property 'valueFoo'
+    error | structure |  | Observation.component[1] | 21:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/wrapped.json
+    error | invalid |  | Observation.component | 8:3 | The property component must be a JSON Array, not an Object (at Observation)
+    error | structure |  | Observation.component | 13:4 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/bind-loser.json
+    error | structure |  | Observation.component[0] | 26:24 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/bind-winner.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    error | code-invalid | Unknown_Code_in | Observation.component[0].value.ofType(CodeableConcept).coding[0].code | 18:5 | Unknown code 'zzz' in the CodeSystem 'http://example.org/fhir/CodeSystem/cs'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | code-invalid | Terminology_TX_NoValid_1_CC | Observation.component[0].value.ofType(CodeableConcept) | 18:5 | None of the codings provided are in the value set 'Vs' (http://example.org/fhir/ValueSet/vs), and a coding from this value set is required) (codes = http://example.org/fhir/CodeSystem/cs#zzz)
+== in-profiled/forbid-winner.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 27:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | structure | Extension_PROF_Type | Observation.component[0].value.ofType(string) | 14:4 | The Profile 'http://example.org/fhir/StructureDefinition/p-period' definition allows for the type Period but found type string
+    error | structure | Extension_PROF_Type | Observation.component[1].value.ofType(string) | 23:4 | The Profile 'http://example.org/fhir/StructureDefinition/p-period' definition allows for the type Period but found type string
+== in-profiled/inv-loser.json
+    error | structure |  | Observation.component[0] | 21:25 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/inv-winner.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | invariant | http://example.org/fhir/StructureDefinition/p-inv#cv-1 | Observation.component[0] | 14:4 | Constraint failed: cv-1: 'A string value has fewer than 3 characters' (defined in http://example.org/fhir/StructureDefinition/p-inv)
+== in-profiled/pattern-loser.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/pattern-winner.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | value | TYPE_CHECKS_PATTERN_CC | Observation.component[0].value.ofType(CodeableConcept) | 18:5 | The pattern [system http://example.org/fhir/CodeSystem/cs, code a, and display 'null'] defined in the profile http://example.org/fhir/StructureDefinition/p-pattern not found. Issues: [ValidationMessage[level=ERROR,type=VALUE,location=Observation.component[0].value.ofType(CodeableConcept).coding.code,message=Value is 'b' but is fixed to 'a' in the profile http://example.org/fhir/StructureDefinition/p-pattern#Observation.component]]
+== in-profiled/pcard-loser.json
+    error | structure |  | Observation.component[0] | 19:23 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/pcard-winner.json
+    error | invalid |  | Observation.component[0].value[x] | 18:23 | This property must be a simple value, not a Null (valueString at Observation.component[0].value[x])
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | structure | Validation_VAL_Profile_Minimum | Observation.component[0] | 14:4 | Observation.component.value[x]: minimum required = 1, but only found 0 (from http://example.org/fhir/StructureDefinition/p-card)
+== in-profiled/profile.json
+    error | structure |  | Parameters.parameter[0] | 11:25 | Unrecognized property 'valueString'
+    error | structure |  | Parameters.parameter[1] | 17:25 | Unrecognized property 'valueString'
+    error | structure |  | Parameters.parameter[2] | 21:25 | Unrecognized property 'valueString'
+    error | structure | Extension_PROF_Type | Parameters.parameter[2].value.ofType(boolean) | 19:6 | The Profile 'http://example.org/fhir/StructureDefinition/p-code' definition allows for the type code but found type boolean
+== in-profiled/reorder.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 27:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/slice-loser.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/slice-winner.json
+    error | structure |  | Observation.component[0] | 21:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | invalid | Validation_VAL_Profile_NotSlice | Observation.component[0] | 14:4 | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition/p-slice and slicing is CLOSED: Observation.component[0]: Does not match slice 'str' (discriminator: (value is string))
+== in-profiled/t21.json
+    error | structure |  | Parameters.parameter[0].value[x].repeat | 14:7 | Unrecognized property 'boundsPeriod'
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 13:6 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 18:17 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 19:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 20:44 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 21:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+== in-profiled/t21one.json
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 13:6 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 15:17 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 16:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 17:44 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 18:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+== in-profiled/t21rev.json
+    error | structure |  | Parameters.parameter[0].value[x].repeat | 1:315 | Unrecognized property 'boundsPeriod'
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 1:316 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 1:208 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 1:221 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 1:260 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 1:273 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.0.1
+== in-crash/primitive-pairs.json
+    NO HL7 OUTPUT (the run aborted, see logs/)
+===== 4.3.0
+== in/bundle-entry.json
+    error | structure |  | Bundle.entry[0].resource.component[0] | 21:8 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/bundle-resources.json
+    error | invalid |  | Bundle.entry[0].resource | 6:20 | Object must have some content
+    fatal | invalid |  | Bundle.entry[0].resource | 6:20 | Unable to find resourceType property
+    fatal | invalid |  | Bundle.entry[1].resource | 9:8 | Contained resource does not appear to be a FHIR resource (unknown name 'Bogus')
+    error | invalid |  | Bundle.entry[2].resource | 14:21 | The property resource must be an Object, not an Array (at Bundle.entry[2].resource)
+    error | invalid |  | Bundle.entry[3].resource.parameter[0].resource | 22:26 | Object must have some content
+    fatal | invalid |  | Bundle.entry[3].resource.parameter[0].resource | 22:26 | Unable to find resourceType property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | 5:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[0].resource/*Resource/null*/ | 6:20 | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[1] | 8:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[1].resource/*Resource/null*/ | 9:8 | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[2] | 13:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Bundle.entry[2] | 13:6 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Bundle.entry[3].resource/*Parameters/null*/.parameter[0] | 20:12 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[0] | 5:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[1] | 8:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[2] | 13:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[3] | 16:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+== in/card-loser.json
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 18:26 | Unrecognized property 'answerString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Questionnaire | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/card-winner.json
+    error | invalid |  | Questionnaire.item[1].enableWhen[0].answer[x] | 17:27 | This property must be a simple value, not a Null (answerBoolean at Questionnaire.item[1].enableWhen[0].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 18:25 | Unrecognized property 'answerString'
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[0] | 14:6 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|4.3.0)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Questionnaire | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/choice-permuted.json
+    error | structure |  | Observation.extension[0] | 103:5 | Unrecognized property 'valueReference'
+    error | structure |  | Observation.component[0] | 26:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 41:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[2] | 54:5 | Unrecognized property 'valueCodeableConcept'
+    error | structure |  | Observation.component[3] | 70:24 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[3] | 71:21 | Unrecognized property 'valueInteger'
+    error | structure |  | Observation.component[4] | 83:27 | Unrecognized property 'valueDateTime'
+    error | structure |  | Observation.component[5] | 96:27 | Unrecognized property 'valueDateTime'
+    error | structure | Extension_EXT_Type | Observation.extension[0] | 100:4 | The Extension 'http://hl7.org/fhir/StructureDefinition/workflow-episodeOfCare' definition allows for the types [Reference] but found type string
+    warning | structure | Reference_REF_NoDisplay | Observation.extension[0].value.ofType(string) | 102:22 | A Reference without an actual reference or identifier should have a display
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.category: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.3.0)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Observation | 1:2 | Slice 'Observation.category:VSCat': a matching slice is required, but not found (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.3.0). Note that other slices are allowed in addition to this required slice
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.3.0)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.effective[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|4.3.0)
+    warning | code-invalid | Terminology_TX_NoValid_17 | Observation.component[0].value.ofType(string) | 29:22 | The value provided ('a') was not found in the value set 'Vital Signs Units' (http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'a' in the ValueSet 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0'; The provided code '#a' was not found in the value set 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0')
+    warning | code-invalid | Terminology_TX_NoValid_17 | Observation.component[1].value.ofType(string) | 40:22 | The value provided ('a') was not found in the value set 'Vital Signs Units' (http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'a' in the ValueSet 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0'; The provided code '#a' was not found in the value set 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0')
+    warning | code-invalid | Terminology_TX_NoValid_17 | Observation.component[3].value.ofType(string) | 72:22 | The value provided ('a') was not found in the value set 'Vital Signs Units' (http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'a' in the ValueSet 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0'; The provided code '#a' was not found in the value set 'http://hl7.org/fhir/ValueSet/ucum-vitals-common|4.3.0')
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/competing-choices.json
+    error | invalid |  | Observation.component[0].value[x] | 12:25 | Object must have some content
+    error | structure |  | Observation.component[0] | 13:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[1] | 22:32 | Unrecognized property 'valueCodeableConcept'
+    error | structure |  | Observation.component[2] | 29:23 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[3].value[x] | 35:22 | Object must have some content
+    error | structure |  | Observation.component[3] | 36:23 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[4].value[x].value | 43:19 | This property must be a simple value, not an Object (value at Observation.component[4].value[x].value)
+    error | structure |  | Observation.component[4] | 45:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[5] | 51:8 | Unrecognized property 'valueRange'
+    error | structure |  | Observation.component[6] | 60:8 | Unrecognized property 'valuePeriod'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(Quantity) | 12:25 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(Quantity) | 12:25 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[3].value.ofType(Range) | 35:22 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[3].value.ofType(Range) | 35:22 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[4].value.ofType(Quantity) | 42:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[4].value.ofType(Quantity) | 42:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/contained.json
+    error | structure |  | Observation.contained[0].component[0] | 18:7 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/extension-order.json
+    error | structure |  | Patient.extension[0] | 4:52 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[1] | 5:68 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[2] | 6:52 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[2] | 6:68 | Unrecognized property 'valueCode'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | 4:69 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | 4:34 | Example URLs are not allowed in this context (http://example.org/a)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[1] | 5:69 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[1].url | 5:34 | Example URLs are not allowed in this context (http://example.org/a)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[2] | 6:89 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[2].url | 6:34 | Example URLs are not allowed in this context (http://example.org/a)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/given-multi-distinct.json
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 19:28 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 33:27 | Unrecognized property 'valueInteger'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 13:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | 14:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 27:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 28:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/given-multi.json
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 19:28 | Unrecognized property 'valueString'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 13:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | 14:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 27:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 28:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/nested-choice.json
+    error | structure |  | Observation.component[0].value[x].coding[0].extension[0] | 20:27 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[0] | 28:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[1] | 37:5 | Unrecognized property 'valueCodeableConcept'
+    warning | not-found | UNKNOWN_CODESYSTEM | Observation.component[0].value.ofType(CodeableConcept).coding[0].system | 13:5 | A definition for CodeSystem 'http://example.org/fhir/CodeSystem/cs' could not be found, so the code cannot be validated
+    error | structure | Extension_EXT_Unknown_NotHere | Observation.component[0].value.ofType(CodeableConcept).coding[0].extension[0] | 17:9 | The extension http://example.org/inner could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Observation.component[0].value.ofType(CodeableConcept).coding[0].extension[0].url | 18:42 | Example URLs are not allowed in this context (http://example.org/inner)
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Observation.component[0].value.ofType(CodeableConcept).coding[0].system | 23:56 | Example URLs are not allowed in this context (http://example.org/fhir/CodeSystem/cs)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/obs.json
+    error | structure |  | Observation.component[0] | 12:8 | Unrecognized property '_valueQuantity'
+    error | structure |  | Observation.component[1] | 24:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[2] | 33:27 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[2] | 34:8 | Unrecognized property '_valueString'
+    error | invalid |  | Observation.component[3].value[x] | 42:26 | This property must be a simple value, not a Null (valueString at Observation.component[3].value[x])
+    error | structure |  | Observation.component[3] | 43:27 | Unrecognized property 'valueBoolean'
+    error | invalid |  | Observation.component[4].value[x] | 49:26 | The property valueQuantity must be an Object, not an Array (at Observation.component[4].value[x])
+    error | structure |  | Observation.component[4] | 50:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[5] | 57:8 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[6].value[x] | 65:27 | This property must be an object, not a Null (valueString at Observation.component[6].value[x])
+    error | structure |  | Observation.component[6] | 66:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[7] | 75:26 | Unrecognized property '_valueQuantity'
+    error | structure |  | Observation.component[7] | 76:27 | Unrecognized property 'valueString'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[1].value.ofType(string) | 21:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[1].value.ofType(string) | 21:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/parameters-resources.json
+    error | invalid |  | Parameters.parameter[0].resource | 6:20 | Object must have some content
+    fatal | invalid |  | Parameters.parameter[0].resource | 6:20 | Unable to find resourceType property
+    fatal | invalid |  | Parameters.parameter[1].resource | 10:8 | Contained resource does not appear to be a FHIR resource (unknown name 'Bogus')
+    error | invalid |  | Parameters.parameter[2].value[x] | 16:23 | This property must be a simple value, not an Object (valueString at Parameters.parameter[2].value[x])
+    error | invalid |  | Parameters.parameter[3].value[x] | 20:24 | Object must have some content
+    error | invalid |  | Parameters.parameter[4].part | 24:17 | Array cannot be empty - the property should not be present if it has no values
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | 4:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | 8:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | 14:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[3] | 18:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[3].value.ofType(Address) | 20:24 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[3].value.ofType(Address) | 20:24 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[4] | 22:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+== in/params-resource.json
+    error | structure |  | Parameters.parameter[0].resource.component[0] | 20:8 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/params.json
+    error | structure |  | Parameters.parameter[0] | 9:8 | Unrecognized property 'valueCodeableReference'
+    error | invalid |  | Parameters.parameter[1].resource.component | 23:10 | The property component must be a JSON Array, not an Object (at Parameters.parameter[1].resource)
+    error | structure |  | Parameters.parameter[1].resource.component | 28:12 | Unrecognized property 'valuePeriod'
+    fatal | invalid |  | Parameters.parameter[2].resource | 36:8 | Unable to find resourceType property
+    warning | invalid | All_observations_should_have_a_subject | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | 34:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+== in/refcr-ext.json
+    error | structure |  | Patient.extension[0] | 7:5 | Unrecognized property 'valueReference'
+    error | structure |  | Patient.extension[1] | 23:5 | Unrecognized property 'valueReference'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | 5:4 | The extension http://example.org/ext could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | 6:35 | Example URLs are not allowed in this context (http://example.org/ext)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[1] | 16:4 | The extension http://example.org/ext could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[1].url | 17:35 | Example URLs are not allowed in this context (http://example.org/ext)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/refcr-params.json
+    error | structure |  | Parameters.parameter[0] | 10:5 | Unrecognized property 'valueCodeableReference'
+    error | structure |  | Parameters.parameter[1] | 18:5 | Unrecognized property 'valueCodeableReference'
+== in/required-choice.json
+    error | invalid |  | Questionnaire.item[1].enableWhen[0].answer[x] | 9:58 | This property must be a simple value, not a Null (answerBoolean at Questionnaire.item[1].enableWhen[0].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 9:77 | Unrecognized property 'answerString'
+    error | invalid |  | Questionnaire.item[1].enableWhen[1].answer[x] | 10:56 | This property must be a simple value, not an Array (answerBoolean at Questionnaire.item[1].enableWhen[1].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[1] | 10:75 | Unrecognized property 'answerString'
+    error | structure |  | Questionnaire.item[1].enableWhen[2] | 11:84 | Unrecognized property 'answerString'
+    error | invalid |  | Questionnaire.item[1].enableWhen[3].answer[x] | 12:61 | Error parsing JSON: the primitive value must be a boolean
+    error | structure |  | Questionnaire.item[1].enableWhen[3] | 12:80 | Unrecognized property 'answerString'
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[0] | 9:78 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|4.3.0)
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[1] | 10:76 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Questionnaire.item[1].enableWhen[2].answer.ofType(boolean) | 11:65 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Questionnaire.item[1].enableWhen[2].answer.ofType(boolean) | 11:65 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Boolean_Value | Questionnaire.item[1].enableWhen[3].answer.ofType(boolean) | 12:61 | Boolean values must be 'true' or 'false'
+== in/shadow-padding.json
+    error | structure |  | Patient.name[0].given.extension[0] | 18:26 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[1].given.extension[0] | 35:26 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[2].given.extension[0] | 52:26 | Unrecognized property 'valueString'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 15:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 16:37 | Example URLs are not allowed in this context (http://example.org/e)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[1].given[1].extension[0] | 32:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[1].given[1].extension[0].url | 33:37 | Example URLs are not allowed in this context (http://example.org/e)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[2].given[0].extension[0] | 49:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[2].given[0].extension[0].url | 50:37 | Example URLs are not allowed in this context (http://example.org/e)
+== in/shadow-winner.json
+    error | structure |  | Observation.component[0] | 16:24 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[0] | 17:5 | Unrecognized property '_valueBoolean'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(string) | 13:5 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(string) | 13:5 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/split-lines.json
+    error | invalid |  | Patient.name[0].given | 4:25 | The JSON array for '0' is invalid at index {1} - must have at least one valid value
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 12:20 | Unrecognized property 'valueString'
+    error | structure |  | Patient | 19:11 | Unrecognized property 'deceasedDateTime'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 6:8 | The extension http://example.com/test could not be found so is not allowed here
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/split-value.json
+    error | structure |  | Observation.component[0] | 10:8 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[0] | 14:11 | Unrecognized property 'valueBoolean'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/three-variants.json
+    error | structure |  | Observation.component[0] | 13:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[0] | 16:24 | Unrecognized property 'valueBoolean'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/unknown-suffix.json
+    error | structure |  | Observation.component[0] | 13:19 | Unrecognized property 'valueFoo'
+    error | structure |  | Observation.component[1] | 20:19 | Unrecognized property 'valueFoo'
+    error | structure |  | Observation.component[1] | 21:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/wrapped.json
+    error | invalid |  | Observation.component | 8:3 | The property component must be a JSON Array, not an Object (at Observation)
+    error | structure |  | Observation.component | 13:4 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/bind-loser.json
+    error | structure |  | Observation.component[0] | 26:24 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/bind-winner.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    error | code-invalid | Unknown_Code_in | Observation.component[0].value.ofType(CodeableConcept).coding[0].code | 18:5 | Unknown code 'zzz' in the CodeSystem 'http://example.org/fhir/CodeSystem/cs'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | code-invalid | Terminology_TX_NoValid_1_CC | Observation.component[0].value.ofType(CodeableConcept) | 18:5 | None of the codings provided are in the value set 'Vs' (http://example.org/fhir/ValueSet/vs), and a coding from this value set is required) (codes = http://example.org/fhir/CodeSystem/cs#zzz)
+== in-profiled/forbid-winner.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 27:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | structure | Extension_PROF_Type | Observation.component[0].value.ofType(string) | 14:4 | The Profile 'http://example.org/fhir/StructureDefinition/p-period' definition allows for the type Period but found type string
+    error | structure | Extension_PROF_Type | Observation.component[1].value.ofType(string) | 23:4 | The Profile 'http://example.org/fhir/StructureDefinition/p-period' definition allows for the type Period but found type string
+== in-profiled/inv-loser.json
+    error | structure |  | Observation.component[0] | 21:25 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/inv-winner.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | invariant | http://example.org/fhir/StructureDefinition/p-inv#cv-1 | Observation.component[0] | 14:4 | Constraint failed: cv-1: 'A string value has fewer than 3 characters' (defined in http://example.org/fhir/StructureDefinition/p-inv)
+== in-profiled/pattern-loser.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/pattern-winner.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | value | TYPE_CHECKS_PATTERN_CC | Observation.component[0].value.ofType(CodeableConcept) | 18:5 | The pattern [system http://example.org/fhir/CodeSystem/cs, code a, and display 'null'] defined in the profile http://example.org/fhir/StructureDefinition/p-pattern not found. Issues: [ValidationMessage[level=ERROR,type=VALUE,location=Observation.component[0].value.ofType(CodeableConcept).coding.code,message=Value is 'b' but is fixed to 'a' in the profile http://example.org/fhir/StructureDefinition/p-pattern#Observation.component]]
+== in-profiled/pcard-loser.json
+    error | structure |  | Observation.component[0] | 19:23 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/pcard-winner.json
+    error | invalid |  | Observation.component[0].value[x] | 18:23 | This property must be a simple value, not a Null (valueString at Observation.component[0].value[x])
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | structure | Validation_VAL_Profile_Minimum | Observation.component[0] | 14:4 | Observation.component.value[x]: minimum required = 1, but only found 0 (from http://example.org/fhir/StructureDefinition/p-card)
+== in-profiled/profile.json
+    error | structure |  | Parameters.parameter[0] | 11:25 | Unrecognized property 'valueString'
+    error | structure |  | Parameters.parameter[1] | 17:25 | Unrecognized property 'valueString'
+    error | structure |  | Parameters.parameter[2] | 21:25 | Unrecognized property 'valueString'
+    error | structure | Extension_PROF_Type | Parameters.parameter[2].value.ofType(boolean) | 19:6 | The Profile 'http://example.org/fhir/StructureDefinition/p-code' definition allows for the type code but found type boolean
+== in-profiled/reorder.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 27:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/slice-loser.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/slice-winner.json
+    error | structure |  | Observation.component[0] | 21:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | invalid | Validation_VAL_Profile_NotSlice | Observation.component[0] | 14:4 | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition/p-slice and slicing is CLOSED: Observation.component[0]: Does not match slice 'str' (discriminator: (value is string))
+== in-profiled/t21.json
+    error | structure |  | Parameters.parameter[0].value[x].repeat | 14:7 | Unrecognized property 'boundsPeriod'
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 13:6 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 18:17 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 19:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 20:44 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 21:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+== in-profiled/t21one.json
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 13:6 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 15:17 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 16:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 17:44 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 18:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+== in-profiled/t21rev.json
+    error | structure |  | Parameters.parameter[0].value[x].repeat | 1:315 | Unrecognized property 'boundsPeriod'
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 1:316 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 1:208 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 1:221 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 1:260 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 1:273 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|4.3.0
+== in-crash/primitive-pairs.json
+    NO HL7 OUTPUT (the run aborted, see logs/)
+===== 5.0.0
+== in/bundle-entry.json
+    error | structure |  | Bundle.entry[0].resource.component[0] | 21:8 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Bundle.entry[0].resource/*Observation/o1*/ | 8:5 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/bundle-resources.json
+    error | invalid |  | Bundle.entry[0].resource | 6:20 | Object must have some content
+    fatal | invalid |  | Bundle.entry[0].resource | 6:20 | Unable to find resourceType property
+    fatal | invalid |  | Bundle.entry[1].resource | 9:8 | Contained resource does not appear to be a FHIR resource (unknown name 'Bogus')
+    error | invalid |  | Bundle.entry[2].resource | 14:21 | The property resource must be an Object, not an Array (at Bundle.entry[2].resource)
+    error | invalid |  | Bundle.entry[3].resource.parameter[0].resource | 22:26 | Object must have some content
+    fatal | invalid |  | Bundle.entry[3].resource.parameter[0].resource | 22:26 | Unable to find resourceType property
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[0] | 5:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[0].resource/*Resource/null*/ | 6:20 | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[1] | 8:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | Resource_RES_ID_Missing | Bundle.entry[1].resource/*Resource/null*/ | 9:8 | Resource requires an id, but none is present
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-5 | Bundle.entry[2] | 13:6 | Constraint failed: bdl-5: 'must be a resource unless there's a request or response' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Bundle.entry[2] | 13:6 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Bundle.entry[3].resource/*Parameters/null*/.parameter[0] | 20:12 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-15 | Bundle | 1:2 | Constraint failed: bdl-15: 'Bundle resources where type is not transaction, transaction-response, batch, or batch-response or when the request is a POST SHALL have Bundle.entry.fullUrl populated' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3a | Bundle | 1:2 | Constraint failed: bdl-3a: 'For collections of type document, message, searchset or collection, all entries must contain resources, and not have request or response elements' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[0] | 5:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[1] | 8:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[2] | 13:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+    error | invalid | BUNDLE_BUNDLE_ENTRY_FULLURL_REQUIRED | Bundle.entry[3] | 16:6 | Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry
+== in/card-loser.json
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 18:26 | Unrecognized property 'answerString'
+== in/card-winner.json
+    error | invalid |  | Questionnaire.item[1].enableWhen[0].answer[x] | 17:27 | This property must be a simple value, not a Null (answerBoolean at Questionnaire.item[1].enableWhen[0].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 18:25 | Unrecognized property 'answerString'
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[0] | 14:6 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|5.0.0)
+== in/choice-permuted.json
+    error | structure |  | Observation.extension[0] | 103:5 | Unrecognized property 'valueReference'
+    error | structure |  | Observation.component[0] | 26:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 41:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[2] | 54:5 | Unrecognized property 'valueCodeableConcept'
+    error | structure |  | Observation.component[3] | 70:24 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[3] | 71:21 | Unrecognized property 'valueInteger'
+    error | structure |  | Observation.component[4] | 83:27 | Unrecognized property 'valueDateTime'
+    error | structure |  | Observation.component[5] | 96:27 | Unrecognized property 'valueDateTime'
+    error | structure | Extension_EXT_Type | Observation.extension[0] | 100:4 | The Extension 'http://hl7.org/fhir/StructureDefinition/workflow-episodeOfCare' definition allows for the types [Reference] but found type string
+    warning | structure | Reference_REF_NoDisplay | Observation.extension[0].value.ofType(string) | 102:22 | A Reference without an actual reference or identifier should have a display
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Reference#ref-2 | Observation.extension[0].value.ofType(string) | 102:22 | Constraint failed: ref-2: 'At least one of reference, identifier and display SHALL be present (unless an extension is provided).' (defined in http://hl7.org/fhir/StructureDefinition/Reference)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.category: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|5.0.0)
+    error | structure | Validation_VAL_Profile_Minimum_SLICE | Observation | 1:2 | Slice 'Observation.category:VSCat': a matching slice is required, but not found (from http://hl7.org/fhir/StructureDefinition/bodyheight|5.0.0). Note that other slices are allowed in addition to this required slice
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|5.0.0)
+    error | structure | Validation_VAL_Profile_Minimum | Observation | 1:2 | Observation.effective[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/bodyheight|5.0.0)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/competing-choices.json
+    error | invalid |  | Observation.component[0].value[x] | 12:25 | Object must have some content
+    error | structure |  | Observation.component[0] | 13:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[1] | 22:32 | Unrecognized property 'valueCodeableConcept'
+    error | structure |  | Observation.component[2] | 29:23 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[3].value[x] | 35:22 | Object must have some content
+    error | structure |  | Observation.component[3] | 36:23 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[4].value[x].value | 43:19 | This property must be a simple value, not an Object (value at Observation.component[4].value[x].value)
+    error | structure |  | Observation.component[4] | 45:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[5] | 51:8 | Unrecognized property 'valueRange'
+    error | structure |  | Observation.component[6] | 60:8 | Unrecognized property 'valuePeriod'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(Quantity) | 12:25 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[3].value.ofType(Range) | 35:22 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[4].value.ofType(Quantity) | 42:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/contained.json
+    error | structure |  | Observation.contained[0].component[0] | 18:7 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation.contained[0]/*Observation/o1*/ | 5:4 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/extension-order.json
+    error | structure |  | Patient.extension[0] | 4:52 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[1] | 5:68 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[2] | 6:52 | Unrecognized property 'valueString'
+    error | structure |  | Patient.extension[2] | 6:68 | Unrecognized property 'valueCode'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | 4:69 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | 4:34 | Example URLs are not allowed in this context (http://example.org/a)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[1] | 5:69 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[1].url | 5:34 | Example URLs are not allowed in this context (http://example.org/a)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[2] | 6:89 | The extension http://example.org/a could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[2].url | 6:34 | Example URLs are not allowed in this context (http://example.org/a)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/given-multi-distinct.json
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 19:28 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 33:27 | Unrecognized property 'valueInteger'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 13:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | 14:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 27:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 28:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/given-multi.json
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 19:28 | Unrecognized property 'valueString'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 13:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[0].extension[0].url | 14:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 27:8 | The extension http://example.org/outer could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 28:41 | Example URLs are not allowed in this context (http://example.org/outer)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/nested-choice.json
+    error | structure |  | Observation.component[0].value[x].coding[0].extension[0] | 20:27 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[0] | 28:26 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[1] | 37:5 | Unrecognized property 'valueCodeableConcept'
+    warning | not-found | UNKNOWN_CODESYSTEM | Observation.component[0].value.ofType(CodeableConcept).coding[0].system | 13:5 | A definition for CodeSystem 'http://example.org/fhir/CodeSystem/cs' could not be found, so the code cannot be validated
+    error | structure | Extension_EXT_Unknown_NotHere | Observation.component[0].value.ofType(CodeableConcept).coding[0].extension[0] | 17:9 | The extension http://example.org/inner could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Observation.component[0].value.ofType(CodeableConcept).coding[0].extension[0].url | 18:42 | Example URLs are not allowed in this context (http://example.org/inner)
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Observation.component[0].value.ofType(CodeableConcept).coding[0].system | 23:56 | Example URLs are not allowed in this context (http://example.org/fhir/CodeSystem/cs)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/obs.json
+    error | structure |  | Observation.component[0] | 12:8 | Unrecognized property '_valueQuantity'
+    error | structure |  | Observation.component[1] | 24:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[2] | 33:27 | Unrecognized property 'valueString'
+    error | structure |  | Observation.component[2] | 34:8 | Unrecognized property '_valueString'
+    error | invalid |  | Observation.component[3].value[x] | 42:26 | This property must be a simple value, not a Null (valueString at Observation.component[3].value[x])
+    error | structure |  | Observation.component[3] | 43:27 | Unrecognized property 'valueBoolean'
+    error | invalid |  | Observation.component[4].value[x] | 49:26 | The property valueQuantity must be an Object, not an Array (at Observation.component[4].value[x])
+    error | structure |  | Observation.component[4] | 50:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[5] | 57:8 | Unrecognized property 'valuePeriod'
+    error | invalid |  | Observation.component[6].value[x] | 65:27 | This property must be an object, not a Null (valueString at Observation.component[6].value[x])
+    error | structure |  | Observation.component[6] | 66:27 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[7] | 75:26 | Unrecognized property '_valueQuantity'
+    error | structure |  | Observation.component[7] | 76:27 | Unrecognized property 'valueString'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[1].value.ofType(string) | 21:8 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/parameters-resources.json
+    error | invalid |  | Parameters.parameter[0].resource | 6:20 | Object must have some content
+    fatal | invalid |  | Parameters.parameter[0].resource | 6:20 | Unable to find resourceType property
+    fatal | invalid |  | Parameters.parameter[1].resource | 10:8 | Contained resource does not appear to be a FHIR resource (unknown name 'Bogus')
+    error | invalid |  | Parameters.parameter[2].value[x] | 16:23 | This property must be a simple value, not an Object (valueString at Parameters.parameter[2].value[x])
+    error | invalid |  | Parameters.parameter[3].value[x] | 20:24 | Object must have some content
+    error | invalid |  | Parameters.parameter[4].part | 24:17 | Array cannot be empty - the property should not be present if it has no values
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[0] | 4:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[1] | 8:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | 14:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[3] | 18:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Parameters.parameter[3].value.ofType(Address) | 20:24 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[4] | 22:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+== in/params-resource.json
+    error | structure |  | Parameters.parameter[0].resource.component[0] | 20:8 | Unrecognized property 'valuePeriod'
+    warning | invalid | All_observations_should_have_a_subject | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Parameters.parameter[0].resource/*Observation/o1*/ | 7:5 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/params.json
+    error | structure |  | Parameters.parameter[0] | 6:8 | Unrecognized property 'valueReference'
+    error | invalid |  | Parameters.parameter[1].resource.component | 23:10 | The property component must be a JSON Array, not an Object (at Parameters.parameter[1].resource)
+    error | structure |  | Parameters.parameter[1].resource.component | 28:12 | Unrecognized property 'valuePeriod'
+    fatal | invalid |  | Parameters.parameter[2].resource | 36:8 | Unable to find resourceType property
+    warning | invalid | All_observations_should_have_a_subject | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Parameters.parameter[1].resource/*Observation/null*/ | 17:8 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Parameters#inv-1 | Parameters.parameter[2] | 34:6 | Constraint failed: inv-1: 'A parameter must have one and only one of (value, resource, part)' (defined in http://hl7.org/fhir/StructureDefinition/Parameters)
+== in/refcr-ext.json
+    error | structure |  | Patient.extension[0] | 7:5 | Unrecognized property 'valueReference'
+    error | structure |  | Patient.extension[1] | 23:5 | Unrecognized property 'valueReference'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[0] | 5:4 | The extension http://example.org/ext could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[0].url | 6:35 | Example URLs are not allowed in this context (http://example.org/ext)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.extension[1] | 16:4 | The extension http://example.org/ext could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.extension[1].url | 17:35 | Example URLs are not allowed in this context (http://example.org/ext)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/refcr-params.json
+    error | structure |  | Parameters.parameter[0] | 7:5 | Unrecognized property 'valueReference'
+    error | structure |  | Parameters.parameter[1] | 23:5 | Unrecognized property 'valueReference'
+== in/required-choice.json
+    error | invalid |  | Questionnaire.item[1].enableWhen[0].answer[x] | 9:58 | This property must be a simple value, not a Null (answerBoolean at Questionnaire.item[1].enableWhen[0].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[0] | 9:77 | Unrecognized property 'answerString'
+    error | invalid |  | Questionnaire.item[1].enableWhen[1].answer[x] | 10:56 | This property must be a simple value, not an Array (answerBoolean at Questionnaire.item[1].enableWhen[1].answer[x])
+    error | structure |  | Questionnaire.item[1].enableWhen[1] | 10:75 | Unrecognized property 'answerString'
+    error | structure |  | Questionnaire.item[1].enableWhen[2] | 11:84 | Unrecognized property 'answerString'
+    error | invalid |  | Questionnaire.item[1].enableWhen[3].answer[x] | 12:61 | Error parsing JSON: the primitive value must be a boolean
+    error | structure |  | Questionnaire.item[1].enableWhen[3] | 12:80 | Unrecognized property 'answerString'
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[0] | 9:78 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|5.0.0)
+    error | structure | Validation_VAL_Profile_Minimum | Questionnaire.item[1].enableWhen[1] | 10:76 | Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|5.0.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Questionnaire.item[1].enableWhen[2].answer.ofType(boolean) | 11:65 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invalid | Type_Specific_Checks_DT_Boolean_Value | Questionnaire.item[1].enableWhen[3].answer.ofType(boolean) | 12:61 | Boolean values must be 'true' or 'false'
+== in/shadow-padding.json
+    error | structure |  | Patient.name[0].given.extension[0] | 18:26 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[1].given.extension[0] | 35:26 | Unrecognized property 'valueString'
+    error | structure |  | Patient.name[2].given.extension[0] | 52:26 | Unrecognized property 'valueString'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[1].extension[0] | 15:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[0].given[1].extension[0].url | 16:37 | Example URLs are not allowed in this context (http://example.org/e)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[1].given[1].extension[0] | 32:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[1].given[1].extension[0].url | 33:37 | Example URLs are not allowed in this context (http://example.org/e)
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[2].given[0].extension[0] | 49:8 | The extension http://example.org/e could not be found so is not allowed here
+    error | invalid | TYPE_SPECIFIC_CHECKS_DT_URL_EXAMPLE | Patient.name[2].given[0].extension[0].url | 50:37 | Example URLs are not allowed in this context (http://example.org/e)
+== in/shadow-winner.json
+    error | structure |  | Observation.component[0] | 16:24 | Unrecognized property 'valueBoolean'
+    error | structure |  | Observation.component[0] | 17:5 | Unrecognized property '_valueBoolean'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Observation.component[0].value.ofType(string) | 13:5 | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/split-lines.json
+    error | invalid |  | Patient.name[0].given | 4:25 | The JSON array for '0' is invalid at index {1} - must have at least one valid value
+    error | structure |  | Patient.name[0].given.extension[0].extension[0] | 12:20 | Unrecognized property 'valueString'
+    error | structure |  | Patient | 19:11 | Unrecognized property 'deceasedDateTime'
+    error | structure | Extension_EXT_Unknown_NotHere | Patient.name[0].given[0].extension[0] | 6:8 | The extension http://example.com/test could not be found so is not allowed here
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Patient | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== in/split-value.json
+    error | structure |  | Observation.component[0] | 10:8 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[0] | 14:11 | Unrecognized property 'valueBoolean'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/three-variants.json
+    error | structure |  | Observation.component[0] | 13:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[0] | 16:24 | Unrecognized property 'valueBoolean'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/unknown-suffix.json
+    error | structure |  | Observation.component[0] | 13:19 | Unrecognized property 'valueFoo'
+    error | structure |  | Observation.component[1] | 20:19 | Unrecognized property 'valueFoo'
+    error | structure |  | Observation.component[1] | 21:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in/wrapped.json
+    error | invalid |  | Observation.component | 8:3 | The property component must be a JSON Array, not an Object (at Observation)
+    error | structure |  | Observation.component | 13:4 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/bind-loser.json
+    error | structure |  | Observation.component[0] | 26:24 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/bind-winner.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    error | code-invalid | Unknown_Code_in | Observation.component[0].value.ofType(CodeableConcept).coding[0].code | 18:5 | Unknown code 'zzz' in the CodeSystem 'http://example.org/fhir/CodeSystem/cs'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | code-invalid | Terminology_TX_NoValid_1_CC | Observation.component[0].value.ofType(CodeableConcept) | 18:5 | None of the codings provided are in the value set 'Vs' (http://example.org/fhir/ValueSet/vs), and a coding from this value set is required) (codes = http://example.org/fhir/CodeSystem/cs#zzz)
+== in-profiled/forbid-winner.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 27:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | structure | Extension_PROF_Type | Observation.component[0].value.ofType(string) | 14:4 | The Profile 'http://example.org/fhir/StructureDefinition/p-period' definition allows for the type Period but found type string
+    error | structure | Extension_PROF_Type | Observation.component[1].value.ofType(string) | 23:4 | The Profile 'http://example.org/fhir/StructureDefinition/p-period' definition allows for the type Period but found type string
+== in-profiled/inv-loser.json
+    error | structure |  | Observation.component[0] | 21:25 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/inv-winner.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | invariant | http://example.org/fhir/StructureDefinition/p-inv#cv-1 | Observation.component[0] | 14:4 | Constraint failed: cv-1: 'A string value has fewer than 3 characters' (defined in http://example.org/fhir/StructureDefinition/p-inv)
+== in-profiled/pattern-loser.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/pattern-winner.json
+    error | structure |  | Observation.component[0] | 26:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | value | TYPE_CHECKS_PATTERN_CC | Observation.component[0].value.ofType(CodeableConcept) | 18:5 | The pattern [system http://example.org/fhir/CodeSystem/cs, code a, and display 'null'] defined in the profile http://example.org/fhir/StructureDefinition/p-pattern not found. Issues: [ValidationMessage[level=ERROR,type=VALUE,location=Observation.component[0].value.ofType(CodeableConcept).coding.code,message=Value is 'b' but is fixed to 'a' in the profile http://example.org/fhir/StructureDefinition/p-pattern#Observation.component]]
+== in-profiled/pcard-loser.json
+    error | structure |  | Observation.component[0] | 19:23 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/pcard-winner.json
+    error | invalid |  | Observation.component[0].value[x] | 18:23 | This property must be a simple value, not a Null (valueString at Observation.component[0].value[x])
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | structure | Validation_VAL_Profile_Minimum | Observation.component[0] | 14:4 | Observation.component.value[x]: minimum required = 1, but only found 0 (from http://example.org/fhir/StructureDefinition/p-card)
+== in-profiled/profile.json
+    error | structure |  | Parameters.parameter[0] | 11:25 | Unrecognized property 'valueString'
+    error | structure |  | Parameters.parameter[1] | 17:25 | Unrecognized property 'valueString'
+    error | structure |  | Parameters.parameter[2] | 21:25 | Unrecognized property 'valueString'
+    error | structure | Extension_PROF_Type | Parameters.parameter[2].value.ofType(boolean) | 19:6 | The Profile 'http://example.org/fhir/StructureDefinition/p-code' definition allows for the type code but found type boolean
+== in-profiled/reorder.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    error | structure |  | Observation.component[1] | 27:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/slice-loser.json
+    error | structure |  | Observation.component[0] | 19:5 | Unrecognized property 'valuePeriod'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+== in-profiled/slice-winner.json
+    error | structure |  | Observation.component[0] | 21:22 | Unrecognized property 'valueString'
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6 | Observation | 1:2 | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning | invalid | All_observations_should_have_a_subject | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a subject
+    warning | invalid | All_observations_should_have_a_performer | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have a performer
+    warning | invalid | All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod | Observation | 1:2 | Best Practice Recommendation: In general, all observations should have an effective[x] ()
+    error | invalid | Validation_VAL_Profile_NotSlice | Observation.component[0] | 14:4 | This element does not match any known slice defined in the profile http://example.org/fhir/StructureDefinition/p-slice and slicing is CLOSED: Observation.component[0]: Does not match slice 'str' (discriminator: (value is string))
+== in-profiled/t21.json
+    error | structure |  | Parameters.parameter[0].value[x].repeat | 14:7 | Unrecognized property 'boundsPeriod'
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 13:6 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 18:17 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 19:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 20:44 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 21:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+== in-profiled/t21one.json
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 13:6 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 15:17 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 16:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 17:44 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 18:18 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+== in-profiled/t21rev.json
+    error | structure |  | Parameters.parameter[0].value[x].repeat | 1:315 | Unrecognized property 'boundsPeriod'
+    error | structure | Extension_PROF_Type | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration) | 1:316 | The Profile 'http://example.org/fhir/StructureDefinition/t-t21' definition allows for the type Period but found type Duration
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).value | 1:208 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).unit | 1:221 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).system | 1:260 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+    error | not-supported | Validation_VAL_Profile_NotAllowed | Parameters.parameter[0].value.ofType(Timing).repeat.bounds.ofType(Duration).code | 1:273 | This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Period|5.0.0
+== in-crash/primitive-pairs.json
+    NO HL7 OUTPUT (the run aborted, see logs/)

@@ -1,0 +1,42 @@
+{
+ "resourceType": "Patient",
+ "id": "given-multi",
+ "name": [
+  {
+   "given": [
+    "A",
+    "B"
+   ],
+   "_given": [
+    {
+     "extension": [
+      {
+       "url": "http://example.org/outer",
+       "extension": [
+        {
+         "url": "inner",
+         "valueBoolean": true,
+         "valueString": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "extension": [
+      {
+       "url": "http://example.org/outer",
+       "extension": [
+        {
+         "url": "inner",
+         "valueBoolean": true,
+         "valueString": "x"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

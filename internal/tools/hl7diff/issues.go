@@ -35,6 +35,7 @@ type HL7Issue struct {
 	HasID    bool
 	Code     string
 	Location string // normalized to gofhir syntax
+	Written  string // location as HL7 wrote it, with the resource type of each embedded resource ("resource/*Patient/p1*/")
 	Text     string
 }
 
@@ -171,7 +172,7 @@ func ReadHL7(path string) (HL7Run, error) {
 			}
 			run.Errors[file] = append(run.Errors[file], HL7Issue{
 				File: file, Severity: i.Severity, Key: key, HasID: id != "", Code: i.Code,
-				Location: NormalizeHL7Location(loc), Text: i.Details.Text,
+				Location: NormalizeHL7Location(loc), Written: loc, Text: i.Details.Text,
 			})
 		}
 	}

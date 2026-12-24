@@ -76,13 +76,14 @@ func sliceChoiceCases() []extValueCase {
 			want: []at{notAllowed("Patient.extension[0].valueString", "ext-t10b", "Coding", "string")}},
 		{name: "t11 only the primitive extension", data: `{"resourceType":"Parameters","id":"t11","meta":{"profile":["http://example.org/fhir/StructureDefinition/p-t2"]},"parameter":[{"name":"op","_valueString":{"id":"v"}}]}`,
 			want: []at{notAllowed("Parameters.parameter[0].valueString", "p-t2", "code", "string"), ele1("Parameters.parameter[0].valueString")}},
-		// t12: #196 (plan 2026-11-01-held-meta-profile.md, §2 y §3) revierte lo que fijaba #187. Antes el perfil
-		// decidía cuál variante era «el valor» y la otra salía como elemento desconocido. Según
-		// formats.html#choice las dos son claves de tipo del mismo elemento: una exclusión mutua en el objeto, el
-		// tipo de valueString contra el perfil, y ningún «Unknown element».
+		// t12: #196 (plan 2026-11-01-held-meta-profile.md, §2 y §3) revirtió lo que fijaba #187: el perfil no decide cuál variante es
+		// «el valor». Plan 2026-12-20-choice-variant-selection.md (v4): tampoco la lee gofhir como HL7 7.0.8, que conserva la
+		// primera variante del orden de la BASE (code antes que string; manifiesto, in-profiled/profile) y descarta valueString: un
+		// descarte por clave en el objeto, sin tipo contra el perfil sobre la descartada y sin «Unknown element».
 		{name: "t12 allowed and not allowed together", data: `{"resourceType":"Parameters","id":"t12","meta":{"profile":["http://example.org/fhir/StructureDefinition/p-t1"]},"parameter":[{"name":"x","valueCode":"a","valueString":"a"}]}`,
-			want:   []at{{id: issue.DiagStructureChoiceMutualExclusion, expr: "Parameters.parameter[0]", text: "valueCode, valueString"}, notAllowed("Parameters.parameter[0].valueString", "p-t1", "code", "string")},
-			absent: []at{unknown("Parameters.parameter[0].valueString"), {id: issue.DiagCardinalityMax, expr: "Parameters.parameter[0].value[x]"}}},
+			want: []at{{id: issue.DiagStructureChoiceMutualExclusion, expr: "Parameters.parameter[0]",
+				text: "'valueString' is not read: only one variant of choice type 'value[x]' is allowed, and 'valueCode' is the one read"}},
+			absent: []at{notAllowedAt("Parameters.parameter[0].valueString"), unknown("Parameters.parameter[0].valueString"), {id: issue.DiagCardinalityMax, expr: "Parameters.parameter[0].value[x]"}}},
 		{name: "t13 two profiles", data: `{"resourceType":"Parameters","id":"t13","meta":{"profile":["http://example.org/fhir/StructureDefinition/p-ha","http://example.org/fhir/StructureDefinition/p-hb"]},"parameter":[{"name":"x","valueInteger":1}]}`,
 			want:   []at{notAllowed("Parameters.parameter[0].valueInteger", "p-ha", "code, string", "integer"), notAllowed("Parameters.parameter[0].valueInteger", "p-hb", "code, boolean", "integer")},
 			absent: []at{unknown("Parameters.parameter[0].valueInteger")}},
@@ -117,12 +118,21 @@ func sliceChoiceCases() []extValueCase {
 		{name: "t20 value of another type, profile unrolls the value's children", data: `{"resourceType":"Parameters","id":"t20","meta":{"profile":["http://example.org/fhir/StructureDefinition/p-t20"]},"parameter":[{"name":"x","valueCodeableConcept":{"coding":[{"extension":[{"url":"http://example.org/fhir/StructureDefinition/x"}]}]}}]}`,
 			want: []at{notAllowed("Parameters.parameter[0].valueCodeableConcept", "p-t20", "Quantity", "CodeableConcept"),
 				{id: issue.DiagConstraintFailed, expr: "Parameters.parameter[0].valueCodeableConcept.coding[0].extension[0]", text: "ext-1"}}},
-		// t21: t-t21 es un perfil de Timing (un tipo de datos) usado por type.profile. El validador de HL7
-		// informa "Unrecognized property 'boundsDuration'"; la fase estructural lee la definición base del
-		// tipo de datos (no su perfil), así que informa la exclusión mutua de la base, y el error de tipo es
-		// el que nombra la regla del perfil: diferencia declarada (plan §8).
+		// t21: t-t21 es un perfil de Timing (un tipo de datos) usado por type.profile, que solo permite Period en bounds[x]. HL7 7.0.8
+		// (docs/plans/evidence/2026-12-20-choice-variant-selection/manifest, in-profiled/t21 y t21rev, y el sondeo previo t21-r4 del
+		// plan v4 §11.3) conserva boundsDuration (primera en la base: Duration, Range, Period) y descarta boundsPeriod, en los
+		// dos órdenes del JSON, aunque el perfil solo permita Period; después informa el tipo contra el perfil. Corrige lo que
+		// registraba el plan 2026-10-31-slice-choice-types.md (HL7 descartaba boundsDuration): HL7 no lee el perfil para elegir.
 		{name: "t21 data type profile, two variants of a choice element", data: `{"resourceType":"Parameters","id":"t21","meta":{"profile":["http://example.org/fhir/StructureDefinition/p-t21"]},"parameter":[{"name":"x","valueTiming":{"repeat":{"boundsPeriod":{"start":"2020-01-01"},"boundsDuration":{"value":1,"unit":"d","system":"http://unitsofmeasure.org","code":"d"}}}}]}`,
-			want: []at{notAllowed("Parameters.parameter[0].valueTiming.repeat.boundsDuration", "t-t21", "Period", "Duration")}},
+			want: []at{notAllowed("Parameters.parameter[0].valueTiming.repeat.boundsDuration", "t-t21", "Period", "Duration"),
+				{id: issue.DiagStructureChoiceMutualExclusion, expr: "Parameters.parameter[0].valueTiming.repeat",
+					text: "'boundsPeriod' is not read: only one variant of choice type 'bounds[x]' is allowed, and 'boundsDuration' is the one read"}},
+			absent: []at{notAllowedAt("Parameters.parameter[0].valueTiming.repeat.boundsPeriod")}},
+		{name: "t21rev data type profile, the other JSON order", data: `{"resourceType":"Parameters","id":"t21rev","meta":{"profile":["http://example.org/fhir/StructureDefinition/p-t21"]},"parameter":[{"name":"x","valueTiming":{"repeat":{"boundsDuration":{"value":1,"unit":"d","system":"http://unitsofmeasure.org","code":"d"},"boundsPeriod":{"start":"2020-01-01"}}}}]}`,
+			want: []at{notAllowed("Parameters.parameter[0].valueTiming.repeat.boundsDuration", "t-t21", "Period", "Duration"),
+				{id: issue.DiagStructureChoiceMutualExclusion, expr: "Parameters.parameter[0].valueTiming.repeat",
+					text: "'boundsPeriod' is not read: only one variant of choice type 'bounds[x]' is allowed, and 'boundsDuration' is the one read"}},
+			absent: []at{notAllowedAt("Parameters.parameter[0].valueTiming.repeat.boundsPeriod")}},
 		// t21one: el validador de HL7 informa exactamente esto ("The Profile '.../t-t21' definition allows
 		// for the type Period but found type Duration").
 		{name: "t21one data type profile, one variant of another type", data: `{"resourceType":"Parameters","id":"t21one","meta":{"profile":["http://example.org/fhir/StructureDefinition/p-t21"]},"parameter":[{"name":"x","valueTiming":{"repeat":{"boundsDuration":{"value":1,"unit":"d","system":"http://unitsofmeasure.org","code":"d"}}}}]}`,

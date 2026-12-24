@@ -1,0 +1,60 @@
+{
+ "resourceType": "Patient",
+ "id": "shadow-padding",
+ "name": [
+  {
+   "given": [
+    "A",
+    "B",
+    "C"
+   ],
+   "_given": [
+    null,
+    {
+     "extension": [
+      {
+       "url": "http://example.org/e",
+       "valueBoolean": true,
+       "valueString": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "given": [
+    "A"
+   ],
+   "_given": [
+    null,
+    {
+     "extension": [
+      {
+       "url": "http://example.org/e",
+       "valueBoolean": true,
+       "valueString": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "given": [
+    null,
+    "B"
+   ],
+   "_given": [
+    {
+     "extension": [
+      {
+       "url": "http://example.org/e",
+       "valueBoolean": true,
+       "valueString": "x"
+      }
+     ]
+    },
+    null
+   ]
+  }
+ ]
+}

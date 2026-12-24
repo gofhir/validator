@@ -1,0 +1,480 @@
+===== 4.0.1
+== in/bundle-entry.json
+    keep valueString at Bundle.entry[0].resource.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Bundle.entry.resource.component', 'valuePeriod')]
+== in/bundle-resources.json
+    HL7 unrecognized: []
+== in/card-loser.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString')]
+== in/card-winner.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString')]
+== in/choice-permuted.json
+    keep valueString at Observation.extension[0]; discard valueReference
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    keep valueQuantity at Observation.component[2]; discard valueCodeableConcept
+    keep valueString at Observation.component[3]; discard valueBoolean, valueInteger
+    keep valueTime at Observation.component[4]; discard valueDateTime
+    keep valueTime at Observation.component[5]; discard valueDateTime
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valueDateTime'), ('Observation.component', 'valueDateTime'), ('Observation.component', 'valueInteger'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.extension', 'valueReference')]
+== in/competing-choices.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    keep valueQuantity at Observation.component[1]; discard valueCodeableConcept
+    keep valueString at Observation.component[2]; discard valuePeriod
+    keep valueRange at Observation.component[3]; discard valuePeriod
+    keep valueQuantity at Observation.component[4]; discard valueString
+    keep valueString at Observation.component[5]; discard valueRange
+    keep valueString at Observation.component[6]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valueRange'), ('Observation.component', 'valueString'), ('Observation.component', 'valueString')]
+== in/contained.json
+    keep valueString at Observation.contained[0].component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.contained.component', 'valuePeriod')]
+== in/extension-order.json
+    keep valueCode at Patient.extension[0]; discard valueString
+    keep valueCode at Patient.extension[1]; discard valueString
+    keep valueBoolean at Patient.extension[2]; discard valueCode, valueString
+    HL7 unrecognized: [('Patient.extension', 'valueCode'), ('Patient.extension', 'valueString'), ('Patient.extension', 'valueString'), ('Patient.extension', 'valueString')]
+== in/given-multi-distinct.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueInteger
+    HL7 unrecognized: [('Patient.name.given.extension.extension', 'valueInteger'), ('Patient.name.given.extension.extension', 'valueString')]
+== in/given-multi.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    HL7 unrecognized: [('Patient.name.given.extension.extension', 'valueString')]
+    CONTRADICTION missing discard in HL7: [('Patient.name.given.extension.extension', 'valueString')]
+== in/nested-choice.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    keep valueBoolean at Observation.component[0].value[x].coding[0].extension[0]; discard valueString
+    keep valueQuantity at Observation.component[1]; discard valueCodeableConcept
+    HL7 unrecognized: [('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valueString'), ('Observation.component.value[x].coding.extension', 'valueString')]
+== in/obs.json
+    keep valueString at Observation.component[1]; discard valueBoolean
+    keep valueQuantity at Observation.component[2]; discard valueString, _valueString
+    keep valueString at Observation.component[3]; discard valueBoolean
+    keep valueQuantity at Observation.component[4]; discard valueBoolean
+    keep valueString at Observation.component[5]; discard valuePeriod
+    keep valueString at Observation.component[6]; discard valueBoolean
+    keep valueQuantity at Observation.component[7]; discard valueString
+    HL7 unrecognized: [('Observation.component', '_valueQuantity'), ('Observation.component', '_valueQuantity'), ('Observation.component', '_valueString'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valueString'), ('Observation.component', 'valueString')]
+    other unrecognized (not a competing variant): Observation.component _valueQuantity x2
+== in/parameters-resources.json
+    HL7 unrecognized: []
+== in/params-resource.json
+    keep valueString at Parameters.parameter[0].resource.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Parameters.parameter.resource.component', 'valuePeriod')]
+== in/params.json
+    keep valueString at Parameters.parameter[1].resource.component; discard valuePeriod
+    HL7 unrecognized: [('Parameters.parameter', 'valueCodeableReference'), ('Parameters.parameter.resource.component', 'valuePeriod')]
+    other unrecognized (not a competing variant): Parameters.parameter valueCodeableReference x1
+== in/refcr-ext.json
+    HL7 unrecognized: [('Patient.extension', 'valueCodeableReference'), ('Patient.extension', 'valueCodeableReference')]
+    other unrecognized (not a competing variant): Patient.extension valueCodeableReference x2
+== in/refcr-params.json
+    HL7 unrecognized: [('Parameters.parameter', 'valueCodeableReference'), ('Parameters.parameter', 'valueCodeableReference')]
+    other unrecognized (not a competing variant): Parameters.parameter valueCodeableReference x2
+== in/required-choice.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[1]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[2]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[3]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString')]
+== in/shadow-padding.json
+    keep valueBoolean at Patient.name[0].given.extension[0]; discard valueString
+    keep valueBoolean at Patient.name[1].given.extension[0]; discard valueString
+    keep valueBoolean at Patient.name[2].given.extension[0]; discard valueString
+    HL7 unrecognized: [('Patient.name.given.extension', 'valueString'), ('Patient.name.given.extension', 'valueString'), ('Patient.name.given.extension', 'valueString')]
+== in/shadow-winner.json
+    keep valueString at Observation.component[0]; discard valueBoolean, _valueBoolean
+    HL7 unrecognized: [('Observation.component', '_valueBoolean'), ('Observation.component', 'valueBoolean')]
+== in/split-lines.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep deceasedBoolean at Patient; discard deceasedDateTime
+    HL7 unrecognized: [('Patient', 'deceasedDateTime'), ('Patient.name.given.extension.extension', 'valueString')]
+== in/split-value.json
+    keep valueString at Observation.component[0]; discard valueBoolean, valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod')]
+== in/three-variants.json
+    keep valueString at Observation.component[0]; discard valueBoolean, valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod')]
+== in/unknown-suffix.json
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueFoo'), ('Observation.component', 'valueFoo'), ('Observation.component', 'valuePeriod')]
+    other unrecognized (not a competing variant): Observation.component valueFoo x2
+== in/wrapped.json
+    keep valueString at Observation.component; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/bind-loser.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/bind-winner.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/forbid-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod')]
+== in-profiled/inv-loser.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/inv-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/pattern-loser.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/pattern-winner.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/pcard-loser.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/pcard-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/profile.json
+    keep valueCode at Parameters.parameter[0]; discard valueString
+    keep valueCode at Parameters.parameter[1]; discard valueString
+    keep valueBoolean at Parameters.parameter[2]; discard valueString
+    HL7 unrecognized: [('Parameters.parameter', 'valueString'), ('Parameters.parameter', 'valueString'), ('Parameters.parameter', 'valueString')]
+== in-profiled/reorder.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod')]
+== in-profiled/slice-loser.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/slice-winner.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/t21.json
+    keep boundsDuration at Parameters.parameter[0].value[x].repeat; discard boundsPeriod
+    HL7 unrecognized: [('Parameters.parameter.value[x].repeat', 'boundsPeriod')]
+== in-profiled/t21one.json
+    HL7 unrecognized: []
+== in-profiled/t21rev.json
+    keep boundsDuration at Parameters.parameter[0].value[x].repeat; discard boundsPeriod
+    HL7 unrecognized: [('Parameters.parameter.value[x].repeat', 'boundsPeriod')]
+===== 4.3.0
+== in/bundle-entry.json
+    keep valueString at Bundle.entry[0].resource.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Bundle.entry.resource.component', 'valuePeriod')]
+== in/bundle-resources.json
+    HL7 unrecognized: []
+== in/card-loser.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString')]
+== in/card-winner.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString')]
+== in/choice-permuted.json
+    keep valueString at Observation.extension[0]; discard valueReference
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    keep valueQuantity at Observation.component[2]; discard valueCodeableConcept
+    keep valueString at Observation.component[3]; discard valueBoolean, valueInteger
+    keep valueTime at Observation.component[4]; discard valueDateTime
+    keep valueTime at Observation.component[5]; discard valueDateTime
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valueDateTime'), ('Observation.component', 'valueDateTime'), ('Observation.component', 'valueInteger'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.extension', 'valueReference')]
+== in/competing-choices.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    keep valueQuantity at Observation.component[1]; discard valueCodeableConcept
+    keep valueString at Observation.component[2]; discard valuePeriod
+    keep valueRange at Observation.component[3]; discard valuePeriod
+    keep valueQuantity at Observation.component[4]; discard valueString
+    keep valueString at Observation.component[5]; discard valueRange
+    keep valueString at Observation.component[6]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valueRange'), ('Observation.component', 'valueString'), ('Observation.component', 'valueString')]
+== in/contained.json
+    keep valueString at Observation.contained[0].component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.contained.component', 'valuePeriod')]
+== in/extension-order.json
+    keep valueCode at Patient.extension[0]; discard valueString
+    keep valueCode at Patient.extension[1]; discard valueString
+    keep valueBoolean at Patient.extension[2]; discard valueCode, valueString
+    HL7 unrecognized: [('Patient.extension', 'valueCode'), ('Patient.extension', 'valueString'), ('Patient.extension', 'valueString'), ('Patient.extension', 'valueString')]
+== in/given-multi-distinct.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueInteger
+    HL7 unrecognized: [('Patient.name.given.extension.extension', 'valueInteger'), ('Patient.name.given.extension.extension', 'valueString')]
+== in/given-multi.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    HL7 unrecognized: [('Patient.name.given.extension.extension', 'valueString')]
+    CONTRADICTION missing discard in HL7: [('Patient.name.given.extension.extension', 'valueString')]
+== in/nested-choice.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    keep valueBoolean at Observation.component[0].value[x].coding[0].extension[0]; discard valueString
+    keep valueQuantity at Observation.component[1]; discard valueCodeableConcept
+    HL7 unrecognized: [('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valueString'), ('Observation.component.value[x].coding.extension', 'valueString')]
+== in/obs.json
+    keep valueString at Observation.component[1]; discard valueBoolean
+    keep valueQuantity at Observation.component[2]; discard valueString, _valueString
+    keep valueString at Observation.component[3]; discard valueBoolean
+    keep valueQuantity at Observation.component[4]; discard valueBoolean
+    keep valueString at Observation.component[5]; discard valuePeriod
+    keep valueString at Observation.component[6]; discard valueBoolean
+    keep valueQuantity at Observation.component[7]; discard valueString
+    HL7 unrecognized: [('Observation.component', '_valueQuantity'), ('Observation.component', '_valueQuantity'), ('Observation.component', '_valueString'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valueString'), ('Observation.component', 'valueString')]
+    other unrecognized (not a competing variant): Observation.component _valueQuantity x2
+== in/parameters-resources.json
+    HL7 unrecognized: []
+== in/params-resource.json
+    keep valueString at Parameters.parameter[0].resource.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Parameters.parameter.resource.component', 'valuePeriod')]
+== in/params.json
+    keep valueString at Parameters.parameter[1].resource.component; discard valuePeriod
+    HL7 unrecognized: [('Parameters.parameter', 'valueCodeableReference'), ('Parameters.parameter.resource.component', 'valuePeriod')]
+    other unrecognized (not a competing variant): Parameters.parameter valueCodeableReference x1
+== in/refcr-ext.json
+    keep valueCodeableReference at Patient.extension[0]; discard valueReference
+    keep valueCodeableReference at Patient.extension[1]; discard valueReference
+    HL7 unrecognized: [('Patient.extension', 'valueReference'), ('Patient.extension', 'valueReference')]
+== in/refcr-params.json
+    HL7 unrecognized: [('Parameters.parameter', 'valueCodeableReference'), ('Parameters.parameter', 'valueCodeableReference')]
+    other unrecognized (not a competing variant): Parameters.parameter valueCodeableReference x2
+== in/required-choice.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[1]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[2]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[3]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString')]
+== in/shadow-padding.json
+    keep valueBoolean at Patient.name[0].given.extension[0]; discard valueString
+    keep valueBoolean at Patient.name[1].given.extension[0]; discard valueString
+    keep valueBoolean at Patient.name[2].given.extension[0]; discard valueString
+    HL7 unrecognized: [('Patient.name.given.extension', 'valueString'), ('Patient.name.given.extension', 'valueString'), ('Patient.name.given.extension', 'valueString')]
+== in/shadow-winner.json
+    keep valueString at Observation.component[0]; discard valueBoolean, _valueBoolean
+    HL7 unrecognized: [('Observation.component', '_valueBoolean'), ('Observation.component', 'valueBoolean')]
+== in/split-lines.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep deceasedBoolean at Patient; discard deceasedDateTime
+    HL7 unrecognized: [('Patient', 'deceasedDateTime'), ('Patient.name.given.extension.extension', 'valueString')]
+== in/split-value.json
+    keep valueString at Observation.component[0]; discard valueBoolean, valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod')]
+== in/three-variants.json
+    keep valueString at Observation.component[0]; discard valueBoolean, valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod')]
+== in/unknown-suffix.json
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueFoo'), ('Observation.component', 'valueFoo'), ('Observation.component', 'valuePeriod')]
+    other unrecognized (not a competing variant): Observation.component valueFoo x2
+== in/wrapped.json
+    keep valueString at Observation.component; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/bind-loser.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/bind-winner.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/forbid-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod')]
+== in-profiled/inv-loser.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/inv-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/pattern-loser.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/pattern-winner.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/pcard-loser.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/pcard-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/profile.json
+    keep valueCode at Parameters.parameter[0]; discard valueString
+    keep valueCode at Parameters.parameter[1]; discard valueString
+    keep valueBoolean at Parameters.parameter[2]; discard valueString
+    HL7 unrecognized: [('Parameters.parameter', 'valueString'), ('Parameters.parameter', 'valueString'), ('Parameters.parameter', 'valueString')]
+== in-profiled/reorder.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod')]
+== in-profiled/slice-loser.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/slice-winner.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/t21.json
+    keep boundsDuration at Parameters.parameter[0].value[x].repeat; discard boundsPeriod
+    HL7 unrecognized: [('Parameters.parameter.value[x].repeat', 'boundsPeriod')]
+== in-profiled/t21one.json
+    HL7 unrecognized: []
+== in-profiled/t21rev.json
+    keep boundsDuration at Parameters.parameter[0].value[x].repeat; discard boundsPeriod
+    HL7 unrecognized: [('Parameters.parameter.value[x].repeat', 'boundsPeriod')]
+===== 5.0.0
+== in/bundle-entry.json
+    keep valueString at Bundle.entry[0].resource.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Bundle.entry.resource.component', 'valuePeriod')]
+== in/bundle-resources.json
+    HL7 unrecognized: []
+== in/card-loser.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString')]
+== in/card-winner.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString')]
+== in/choice-permuted.json
+    keep valueString at Observation.extension[0]; discard valueReference
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    keep valueQuantity at Observation.component[2]; discard valueCodeableConcept
+    keep valueString at Observation.component[3]; discard valueBoolean, valueInteger
+    keep valueTime at Observation.component[4]; discard valueDateTime
+    keep valueTime at Observation.component[5]; discard valueDateTime
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valueDateTime'), ('Observation.component', 'valueDateTime'), ('Observation.component', 'valueInteger'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.extension', 'valueReference')]
+== in/competing-choices.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    keep valueQuantity at Observation.component[1]; discard valueCodeableConcept
+    keep valueString at Observation.component[2]; discard valuePeriod
+    keep valueRange at Observation.component[3]; discard valuePeriod
+    keep valueQuantity at Observation.component[4]; discard valueString
+    keep valueString at Observation.component[5]; discard valueRange
+    keep valueString at Observation.component[6]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valueRange'), ('Observation.component', 'valueString'), ('Observation.component', 'valueString')]
+== in/contained.json
+    keep valueString at Observation.contained[0].component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.contained.component', 'valuePeriod')]
+== in/extension-order.json
+    keep valueCode at Patient.extension[0]; discard valueString
+    keep valueCode at Patient.extension[1]; discard valueString
+    keep valueBoolean at Patient.extension[2]; discard valueCode, valueString
+    HL7 unrecognized: [('Patient.extension', 'valueCode'), ('Patient.extension', 'valueString'), ('Patient.extension', 'valueString'), ('Patient.extension', 'valueString')]
+== in/given-multi-distinct.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueInteger
+    HL7 unrecognized: [('Patient.name.given.extension.extension', 'valueInteger'), ('Patient.name.given.extension.extension', 'valueString')]
+== in/given-multi.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    HL7 unrecognized: [('Patient.name.given.extension.extension', 'valueString')]
+    CONTRADICTION missing discard in HL7: [('Patient.name.given.extension.extension', 'valueString')]
+== in/nested-choice.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    keep valueBoolean at Observation.component[0].value[x].coding[0].extension[0]; discard valueString
+    keep valueQuantity at Observation.component[1]; discard valueCodeableConcept
+    HL7 unrecognized: [('Observation.component', 'valueCodeableConcept'), ('Observation.component', 'valueString'), ('Observation.component.value[x].coding.extension', 'valueString')]
+== in/obs.json
+    keep valueString at Observation.component[1]; discard valueBoolean
+    keep valueQuantity at Observation.component[2]; discard valueString, _valueString
+    keep valueString at Observation.component[3]; discard valueBoolean
+    keep valueQuantity at Observation.component[4]; discard valueBoolean
+    keep valueString at Observation.component[5]; discard valuePeriod
+    keep valueString at Observation.component[6]; discard valueBoolean
+    keep valueQuantity at Observation.component[7]; discard valueString
+    HL7 unrecognized: [('Observation.component', '_valueQuantity'), ('Observation.component', '_valueQuantity'), ('Observation.component', '_valueString'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod'), ('Observation.component', 'valueString'), ('Observation.component', 'valueString')]
+    other unrecognized (not a competing variant): Observation.component _valueQuantity x2
+== in/parameters-resources.json
+    HL7 unrecognized: []
+== in/params-resource.json
+    keep valueString at Parameters.parameter[0].resource.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Parameters.parameter.resource.component', 'valuePeriod')]
+== in/params.json
+    keep valueCodeableReference at Parameters.parameter[0]; discard valueReference
+    keep valueString at Parameters.parameter[1].resource.component; discard valuePeriod
+    HL7 unrecognized: [('Parameters.parameter', 'valueReference'), ('Parameters.parameter.resource.component', 'valuePeriod')]
+== in/refcr-ext.json
+    keep valueCodeableReference at Patient.extension[0]; discard valueReference
+    keep valueCodeableReference at Patient.extension[1]; discard valueReference
+    HL7 unrecognized: [('Patient.extension', 'valueReference'), ('Patient.extension', 'valueReference')]
+== in/refcr-params.json
+    keep valueCodeableReference at Parameters.parameter[0]; discard valueReference
+    keep valueCodeableReference at Parameters.parameter[1]; discard valueReference
+    HL7 unrecognized: [('Parameters.parameter', 'valueReference'), ('Parameters.parameter', 'valueReference')]
+== in/required-choice.json
+    keep answerBoolean at Questionnaire.item[1].enableWhen[0]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[1]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[2]; discard answerString
+    keep answerBoolean at Questionnaire.item[1].enableWhen[3]; discard answerString
+    HL7 unrecognized: [('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString'), ('Questionnaire.item.enableWhen', 'answerString')]
+== in/shadow-padding.json
+    keep valueBoolean at Patient.name[0].given.extension[0]; discard valueString
+    keep valueBoolean at Patient.name[1].given.extension[0]; discard valueString
+    keep valueBoolean at Patient.name[2].given.extension[0]; discard valueString
+    HL7 unrecognized: [('Patient.name.given.extension', 'valueString'), ('Patient.name.given.extension', 'valueString'), ('Patient.name.given.extension', 'valueString')]
+== in/shadow-winner.json
+    keep valueString at Observation.component[0]; discard valueBoolean, _valueBoolean
+    HL7 unrecognized: [('Observation.component', '_valueBoolean'), ('Observation.component', 'valueBoolean')]
+== in/split-lines.json
+    keep valueBoolean at Patient.name[0].given.extension[0].extension[0]; discard valueString
+    keep deceasedBoolean at Patient; discard deceasedDateTime
+    HL7 unrecognized: [('Patient', 'deceasedDateTime'), ('Patient.name.given.extension.extension', 'valueString')]
+== in/split-value.json
+    keep valueString at Observation.component[0]; discard valueBoolean, valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod')]
+== in/three-variants.json
+    keep valueString at Observation.component[0]; discard valueBoolean, valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueBoolean'), ('Observation.component', 'valuePeriod')]
+== in/unknown-suffix.json
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valueFoo'), ('Observation.component', 'valueFoo'), ('Observation.component', 'valuePeriod')]
+    other unrecognized (not a competing variant): Observation.component valueFoo x2
+== in/wrapped.json
+    keep valueString at Observation.component; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/bind-loser.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/bind-winner.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/forbid-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod')]
+== in-profiled/inv-loser.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/inv-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/pattern-loser.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/pattern-winner.json
+    keep valueCodeableConcept at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/pcard-loser.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/pcard-winner.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/profile.json
+    keep valueCode at Parameters.parameter[0]; discard valueString
+    keep valueCode at Parameters.parameter[1]; discard valueString
+    keep valueBoolean at Parameters.parameter[2]; discard valueString
+    HL7 unrecognized: [('Parameters.parameter', 'valueString'), ('Parameters.parameter', 'valueString'), ('Parameters.parameter', 'valueString')]
+== in-profiled/reorder.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    keep valueString at Observation.component[1]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod'), ('Observation.component', 'valuePeriod')]
+== in-profiled/slice-loser.json
+    keep valueString at Observation.component[0]; discard valuePeriod
+    HL7 unrecognized: [('Observation.component', 'valuePeriod')]
+== in-profiled/slice-winner.json
+    keep valueQuantity at Observation.component[0]; discard valueString
+    HL7 unrecognized: [('Observation.component', 'valueString')]
+== in-profiled/t21.json
+    keep boundsDuration at Parameters.parameter[0].value[x].repeat; discard boundsPeriod
+    HL7 unrecognized: [('Parameters.parameter.value[x].repeat', 'boundsPeriod')]
+== in-profiled/t21one.json
+    HL7 unrecognized: []
+== in-profiled/t21rev.json
+    keep boundsDuration at Parameters.parameter[0].value[x].repeat; discard boundsPeriod
+    HL7 unrecognized: [('Parameters.parameter.value[x].repeat', 'boundsPeriod')]

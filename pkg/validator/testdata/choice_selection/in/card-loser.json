@@ -1,0 +1,23 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "card-loser",
+ "status": "draft",
+ "item": [
+  {
+   "linkId": "q",
+   "type": "boolean"
+  },
+  {
+   "linkId": "x",
+   "type": "string",
+   "enableWhen": [
+    {
+     "question": "q",
+     "operator": "=",
+     "answerBoolean": true,
+     "answerString": null
+    }
+   ]
+  }
+ ]
+}

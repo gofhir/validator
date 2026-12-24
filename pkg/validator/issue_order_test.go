@@ -189,14 +189,17 @@ func checkLocations(t *testing.T, data string, res *issue.Result) {
 	}
 }
 
-// La exclusión mutua de un elemento de elección (json.html#choice: solo un tipo a la vez) nombra sus
-// tipos en orden de nombre, y dos elementos de elección del mismo objeto salen por nombre.
-func TestChoiceMutualExclusionListsVariantsByName(t *testing.T) {
+// Los descartes de un objeto con dos elementos de elección (formats.html#choice: una sola variante; HL7 7.0.8 conserva la primera del
+// orden de la base: docs/plans/2026-12-20-choice-variant-selection.md, manifiesto three-variants y split-lines) salen uno por clave
+// literal descartada, en orden de nombre de la clave. En Observation.value[x] string va antes que boolean e integer, y en
+// effective[x], dateTime antes que Period.
+func TestChoiceMutualExclusionReportsEachDiscardInKeyOrder(t *testing.T) {
 	const observation = `{"resourceType":"Observation","status":"final","code":{"text":"x"},"valueString":"a","valueInteger":1,"valueBoolean":true,` +
 		`"effectivePeriod":{"start":"2020"},"effectiveDateTime":"2020"}`
 	want := []string{
-		"Only one variant of choice type 'effective[x]' is allowed, but found: effectiveDateTime, effectivePeriod",
-		"Only one variant of choice type 'value[x]' is allowed, but found: valueBoolean, valueInteger, valueString",
+		"'effectivePeriod' is not read: only one variant of choice type 'effective[x]' is allowed, and 'effectiveDateTime' is the one read",
+		"'valueBoolean' is not read: only one variant of choice type 'value[x]' is allowed, and 'valueString' is the one read",
+		"'valueInteger' is not read: only one variant of choice type 'value[x]' is allowed, and 'valueString' is the one read",
 	}
 	for _, version := range orderVersions {
 		t.Run(version, func(t *testing.T) {
@@ -300,8 +303,9 @@ const nestedExtSD = `{
   }
 }`
 
-// Una extensión con más de un value[x]: la cardinalidad (max 1) y la exclusión mutua ya lo informan, y
-// además cada valor se revisa como si fuera el único: su tipo y, si está permitido, su contenido.
+// Una extensión con más de un value[x]: se lee la primera variante del orden de la BASE (Extension.value[x]: boolean antes que
+// string y que HumanName), aunque el perfil no la permita (docs/plans/2026-12-20-choice-variant-selection.md, manifiesto
+// in-profiled/forbid-winner), y se informa su tipo contra el perfil. Las demás se descartan: ni su tipo ni su contenido se revisan.
 func TestExtensionWithSeveralValues(t *testing.T) {
 	const (
 		nameExt   = "http://example.org/StructureDefinition/name-ext"
@@ -313,36 +317,48 @@ func TestExtensionWithSeveralValues(t *testing.T) {
 		data string
 		// invalid son las expresiones con STRUCTURE_TYPE_NOT_ALLOWED, en orden.
 		invalid []string
-		// present son expresiones que algún error tiene que nombrar.
+		// present son expresiones que algún error tiene que nombrar; absent, las que ningún issue puede nombrar (una descartada).
 		present []string
+		absent  []string
 	}{
 		{
 			name:    "one allowed, one not",
 			data:    patient(`{"url":"` + nameExt + `","valueHumanName":{"family":"x"},"valueBoolean":true}`),
 			invalid: []string{"Patient.extension[0].valueBoolean"},
+			absent:  []string{"Patient.extension[0].valueHumanName"},
 		},
 		{
 			name:    "neither allowed",
 			data:    patient(`{"url":"` + nameExt + `","valueString":"a","valueBoolean":true}`),
-			invalid: []string{"Patient.extension[0].valueBoolean", "Patient.extension[0].valueString"},
+			invalid: []string{"Patient.extension[0].valueBoolean"},
+			absent:  []string{"Patient.extension[0].valueString"},
 		},
 		{
-			// El valor permitido va después del que no por nombre: su contenido se valida igual. El
-			// "_valueBoolean" no es un valor: es el hermano de valueBoolean (json.html#primitive).
+			// HumanName va antes que Period en la base: es la variante que se lee, y su contenido se valida; Period se descarta.
 			name:    "the allowed value's content",
+			data:    patient(`{"url":"` + nameExt + `","valuePeriod":{"start":"2020"},"valueHumanName":{"family":"x","bogus":1}}`),
+			present: []string{"Patient.extension[0].valueHumanName.bogus"},
+			absent:  []string{"Patient.extension[0].valuePeriod"},
+		},
+		{
+			// boolean va antes que HumanName: gana el valor que el perfil no permite, con su tipo informado, y el contenido de
+			// la descartada, permitida, no se revisa. El "_valueBoolean" no es un valor: es el hermano de valueBoolean (json.html#primitive).
+			name:    "the winner is the one the profile does not allow",
 			data:    patient(`{"url":"` + nameExt + `","valueHumanName":{"family":"x","bogus":1},"valueBoolean":true,"_valueBoolean":{"id":"b"}}`),
 			invalid: []string{"Patient.extension[0].valueBoolean"},
-			present: []string{"Patient.extension[0].valueHumanName.bogus"},
+			absent:  []string{"Patient.extension[0].valueHumanName", "Patient.extension[0].valueHumanName.bogus"},
 		},
 		{
 			name:    "nested extension",
 			data:    patient(`{"url":"` + nestedExt + `","extension":[{"url":"part","valueHumanName":{"family":"x"},"valueBoolean":true}]}`),
 			invalid: []string{"Patient.extension[0].extension[0].valueBoolean"},
+			absent:  []string{"Patient.extension[0].extension[0].valueHumanName"},
 		},
 		{
 			name:    "nested extension, neither allowed",
 			data:    patient(`{"url":"` + nestedExt + `","extension":[{"url":"part","valueString":"a","valueBoolean":true}]}`),
-			invalid: []string{"Patient.extension[0].extension[0].valueBoolean", "Patient.extension[0].extension[0].valueString"},
+			invalid: []string{"Patient.extension[0].extension[0].valueBoolean"},
+			absent:  []string{"Patient.extension[0].extension[0].valueString"},
 		},
 	}
 	for _, version := range orderVersions {
@@ -362,6 +378,16 @@ func TestExtensionWithSeveralValues(t *testing.T) {
 					}
 					if !found {
 						t.Errorf("no error at %s\n%s", p, strings.Join(issueLines(res, false), "\n"))
+					}
+				}
+				for _, a := range tt.absent {
+					for _, is := range res.Issues {
+						if is.MessageID == string(issue.DiagStructureChoiceMutualExclusion) {
+							continue // el descarte nombra la clave en su texto; su expresión es el padre
+						}
+						if csUnder(csExpr(is), strings.TrimSuffix(a, a[strings.LastIndex(a, "."):]), a[strings.LastIndex(a, ".")+1:]) {
+							t.Errorf("issue under the discarded %s: %s %s: %s", a, is.MessageID, csExpr(is), is.Diagnostics)
+						}
 					}
 				}
 			})

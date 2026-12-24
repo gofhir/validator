@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+
+	"github.com/gofhir/validator/v2/pkg/registry"
 )
 
 //go:embed families.json
@@ -49,6 +51,10 @@ type Families struct {
 	Unmapped map[string]string `json:"unmapped"`
 
 	byGo map[string][]*Family
+
+	// reg son las definiciones core del release de la corrida que se compara (ForRelease), con las que se decide qué es un
+	// primitivo; nil en una tabla sin release (se usa 4.0.1).
+	reg *registry.Registry
 }
 
 // Class is one family a gofhir error belongs to, with that family's location rule.
@@ -170,4 +176,17 @@ func idMatches(pattern, id string) bool {
 		return strings.HasPrefix(id, strings.TrimSuffix(pattern, "*"))
 	}
 	return pattern == id
+}
+
+// ForRelease devuelve la tabla para comparar una corrida de la versión de FHIR version: el emparejamiento decide con las
+// definiciones core de ese release y de ningún otro (un elemento puede ser primitivo en un release y no en otro).
+// Falla si el release no tiene definiciones core embebidas o no cargan: antes de cualquier veredicto.
+func (f *Families) ForRelease(version string) (*Families, error) {
+	reg, err := registryOf(version)
+	if err != nil {
+		return nil, err
+	}
+	c := *f
+	c.reg = reg
+	return &c, nil
 }

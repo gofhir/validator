@@ -1,0 +1,32 @@
+mutation	description	file:line	command (first failing)	result	first failing test
+M1	select by map/JSON order (no base rank; first seen wins)	internal/elementvalues/elementvalues.go:208	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard' -failfast -count=5	caught	TestNormalizeChoiceSurvivors
+M2	select alphabetically	internal/elementvalues/elementvalues.go:208	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M3	rank by reverse of type order (stand-in for profile-node order)	internal/elementvalues/elementvalues.go:208	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M4	count _valueX shadow of complex type as presence	internal/elementvalues/elementvalues.go:132	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M5	fall back to next variant when winner malformed (null/array/empty)	internal/elementvalues/elementvalues.go:205	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M6	walk the losers (do not skip)	pkg/structural/structural.go:290	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceLoserIsNotWalked
+M7	single aggregate diagnostic (only first loser emits)	pkg/structural/structural.go:367	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceDiscardOrderAndCoordinates
+M8	one diagnostic per variant (merge valueX and _valueX)	pkg/structural/structural.go:367	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceDiscardsKeyAndShadowSeparately
+M9	owner location instead of key location	pkg/structural/structural.go:368	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceDiscardOrderAndCoordinates
+M10	do not remove loser from exact twin	pkg/structural/normalize.go:687	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+M11	edit parsed map before encoding twin (old order)	pkg/structural/normalize.go:689	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard' -failfast -count=1	caught	TestNormalizeRollsBackWhenTheTwinCannotBeEncoded
+M12	a discard marks its owner (holders published for discards)	pkg/structural/normalize.go:217	all 5 sets	survived	
+M13	on encode failure do not re-run legacy walk	pkg/structural/normalize.go:192	go test ./pkg/structural/ -run 'Choice|Rollback|RollsBack|AppliesTheDiscard' -failfast -count=1	caught	TestNormalizeRollsBackWhenTheTwinCannotBeEncoded
+M14	hl7diff: drop literal key from choice identity	internal/tools/hl7diff/match.go:241	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardIdentityIncludesKey
+M15	hl7diff: replaces() ignores owner/key for choice	internal/tools/hl7diff/invariant.go:276	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardRemovalIsNotExcusedBySibling
+M16a	hl7diff: never project primitive-shadow index	internal/tools/hl7diff/match.go:180	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardShadowIndexProjection
+M16b	hl7diff: always project primitive-shadow index	internal/tools/hl7diff/match.go:180	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardOwnerMustMatch
+M17	hl7diff: no merge of two gofhir discards onto one HL7 row	internal/tools/hl7diff/match.go:309	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardMergedRowOfSharedShadowItems
+M18	discard severity warning	pkg/issue/diagnostics.go:807	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceDiscardOrderAndCoordinates
+M19	markLoser no-op	pkg/structural/structural.go:389	go test ./pkg/structural/ -failfast -count=1	caught	TestNormalizeLegacyContentMethods
+M20	hl7diff: choiceAgrees ignores owner	internal/tools/hl7diff/match.go:141	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardOwnerMustMatch
+M21	hl7diff: choiceAgrees ignores key	internal/tools/hl7diff/match.go:141	go test ./internal/tools/hl7diff/ -run 'Choice' -failfast -count=1	caught	TestChoiceDiscardPairsByLiteralKey
+M22	variantKey: shadow of a loser not discarded	internal/elementvalues/elementvalues.go:235	go test ./pkg/structural/ -run 'Choice|Rollback' -failfast -count=1	caught	TestNormalizeChoiceSurvivors
+
+caught 22 of 23
+Notes: M12 survived (real gap: no test with a well-formed loser asserts HadContent(owner)=false; confirmed by probe).
+M19 is caught only by TestNormalizeLegacyContentMethods in the full ./pkg/structural run; the -run 'Choice|Rollback' filter does not match it.
+M3 is a stand-in (reverse rank): the profile node is not reachable from Selection. M1 uses first-seen map order (JSON order is lost after parsing).
+Rollback tests are named RollsBack, so -run Rollback misses them; the filter used includes RollsBack|AppliesTheDiscard.
+
+M12 (20-12, después de la corrida): agregado el caso de perdedoras bien formadas a TestNormalizeLegacyContentMethods (valores medidos en main, legacy-wellformed-main.txt). Con la mutación (normalize.go:217 sin !x.discard): FAIL TestNormalizeLegacyContentMethods. Detectada. Total: 23 de 23.
