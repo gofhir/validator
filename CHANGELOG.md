@@ -3,6 +3,34 @@
 ## [2.3.0](https://github.com/gofhir/validator/compare/v2.2.0...v2.3.0) (2026-12-25)
 
 
+### API changes
+
+This is a minor release, but four changes to exported APIs can break the build of code that uses them. Code that only builds a validator with `validator.New` and calls its validation methods is not affected.
+
+* **registry:** `(*Registry).ChildrenOf` takes the instance being walked as a `registry.Instance` instead of a callback ([#218](https://github.com/gofhir/validator/issues/218)). It affects callers that walk an instance with the registry's definitions themselves.
+  * Before: `ChildrenOf(ctx context.Context, sd *StructureDefinition, node *ElementNode, typeCode string, self func(typeCode string) *StructureDefinition) InstanceChildren`
+  * After: `ChildrenOf(ctx context.Context, sd *StructureDefinition, node *ElementNode, typeCode string, inst Instance) InstanceChildren`
+  * Migration: pass `registry.Instance{}` where `self` was nil. Otherwise wrap the callback in a type that implements `registry.DefinitionSource`, and set `Value` to the object being walked when you have it:
+
+    ```go
+    type selfFunc func(typeCode string) *registry.StructureDefinition
+
+    func (f selfFunc) DefinitionOf(_ context.Context, typeCode string, _ map[string]any) *registry.StructureDefinition {
+    	return f(typeCode)
+    }
+
+    children := reg.ChildrenOf(ctx, sd, node, typeCode, registry.Instance{Self: selfFunc(self)})
+    ```
+* **issue:** the constant `issue.DiagExtensionInvalidValueType` (`EXTENSION_INVALID_VALUE_TYPE`) was removed ([#195](https://github.com/gofhir/validator/issues/195)). An extension value whose type the extension's definition does not allow is now reported as `issue.DiagStructureTypeNotAllowed`, like any other element. It affects code that matches issues by that ID. Migration: match `issue.DiagStructureTypeNotAllowed` instead.
+* **validator:** `validator.Validator` is no longer comparable: it holds a function field ([#215](https://github.com/gofhir/validator/issues/215)). It affects code that compares two `Validator` values with `==`, or uses a `Validator` value as a map key. `validator.New` returns a `*Validator`, and pointers still compare as before. Migration: compare or key by `*validator.Validator`.
+* **reference:** `reference.Validator` is no longer comparable, for the same reason ([#228](https://github.com/gofhir/validator/issues/228)). `reference.New` returns a `*reference.Validator`. Migration: as for `validator.Validator`.
+
+
+### Validation results
+
+Many of the fixes below bring the reports closer to the HL7 FHIR Validator. Validating the same resource can now give issues that 2.2.0 did not report, stop reporting some, or report them with another ID, severity or location. Review any code or tests that depend on exact validation results before upgrading.
+
+
 ### Features
 
 * **typerules:** report an Identifier.system that is not an absolute reference, as HL7 does ([#236](https://github.com/gofhir/validator/issues/236)) ([351b7d3](https://github.com/gofhir/validator/commit/351b7d38878d9567d7aebafb3ef1f69c9fece2da))
