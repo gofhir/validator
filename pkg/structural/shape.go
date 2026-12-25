@@ -9,6 +9,7 @@ import (
 	"github.com/gofhir/validator/v2/internal/versionorder"
 	"github.com/gofhir/validator/v2/pkg/issue"
 	fhirprim "github.com/gofhir/validator/v2/pkg/primitive"
+	"github.com/gofhir/validator/v2/pkg/registry"
 )
 
 // emptyPrimitiveArrayReleases son los releases de FHIR cuyo json.html dice que un array nunca está
@@ -162,7 +163,7 @@ func (v *Validator) noteJSONKind(data map[string]any, key string, index int, val
 	}
 	typeName := resolved.resolvedType
 	if strings.HasPrefix(typeName, fhirPathTypes) && resolved.elemDef != nil && len(resolved.elemDef.Type) == 1 {
-		typeName = fhirprim.FHIRTypeOf(&resolved.elemDef.Type[0])
+		typeName = registry.FHIRTypeOf(&resolved.elemDef.Type[0])
 	}
 	kind, ok := fhirprim.JSONKind(typeName)
 	if !ok || kind == actual {

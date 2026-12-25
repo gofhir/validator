@@ -68,7 +68,7 @@ func (v *Validator) walk(sd *registry.StructureDefinition, node *registry.Elemen
 	var typeRoot *registry.ElementNode
 	layers := defs
 	if len(defs) <= 1 {
-		typeSD, typeRoot = v.typeLayerOf(tps, layer, node, typeCode, self, opts)
+		typeSD, typeRoot = v.typeLayerOf(tps, layer, node, typeCode, self, element != nil, opts)
 		if len(defs) == 1 {
 			// Of several profiles, the one the value is checked against.
 			typeSD, typeRoot = defs[0].sd, defs[0].root
@@ -376,7 +376,7 @@ func (v *Validator) walkPrimitiveExtensions(sd *registry.StructureDefinition, no
 	var typeSD *registry.StructureDefinition
 	var typeRoot *registry.ElementNode
 	if len(defs) == 0 {
-		if typeSD, typeRoot = v.typeLayerOf(tps, node, node, typeCode, nil, opts); typeRoot != nil && typeSD.Kind != kindPrimitive {
+		if typeSD, typeRoot = v.typeLayerOf(tps, node, node, typeCode, nil, true, opts); typeRoot != nil && typeSD.Kind != kindPrimitive {
 			typeRoot = nil
 		}
 	}
@@ -737,7 +737,8 @@ func (v *Validator) declaredProfile(ctx context.Context, url, at, fhirPath strin
 // (node, o el elemento al que apunta su contentReference); con su elemento raíz. Un perfil
 // declarado que no se resuelve (lo informa la fase de cardinalidad) deja el valor bajo la
 // definición de su tipo, como lo comprueba el validador HL7.
-func (v *Validator) typeLayerOf(tps registry.TypeProfiles, layer, node *registry.ElementNode, typeCode string, self *registry.StructureDefinition, opts *constraintEvalOpts) (*registry.StructureDefinition, *registry.ElementNode) {
+// El parámetro shadowed dice si el valor tiene su sombra "_x".
+func (v *Validator) typeLayerOf(tps registry.TypeProfiles, layer, node *registry.ElementNode, typeCode string, self *registry.StructureDefinition, shadowed bool, opts *constraintEvalOpts) (*registry.StructureDefinition, *registry.ElementNode) {
 	ctx := opts.ctx
 	if tp := tps.Governing; tp.SD != nil {
 		return tp.SD, tp.SD.Tree().Root()
@@ -752,7 +753,13 @@ func (v *Validator) typeLayerOf(tps registry.TypeProfiles, layer, node *registry
 			return self, root
 		}
 	}
-	code := valueType(layer, typeCode)
+	if !shadowed && registry.IsSystemTyped(layer) {
+		// Un valor de un elemento de tipo FHIRPath (Resource.id) sin sombra es un valor de sistema, no una instancia
+		// de su tipo FHIR: este solo importa a su sombra "_x" (json.html#primitive), que es un Element. Sin ella no hay
+		// nada que la definición del tipo (ele-1) pueda decir, y evaluarla cuesta por cada recurso.
+		return nil, nil
+	}
+	code := v.valueType(layer, typeCode)
 	if code == "" {
 		return nil, nil
 	}
@@ -769,11 +776,8 @@ func (v *Validator) typeLayerOf(tps registry.TypeProfiles, layer, node *registry
 
 // valueType is the type of a value of layer: typeCode, the type a choice element's value has, or
 // else the element's only type.
-func valueType(layer *registry.ElementNode, typeCode string) string {
-	if typeCode == "" && len(layer.Def.Type) == 1 {
-		return layer.Def.Type[0].Code
-	}
-	return typeCode
+func (v *Validator) valueType(layer *registry.ElementNode, typeCode string) string {
+	return v.registry.ResolveTypeCode(layer, typeCode)
 }
 
 // selfDefinition is the definition a value of layer declares for itself, which governs it wherever
@@ -785,7 +789,7 @@ func (v *Validator) selfDefinition(ctx context.Context, layer *registry.ElementN
 	if !ok || v.definitions == nil {
 		return nil
 	}
-	return v.definitions.DefinitionOf(ctx, valueType(layer, typeCode), obj)
+	return v.definitions.DefinitionOf(ctx, v.valueType(layer, typeCode), obj)
 }
 
 // contentTarget is the element node's contentReference points to, with the definition it is in.
@@ -938,7 +942,7 @@ func (v *Validator) checkValueless(sd *registry.StructureDefinition, node *regis
 		defs = v.alternativeTypes(tps, nil, fhirPath, nil, prim, opts, result)
 		layers := defs
 		if len(defs) <= 1 {
-			typeSD, root = v.typeLayerOf(tps, layer, node, typeCode, nil, opts)
+			typeSD, root = v.typeLayerOf(tps, layer, node, typeCode, nil, true, opts)
 			if len(defs) == 1 {
 				typeSD, root = defs[0].sd, defs[0].root
 			}

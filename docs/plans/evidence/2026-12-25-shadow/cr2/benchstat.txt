@@ -1,0 +1,16 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+                         │ <scratch>/shadow/cr2fix/base.txt │ <scratch>/shadow/cr2fix/head.txt │
+                         │                                                                                  sec/op                                                                                   │                                                                          sec/op                                                                           vs base         │
+ValidateProfiled/patient                                                                                                                                                                436.8µ ± 16%                                                                                                                                               436.0µ ± 14%  ~ (p=0.937 n=6)
+
+                         │ <scratch>/shadow/cr2fix/base.txt │ <scratch>/shadow/cr2fix/head.txt │
+                         │                                                                                   B/op                                                                                    │                                                                           B/op                                                                            vs base         │
+ValidateProfiled/patient                                                                                                                                                                358.9Ki ± 0%                                                                                                                                               358.9Ki ± 0%  ~ (p=1.000 n=6)
+
+                         │ <scratch>/shadow/cr2fix/base.txt │ <scratch>/shadow/cr2fix/head.txt │
+                         │                                                                                 allocs/op                                                                                 │                                                                       allocs/op                                                                         vs base           │
+ValidateProfiled/patient                                                                                                                                                                 6.301k ± 0%                                                                                                                                              6.301k ± 0%  ~ (p=1.000 n=6) ¹
+¹ all samples are equal

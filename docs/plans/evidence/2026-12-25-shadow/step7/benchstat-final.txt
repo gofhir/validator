@@ -1,0 +1,18 @@
+                                     │   base6.txt   │              head6.txt              │
+                                     │    sec/op     │    sec/op     vs base               │
+ValidateProfiled/patient-12            2881.6µ ± 64%   470.7µ ± 23%  -83.67% (p=0.002 n=6)
+ValidateProfiled/extension-values-12    4.249m ± 81%   2.020m ± 45%        ~ (p=0.394 n=6)
+geomean                                 3.499m         975.1µ        -72.13%
+
+                                     │  base6.txt   │             head6.txt              │
+                                     │     B/op     │     B/op      vs base              │
+ValidateProfiled/patient-12            359.0Ki ± 0%   358.9Ki ± 0%       ~ (p=0.699 n=6)
+ValidateProfiled/extension-values-12   1.547Mi ± 0%   1.546Mi ± 0%       ~ (p=0.180 n=6)
+geomean                                754.0Ki        753.9Ki       -0.01%
+
+                                     │  base6.txt  │              head6.txt              │
+                                     │  allocs/op  │  allocs/op   vs base                │
+ValidateProfiled/patient-12            6.301k ± 0%   6.301k ± 0%       ~ (p=1.000 n=6) ¹
+ValidateProfiled/extension-values-12   26.50k ± 0%   26.49k ± 0%       ~ (p=0.567 n=6)
+geomean                                12.92k        12.92k       -0.00%
+¹ all samples are equal

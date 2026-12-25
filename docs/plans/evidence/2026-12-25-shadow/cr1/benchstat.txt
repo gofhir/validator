@@ -1,0 +1,22 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+                                  │   base.txt   │              head.txt              │
+                                  │    sec/op    │    sec/op     vs base              │
+ValidateProfiled/patient            443.9µ ±  4%   467.4µ ± 16%       ~ (p=0.180 n=6)
+ValidateProfiled/extension-values   1.933m ± 27%   2.089m ± 12%       ~ (p=0.485 n=6)
+geomean                             926.3µ         988.1µ        +6.68%
+
+                                  │   base.txt   │              head.txt              │
+                                  │     B/op     │     B/op      vs base              │
+ValidateProfiled/patient            358.9Ki ± 0%   358.9Ki ± 0%       ~ (p=1.000 n=6)
+ValidateProfiled/extension-values   1.546Mi ± 0%   1.546Mi ± 0%       ~ (p=0.368 n=6)
+geomean                             753.7Ki        753.7Ki       +0.00%
+
+                                  │  base.txt   │              head.txt               │
+                                  │  allocs/op  │  allocs/op   vs base                │
+ValidateProfiled/patient            6.301k ± 0%   6.301k ± 0%       ~ (p=1.000 n=6) ¹
+ValidateProfiled/extension-values   26.49k ± 0%   26.49k ± 0%       ~ (p=1.000 n=6) ¹
+geomean                             12.92k        12.92k       +0.00%
+¹ all samples are equal
