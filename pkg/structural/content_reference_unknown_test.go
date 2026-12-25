@@ -3,6 +3,7 @@ package structural
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -10,19 +11,22 @@ import (
 	"testing"
 
 	"github.com/gofhir/validator/v2/internal/testfhir"
+	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/loader"
 	"github.com/gofhir/validator/v2/pkg/registry"
 )
 
-// Plan docs/plans/2026-12-10-ele1-unknown-only.md §23.1: la fase estructural resuelve la contentReference como
-// registry.ChildrenOf y primitive.validateContentReference: en cada salto, primero los hijos propios del elemento; si no, el
-// destino (#id, url#id en otra definición, un slice), en cadenas de hasta MaxContentReferenceHops, y los hijos del destino se
-// miran con el índice de su propia definición. Lo que no resuelve (destino no cargado sin hijos propios, un ciclo) no se juzga:
-// ni se informa ni se quita. Las definiciones son las de pkg/validator/testdata/content-reference (modelos lógicos: una
-// especialización puede definir elementos nuevos, un perfil no).
+// Plan docs/plans/2026-12-10-ele1-unknown-only.md, opción B (§19, §23.12–§23.17): lo que cuelga de un elemento con contentReference se
+// sigue como en main 130aabf6: un salto, por el contentRefPath del elemento, en la misma definición; las propiedades desconocidas de
+// ahí se informan (la fase estructural, sobre el modelo) y NUNCA se quitan, ni del mapa ni del gemelo exacto. El juicio de la
+// referencia entre definiciones, en cadena, por slices y por nodo, queda para un incremento posterior. Las definiciones son las de
+// pkg/validator/testdata/content-reference (modelos lógicos: una especialización puede definir elementos nuevos, un perfil no).
 
 const (
 	crefDir = "../validator/testdata/content-reference"
+	// Los destinos de la ronda 4 del plan (r4Dir): un BackboneElement sin hijos y un elemento con dos slices cuyo `detail` difiere.
+	r4Dir   = "../validator/testdata/content-reference-r4"
+	r4URL   = "http://example.org/fhir/StructureDefinition/"
 	crefURL = "http://example.org/fhir/StructureDefinition/cref-chain"
 )
 
@@ -130,6 +134,17 @@ func newCrefRegistry(t testing.TB) (*registry.Registry, error) {
 	if err != nil {
 		return nil, err
 	}
+	r4, err := filepath.Glob(filepath.Join(r4Dir, "*.json"))
+	if err != nil || len(r4) == 0 {
+		return nil, fmt.Errorf("no definitions in %s: %w", r4Dir, err)
+	}
+	for _, f := range r4 {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			return nil, err
+		}
+		gen = append(gen, b)
+	}
 	p, err := l.LoadFromResources(append(defs, gen...))
 	if err != nil {
 		return nil, err
@@ -161,122 +176,134 @@ func normalizeCrefWith(t *testing.T, v *Validator, src string) (map[string]any, 
 	return data, v.Normalize(data, []byte(src), sd)
 }
 
-// Lo definido bajo una contentReference que se resuelve sobrevive, en el mapa y en el gemelo, y no se informa; lo que no es de
-// ningún elemento del destino se informa y se quita (el juicio ocurre en el destino).
-func TestNormalizeContentReferenceJudgesAtTheTarget(t *testing.T) {
+// Nada de lo que cuelga de un elemento con contentReference se quita: ni lo que el destino de la referencia nombra, ni lo que no es de
+// ningún elemento (se informa después, sobre el modelo, como en main). Normalize no informa ninguna desconocida de ahí, y el mapa y el
+// gemelo exacto conservan todo lo escrito. Cada fila es una referencia distinta (cadenas, url#id, slices, reslices, ciclos, destinos
+// sin cargar): la conducta es la de main en todas.
+func TestNormalizeKeepsEverythingUnderAContentReference(t *testing.T) {
 	for _, tt := range []struct {
 		name, src string
 		path      []any
-		keys      []string
-		unknown   []string
 	}{
-		// cadena: chainA -> chainB -> chainC (hijos flag, when)
-		{"chain", `{"chainA":{"flag":true}}`, []any{"chainA"}, []string{"flag"}, nil},
-		{"chain with an unknown", `{"chainA":{"flag":true,"zz":1}}`, []any{"chainA"}, []string{"flag"}, []string{"CrefChain.chainA.zz|zz"}},
-		// url#id a otra definición, que a su vez es una cadena (cref-model: a -> b -> c)
-		{"chain into another definition", `{"chainOut":{"flag":true}}`, []any{"chainOut"}, []string{"flag"}, nil},
-		{"chain into another definition with an unknown", `{"chainOut":{"flag":true,"zz":1}}`, []any{"chainOut"}, []string{"flag"},
-			[]string{"CrefChain.chainOut.zz|zz"}},
-		// url#id a un elemento de un tipo de datos (Quantity), con el índice de la otra definición
-		{"into another definition's typed element", `{"viaModel":[{"value":1}]}`, []any{"viaModel", 0}, []string{"value"}, nil},
-		{"into another definition's typed element with an unknown", `{"viaModel":[{"value":1,"zz":1}]}`, []any{"viaModel", 0}, []string{"value"},
-			[]string{"CrefChain.viaModel[0].zz|zz"}},
-		// destino que es un slice (#CrefChain.sliced:one)
-		{"slice target", `{"viaSlice":[{"flag":true}]}`, []any{"viaSlice", 0}, []string{"flag"}, nil},
-		{"slice target with an unknown", `{"viaSlice":[{"flag":true,"zz":1}]}`, []any{"viaSlice", 0}, []string{"flag"},
-			[]string{"CrefChain.viaSlice[0].zz|zz"}},
-		// el destino final también se juzga por sus hijos propios: viaRoot -> #CrefChain (la raíz), cuyo hijo chainC es de la raíz
-		{"final hop own children", `{"viaRoot":{"chainC":{"flag":true}}}`, []any{"viaRoot", "chainC"}, []string{"flag"}, nil},
-		{"final hop own children with an unknown", `{"viaRoot":{"zz":1}}`, []any{"viaRoot"}, nil, []string{"CrefChain.viaRoot.zz|zz"}},
-		// un slice hermano no juzga al destino: viaSecond -> two:second, cuyo detail es HumanName (el de one es Quantity)
-		{"sibling slice target", `{"viaSecond":{"detail":{"given":["Ada"]}}}`, []any{"viaSecond", "detail"}, []string{"given"}, nil},
-		{"sibling slice target with an unknown of its type", `{"viaSecond":{"detail":{"value":1}}}`, []any{"viaSecond", "detail"}, nil,
-			[]string{"CrefChain.viaSecond.detail.value|value"}},
-		// un destino dentro de un slice (no el slice) tampoco: viaSub -> two:second.sub, cuyo c es HumanName (el de one es Quantity)
-		{"target inside a sibling slice", `{"viaSub":{"c":{"given":["Ada"]}}}`, []any{"viaSub", "c"}, []string{"given"}, nil},
-		{"target inside a sibling slice with an unknown of its type", `{"viaSub":{"c":{"value":1}}}`, []any{"viaSub", "c"}, nil,
-			[]string{"CrefChain.viaSub.c.value|value"}},
-		// un descendiente con slices dentro del destino se indexa como buildElementIndex: el elemento sin slicing primero (k es
-		// Quantity, no el HumanName del slice a) y también los hijos de sus slices (j, de s:a)
-		{"sliced descendant keeps a slice's child", `{"viaDeep":{"s":[{"j":true}]}}`, []any{"viaDeep", "s", 0}, []string{"j"}, nil},
-		{"sliced descendant is judged by the unsliced element first", `{"viaDeep":{"s":[{"k":{"value":1}}]}}`,
-			[]any{"viaDeep", "s", 0, "k"}, []string{"value"}, nil},
-		// el destino es typedSliced, no su slice one: unit es de Quantity (los hijos de un slice no son los del destino sin slicing)
-		{"typed target with a sliced child declared", `{"viaTyped":{"value":1}}`, []any{"viaTyped"}, []string{"value"}, nil},
-		{"typed target, a child of the type", `{"viaTyped":{"unit":"x"}}`, []any{"viaTyped"}, []string{"unit"}, nil},
-		{"typed target with an unknown", `{"viaTyped":{"zz":1}}`, []any{"viaTyped"}, nil, []string{"CrefChain.viaTyped.zz|zz"}},
-		// un slice y un reslice sin hijos propios heredan los de su base
-		{"slice without children inherits", `{"viaBare":{"flag":true}}`, []any{"viaBare"}, []string{"flag"}, nil},
-		{"reslice without children inherits", `{"viaReslice":{"flag":true}}`, []any{"viaReslice"}, []string{"flag"}, nil},
-		{"slice without children inherits, with an unknown", `{"viaBare":{"flag":true,"zz":1}}`, []any{"viaBare"}, []string{"flag"},
-			[]string{"CrefChain.viaBare.zz|zz"}},
-		{"reslice without children inherits, with an unknown", `{"viaReslice":{"flag":true,"zz":1}}`, []any{"viaReslice"}, []string{"flag"},
-			[]string{"CrefChain.viaReslice.zz|zz"}},
-		// los hijos propios van antes que la contentReference (ChildrenOf): ownFirst tiene flag, no when
-		{"own children first", `{"ownFirst":{"flag":"s"}}`, []any{"ownFirst"}, []string{"flag"}, nil},
-		{"own children first with an unknown", `{"ownFirst":{"flag":"s","zz":1}}`, []any{"ownFirst"}, []string{"flag"},
-			[]string{"CrefChain.ownFirst.zz|zz"}},
-		// midA -> midB (hijo propio flag): la cadena se corta en el primer salto que tiene hijos propios
-		{"chain stopped by own children", `{"midA":{"flag":"s"}}`, []any{"midA"}, []string{"flag"}, nil},
-		{"chain stopped by own children with an unknown", `{"midA":{"flag":"s","zz":1}}`, []any{"midA"}, []string{"flag"},
-			[]string{"CrefChain.midA.zz|zz"}},
-		// hijo propio con el destino sin cargar (url#id a una definición que no está): los hijos propios gobiernan
-		{"own children, target not loaded", `{"missingRef":{"flag":true}}`, []any{"missingRef"}, []string{"flag"}, nil},
-		{"own children, target not loaded with an unknown", `{"missingRef":{"flag":true,"zz":1}}`, []any{"missingRef"}, []string{"flag"},
-			[]string{"CrefChain.missingRef.zz|zz"}},
-		// k0 -> ... -> k8 (hijo propio): ocho saltos, el límite (MaxContentReferenceHops); los hijos propios se miran antes de cortar
-		{"chain of the hop limit", `{"k0":{"flag":"s"}}`, []any{"k0"}, []string{"flag"}, nil},
-		{"chain of the hop limit with an unknown", `{"k0":{"flag":"s","zz":1}}`, []any{"k0"}, []string{"flag"}, []string{"CrefChain.k0.zz|zz"}},
-		// lo que no se resuelve no se juzga: un ciclo, y una referencia sin hijos propios cuyo destino no está cargado
-		{"cycle", `{"loopA":{"flag":true,"zz":1}}`, []any{"loopA"}, []string{"flag", "zz"}, nil},
-		{"unresolved without own children", `{"dangling":{"flag":true,"zz":1}}`, []any{"dangling"}, []string{"flag", "zz"}, nil},
+		{"chain", `{"chainA":{"flag":true}}`, []any{"chainA"}},
+		{"chain with an unknown", `{"chainA":{"flag":true,"zz":1}}`, []any{"chainA"}},
+		{"chain into another definition", `{"chainOut":{"flag":true}}`, []any{"chainOut"}},
+		{"chain into another definition with an unknown", `{"chainOut":{"flag":true,"zz":1}}`, []any{"chainOut"}},
+		{"into another definition's typed element", `{"viaModel":[{"value":1}]}`, []any{"viaModel", 0}},
+		{"into another definition's typed element with an unknown", `{"viaModel":[{"value":1,"zz":1}]}`, []any{"viaModel", 0}},
+		{"slice target", `{"viaSlice":[{"flag":true}]}`, []any{"viaSlice", 0}},
+		{"slice target with an unknown", `{"viaSlice":[{"flag":true,"zz":1}]}`, []any{"viaSlice", 0}},
+		{"sliced descendant is judged by the unsliced element first", `{"viaDeep":{"s":[{"k":{"value":1}}]}}`, []any{"viaDeep", "s", 0, "k"}},
+		{"final hop own children", `{"viaRoot":{"chainC":{"flag":true}}}`, []any{"viaRoot", "chainC"}},
+		{"final hop own children with an unknown", `{"viaRoot":{"zz":1}}`, []any{"viaRoot"}},
+		{"sibling slice target", `{"viaSecond":{"detail":{"given":["Ada"]}}}`, []any{"viaSecond", "detail"}},
+		{"sibling slice target with an unknown of its type", `{"viaSecond":{"detail":{"value":1}}}`, []any{"viaSecond", "detail"}},
+		{"target inside a sibling slice", `{"viaSub":{"c":{"given":["Ada"]}}}`, []any{"viaSub", "c"}},
+		{"target inside a sibling slice with an unknown of its type", `{"viaSub":{"c":{"value":1}}}`, []any{"viaSub", "c"}},
+		{"sliced descendant keeps a slice's child", `{"viaDeep":{"s":[{"j":true}]}}`, []any{"viaDeep", "s", 0}},
+		{"typed target with a sliced child declared", `{"viaTyped":{"value":1}}`, []any{"viaTyped"}},
+		{"typed target, a child of the type", `{"viaTyped":{"unit":"x"}}`, []any{"viaTyped"}},
+		{"typed target with an unknown", `{"viaTyped":{"zz":1}}`, []any{"viaTyped"}},
+		{"slice without children inherits", `{"viaBare":{"flag":true}}`, []any{"viaBare"}},
+		{"reslice without children inherits", `{"viaReslice":{"flag":true}}`, []any{"viaReslice"}},
+		{"slice without children inherits, with an unknown", `{"viaBare":{"flag":true,"zz":1}}`, []any{"viaBare"}},
+		{"reslice without children inherits, with an unknown", `{"viaReslice":{"flag":true,"zz":1}}`, []any{"viaReslice"}},
+		{"own children first", `{"ownFirst":{"flag":"s"}}`, []any{"ownFirst"}},
+		{"own children first with an unknown", `{"ownFirst":{"flag":"s","zz":1}}`, []any{"ownFirst"}},
+		{"chain stopped by own children", `{"midA":{"flag":"s"}}`, []any{"midA"}},
+		{"chain stopped by own children with an unknown", `{"midA":{"flag":"s","zz":1}}`, []any{"midA"}},
+		{"own children, target not loaded", `{"missingRef":{"flag":true}}`, []any{"missingRef"}},
+		{"own children, target not loaded with an unknown", `{"missingRef":{"flag":true,"zz":1}}`, []any{"missingRef"}},
+		{"chain of the hop limit", `{"k0":{"flag":"s"}}`, []any{"k0"}},
+		{"chain of the hop limit with an unknown", `{"k0":{"flag":"s","zz":1}}`, []any{"k0"}},
+		{"cycle", `{"loopA":{"flag":true,"zz":1}}`, []any{"loopA"}},
+		{"unresolved without own children", `{"dangling":{"flag":true,"zz":1}}`, []any{"dangling"}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			data, n := normalizeCref(t, tt.src)
+			var written map[string]any
+			if err := json.Unmarshal([]byte(tt.src), &written); err != nil {
+				t.Fatal(err)
+			}
+			want := csKeys(csObject(written, tt.path...))
 			owner, twin := csObject(data, tt.path...), csObject(csTwin(t, n), tt.path...)
 			if owner == nil || twin == nil {
 				t.Fatalf("no object at %v: parsed %v, twin %v", tt.path, owner != nil, twin != nil)
 			}
-			if got := csKeys(owner); !slices.Equal(got, tt.keys) {
-				t.Errorf("keys in the parsed map %q, want %q", got, tt.keys)
+			if got := csKeys(owner); !slices.Equal(got, want) {
+				t.Errorf("keys in the parsed map %q, written %q", got, want)
 			}
-			if got := csKeys(twin); !slices.Equal(got, tt.keys) {
-				t.Errorf("keys in the exact twin %q, want %q", got, tt.keys)
+			if got := csKeys(twin); !slices.Equal(got, want) {
+				t.Errorf("keys in the exact twin %q, written %q", got, want)
 			}
-			if got := ukIssues(n); !slices.Equal(got, tt.unknown) {
-				t.Errorf("unknown-element issues %q, want %q", got, tt.unknown)
+			if got := ukIssues(n); len(got) != 0 {
+				t.Errorf("Normalize reported %q: under a contentReference they are reported by the structural phase", got)
 			}
 		})
 	}
 }
 
-// Una referencia que no resuelve no se guarda: en un mismo Validator, `late` no se juzga mientras late-patient no tiene snapshot, y se
-// juzga (se quita `zz`, queda `given`) en cuanto lo recibe (EnsureSnapshot). Trabaja en un clon del registro compartido: el clon
-// tiene su propia copia de late-patient (sin snapshot), y EnsureSnapshot no toca la del registro compartido.
-func TestNormalizeContentReferenceUnresolvedTargetIsNotCached(t *testing.T) {
-	reg := crefRegistry(t).Clone()
-	v := New(reg)
-	const src = `{"late":{"given":["Ada"],"zz":1}}`
-	data, n := normalizeCrefWith(t, v, src)
-	if got := ukIssues(n); len(got) != 0 {
-		t.Errorf("before the snapshot: unknown-element issues %q, want none", got)
-	}
-	if got, want := csKeys(csObject(data, "late")), []string{"given", "zz"}; !slices.Equal(got, want) {
-		t.Errorf("before the snapshot: keys %q, want %q", got, want)
-	}
-	late := reg.GetByURL(latePatientURL)
-	if late == nil {
-		t.Fatal("late-patient is not loaded")
-	}
-	if err := reg.EnsureSnapshot(context.Background(), late); err != nil {
-		t.Fatal(err)
-	}
-	data, n = normalizeCrefWith(t, v, src)
-	if got, want := ukIssues(n), []string{"CrefChain.late.zz|zz"}; !slices.Equal(got, want) {
-		t.Errorf("after the snapshot: unknown-element issues %q, want %q", got, want)
-	}
-	if got, want := csKeys(csObject(data, "late")), []string{"given"}; !slices.Equal(got, want) {
-		t.Errorf("after the snapshot: keys %q, want %q", got, want)
+// Las ejecuciones de la ronda 4 del plan, en los dos órdenes de declaración de los slices de `member` (pq: person, luego thing; qp: al
+// revés; docs/plans/2026-12-10-ele1-unknown-only.md §23.15): el candidato 77331455 quitaba claves bajo la referencia que main deja, y
+// lo que quitaba dependía del orden. Con la opción B no se quita nada, y la fase estructural informa lo que main informa: lo esperado
+// sale de correr main 130aabf6 (pkg/validator/testdata/content_reference_main/golden.json).
+//
+//   - Defecto 1: viaBare es una url#id a un BackboneElement sin hijos de otra definición; `id` y `extension` salían como desconocidas
+//     y se quitaban, con lo que el objeto quedaba sin contenido y daba ele-1. En main se informan y se quedan.
+//   - Defecto 2: viaMember es #member, con dos slices que difieren en `detail` (Quantity y HumanName): `given` se quitaba en un orden de
+//     declaración y se conservaba en el otro. En main, `given` se informa en el orden qp y no en el pq, y nunca se quita.
+func TestNormalizeContentReferenceRound4(t *testing.T) {
+	reg := crefRegistry(t)
+	for _, tt := range []struct {
+		name, url, src string
+		path           []any
+		reported       []string // las desconocidas que informa la fase estructural (ValidateData), como main
+	}{
+		{"defect 1, pq", r4URL + "cref-r4a-pq", `{"viaBare":{"id":"a","extension":[{"url":"http://e"}],"zz":1}}`, []any{"viaBare"},
+			[]string{"CrefR4APQ.viaBare.extension", "CrefR4APQ.viaBare.id", "CrefR4APQ.viaBare.zz"}},
+		{"defect 1, qp", r4URL + "cref-r4a-qp", `{"viaBare":{"id":"a","extension":[{"url":"http://e"}],"zz":1}}`, []any{"viaBare"},
+			[]string{"CrefR4AQP.viaBare.extension", "CrefR4AQP.viaBare.id", "CrefR4AQP.viaBare.zz"}},
+		{"defect 2, order pq", r4URL + "cref-r4a-pq", `{"viaMember":{"kind":"person","detail":{"given":["Ada"]}}}`, []any{"viaMember", "detail"}, nil},
+		{"defect 2, order qp", r4URL + "cref-r4a-qp", `{"viaMember":{"kind":"person","detail":{"given":["Ada"]}}}`, []any{"viaMember", "detail"},
+			[]string{"CrefR4AQP.viaMember.detail.given"}},
+		{"defect 2 across definitions, pq", r4URL + "cref-r4a-pq", `{"viaMemberX":{"kind":"person","detail":{"given":["Ada"]}}}`, []any{"viaMemberX", "detail"},
+			[]string{"CrefR4APQ.viaMemberX.detail", "CrefR4APQ.viaMemberX.kind"}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			v := New(reg)
+			sd := reg.GetByURL(tt.url)
+			if sd == nil || sd.Snapshot == nil {
+				t.Fatalf("%s is not loaded with a snapshot", tt.url)
+			}
+			var data, written map[string]any
+			if err := json.Unmarshal([]byte(tt.src), &data); err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal([]byte(tt.src), &written); err != nil {
+				t.Fatal(err)
+			}
+			n := v.Normalize(data, []byte(tt.src), sd)
+			want := csKeys(csObject(written, tt.path...))
+			if got := csKeys(csObject(data, tt.path...)); !slices.Equal(got, want) {
+				t.Errorf("keys in the parsed map %q, written %q: nothing under a contentReference is removed", got, want)
+			}
+			if got := csKeys(csObject(csTwin(t, n), tt.path...)); !slices.Equal(got, want) {
+				t.Errorf("keys in the exact twin %q, written %q", got, want)
+			}
+			if got := ukIssues(n); len(got) != 0 {
+				t.Errorf("Normalize reported %q", got)
+			}
+			var got []string
+			for _, is := range v.ValidateData(data, sd).Issues {
+				if is.MessageID == string(issue.DiagStructureUnknownElement) {
+					got = append(got, is.Expression...)
+				}
+			}
+			slices.Sort(got)
+			if !slices.Equal(got, tt.reported) {
+				t.Errorf("the structural phase reports %q, main reports %q", got, tt.reported)
+			}
+		})
 	}
 }
 
@@ -318,30 +345,5 @@ func TestNormalizeConcurrentWithEnsureSnapshotNeverRemovesAKnownKey(t *testing.T
 	close(removed)
 	for msg := range removed {
 		t.Error(msg)
-	}
-}
-
-// BenchmarkNormalizeDanglingMany mide el costo de no guardar la referencia que no resuelve: mil objetos bajo un elemento de
-// contentReference sin destino cargado ni hijos propios, en un mismo Validator.
-func BenchmarkNormalizeDanglingMany(b *testing.B) {
-	reg := crefRegistry(b)
-	items := make([]any, 1000)
-	for i := range items {
-		items[i] = map[string]any{"flag": true, "zz": i}
-	}
-	src, err := json.Marshal(map[string]any{"danglingMany": items})
-	if err != nil {
-		b.Fatal(err)
-	}
-	sd := reg.GetByURL(crefURL)
-	v := New(reg)
-	b.ReportAllocs()
-	b.ResetTimer()
-	for range b.N {
-		var data map[string]any
-		if err := json.Unmarshal(src, &data); err != nil {
-			b.Fatal(err)
-		}
-		v.Normalize(data, src, sd)
 	}
 }

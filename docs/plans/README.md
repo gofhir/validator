@@ -272,7 +272,16 @@ siempre (también `resourceType` y una desconocida). Paso 2 hecho: [plan v1](202
   - Ronda 3 (§23.14): no converge, con 2 altas confirmadas (decidir hijos por nodo y no por path; heredar por `SliceOf`). El incremento queda detenido por el tope de 3 rondas.
   - Decisión del usuario: corregir las 2 altas, con una cuarta ronda autorizada.
   - Corrección hecha (e16e3347, 79ebf0b8); mutaciones: 52 de 53. El CI de #239 está en rojo por tiempo: `registry` y `validator` se cortan a los 10 min, y los tests nuevos suman ~355 s.
-  **Próximo:** abaratar los tests nuevos (registro compartido, validadores reusados) sin subir el timeout; medir main frente al candidato; `-shuffle=on -race`; mutaciones afectadas; CI en verde; ronda 4.
+  - Tests abaratados (77331455). El CI de main repetido hoy pasa con 592 s de 600: el runner va ~1,5 veces más lento, y se propuso cambiar el workflow (A: trabajos separados; B: `-p 2`).
+  - Ronda 4 (§23.17): no converge, con 2 altas nuevas en el recorrido de `contentReference`. No hay quinta ronda.
+  - **Aprobado por Roberto (24-12):**
+    - ele-1, opción B: bajo una `contentReference` todo queda idéntico a main, y la resolución pasa a otro incremento. Una sola revisión, acotada a ese diff; si aparece otro alto, #239 queda en borrador.
+    - CI, opción A: PR #240 (https://github.com/gofhir/validator/pull/240), con los trabajos `registry`, `validator`, `structural` y `rest`.
+    - Ningún merge sin pedido aparte, y con el CI en verde.
+  **Próximo:**
+    - opción B (subagente Sonnet): reproducir los dos altos de la ronda 4, test diferencial contra main, manifiesto y compare-baseline;
+    - CI de #240;
+    - revisión acotada.
   **Decisión del usuario (24-12):**
   - commit, push y PR (borrador mientras falte la ronda 3);
   - al terminar los arreglos, merge;

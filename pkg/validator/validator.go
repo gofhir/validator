@@ -1050,6 +1050,24 @@ func contentJudged(ctx context.Context, vs *valueScope) func(map[string]any) boo
 	return normalizedIn(ctx).ContentJudged //nolint:staticcheck // la vuelta atrás conserva el filtro viejo
 }
 
+// eleContentJudged es el filtro con que ele-1 no se juzga otra vez sobre un objeto (ValidateOptions.ContentJudged), o nil.
+//
+// Ele-1 se evalúa sobre el modelo como lo deja Normalize, que ya quitó las desconocidas: un objeto sin hijos ni valor da ele-1, como
+// en HL7. Dos excepciones, ambas con el filtro de siempre (main 130aabf6): si las ediciones no se aplicaron el modelo es el escrito, y
+// los objetos que cuelgan de un elemento con contentReference, donde Normalize no quita nada (opción B, plan
+// 2026-12-10-ele1-unknown-only §19).
+func eleContentJudged(ctx context.Context, vs *valueScope) func(map[string]any) bool {
+	n := normalizedIn(ctx)
+	if n.RolledBack() {
+		return contentJudged(ctx, vs)
+	}
+	if n == nil {
+		return nil
+	}
+	judged := contentJudged(ctx, vs)
+	return func(m map[string]any) bool { return n.UnderContentReference(m) && judged(m) }
+}
+
 // ValidateAgainstProfile runs all validation phases against a single profile.
 // Data is the pre-parsed JSON map, rawJSON is kept for phases that need raw bytes (constraint/fhirpath).
 // The value scope is nil for the resource being validated, and set for a value checked for
@@ -1099,11 +1117,7 @@ func (v *Validator) validateAgainstProfile(ctx context.Context, data map[string]
 	constraintOpts.Data = data
 	constraintOpts.Exact = exactIn(ctx)
 	constraintOpts.Resolver, constraintOpts.Containment = referenceResolver{ctx: ctx}, constraint.IsContainedIn
-	// ele-1 se evalúa sobre el modelo como lo deja Normalize, que ya quitó las desconocidas: un objeto sin hijos ni valor da ele-1,
-	// como en HL7. Solo si las ediciones no se aplicaron el modelo es el escrito, y el filtro de siempre sigue en pie.
-	if normalizedIn(ctx).RolledBack() {
-		constraintOpts.ContentJudged = contentJudged(ctx, vs) //nolint:staticcheck // la vuelta atrás conserva el filtro viejo
-	}
+	constraintOpts.ContentJudged = eleContentJudged(ctx, vs) //nolint:staticcheck // el filtro de main, solo en la vuelta atrás y bajo una contentReference
 	constraintOpts.ExplicitProfile = vs == nil && isExplicitProfile(ctx, sd.URL)
 	v.constraintValidator.Validate(ctx, rawJSON, sd, constraintOpts, result)
 	result.Stats.PhasesRun++

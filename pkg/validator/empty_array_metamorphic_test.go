@@ -424,15 +424,29 @@ func eaCheck(t *testing.T, v *Validator, version, file string, root map[string]a
 			// ele-1 es uno por texto de la invariante: HL7 7.0.4 da dos en un tipo de datos de R4B (los dos
 			// textos, hl7diff-run-7.0.4.txt) y uno en un BackboneElement (sonda ValueSet.compose) y en las
 			// demás releases. Aquí se exige entre uno y el máximo de la release; las sondas fijan el número.
-			// Plan ele1-unknown-only §18.3: la omitida deja {} y su ele-1 ya está en want (sin la supresión, HL7 lo da sobre el objeto
-			// vacío: probes-r2/summary-hl7.txt:163-169); el de la escrita con [] es el mismo, en el mismo path, y la multiplicidad
-			// compartida se cuenta una vez: no se suma otra vez.
 			n, k := eaEle1At(res, c.path), eaEle1At(twin, c.path)
-			if k < 1 || k > eaEle1Max(version) {
-				t.Errorf("%s: the omitted twin leaves %s as {} and gives %d ele-1, want 1..%d: %q", where, c.path, k, eaEle1Max(version), eaLines(twin))
-			}
-			if n != k {
-				t.Errorf("%s: %s holds only the empty array and gives %d ele-1, the omitted twin gives %d: %q", where, c.path, n, k, eaLines(res))
+			if eaUnderReference(v, root, c.at) {
+				// Opción B (plan ele1-unknown-only §19): el objeto cuelga de un elemento con contentReference y se juzga como en main
+				// 130aabf6: la omitida deja {}, escrito vacío, y no da ele-1 (ContentJudged); la escrita con [] sí.
+				if k != 0 {
+					t.Errorf("%s: under a contentReference the omitted twin leaves %s as {} and gives %d ele-1, want none (as main): %q", where, c.path, k, eaLines(twin))
+				}
+				if n < 1 || n > eaEle1Max(version) {
+					t.Errorf("%s: %s holds only the empty array: %d ele-1, want 1..%d: %q", where, c.path, n, eaEle1Max(version), eaLines(res))
+				}
+				for range n {
+					want = append(want, eaMakeLine(string(issue.DiagConstraintFailed), c.path))
+				}
+			} else {
+				// Plan ele1-unknown-only §18.3: la omitida deja {} y su ele-1 ya está en want (sin la supresión, HL7 lo da sobre el objeto
+				// vacío: probes-r2/summary-hl7.txt:163-169); el de la escrita con [] es el mismo, en el mismo path, y la multiplicidad
+				// compartida se cuenta una vez: no se suma otra vez.
+				if k < 1 || k > eaEle1Max(version) {
+					t.Errorf("%s: the omitted twin leaves %s as {} and gives %d ele-1, want 1..%d: %q", where, c.path, k, eaEle1Max(version), eaLines(twin))
+				}
+				if n != k {
+					t.Errorf("%s: %s holds only the empty array and gives %d ele-1, the omitted twin gives %d: %q", where, c.path, n, k, eaLines(res))
+				}
 			}
 		}
 		if report {
@@ -441,6 +455,47 @@ func eaCheck(t *testing.T, v *Validator, version, file string, root map[string]a
 		eaCompare(t, where, res, want, report)
 		return 2
 	}
+}
+
+// eaUnderReference dice si el objeto de root en at es un elemento con contentReference o cuelga de uno, en el recurso que lo
+// contiene (el nodo más cercano con resourceType): cualquier elemento del camino, desde el recurso, con contentReference en su
+// definición.
+func eaUnderReference(v *Validator, root map[string]any, at []any) bool {
+	var node any = root
+	rt, _ := root["resourceType"].(string)
+	var names []string
+	for _, step := range at {
+		switch s := step.(type) {
+		case string:
+			names = append(names, strings.TrimPrefix(s, "_"))
+			m, _ := node.(map[string]any)
+			node = m[s]
+		case int:
+			if a, ok := node.([]any); ok && s < len(a) {
+				node = a[s]
+			} else {
+				node = nil
+			}
+		}
+		if m, ok := node.(map[string]any); ok {
+			if t, ok := m["resourceType"].(string); ok {
+				rt, names = t, nil
+			}
+		}
+	}
+	sd := v.Registry().GetByType(rt)
+	if sd == nil || sd.Snapshot == nil {
+		return false
+	}
+	for i := range names {
+		path := rt + "." + strings.Join(names[:i+1], ".")
+		for j := range sd.Snapshot.Element {
+			if e := &sd.Snapshot.Element[j]; e.Path == path && e.ContentReference != nil {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // eaEle1At cuenta los ele-1 de res en path.

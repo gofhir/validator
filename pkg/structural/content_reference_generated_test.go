@@ -1,7 +1,6 @@
 package structural
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"slices"
@@ -11,11 +10,11 @@ import (
 	"github.com/gofhir/validator/v2/pkg/registry"
 )
 
-// Plan docs/plans/2026-12-10-ele1-unknown-only.md §23.12–§23.14: la fase estructural decide los hijos de una contentReference como
-// registry.ChildrenOf, por nodo y no por ruta. Este test genera muchos destinos (con tipo o BackboneElement; sin slicing, slice,
-// reslice, slice sin hijos, slices hermanos que difieren), cadenas de 1 a 3 saltos, en la misma definición y hacia otra
-// (url#id), y compara con ChildrenOf: (a) los nombres de los hijos que la fase juzga son los de ChildrenOf; (b) una instancia con
-// un valor válido por hijo de ChildrenOf y una clave `zz` no pierde ninguno de ellos, y solo informa `zz`.
+// Plan docs/plans/2026-12-10-ele1-unknown-only.md, opción B (§23.12–§23.17): bajo una contentReference no se quita nada, sea cual sea el
+// destino. Este test genera muchos destinos (con tipo o BackboneElement; sin slicing, slice, reslice, slice sin hijos, slices
+// hermanos que difieren), cadenas de 1 a 3 saltos, en la misma definición y hacia otra (url#id), y comprueba que Normalize deja el
+// mapa y el gemelo como están escritos y no informa ninguna desconocida. Lo que la fase estructural informa en cada caso es lo que
+// informa main: pkg/validator/content_reference_main_test.go lo compara con el golden de main 130aabf6.
 
 const (
 	genURL   = "http://example.org/fhir/StructureDefinition/cref-gen"
@@ -130,37 +129,6 @@ func genDefinitions() ([][]byte, error) {
 	return defs, nil
 }
 
-// genValue es un valor válido para un hijo, por el tipo de su definición.
-func genValue(t *testing.T, n *registry.ElementNode) any {
-	t.Helper()
-	if n.Name() == "id" {
-		return "x"
-	}
-	if len(n.Def.Type) == 0 {
-		t.Fatalf("child %s has no type", n.Def.ID)
-	}
-	switch code := n.Def.Type[0].Code; code {
-	case "boolean":
-		return true
-	case "string", "code", "decimal", "http://hl7.org/fhirpath/System.String":
-		if code == "decimal" {
-			return 1
-		}
-		return "x"
-	case "uri":
-		return "http://x"
-	case "Quantity":
-		return map[string]any{"value": 1}
-	case "HumanName":
-		return map[string]any{"given": []any{"Ada"}}
-	case "Extension":
-		return []any{map[string]any{"url": "http://x"}}
-	default:
-		t.Fatalf("no sample value for type %q of %s", code, n.Def.ID)
-		return nil
-	}
-}
-
 type genCase struct {
 	hop, target string
 	chain       int
@@ -178,8 +146,8 @@ func genCases() []genCase {
 	return out
 }
 
-// Lo que ChildrenOf da a una instancia del salto, con una instancia que lleva un valor válido por hijo y una clave desconocida: solo
-// esa se quita y se informa; ningún hijo de ChildrenOf se pierde.
+// Una instancia de cada salto, con claves de los hijos de todos los destinos y una desconocida: Normalize no quita ninguna ni informa
+// ninguna, en el mapa y en el gemelo.
 func TestNormalizeContentReferenceGeneratedTargets(t *testing.T) {
 	reg := genRegistry(t)
 	v := New(reg)
@@ -187,105 +155,30 @@ func TestNormalizeContentReferenceGeneratedTargets(t *testing.T) {
 	if sd == nil || sd.Snapshot == nil {
 		t.Fatal("cref-gen is not loaded with a snapshot")
 	}
-	combos := 0
-	run := func(hop string, judged bool) {
-		node := sd.Tree().ByID(genRoot + "." + hop)
-		if node == nil {
-			t.Fatalf("no element %s", hop)
-		}
-		obj := map[string]any{}
-		var want []string
-		if judged {
-			ch := reg.ChildrenOf(context.Background(), sd, node, "", registry.Instance{})
-			if ch.NumLayers() != 1 {
-				t.Fatalf("%s: %d layers", hop, ch.NumLayers())
-			}
-			for _, c := range ch.Nodes {
-				name := c.Name()
-				obj[name] = genValue(t, c)
-				want = append(want, name)
-			}
-			slices.Sort(want)
-		}
-		wantKeys := slices.Clone(want)
-		obj["zz"] = 1
-		src, err := json.Marshal(map[string]any{hop: obj})
-		if err != nil {
-			t.Fatal(err)
-		}
-		var data map[string]any
-		if err := json.Unmarshal(src, &data); err != nil {
-			t.Fatal(err)
-		}
-		n := v.Normalize(data, src, sd)
-		got := csKeys(csObject(data, hop))
-		wantUnknown := []string{genRoot + "." + hop + ".zz|zz"}
-		if judged {
-			if !slices.Equal(got, wantKeys) {
-				t.Errorf("%s: keys %q, want %q", hop, got, wantKeys)
-			}
-			if gotU := ukIssues(n); !slices.Equal(gotU, wantUnknown) {
-				t.Errorf("%s: unknown-element issues %q, want %q", hop, gotU, wantUnknown)
-			}
-		} else {
-			if want := []string{"zz"}; !slices.Equal(got, want) {
-				t.Errorf("%s: not judged, keys %q, want %q", hop, got, want)
-			}
-			if gotU := ukIssues(n); len(gotU) != 0 {
-				t.Errorf("%s: not judged, unknown-element issues %q", hop, gotU)
-			}
-		}
-		combos++
-	}
+	hops := make([]string, 0, 96+4)
 	for _, c := range genCases() {
-		t.Run(c.hop, func(*testing.T) { run(c.hop, true) })
+		hops = append(hops, c.hop)
 	}
-	for _, hop := range []string{"gone1", "gone2", "loopA", "loopB"} {
-		t.Run(hop, func(*testing.T) { run(hop, false) })
-	}
-	t.Logf("generated combinations: %d", combos)
-}
-
-// (a) Los nombres de los hijos con que la fase estructural juzga el destino son los de ChildrenOf para el mismo nodo.
-func TestContentChildrenAgreeWithChildrenOf(t *testing.T) {
-	reg := genRegistry(t)
-	v := New(reg)
-	sd := reg.GetByURL(genURL)
-	if sd == nil || sd.Snapshot == nil {
-		t.Fatal("cref-gen is not loaded with a snapshot")
-	}
-	check := func(name string) {
-		id := genRoot + "." + name
-		node := sd.Tree().ByID(id)
-		if node == nil {
-			t.Fatalf("no element %s", id)
-		}
-		ch := reg.ChildrenOf(context.Background(), sd, node, "", registry.Instance{})
-		var want []string
-		if ch.NumLayers() > 0 {
-			for _, c := range ch.Nodes {
-				want = append(want, c.Name())
+	hops = append(hops, "gone1", "gone2", "loopA", "loopB")
+	for _, hop := range hops {
+		t.Run(hop, func(t *testing.T) {
+			src := `{"` + hop + `":{"id":"x","c1":"x","c2":{"value":1},"b1":true,"o1":{"given":["Ada"]},"r1":"x","z1":true,"zz":1}}`
+			var data map[string]any
+			if err := json.Unmarshal([]byte(src), &data); err != nil {
+				t.Fatal(err)
 			}
-		}
-		slices.Sort(want)
-		got, judged := ContentChildNamesForTest(v, sd, id)
-		if !judged {
-			t.Errorf("%s: not judged", name)
-			return
-		}
-		if !slices.Equal(got, want) {
-			t.Errorf("%s: the structural phase judges with %q, ChildrenOf gives %q", name, got, want)
-		}
+			n := v.Normalize(data, []byte(src), sd)
+			want := []string{"b1", "c1", "c2", "id", "o1", "r1", "z1", "zz"}
+			if got := csKeys(csObject(data, hop)); !slices.Equal(got, want) {
+				t.Errorf("keys in the parsed map %q, written %q", got, want)
+			}
+			if got := csKeys(csObject(csTwin(t, n), hop)); !slices.Equal(got, want) {
+				t.Errorf("keys in the exact twin %q, written %q", got, want)
+			}
+			if got := ukIssues(n); len(got) != 0 {
+				t.Errorf("Normalize reported %q", got)
+			}
+		})
 	}
-	n := 0
-	for _, c := range genCases() {
-		check(c.hop)
-		n++
-	}
-	for _, hop := range []string{"gone1", "gone2", "loopA", "loopB"} {
-		if _, judged := ContentChildNamesForTest(v, sd, genRoot+"."+hop); judged {
-			t.Errorf("%s: judged, want not judged", hop)
-		}
-	}
-	t.Logf("compared combinations: %d", n)
+	t.Logf("generated hops: %d", len(hops))
 }

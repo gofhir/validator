@@ -33,6 +33,9 @@ type Normalized struct {
 	// empty are the objects written empty, reported; hadContent the objects that, as written, held
 	// one or a value that was dropped. Both by address, holding them.
 	empty, hadContent objects
+	// underReference son los objetos que cuelgan de un elemento con contentReference (el elemento y todo lo que tiene dentro), por
+	// dirección: ahí Normalize no quita las desconocidas y ele-1 se juzga con el filtro de main (UnderContentReference)
+	underReference objects
 	// placeholders son los nodos vacíos que Normalize puso en la posición de un recurso roto, por dirección
 	placeholders placeholders
 	// emptyResources son los objetos vacíos escritos en la fuente en la posición de un recurso: no son un nodo de
@@ -167,18 +170,28 @@ func (n *Normalized) WrittenResources(path string) string {
 // (reported), or one that had content as written (HadContent). An element has a value or children
 // (ele-1): the source says whether it has.
 //
-// Deprecated: el validador ya no la usa para ele-1 (salvo si las ediciones no se aplicaron, RolledBack): Normalize quita las
-// propiedades desconocidas y ele-1 se evalúa sobre el modelo que deja, como lo evalúa HL7. Conserva su comportamiento.
+// Deprecated: el validador ya no la usa para ele-1 salvo si las ediciones no se aplicaron (RolledBack) y bajo un elemento con
+// contentReference (UnderContentReference): Normalize quita las propiedades desconocidas y ele-1 se evalúa sobre el modelo que deja,
+// como lo evalúa HL7. Conserva su comportamiento.
 func (n *Normalized) ContentJudged(m map[string]any) bool {
 	return n != nil && (n.empty.has(m) || n.hadContent.has(m))
+}
+
+// UnderContentReference dice si m, un objeto del recurso como lo deja Normalize, cuelga de un elemento con contentReference: es el
+// elemento o está dentro de él. Bajo la referencia Normalize no quita las desconocidas (el modelo conserva lo escrito), así que
+// ele-1 de esos objetos se juzga con el filtro de main 130aabf6 (ContentJudged, HadContent): un objeto escrito vacío, o que perdió un
+// valor mal escrito, no da ele-1 otra vez. Los demás se juzgan sobre el modelo. Es seguro sobre un *Normalized nil.
+func (n *Normalized) UnderContentReference(m map[string]any) bool {
+	return n != nil && n.underReference.has(m)
 }
 
 // HadContent reports whether m, an object of the resource as left, held as written content that it
 // does not hold for FHIRPath: an empty object, or a value written otherwise than its element says,
 // dropped. Judged on its content as written, it has content.
 //
-// Deprecated: el validador ya no la usa para ele-1 (salvo si las ediciones no se aplicaron, RolledBack): Normalize quita las
-// propiedades desconocidas y ele-1 se evalúa sobre el modelo que deja, como lo evalúa HL7. Conserva su comportamiento.
+// Deprecated: el validador ya no la usa para ele-1 salvo si las ediciones no se aplicaron (RolledBack) y bajo un elemento con
+// contentReference (UnderContentReference): Normalize quita las propiedades desconocidas y ele-1 se evalúa sobre el modelo que deja,
+// como lo evalúa HL7. Conserva su comportamiento.
 func (n *Normalized) HadContent(m map[string]any) bool {
 	return n != nil && n.hadContent.has(m)
 }
@@ -223,7 +236,7 @@ func (v *Validator) normalize(data map[string]any, raw []byte, sd *registry.Stru
 	all := issue.GetPooledResult()
 	defer issue.ReleaseResult(all)
 	v.validateElement(data, sd.Type, sd.Type, idx, ctx, all)
-	n.empty, n.hadContent = ctx.edits.empties, ctx.edits.holders
+	n.empty, n.hadContent, n.underReference = ctx.edits.empties, ctx.edits.holders, ctx.edits.reference
 	applied := false
 	var kept map[int]struct{}
 	if selecting {
@@ -311,6 +324,8 @@ type edits struct {
 	discards []discard
 	// unknowns son las propiedades desconocidas que Normalize quita si siguen en la instancia (settleUnknowns)
 	unknowns []unknownProp
+	// reference son los objetos que cuelgan de un elemento con contentReference (validationContext.underReference)
+	reference objects
 	// reached son los objetos que quedan bajo la raíz tras los borrados (reach), calculados una vez
 	reached map[uintptr]bool
 	// pending son los valores de otro tipo JSON que el de su primitivo, anotados al recorrer: un borrado de
@@ -406,6 +421,13 @@ func (e *edits) settleUnknowns(root map[string]any) map[int]struct{} {
 		kept[u.issueAt] = struct{}{}
 	}
 	return kept
+}
+
+// underReference anota m, un objeto que cuelga de un elemento con contentReference. Es seguro sobre un *edits nil.
+func (e *edits) underReference(m map[string]any) {
+	if e != nil {
+		e.reference.add(m)
+	}
 }
 
 // unknown anota key, una propiedad desconocida de parent cuyo informe es all.Issues[issueAt], para quitarla si se alcanza.

@@ -1,0 +1,163 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "cref-r4a-qp",
+  "url": "http://example.org/fhir/StructureDefinition/cref-r4a-qp",
+  "name": "cref_r4a_qp",
+  "status": "active",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "CrefR4AQP",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "CrefR4AQP",
+        "path": "CrefR4AQP",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "CrefR4AQP.bare",
+        "path": "CrefR4AQP.bare",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4AQP.member",
+        "path": "CrefR4AQP.member",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ],
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "kind"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "CrefR4AQP.member.kind",
+        "path": "CrefR4AQP.member.kind",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4AQP.member:thing",
+        "path": "CrefR4AQP.member",
+        "min": 0,
+        "max": "1",
+        "sliceName": "thing",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4AQP.member:thing.kind",
+        "path": "CrefR4AQP.member.kind",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "fixedCode": "thing"
+      },
+      {
+        "id": "CrefR4AQP.member:thing.detail",
+        "path": "CrefR4AQP.member.detail",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4AQP.member:person",
+        "path": "CrefR4AQP.member",
+        "min": 0,
+        "max": "1",
+        "sliceName": "person",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4AQP.member:person.kind",
+        "path": "CrefR4AQP.member.kind",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "fixedCode": "person"
+      },
+      {
+        "id": "CrefR4AQP.member:person.detail",
+        "path": "CrefR4AQP.member.detail",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "HumanName"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4AQP.viaBare",
+        "path": "CrefR4AQP.viaBare",
+        "min": 0,
+        "max": "1",
+        "contentReference": "http://example.org/fhir/StructureDefinition/cref-r4b-qp#CrefR4BQP.bare"
+      },
+      {
+        "id": "CrefR4AQP.viaMemberX",
+        "path": "CrefR4AQP.viaMemberX",
+        "min": 0,
+        "max": "1",
+        "contentReference": "http://example.org/fhir/StructureDefinition/cref-r4b-qp#CrefR4BQP.member"
+      },
+      {
+        "id": "CrefR4AQP.viaMember",
+        "path": "CrefR4AQP.viaMember",
+        "min": 0,
+        "max": "1",
+        "contentReference": "#CrefR4AQP.member"
+      },
+      {
+        "id": "CrefR4AQP.viaBareSame",
+        "path": "CrefR4AQP.viaBareSame",
+        "min": 0,
+        "max": "1",
+        "contentReference": "#CrefR4AQP.bare"
+      }
+    ]
+  }
+}

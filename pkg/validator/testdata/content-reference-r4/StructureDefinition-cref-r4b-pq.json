@@ -1,0 +1,135 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "cref-r4b-pq",
+  "url": "http://example.org/fhir/StructureDefinition/cref-r4b-pq",
+  "name": "cref_r4b_pq",
+  "status": "active",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "CrefR4BPQ",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "CrefR4BPQ",
+        "path": "CrefR4BPQ",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "CrefR4BPQ.bare",
+        "path": "CrefR4BPQ.bare",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4BPQ.member",
+        "path": "CrefR4BPQ.member",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ],
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "kind"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "CrefR4BPQ.member.kind",
+        "path": "CrefR4BPQ.member.kind",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4BPQ.member:person",
+        "path": "CrefR4BPQ.member",
+        "min": 0,
+        "max": "1",
+        "sliceName": "person",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4BPQ.member:person.kind",
+        "path": "CrefR4BPQ.member.kind",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "fixedCode": "person"
+      },
+      {
+        "id": "CrefR4BPQ.member:person.detail",
+        "path": "CrefR4BPQ.member.detail",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "HumanName"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4BPQ.member:thing",
+        "path": "CrefR4BPQ.member",
+        "min": 0,
+        "max": "1",
+        "sliceName": "thing",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "CrefR4BPQ.member:thing.kind",
+        "path": "CrefR4BPQ.member.kind",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "fixedCode": "thing"
+      },
+      {
+        "id": "CrefR4BPQ.member:thing.detail",
+        "path": "CrefR4BPQ.member.detail",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      }
+    ]
+  }
+}

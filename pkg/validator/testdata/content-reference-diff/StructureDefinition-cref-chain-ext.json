@@ -1,0 +1,616 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "cref-chain",
+ "url": "http://example.org/fhir/StructureDefinition/cref-chain",
+ "name": "CrefChain",
+ "kind": "logical",
+ "abstract": false,
+ "type": "CrefChain",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+ "derivation": "specialization",
+ "version": "",
+ "fhirVersion": "4.0.1",
+ "snapshot": {
+  "element": [
+   {
+    "id": "CrefChain",
+    "path": "CrefChain",
+    "min": 0,
+    "max": "*"
+   },
+   {
+    "id": "CrefChain.viaModel",
+    "path": "CrefChain.viaModel",
+    "min": 0,
+    "max": "*",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-model#CrefModel.amount"
+   },
+   {
+    "id": "CrefChain.chainA",
+    "path": "CrefChain.chainA",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.chainB"
+   },
+   {
+    "id": "CrefChain.chainB",
+    "path": "CrefChain.chainB",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.chainC"
+   },
+   {
+    "id": "CrefChain.chainC",
+    "path": "CrefChain.chainC",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.chainC.flag",
+    "path": "CrefChain.chainC.flag",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.chainC.when",
+    "path": "CrefChain.chainC.when",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "dateTime"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.chainOut",
+    "path": "CrefChain.chainOut",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-model#CrefModel.a"
+   },
+   {
+    "id": "CrefChain.sliced",
+    "path": "CrefChain.sliced",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "discriminator": [
+      {
+       "type": "value",
+       "path": "flag"
+      }
+     ],
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefChain.sliced:one",
+    "path": "CrefChain.sliced",
+    "sliceName": "one",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.sliced:one.flag",
+    "path": "CrefChain.sliced.flag",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.loopA",
+    "path": "CrefChain.loopA",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.loopB"
+   },
+   {
+    "id": "CrefChain.loopB",
+    "path": "CrefChain.loopB",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.loopA"
+   },
+   {
+    "id": "CrefChain.missingRef",
+    "path": "CrefChain.missingRef",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/missing#X.y"
+   },
+   {
+    "id": "CrefChain.missingRef.flag",
+    "path": "CrefChain.missingRef.flag",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.viaSlice",
+    "path": "CrefChain.viaSlice",
+    "min": 0,
+    "max": "*",
+    "contentReference": "#CrefChain.sliced:one"
+   },
+   {
+    "id": "CrefChain.ownFirst",
+    "path": "CrefChain.ownFirst",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.chainC"
+   },
+   {
+    "id": "CrefChain.ownFirst.flag",
+    "path": "CrefChain.ownFirst.flag",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.midA",
+    "path": "CrefChain.midA",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.midB"
+   },
+   {
+    "id": "CrefChain.midB",
+    "path": "CrefChain.midB",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.chainC"
+   },
+   {
+    "id": "CrefChain.midB.flag",
+    "path": "CrefChain.midB.flag",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.k0",
+    "path": "CrefChain.k0",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k1"
+   },
+   {
+    "id": "CrefChain.k1",
+    "path": "CrefChain.k1",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k2"
+   },
+   {
+    "id": "CrefChain.k2",
+    "path": "CrefChain.k2",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k3"
+   },
+   {
+    "id": "CrefChain.k3",
+    "path": "CrefChain.k3",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k4"
+   },
+   {
+    "id": "CrefChain.k4",
+    "path": "CrefChain.k4",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k5"
+   },
+   {
+    "id": "CrefChain.k5",
+    "path": "CrefChain.k5",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k6"
+   },
+   {
+    "id": "CrefChain.k6",
+    "path": "CrefChain.k6",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k7"
+   },
+   {
+    "id": "CrefChain.k7",
+    "path": "CrefChain.k7",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.k8"
+   },
+   {
+    "id": "CrefChain.k8",
+    "path": "CrefChain.k8",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/missing#X.y"
+   },
+   {
+    "id": "CrefChain.k8.flag",
+    "path": "CrefChain.k8.flag",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.dangling",
+    "path": "CrefChain.dangling",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/missing#X.y"
+   },
+   {
+    "id": "CrefChain.danglingMany",
+    "path": "CrefChain.danglingMany",
+    "min": 0,
+    "max": "*",
+    "contentReference": "http://example.org/missing#X.y"
+   },
+   {
+    "id": "CrefChain.viaRoot",
+    "path": "CrefChain.viaRoot",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain"
+   },
+   {
+    "id": "CrefChain.two",
+    "path": "CrefChain.two",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefChain.two:one",
+    "path": "CrefChain.two",
+    "sliceName": "one",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.two:one.detail",
+    "path": "CrefChain.two.detail",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.two:one.sub",
+    "path": "CrefChain.two.sub",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.two:one.sub.c",
+    "path": "CrefChain.two.sub.c",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.two:second",
+    "path": "CrefChain.two",
+    "sliceName": "second",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.two:second.detail",
+    "path": "CrefChain.two.detail",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "HumanName"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.two:second.sub",
+    "path": "CrefChain.two.sub",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.two:second.sub.c",
+    "path": "CrefChain.two.sub.c",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "HumanName"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.viaSub",
+    "path": "CrefChain.viaSub",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.two:second.sub"
+   },
+   {
+    "id": "CrefChain.deep",
+    "path": "CrefChain.deep",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.deep.s",
+    "path": "CrefChain.deep.s",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefChain.deep.s.k",
+    "path": "CrefChain.deep.s.k",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.deep.s:a",
+    "path": "CrefChain.deep.s",
+    "sliceName": "a",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.deep.s:a.k",
+    "path": "CrefChain.deep.s.k",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "HumanName"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.deep.s:a.j",
+    "path": "CrefChain.deep.s.j",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.viaDeep",
+    "path": "CrefChain.viaDeep",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.deep"
+   },
+   {
+    "id": "CrefChain.viaSecond",
+    "path": "CrefChain.viaSecond",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.two:second"
+   },
+   {
+    "id": "CrefChain.late",
+    "path": "CrefChain.late",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/late-patient#Patient.name"
+   },
+   {
+    "id": "CrefChain.typedSliced",
+    "path": "CrefChain.typedSliced",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefChain.typedSliced:one",
+    "path": "CrefChain.typedSliced",
+    "sliceName": "one",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.typedSliced:one.unit",
+    "path": "CrefChain.typedSliced.unit",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.viaTyped",
+    "path": "CrefChain.viaTyped",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.typedSliced"
+   },
+   {
+    "id": "CrefChain.inherit",
+    "path": "CrefChain.inherit",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefChain.inherit.flag",
+    "path": "CrefChain.inherit.flag",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.inherit:bare",
+    "path": "CrefChain.inherit",
+    "sliceName": "bare",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefChain.inherit:bare/r",
+    "path": "CrefChain.inherit",
+    "sliceName": "bare/r",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefChain.viaBare",
+    "path": "CrefChain.viaBare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.inherit:bare"
+   },
+   {
+    "id": "CrefChain.viaReslice",
+    "path": "CrefChain.viaReslice",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefChain.inherit:bare/r"
+   }
+  ]
+ }
+}

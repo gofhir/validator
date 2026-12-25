@@ -1290,3 +1290,61 @@ No se subió ningún timeout y no se quitó ninguna aserción.
 - `-shuffle=on` con `-race` y `-count=2` pasa con las semillas 1735084800 y 20261224.
 - Las mutaciones cuyos detectores se tocaron se siguen detectando: N1–N5, R1, R2a/b, R3a, R4b, R5 (`-race`), G1–G5, G4a y
   G4b.
+
+### 23.17 Ronda 4 (extra, autorizada por el usuario): no converge
+
+**Cerrado por Codex:**
+- las altas H1 y H2 de la ronda 3, con sus sondas (reslice de un reslice, subconjunto de hijos, `[x]`, referencia anidada,
+  `url#id` a un slice de otra definición);
+- las bajas de la ronda 3;
+- todo lo de las rondas 1 y 2, menos la H1 de la ronda 1 (el recorrido de la `contentReference`);
+- el cambio de costo de los tests: `Clone()` aísla los tests que llaman a `EnsureSnapshot`, y `-shuffle=on` con `-race` no
+  muestra carreras ni dependencia del orden.
+
+**Abiertas (informadas por Codex, sin reproducir aquí):**
+1. **Alta: un destino `BackboneElement` sin hijos propios pierde los que hereda de su tipo.**
+   - `validateComplexElement` busca los hijos en el path del destino. `ChildrenOf` usa la raíz del tipo
+     (`instance_children.go:311`).
+   - Se informan `id` y `extension` como desconocidas, con `ele-1`. Main no lo hacía.
+2. **Alta: los slices de un descendiente dependen del orden en que están declarados.**
+   - Gana la primera definición de cada path (`structural.go:177`).
+   - Con `detail` declarado solo en los slices (Quantity en uno, HumanName en otro), `given` se quita o no según el orden.
+   - Corregirlo requiere elegir el slice por su discriminador, o no quitar nada cuando la elección no está resuelta.
+3. **Baja:** los subtests generados usan el `t` del test padre.
+
+Por el acuerdo, no hay quinta ronda. Queda la opción B (§23.12), que neutraliza las dos altas porque bajo una
+`contentReference` no se quita nada. La decisión es del usuario.
+
+### 23.18 Opción B (aprobada por el usuario el 24-12-2026)
+
+Bajo un elemento con `contentReference` todo queda idéntico a main 130aabf6. Seguir la `contentReference` entre definiciones,
+en cadena y por slices queda para otro incremento.
+
+**Cambios:**
+- La rama de `contentReference` de `validateComplexElement` vuelve a la de main: un salto por `contentRefPath`.
+- `validationContext.underReference` marca ese tramo. Allí `removesUnknown` es falso, y `edits.reference` anota los objetos
+  del tramo (`Normalized.UnderContentReference`).
+- `eleContentJudged` (`validator.go`) aplica el filtro `ContentJudged` de main solo a esos objetos, además de la vuelta atrás.
+- Se quitaron `governingNode`, `subtree`, `targets`, `contentTarget`, `validateContentReference`, `walkContentReference`,
+  `resolveContentTarget` y el benchmark de fallos. `CurrentSnapshot` y las reglas del caché del índice se conservan.
+
+**Pruebas:**
+- **Diferencial contra main** (`content_reference_main_test.go`): un golden de 2500 casos, generado con el mismo test en la
+  copia de main. Compara ID, severidad, ubicación, orden, modelo y gemelo, en elementos del núcleo (`Questionnaire.item.item`,
+  ValueSet, Parameters, Observation, Bundle, TestScript), cref-chain y cref-gen y los fixtures de la ronda 4. Antes de B
+  diferían 2216 casos; con B, ninguno.
+- **Las dos altas de la ronda 4** se reproducen en `TestNormalizeContentReferenceRound4`, en los dos órdenes de declaración:
+  fallaban sus 5 filas en 77331455 y con B pasan.
+- **Control fuera de la referencia:** conserva la conducta nueva.
+- **Mutaciones:**
+  - m1 (quitar bajo la referencia): el diferencial falla en 1985 casos;
+  - m2 (sin el filtro de main bajo la referencia): falla en 228;
+  - m3 (el filtro también fuera de la referencia): falla el control.
+
+**Mediciones:**
+- Manifiesto: 158 → 3 (155 resueltas, sin regresión).
+- compare-baseline: igual a cr3.
+
+**Borde, fuera de B:** si el valor mismo del elemento con `contentReference` está mal escrito (un arreglo donde va un objeto)
+y se descarta, su dueño no queda bajo la referencia. Recibe `ele-1` como cualquier dueño de un valor descartado, que es la
+conducta nueva y la de HL7 en las sondas js_*.

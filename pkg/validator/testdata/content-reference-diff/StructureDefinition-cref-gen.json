@@ -1,0 +1,1050 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "crefgen",
+ "url": "http://example.org/fhir/StructureDefinition/cref-gen",
+ "name": "CrefGen",
+ "kind": "logical",
+ "abstract": false,
+ "type": "CrefGen",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+ "derivation": "specialization",
+ "version": "",
+ "fhirVersion": "4.0.1",
+ "snapshot": {
+  "element": [
+   {
+    "id": "CrefGen",
+    "path": "CrefGen",
+    "min": 0,
+    "max": "*"
+   },
+   {
+    "id": "CrefGen.typedU",
+    "path": "CrefGen.typedU",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS",
+    "path": "CrefGen.typedS",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefGen.typedS:own",
+    "path": "CrefGen.typedS",
+    "sliceName": "own",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefGen.typedS:own.o1",
+    "path": "CrefGen.typedS.o1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "HumanName"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS:own/r",
+    "path": "CrefGen.typedS",
+    "sliceName": "own/r",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS:own/r.r1",
+    "path": "CrefGen.typedS.r1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS:own/rb",
+    "path": "CrefGen.typedS",
+    "sliceName": "own/rb",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS:bare",
+    "path": "CrefGen.typedS",
+    "sliceName": "bare",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefGen.typedS:bare/rb",
+    "path": "CrefGen.typedS",
+    "sliceName": "bare/rb",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS:sib",
+    "path": "CrefGen.typedS",
+    "sliceName": "sib",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS:sib.o1",
+    "path": "CrefGen.typedS.o1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.typedS:sib.z1",
+    "path": "CrefGen.typedS.z1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbU",
+    "path": "CrefGen.bbU",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbU.c1",
+    "path": "CrefGen.bbU.c1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbU.c2",
+    "path": "CrefGen.bbU.c2",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS",
+    "path": "CrefGen.bbS",
+    "min": 0,
+    "max": "*",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefGen.bbS.b1",
+    "path": "CrefGen.bbS.b1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:own",
+    "path": "CrefGen.bbS",
+    "sliceName": "own",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefGen.bbS:own.o1",
+    "path": "CrefGen.bbS.o1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "HumanName"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:own/r",
+    "path": "CrefGen.bbS",
+    "sliceName": "own/r",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:own/r.r1",
+    "path": "CrefGen.bbS.r1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "string"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:own/rb",
+    "path": "CrefGen.bbS",
+    "sliceName": "own/rb",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:bare",
+    "path": "CrefGen.bbS",
+    "sliceName": "bare",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ],
+    "slicing": {
+     "rules": "open"
+    }
+   },
+   {
+    "id": "CrefGen.bbS:bare/rb",
+    "path": "CrefGen.bbS",
+    "sliceName": "bare/rb",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:sib",
+    "path": "CrefGen.bbS",
+    "sliceName": "sib",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "BackboneElement"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:sib.o1",
+    "path": "CrefGen.bbS.o1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "Quantity"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.bbS:sib.z1",
+    "path": "CrefGen.bbS.z1",
+    "min": 0,
+    "max": "1",
+    "type": [
+     {
+      "code": "boolean"
+     }
+    ]
+   },
+   {
+    "id": "CrefGen.hop1_typedU",
+    "path": "CrefGen.hop1_typedU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedU"
+   },
+   {
+    "id": "CrefGen.hop2_typedU",
+    "path": "CrefGen.hop2_typedU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedU"
+   },
+   {
+    "id": "CrefGen.hop3_typedU",
+    "path": "CrefGen.hop3_typedU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedU"
+   },
+   {
+    "id": "CrefGen.xhop1_typedU",
+    "path": "CrefGen.xhop1_typedU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedU"
+   },
+   {
+    "id": "CrefGen.xhop2_typedU",
+    "path": "CrefGen.xhop2_typedU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedU"
+   },
+   {
+    "id": "CrefGen.xhop3_typedU",
+    "path": "CrefGen.xhop3_typedU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedU"
+   },
+   {
+    "id": "CrefGen.hop1_typedS",
+    "path": "CrefGen.hop1_typedS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedS"
+   },
+   {
+    "id": "CrefGen.hop2_typedS",
+    "path": "CrefGen.hop2_typedS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedS"
+   },
+   {
+    "id": "CrefGen.hop3_typedS",
+    "path": "CrefGen.hop3_typedS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedS"
+   },
+   {
+    "id": "CrefGen.xhop1_typedS",
+    "path": "CrefGen.xhop1_typedS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedS"
+   },
+   {
+    "id": "CrefGen.xhop2_typedS",
+    "path": "CrefGen.xhop2_typedS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedS"
+   },
+   {
+    "id": "CrefGen.xhop3_typedS",
+    "path": "CrefGen.xhop3_typedS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedS"
+   },
+   {
+    "id": "CrefGen.hop1_typedS_own",
+    "path": "CrefGen.hop1_typedS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedS:own"
+   },
+   {
+    "id": "CrefGen.hop2_typedS_own",
+    "path": "CrefGen.hop2_typedS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedS_own"
+   },
+   {
+    "id": "CrefGen.hop3_typedS_own",
+    "path": "CrefGen.hop3_typedS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedS_own"
+   },
+   {
+    "id": "CrefGen.xhop1_typedS_own",
+    "path": "CrefGen.xhop1_typedS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedS:own"
+   },
+   {
+    "id": "CrefGen.xhop2_typedS_own",
+    "path": "CrefGen.xhop2_typedS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedS_own"
+   },
+   {
+    "id": "CrefGen.xhop3_typedS_own",
+    "path": "CrefGen.xhop3_typedS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedS_own"
+   },
+   {
+    "id": "CrefGen.hop1_typedS_bare",
+    "path": "CrefGen.hop1_typedS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedS:bare"
+   },
+   {
+    "id": "CrefGen.hop2_typedS_bare",
+    "path": "CrefGen.hop2_typedS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedS_bare"
+   },
+   {
+    "id": "CrefGen.hop3_typedS_bare",
+    "path": "CrefGen.hop3_typedS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedS_bare"
+   },
+   {
+    "id": "CrefGen.xhop1_typedS_bare",
+    "path": "CrefGen.xhop1_typedS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedS:bare"
+   },
+   {
+    "id": "CrefGen.xhop2_typedS_bare",
+    "path": "CrefGen.xhop2_typedS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedS_bare"
+   },
+   {
+    "id": "CrefGen.xhop3_typedS_bare",
+    "path": "CrefGen.xhop3_typedS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedS_bare"
+   },
+   {
+    "id": "CrefGen.hop1_typedS_own_r",
+    "path": "CrefGen.hop1_typedS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedS:own/r"
+   },
+   {
+    "id": "CrefGen.hop2_typedS_own_r",
+    "path": "CrefGen.hop2_typedS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedS_own_r"
+   },
+   {
+    "id": "CrefGen.hop3_typedS_own_r",
+    "path": "CrefGen.hop3_typedS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedS_own_r"
+   },
+   {
+    "id": "CrefGen.xhop1_typedS_own_r",
+    "path": "CrefGen.xhop1_typedS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedS:own/r"
+   },
+   {
+    "id": "CrefGen.xhop2_typedS_own_r",
+    "path": "CrefGen.xhop2_typedS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedS_own_r"
+   },
+   {
+    "id": "CrefGen.xhop3_typedS_own_r",
+    "path": "CrefGen.xhop3_typedS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedS_own_r"
+   },
+   {
+    "id": "CrefGen.hop1_typedS_own_rb",
+    "path": "CrefGen.hop1_typedS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedS:own/rb"
+   },
+   {
+    "id": "CrefGen.hop2_typedS_own_rb",
+    "path": "CrefGen.hop2_typedS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedS_own_rb"
+   },
+   {
+    "id": "CrefGen.hop3_typedS_own_rb",
+    "path": "CrefGen.hop3_typedS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedS_own_rb"
+   },
+   {
+    "id": "CrefGen.xhop1_typedS_own_rb",
+    "path": "CrefGen.xhop1_typedS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedS:own/rb"
+   },
+   {
+    "id": "CrefGen.xhop2_typedS_own_rb",
+    "path": "CrefGen.xhop2_typedS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedS_own_rb"
+   },
+   {
+    "id": "CrefGen.xhop3_typedS_own_rb",
+    "path": "CrefGen.xhop3_typedS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedS_own_rb"
+   },
+   {
+    "id": "CrefGen.hop1_typedS_bare_rb",
+    "path": "CrefGen.hop1_typedS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedS:bare/rb"
+   },
+   {
+    "id": "CrefGen.hop2_typedS_bare_rb",
+    "path": "CrefGen.hop2_typedS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedS_bare_rb"
+   },
+   {
+    "id": "CrefGen.hop3_typedS_bare_rb",
+    "path": "CrefGen.hop3_typedS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedS_bare_rb"
+   },
+   {
+    "id": "CrefGen.xhop1_typedS_bare_rb",
+    "path": "CrefGen.xhop1_typedS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedS:bare/rb"
+   },
+   {
+    "id": "CrefGen.xhop2_typedS_bare_rb",
+    "path": "CrefGen.xhop2_typedS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedS_bare_rb"
+   },
+   {
+    "id": "CrefGen.xhop3_typedS_bare_rb",
+    "path": "CrefGen.xhop3_typedS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedS_bare_rb"
+   },
+   {
+    "id": "CrefGen.hop1_typedS_sib",
+    "path": "CrefGen.hop1_typedS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.typedS:sib"
+   },
+   {
+    "id": "CrefGen.hop2_typedS_sib",
+    "path": "CrefGen.hop2_typedS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_typedS_sib"
+   },
+   {
+    "id": "CrefGen.hop3_typedS_sib",
+    "path": "CrefGen.hop3_typedS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_typedS_sib"
+   },
+   {
+    "id": "CrefGen.xhop1_typedS_sib",
+    "path": "CrefGen.xhop1_typedS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.typedS:sib"
+   },
+   {
+    "id": "CrefGen.xhop2_typedS_sib",
+    "path": "CrefGen.xhop2_typedS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_typedS_sib"
+   },
+   {
+    "id": "CrefGen.xhop3_typedS_sib",
+    "path": "CrefGen.xhop3_typedS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_typedS_sib"
+   },
+   {
+    "id": "CrefGen.hop1_bbU",
+    "path": "CrefGen.hop1_bbU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbU"
+   },
+   {
+    "id": "CrefGen.hop2_bbU",
+    "path": "CrefGen.hop2_bbU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbU"
+   },
+   {
+    "id": "CrefGen.hop3_bbU",
+    "path": "CrefGen.hop3_bbU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbU"
+   },
+   {
+    "id": "CrefGen.xhop1_bbU",
+    "path": "CrefGen.xhop1_bbU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbU"
+   },
+   {
+    "id": "CrefGen.xhop2_bbU",
+    "path": "CrefGen.xhop2_bbU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbU"
+   },
+   {
+    "id": "CrefGen.xhop3_bbU",
+    "path": "CrefGen.xhop3_bbU",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbU"
+   },
+   {
+    "id": "CrefGen.hop1_bbS",
+    "path": "CrefGen.hop1_bbS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbS"
+   },
+   {
+    "id": "CrefGen.hop2_bbS",
+    "path": "CrefGen.hop2_bbS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbS"
+   },
+   {
+    "id": "CrefGen.hop3_bbS",
+    "path": "CrefGen.hop3_bbS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbS"
+   },
+   {
+    "id": "CrefGen.xhop1_bbS",
+    "path": "CrefGen.xhop1_bbS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbS"
+   },
+   {
+    "id": "CrefGen.xhop2_bbS",
+    "path": "CrefGen.xhop2_bbS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbS"
+   },
+   {
+    "id": "CrefGen.xhop3_bbS",
+    "path": "CrefGen.xhop3_bbS",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbS"
+   },
+   {
+    "id": "CrefGen.hop1_bbS_own",
+    "path": "CrefGen.hop1_bbS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbS:own"
+   },
+   {
+    "id": "CrefGen.hop2_bbS_own",
+    "path": "CrefGen.hop2_bbS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbS_own"
+   },
+   {
+    "id": "CrefGen.hop3_bbS_own",
+    "path": "CrefGen.hop3_bbS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbS_own"
+   },
+   {
+    "id": "CrefGen.xhop1_bbS_own",
+    "path": "CrefGen.xhop1_bbS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbS:own"
+   },
+   {
+    "id": "CrefGen.xhop2_bbS_own",
+    "path": "CrefGen.xhop2_bbS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbS_own"
+   },
+   {
+    "id": "CrefGen.xhop3_bbS_own",
+    "path": "CrefGen.xhop3_bbS_own",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbS_own"
+   },
+   {
+    "id": "CrefGen.hop1_bbS_bare",
+    "path": "CrefGen.hop1_bbS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbS:bare"
+   },
+   {
+    "id": "CrefGen.hop2_bbS_bare",
+    "path": "CrefGen.hop2_bbS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbS_bare"
+   },
+   {
+    "id": "CrefGen.hop3_bbS_bare",
+    "path": "CrefGen.hop3_bbS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbS_bare"
+   },
+   {
+    "id": "CrefGen.xhop1_bbS_bare",
+    "path": "CrefGen.xhop1_bbS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbS:bare"
+   },
+   {
+    "id": "CrefGen.xhop2_bbS_bare",
+    "path": "CrefGen.xhop2_bbS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbS_bare"
+   },
+   {
+    "id": "CrefGen.xhop3_bbS_bare",
+    "path": "CrefGen.xhop3_bbS_bare",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbS_bare"
+   },
+   {
+    "id": "CrefGen.hop1_bbS_own_r",
+    "path": "CrefGen.hop1_bbS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbS:own/r"
+   },
+   {
+    "id": "CrefGen.hop2_bbS_own_r",
+    "path": "CrefGen.hop2_bbS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbS_own_r"
+   },
+   {
+    "id": "CrefGen.hop3_bbS_own_r",
+    "path": "CrefGen.hop3_bbS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbS_own_r"
+   },
+   {
+    "id": "CrefGen.xhop1_bbS_own_r",
+    "path": "CrefGen.xhop1_bbS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbS:own/r"
+   },
+   {
+    "id": "CrefGen.xhop2_bbS_own_r",
+    "path": "CrefGen.xhop2_bbS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbS_own_r"
+   },
+   {
+    "id": "CrefGen.xhop3_bbS_own_r",
+    "path": "CrefGen.xhop3_bbS_own_r",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbS_own_r"
+   },
+   {
+    "id": "CrefGen.hop1_bbS_own_rb",
+    "path": "CrefGen.hop1_bbS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbS:own/rb"
+   },
+   {
+    "id": "CrefGen.hop2_bbS_own_rb",
+    "path": "CrefGen.hop2_bbS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbS_own_rb"
+   },
+   {
+    "id": "CrefGen.hop3_bbS_own_rb",
+    "path": "CrefGen.hop3_bbS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbS_own_rb"
+   },
+   {
+    "id": "CrefGen.xhop1_bbS_own_rb",
+    "path": "CrefGen.xhop1_bbS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbS:own/rb"
+   },
+   {
+    "id": "CrefGen.xhop2_bbS_own_rb",
+    "path": "CrefGen.xhop2_bbS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbS_own_rb"
+   },
+   {
+    "id": "CrefGen.xhop3_bbS_own_rb",
+    "path": "CrefGen.xhop3_bbS_own_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbS_own_rb"
+   },
+   {
+    "id": "CrefGen.hop1_bbS_bare_rb",
+    "path": "CrefGen.hop1_bbS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbS:bare/rb"
+   },
+   {
+    "id": "CrefGen.hop2_bbS_bare_rb",
+    "path": "CrefGen.hop2_bbS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbS_bare_rb"
+   },
+   {
+    "id": "CrefGen.hop3_bbS_bare_rb",
+    "path": "CrefGen.hop3_bbS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbS_bare_rb"
+   },
+   {
+    "id": "CrefGen.xhop1_bbS_bare_rb",
+    "path": "CrefGen.xhop1_bbS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbS:bare/rb"
+   },
+   {
+    "id": "CrefGen.xhop2_bbS_bare_rb",
+    "path": "CrefGen.xhop2_bbS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbS_bare_rb"
+   },
+   {
+    "id": "CrefGen.xhop3_bbS_bare_rb",
+    "path": "CrefGen.xhop3_bbS_bare_rb",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbS_bare_rb"
+   },
+   {
+    "id": "CrefGen.hop1_bbS_sib",
+    "path": "CrefGen.hop1_bbS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.bbS:sib"
+   },
+   {
+    "id": "CrefGen.hop2_bbS_sib",
+    "path": "CrefGen.hop2_bbS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop1_bbS_sib"
+   },
+   {
+    "id": "CrefGen.hop3_bbS_sib",
+    "path": "CrefGen.hop3_bbS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.hop2_bbS_sib"
+   },
+   {
+    "id": "CrefGen.xhop1_bbS_sib",
+    "path": "CrefGen.xhop1_bbS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/fhir/StructureDefinition/cref-gen2#CrefGen2.bbS:sib"
+   },
+   {
+    "id": "CrefGen.xhop2_bbS_sib",
+    "path": "CrefGen.xhop2_bbS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop1_bbS_sib"
+   },
+   {
+    "id": "CrefGen.xhop3_bbS_sib",
+    "path": "CrefGen.xhop3_bbS_sib",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.xhop2_bbS_sib"
+   },
+   {
+    "id": "CrefGen.gone1",
+    "path": "CrefGen.gone1",
+    "min": 0,
+    "max": "1",
+    "contentReference": "http://example.org/missing#X.y"
+   },
+   {
+    "id": "CrefGen.gone2",
+    "path": "CrefGen.gone2",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.gone1"
+   },
+   {
+    "id": "CrefGen.loopA",
+    "path": "CrefGen.loopA",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.loopB"
+   },
+   {
+    "id": "CrefGen.loopB",
+    "path": "CrefGen.loopB",
+    "min": 0,
+    "max": "1",
+    "contentReference": "#CrefGen.loopA"
+   }
+  ]
+ }
+}
