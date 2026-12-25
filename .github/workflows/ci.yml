@@ -33,8 +33,17 @@ jobs:
           verify: false
 
   test:
-    name: Test
+    name: Test (${{ matrix.group }})
     runs-on: ubuntu-latest
+    # Los paquetes más pesados corren en trabajos propios: con -race y cobertura, en un solo `go test ./...` competían por la CPU
+    # del runner con el resto y se acercaban al timeout de 10 minutos por paquete. "rest" es todo lo demás, por exclusión, para que
+    # un paquete nuevo quede siempre probado.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [registry, validator, structural, rest]
+    env:
+      HEAVY_PACKAGES: ./pkg/registry ./pkg/validator ./pkg/structural
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -69,10 +78,29 @@ jobs:
           tar -xzf /tmp/r4-core.tgz -C ~/.fhir/packages/hl7.fhir.r4.core#4.0.1
           rm /tmp/r4-core.tgz
 
+      - name: Select packages
+        run: |
+          set -euo pipefail
+          all=$(go list ./... | sort)
+          heavy=$(go list $HEAVY_PACKAGES | sort)
+          # Cada paquete pesado tiene que existir (un renombre no lo saca de la prueba en silencio), y la unión de los grupos es
+          # exactamente `go list ./...`, sin repetidos.
+          test "$(echo "$heavy" | wc -l)" -eq "$(echo $HEAVY_PACKAGES | wc -w)"
+          rest=$(comm -23 <(echo "$all") <(echo "$heavy"))
+          test "$(printf '%s\n%s\n' "$heavy" "$rest" | sort)" = "$all"
+          test -z "$(printf '%s\n%s\n' "$heavy" "$rest" | sort | uniq -d)"
+          case "${{ matrix.group }}" in
+            rest) pkgs=$rest ;;
+            *) pkgs=$(go list ./pkg/${{ matrix.group }}) ;;
+          esac
+          echo "PACKAGES=$(echo $pkgs)" >> "$GITHUB_ENV"
+          echo "$pkgs"
+
       - name: Run tests
-        run: go test -v -race -short -coverprofile=coverage.txt -covermode=atomic ./...
+        run: go test -v -race -short -coverprofile=coverage.txt -covermode=atomic $PACKAGES
 
       - name: Run allocation tests without the race detector
+        if: matrix.group == 'rest'
         run: go test -run DoesNotAllocate ./internal/objectkeys
 
       - name: Upload coverage
@@ -80,6 +108,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.txt
+          flags: ${{ matrix.group }}
         continue-on-error: true
 
   build:
