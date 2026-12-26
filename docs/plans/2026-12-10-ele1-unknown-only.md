@@ -1800,3 +1800,83 @@ Se agregan:
 - **Regla 5:** ninguna nueva. La guarda 4 se deriva del snapshot.
 - **Dependencias:** ninguna.
 - **Riesgo:** el mismo de §24.6. La guarda 7 y la marca de tipos ambiguos solo pueden llevar a «como main».
+
+### 25.5 Ronda 2 del plan (Codex, 26-12-2026): no converge, con 2 altas y 2 medias, verificadas
+
+Verificación hecha aquí leyendo el código de `555a1e10`:
+- **Hallazgo 1, alta, confirmado** (`structural.go:883-900`).
+  - Al bajar a `detail`, que tiene el tipo del primer slice (`Quantity`), `validateElement` recibe el índice de `Quantity`.
+  - Una marca guardada en `member.detail` del índice padre no llega a `removesUnknown`.
+  - Además, §25.2.8 decía mal lo que hace main. Main conserva `given` en los dos órdenes y solo la informa en QP
+    (`content_reference_unknown_test.go:253-268`).
+- **Hallazgo 2, cerrado:** las 3 filas de la línea base, con evidencia.
+- **Hallazgo 3, media, aceptado:** en R4B las dos `ele-1` tienen textos distintos. Si una se duplica y la otra se pierde, el
+  multiconjunto de (severidad, clave, ruta) no cambia.
+- **Hallazgo 4, media, aceptado:** `sweep.py` tiene tres huecos.
+  - Da `integer64` numérico en R5, y json.html lo pide como string.
+  - Solo recorre recursos concretos y no los hijos de tipos de datos ni las referencias.
+  - Un hermano válido puede ocultar un borrado si solo se cuentan invariantes.
+- **Hallazgo 5, cerrado** en el plan.
+- **Hallazgo 6, alta, confirmado** (`structural.go:875-900`). Sea un modelo lógico con una `contentReference` a un elemento
+  `Quantity` cuyo snapshot expande solo `unit`:
+  - la guarda 4 derivada lo da por exacto;
+  - el descenso por la referencia busca `value` en línea, no lo encuentra y lo quita;
+  - el descenso normal lo encuentra en el `StructureDefinition` de `Quantity`.
+
+## 26. Plan v13 (26-12-2026): v12 corregido por la ronda 2
+
+Su ronda es la **3 de 3**, la última. Si no converge, se para y se avisa a Roberto con lo pendiente.
+
+### 26.1 Cambios respecto de v12
+
+1. **Ambigüedad al bajar, no en el índice padre** (hallazgo 1).
+   - Al resolver una clave hija, se mira cuántas definiciones tiene su ruta en el índice padre: los slices y los reslices. Si
+     tienen tipos distintos o `contentReference` distintas, el descenso a esa clave sube un contador `ctx.ambiguous`, como
+     `underReference`.
+   - Bajo ese contador, `removesUnknown` no quita nada: se informa como main y se conserva.
+   - Vale igual para una variante de choice y para su sombra `_x`: se mira el candidato antes de rechazarlo.
+   - Reemplaza a la marca por ruta de §25.1.4. La guarda 7 (slices bajo la referencia) se queda.
+   - **§25.2.8 corregido:** main conserva `given` en los dos órdenes y la informa solo en QP. El criterio es igual a main en
+     los dos órdenes, y el test mira el mapa del modelo y `Normalized.Raw`.
+2. **Guarda 4 por cobertura derivada del snapshot** (hallazgo 6). Una referencia es exacta si su destino cumple una de estas dos:
+   - no tiene tipo;
+   - para cada código de tipo, cada hijo directo del `StructureDefinition` de ese tipo tiene su elemento bajo la ruta del destino
+     en el snapshot que se recorre. La expansión está completa, y buscar en línea encuentra lo mismo que el descenso por el tipo.
+   Si no se cumple, la referencia se congela.
+   - En el núcleo, los destinos son `BackboneElement`. Sus hijos (`id`, `extension`, `modifierExtension`) siempre están
+     expandidos, así que siguen siendo exactos. Se mide en el paso 5.
+   - La regla no nombra tipos (carta §2). El `structural.go:875` anterior queda en el backlog.
+   - Fixture: el `Quantity` expandido solo con `unit`. `value` se conserva en los dos resultados y no se informa como desconocida,
+     como en el descenso normal.
+3. **Comparador por identidad de la invariante** (hallazgo 3).
+   - La tupla es (severidad, clave, texto normalizado de la invariante o expresión, ruta escrita con índices).
+   - Las anotaciones de HL7 como `/*Patient/null*/` se comprueban contra la instancia antes de convertir la ruta. Si una no
+     coincide, el test falla.
+   - Las excepciones son diferencias residuales con signo (sobra o falta) y con cantidad exacta, acotadas por versión, fixture
+     y ruta.
+   - Una excepción que no se usa hace fallar el test.
+   - Antes del código se vuelven a pasar las 973 filas archivadas del prototipo con el comparador nuevo. Se clasifican las 18
+     diferencias que encontró Codex, con evidencia de HL7 para cada una.
+4. **Generador derivado de la release** (hallazgo 4). Reemplaza a `sweep.py` como fuente de los tests, en Go y dentro del repo:
+   - la forma JSON de cada primitivo sale de la release: el tipo FHIRPath del `value` y json.html. `integer64` va como string
+     en R5;
+   - cubre los hijos de los tipos de datos (no solo recursos concretos) y el descenso por referencias;
+   - un valor complejo se genera con un hijo real de su tipo, no con una extensión genérica.
+   - **Aserción de supervivencia:** cada clave generada que HL7 conserva sigue en el modelo y en `Normalized.Raw`. Ya no
+     alcanza con contar invariantes.
+
+### 26.2 Criterio de salida, tests y mutaciones
+
+- **Criterio:** el de §25.2, con el punto 8 corregido (cambio 1) y con el comparador del cambio 3. Se agrega:
+  - **9.** La aserción de supervivencia del cambio 4, en las tres versiones.
+- **Mutaciones nuevas:**
+
+| Mutación | Debe fallar |
+|---|---|
+| no subir `ctx.ambiguous` | fixture de tipos ambiguos, QP y PQ, en el modelo y en `Raw` |
+| guarda 4 solo «tiene hijos» (v12) | fixture del `Quantity` expandido a medias |
+| comparador sin el texto de la invariante | fixture de R4B con las dos `ele-1` cambiadas |
+| `integer64` numérico | la supervivencia en R5 |
+
+- **Regla 5, dependencias y riesgo:** como en §25.4. Nada nuevo se hardcodea, y `ctx.ambiguous` y la guarda de cobertura solo
+  pueden llevar a «como main».
