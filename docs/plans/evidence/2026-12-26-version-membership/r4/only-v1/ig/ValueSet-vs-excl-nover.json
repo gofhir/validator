@@ -1,0 +1,30 @@
+{
+ "resourceType": "ValueSet",
+ "id": "vs-excl-nover",
+ "url": "http://example.org/fhir/ValueSet/vs-excl-nover",
+ "name": "Vsexclnover",
+ "status": "active",
+ "compose": {
+  "include": [
+   {
+    "system": "http://example.org/fhir/CodeSystem/cs-ver",
+    "version": "*",
+    "concept": [
+     {
+      "code": "a"
+     }
+    ]
+   }
+  ],
+  "exclude": [
+   {
+    "system": "http://example.org/fhir/CodeSystem/cs-ver",
+    "concept": [
+     {
+      "code": "a"
+     }
+    ]
+   }
+  ]
+ }
+}

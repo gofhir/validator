@@ -375,7 +375,7 @@ The record is in [`plans/2026-12-10-ele1-unknown-only.md`](plans/2026-12-10-ele1
 core, sealed at load), and carry that provenance through every descent before any property is
 removed.
 
-### GO-GAP-011: `memberOf()` Differs from HL7 in Five Declared Cases
+### GO-GAP-011: `memberOf()` Differs from HL7 in Seven Declared Cases
 
 `memberOf()` follows HL7 validator 7.0.10 wherever the spec allows. The measurements are three-valued: true, false, or
 empty, told apart with `.empty()` twins. They cover R4, R4B and R5 and are recorded in
@@ -389,12 +389,18 @@ empty, told apart with `.empty()` twins. They cover R4, R4B and R5 and are recor
 - **D4.** A Coding with no `system`, carrying a version different from the version of the only include. We do not infer
   the system, so we answer false. HL7 ignores the version and answers true.
 - **D5.** A Coding with a system against an include `*` with a versioned exclude. We answer by the spec. HL7 answers
-  empty.
+  empty. An exclude pinned to another loaded version does not remove the Coding's code. This holds whether or not the
+  Coding's own version is loaded.
+- **D6.** A Coding with its own version v, against an include pinned to a loaded version w ≠ v, when v is not loaded.
+  The pinned include does not select the Coding, so we answer false. HL7 answers empty: it cannot find version v.
+  The required binding reports the code as not in the ValueSet, as it already did. See gofhir/validator#248 and
+  [`plans/2026-12-26-version-membership.md`](plans/2026-12-26-version-membership.md) §8.
+- **D7.** A ValueSet with one include per loaded version, where the code is listed only in the include of the other
+  version. We answer false. HL7 answers true in `memberOf()` but reports the code as not in the ValueSet in the binding,
+  contradicting itself.
 
 Open dependencies:
 - A bare `{"code": x}` cannot be told apart from a code-only Coding until gofhir/fhirpath#294 is fixed.
-- Version-pinned includes and excludes are ignored when the CodeSystem is loaded in several versions:
-  gofhir/validator#248. This also gives a known false positive on a CodeableConcept.
 - One code's Unresolved answer from an Authority hides other codes of the same ValueSet: gofhir/validator#247.
 
 ---

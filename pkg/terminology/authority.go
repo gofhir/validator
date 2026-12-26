@@ -117,6 +117,12 @@ type LookupOptions struct {
 	// so a Coding that declares a version is asking to be checked against that
 	// version specifically.
 	SystemVersion string
+
+	// CodingVersion is the Coding's own version, used only by the local evaluation of ValueSet
+	// membership: a clause that pins a loaded edition of the system does not select a Coding of
+	// another version. Unlike SystemVersion, an Authority or a Provider is not sent it. Empty for a
+	// Coding with no version of its own (one inferred from a ValueSet's include is not its own).
+	CodingVersion string
 }
 
 // CodeResult answers a single coded-element question.

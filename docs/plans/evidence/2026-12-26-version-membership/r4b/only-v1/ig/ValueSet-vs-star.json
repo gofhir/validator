@@ -1,0 +1,20 @@
+{
+ "resourceType": "ValueSet",
+ "id": "vs-star",
+ "url": "http://example.org/fhir/ValueSet/vs-star",
+ "name": "Vsstar",
+ "status": "active",
+ "compose": {
+  "include": [
+   {
+    "system": "http://example.org/fhir/CodeSystem/cs-ver",
+    "version": "*",
+    "concept": [
+     {
+      "code": "a"
+     }
+    ]
+   }
+  ]
+ }
+}
