@@ -583,7 +583,8 @@ func (v *Validator) codingInValueSet(ctx context.Context, coding map[string]any,
 	if system == "" {
 		return v.systemlessCodingInValueSet(ctx, code, binding)
 	}
-	if version, _ := coding["version"].(string); v.versionUnknown(system, version) {
+	version, _ := coding["version"].(string)
+	if v.versionUnknown(system, version) {
 		return v.termRegistry.VersionMembership(binding.ValueSet, system, version, code)
 	}
 
@@ -593,7 +594,7 @@ func (v *Validator) codingInValueSet(ctx context.Context, coding map[string]any,
 
 	// Check ValueSet.
 	res, err := v.termRegistry.ResolveCodeInValueSet(ctx, system, code, binding.ValueSet,
-		terminology.LookupOptions{})
+		terminology.LookupOptions{CodingVersion: version})
 	if err != nil || res.Resolution == terminology.Unresolved {
 		// Undecidable. Reported at CC level rather than per coding, so a
 		// CodeableConcept with several codings yields one issue.
@@ -691,7 +692,8 @@ func (v *Validator) validateCodingBinding(ctx context.Context, coding map[string
 		return
 	}
 
-	if version, _ := coding["version"].(string); v.versionUnknown(system, version) {
+	version, _ := coding["version"].(string)
+	if v.versionUnknown(system, version) {
 		// In a version of its code system that is not loaded, the code is in the value set as far as
 		// its composition tells (VersionMembership).
 		switch v.termRegistry.VersionMembership(binding.ValueSet, system, version, code) {
@@ -714,7 +716,7 @@ func (v *Validator) validateCodingBinding(ctx context.Context, coding map[string
 
 	// Validate against the ValueSet binding
 	res, err := v.termRegistry.ResolveCodeInValueSet(ctx, system, code, binding.ValueSet,
-		terminology.LookupOptions{})
+		terminology.LookupOptions{CodingVersion: version})
 	if err != nil || res.Resolution == terminology.Unresolved {
 		codeDisplay := code
 		if system != "" {

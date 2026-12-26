@@ -4,6 +4,13 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 ## Incremento activo
 
+**26-12-2026, #248: includes y excludes con versión fijada,** [2026-12-26-version-membership.md](2026-12-26-version-membership.md). Rama `fix/version-membership` (worktree `go-validator-wt-versions`, desde `6afe529b`).
+- **Regla:** una cláusula con versión concreta w cargada no selecciona un Coding con versión propia v ≠ w. Va solo por el camino local, con `LookupOptions.CodingVersion`, que la Authority no recibe (§8). Roberto acotó al núcleo y eligió «solo w cargada».
+- **Rondas:** el plan no convergió en 3 rondas. El code review no convergió formalmente en la ronda 3, con dos hallazgos fuera de producción que se corrigieron (§14). Roberto aprobó cerrar sin cuarta ronda.
+- **Verificación:** mueren las 17 mutaciones. El corpus da IDENTICAL contra `main`.
+- **Diferencias declaradas:** D5–D7 en GO-GAP-011.
+- **Lo siguiente:** commit, push y PR, que decide Roberto. planes-44 recomienda publicar 2.3.1 después de integrar #248. Las notas deben declarar `CodingVersion` y D5–D7, y decir que el corpus casi no ejercita la regla. Siguen #249 y #247.
+
 **26-12-2026, #205: `memberOf()` sobre un CodeableConcept y un Coding sin system,** [2026-12-26-memberof.md](2026-12-26-memberof.md). Rama `fix/memberof-codeableconcept` (worktree `go-validator-wt-memberof`, desde `a19b5d99`). El plan v4 (§8) es una decisión de Roberto, después de 3 rondas que no convergieron. Los tests salen de HL7 7.0.10 (r1e, r2, r3 y r4, con gemelas `.empty()`). El code review no convergió en la ronda 3. Roberto decidió llevar las versiones locales a #248, sin cuarta ronda (§14.1). Issues publicados: gofhir/validator#247, #248 y #249, y gofhir/fhirpath#294. Commit local revisado por planes-44; el push y el PR los decide Roberto. El PR usa `Refs #205`: el Coding directo sin system sigue abierto hasta que salga una versión de fhirpath con #294. **Lo siguiente es #248. No se publica una versión del validador hasta que #205 y #248 estén integrados.** planes-44 recomienda que #248 sea lo siguiente, y que no salga una versión del validador con #205 y sin #248.
 
 **Un solo evaluador de composiciones de ValueSet**, [2026-10-18-composition-evaluator.md](2026-10-18-composition-evaluator.md):

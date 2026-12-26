@@ -50,21 +50,24 @@ func both(a, b answer) answer {
 type membership struct {
 	r            *Registry
 	system, code string
+	version      string // la versión propia del Coding ("" si no trae)
 	value        map[decision]answer
 	deciding     map[decision]bool
 	cyclic       bool
 }
 
-// memberKey is a code of a system ("" for a code element) asked of a ValueSet.
+// memberKey is a code of a system ("" for a code element), of the Coding's own version, asked of a ValueSet.
 type memberKey struct {
-	vs           *ValueSet
-	system, code string
+	vs                    *ValueSet
+	system, version, code string
 }
 
 // memberOf tells whether code, of system ("" for a code element, whose system the ValueSet implies),
 // is a member of vs; each answer is worked out once.
-func (r *Registry) memberOf(vs *ValueSet, system, code string) answer {
-	key := memberKey{vs, system, code}
+// La version es la propia del Coding ("" si no trae): una cláusula con una edición cargada fijada la usa
+// para no seleccionarlo (selects).
+func (r *Registry) memberOf(vs *ValueSet, system, version, code string) answer {
+	key := memberKey{vs, system, version, code}
 	r.mu.RLock()
 	a, cached := r.answerCache[key]
 	gen := r.derivedGen
@@ -72,7 +75,7 @@ func (r *Registry) memberOf(vs *ValueSet, system, code string) answer {
 	if cached {
 		return a
 	}
-	a = r.decideMember(vs, system, code)
+	a = r.decideMember(vs, system, version, code)
 	r.mu.Lock()
 	if r.derivedGen == gen {
 		if len(r.answerCache) >= maxAnswers {
@@ -87,9 +90,9 @@ func (r *Registry) memberOf(vs *ValueSet, system, code string) answer {
 // maxAnswers bounds the membership answers kept.
 const maxAnswers = 1 << 16
 
-func (r *Registry) decideMember(vs *ValueSet, system, code string) answer {
+func (r *Registry) decideMember(vs *ValueSet, system, version, code string) answer {
 	if system != "" {
-		return r.newMembership(system, code).of(vs)
+		return r.newMembership(system, version, code).of(vs)
 	}
 	// A code element's code is a member when it is one as a code of a system the ValueSet includes:
 	// excluding one system's code leaves another's.
@@ -99,15 +102,15 @@ func (r *Registry) decideMember(vs *ValueSet, system, code string) answer {
 		member = answerUnknown
 	}
 	for _, s := range systems {
-		if member = either(member, r.newMembership(s, code).of(vs)); member == answerIn {
+		if member = either(member, r.newMembership(s, version, code).of(vs)); member == answerIn {
 			break
 		}
 	}
 	return member
 }
 
-func (r *Registry) newMembership(system, code string) *membership {
-	return &membership{r: r, system: system, code: code, value: map[decision]answer{}, deciding: map[decision]bool{}}
+func (r *Registry) newMembership(system, version, code string) *membership {
+	return &membership{r: r, system: system, version: version, code: code, value: map[decision]answer{}, deciding: map[decision]bool{}}
 }
 
 // decision es un ValueSet decidido y si se toma que el código existe en su edición (selects).
@@ -211,6 +214,9 @@ func (m *membership) selects(c *Include, exists bool) answer {
 	switch {
 	case c.System != "":
 		if m.system != c.System {
+			return answerOut
+		}
+		if m.pinsOtherEdition(c) {
 			return answerOut
 		}
 		selected = m.r.inSystem(c, m.system, m.code)
@@ -488,4 +494,12 @@ var filterOps = map[string]bool{
 	"=":             true,
 	"in":            true,
 	"not-in":        true,
+}
+
+// pinsOtherEdition dice si la cláusula fija una edición concreta w del sistema, cargada aquí, y el Coding
+// trae otra versión propia v (texto exacto, esté o no cargada v): la cláusula no lo selecciona, sea include
+// o exclude. Con w en "*", sin w, o no cargada, o con un Coding sin versión, no aplica.
+func (m *membership) pinsOtherEdition(c *Include) bool {
+	w := c.Version
+	return w != "" && w != "*" && m.version != "" && m.version != w && m.r.CodeSystemVersionMatches(c.System, w)
 }

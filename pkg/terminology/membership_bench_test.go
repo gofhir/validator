@@ -50,7 +50,7 @@ func BenchmarkMembershipNested(b *testing.B) {
 	b.ResetTimer()
 	for b.Loop() {
 		for _, a := range asks {
-			r.decideMember(a.vs, a.system, "no-such-code")
+			r.decideMember(a.vs, a.system, "", "no-such-code")
 		}
 	}
 	b.ReportMetric(float64(len(asks)), "asks/op")
@@ -81,7 +81,7 @@ func BenchmarkMembershipNestedWarm(b *testing.B) {
 	b.ResetTimer()
 	for b.Loop() {
 		for _, vs := range vss {
-			r.memberOf(vs, "", "no-such-code")
+			r.memberOf(vs, "", "", "no-such-code")
 		}
 	}
 }
@@ -116,6 +116,6 @@ func BenchmarkMembershipCyclicDiamond(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for b.Loop() {
-		r.decideMember(root, other, "z")
+		r.decideMember(root, other, "", "z")
 	}
 }
