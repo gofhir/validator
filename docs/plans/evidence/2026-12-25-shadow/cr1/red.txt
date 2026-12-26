@@ -1,0 +1,13 @@
+--- FAIL: TestResolveTypeCodeInheritsTheFHIRType (1.82s)
+    --- FAIL: TestResolveTypeCodeInheritsTheFHIRType/4.0.1 (0.54s)
+        resolve_type_code_test.go:58: Patient.id of the bare profile: ResolveTypeCode("") = "string", want "id"
+        resolve_type_code_test.go:58: Patient.id of the bare profile: ResolveTypeCode("http://hl7.org/fhirpath/System.String") = "string", want "id"
+    --- FAIL: TestResolveTypeCodeInheritsTheFHIRType/4.3.0 (0.61s)
+        resolve_type_code_test.go:58: Patient.id of the bare profile: ResolveTypeCode("") = "string", want "id"
+        resolve_type_code_test.go:58: Patient.id of the bare profile: ResolveTypeCode("http://hl7.org/fhirpath/System.String") = "string", want "id"
+    --- FAIL: TestResolveTypeCodeInheritsTheFHIRType/5.0.0 (0.66s)
+        resolve_type_code_test.go:58: Patient.id of the bare profile: ResolveTypeCode("") = "string", want "id"
+        resolve_type_code_test.go:58: Patient.id of the bare profile: ResolveTypeCode("http://hl7.org/fhirpath/System.String") = "string", want "id"
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/registry	3.288s
+FAIL

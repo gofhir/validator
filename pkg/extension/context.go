@@ -303,7 +303,7 @@ func (v *Validator) walkLayer(ctx context.Context, t target, layer registry.Laye
 				next.index = cv.Index
 			}
 			if isObject {
-				next.extensions = v.extensionsOf(ctx, t, valueTypeOf(child, cv.TypeCode), m, result)
+				next.extensions = v.extensionsOf(ctx, t, v.valueTypeOf(child, cv.TypeCode), m, result)
 				v.walkTargets(ctx, next, m, below, result)
 			}
 			if cv.Ext != nil && elementvalues.ShapeOf(child, cv) == elementvalues.RightShape {
@@ -542,7 +542,7 @@ func (v *Validator) targetNames(t target) []string {
 			typed = ref
 		}
 	}
-	code := valueTypeOf(typed, t.typeCode)
+	code := v.valueTypeOf(typed, t.typeCode)
 	if code == "" && typed.Parent == nil {
 		code = t.sd.Type // a resource's root element is its type
 	}
@@ -577,9 +577,6 @@ func (v *Validator) typeAndAncestors(code string) []string {
 }
 
 // valueTypeOf is the type of a value of node: typeCode, or else the element's only type.
-func valueTypeOf(node *registry.ElementNode, typeCode string) string {
-	if typeCode == "" && len(node.Def.Type) == 1 {
-		return node.Def.Type[0].Code
-	}
-	return typeCode
+func (v *Validator) valueTypeOf(node *registry.ElementNode, typeCode string) string {
+	return v.registry.ResolveTypeCode(node, typeCode)
 }

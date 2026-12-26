@@ -1,0 +1,21 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+                        │  base2.txt   │             head2.txt              │
+                        │    sec/op    │    sec/op     vs base              │
+ValidatePatientWithData   122.3µ ± 71%   126.9µ ± 11%       ~ (p=0.485 n=6)
+ValidateObservation       107.9µ ± 24%   101.6µ ± 30%       ~ (p=0.485 n=6)
+geomean                   114.9µ         113.6µ        -1.15%
+
+                        │  base2.txt   │             head2.txt              │
+                        │     B/op     │     B/op      vs base              │
+ValidatePatientWithData   86.47Ki ± 0%   86.47Ki ± 0%       ~ (p=0.515 n=6)
+ValidateObservation       73.33Ki ± 0%   73.31Ki ± 0%       ~ (p=0.323 n=6)
+geomean                   79.63Ki        79.62Ki       -0.02%
+
+                        │  base2.txt  │             head2.txt             │
+                        │  allocs/op  │  allocs/op   vs base              │
+ValidatePatientWithData   1.741k ± 0%   1.741k ± 0%       ~ (p=1.000 n=6)
+ValidateObservation       1.343k ± 0%   1.342k ± 0%       ~ (p=0.545 n=6)
+geomean                   1.529k        1.529k       -0.02%

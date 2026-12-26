@@ -265,7 +265,7 @@ func (v *Validator) resolveElementDefinition(
 	if elemDef := idx.byPath[elementPath]; registry.MatchesExactly(elementName, elemDef) {
 		typeName := ""
 		if len(elemDef.Type) == 1 {
-			typeName = extractFHIRType(&elemDef.Type[0])
+			typeName = registry.FHIRTypeOf(&elemDef.Type[0])
 		}
 		return &resolvedElement{
 			elemDef:      elemDef,
@@ -296,26 +296,6 @@ func (v *Validator) resolveElementDefinition(
 	}
 
 	return nil
-}
-
-// extractFHIRType extracts the actual FHIR type from a Type.
-// Some types like Resource.id use FHIRPath type codes (e.g., "http://hl7.org/fhirpath/System.String")
-// with the actual FHIR type in an extension.
-func extractFHIRType(t *registry.Type) string {
-	// If it's a FHIRPath type, look for the extension
-	if strings.HasPrefix(t.Code, "http://hl7.org/fhirpath/") {
-		for _, ext := range t.Extension {
-			if ext.URL == "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type" {
-				if ext.ValueURL != "" {
-					return ext.ValueURL
-				}
-			}
-		}
-		// Fallback: extract from FHIRPath type (e.g., "System.String" -> "string")
-		fhirpathType := strings.TrimPrefix(t.Code, "http://hl7.org/fhirpath/System.")
-		return strings.ToLower(fhirpathType)
-	}
-	return t.Code
 }
 
 // valuePosition es dónde está un valor en la instancia: el objeto que lo tiene, su clave y su índice en el arreglo

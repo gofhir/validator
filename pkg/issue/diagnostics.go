@@ -45,6 +45,10 @@ const (
 	// datatypes.html, un string es «A sequence of Unicode characters», y un surrogate no es un escalar Unicode (inferencia;
 	// la severidad es decisión del usuario). Se lee como U+FFFD.
 	DiagStructureLoneSurrogate DiagnosticID = "STRUCTURE_LONE_SURROGATE"
+	// DiagStructureExtensionOnXMLAttribute: la sombra "_x" de un elemento que se representa como atributo XML
+	// (ElementDefinition.representation = xmlAttr: Element.id, Extension.url) lleva "extension", que ese elemento no
+	// admite (element.html#id; R5 extensibility.html).
+	DiagStructureExtensionOnXMLAttribute DiagnosticID = "STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE"
 )
 
 // Diagnostic IDs for cardinality validation (M2).
@@ -335,6 +339,11 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeStructure,
 		Template: "'{element}' is an empty object: an element must have a value or children",
+	},
+	DiagStructureExtensionOnXMLAttribute: {
+		Severity: SeverityError,
+		Code:     CodeStructure,
+		Template: "Extensions are not allowed on '{element}', which is represented as an XML attribute",
 	},
 	DiagStructureArrayEmpty: {
 		Severity: SeverityError,

@@ -1,0 +1,693 @@
+--- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement (2.34s)
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/a_shadow_of_a_plain_element (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: []
+            for {"resourceType":"ShadowModel","plain":"a","_plain":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/a_shadow_with_no_value (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: []
+            for {"resourceType":"ShadowModel","_plain":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/an_empty_shadow (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|ShadowModel.plain"]
+            for {"resourceType":"ShadowModel","plain":"a","_plain":{}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/an_array_shadow (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|ShadowModel.plain"]
+            for {"resourceType":"ShadowModel","plain":"a","_plain":[{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}]}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/extensions_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/an_id_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: []
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"id":"x"}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/an_id_and_extensions_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"id":"x","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/the_value_is_kept (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep" "error|TYPE_WRONG_JSON_TYPE|ShadowModel.rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep" "error|TYPE_WRONG_JSON_TYPE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":5,"_rep":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.0.1/extensions_on_an_element_named_id_that_is_not_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._id"]
+            want: []
+            for {"resourceType":"ShadowModel","id":"a","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/a_shadow_of_a_plain_element (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: []
+            for {"resourceType":"ShadowModel","plain":"a","_plain":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/a_shadow_with_no_value (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: []
+            for {"resourceType":"ShadowModel","_plain":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/an_empty_shadow (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|ShadowModel.plain"]
+            for {"resourceType":"ShadowModel","plain":"a","_plain":{}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/an_array_shadow (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|ShadowModel.plain"]
+            for {"resourceType":"ShadowModel","plain":"a","_plain":[{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}]}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/extensions_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/an_id_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: []
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"id":"x"}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/an_id_and_extensions_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"id":"x","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/the_value_is_kept (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep" "error|TYPE_WRONG_JSON_TYPE|ShadowModel.rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep" "error|TYPE_WRONG_JSON_TYPE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":5,"_rep":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/4.3.0/extensions_on_an_element_named_id_that_is_not_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._id"]
+            want: []
+            for {"resourceType":"ShadowModel","id":"a","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/a_shadow_of_a_plain_element (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: []
+            for {"resourceType":"ShadowModel","plain":"a","_plain":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/a_shadow_with_no_value (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: []
+            for {"resourceType":"ShadowModel","_plain":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/an_empty_shadow (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|ShadowModel.plain"]
+            for {"resourceType":"ShadowModel","plain":"a","_plain":{}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/an_array_shadow (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._plain"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|ShadowModel.plain"]
+            for {"resourceType":"ShadowModel","plain":"a","_plain":[{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}]}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/extensions_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/an_id_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: []
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"id":"x"}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/an_id_and_extensions_on_an_element_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":"a","_rep":{"id":"x","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/the_value_is_kept (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._rep" "error|TYPE_WRONG_JSON_TYPE|ShadowModel.rep"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|ShadowModel.rep" "error|TYPE_WRONG_JSON_TYPE|ShadowModel.rep"]
+            for {"resourceType":"ShadowModel","rep":5,"_rep":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowFromTheDefinitionOfTheElement/5.0.0/extensions_on_an_element_named_id_that_is_not_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:134: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|ShadowModel._id"]
+            want: []
+            for {"resourceType":"ShadowModel","id":"a","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+--- FAIL: TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain (0.01s)
+    --- FAIL: TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain/4.0.1/a_profile_of_the_model_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:156: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|M._code"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|M.code"]
+            for {"resourceType":"M","code":"a","_code":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain/4.0.1/a_profile_of_the_model_that_is_not (0.00s)
+        primitive_shadow_system_types_models_test.go:159: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|M._code"]
+            want: []
+            for {"resourceType":"M","code":"a","_code":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain/4.3.0/a_profile_of_the_model_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:156: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|M._code"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|M.code"]
+            for {"resourceType":"M","code":"a","_code":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain/4.3.0/a_profile_of_the_model_that_is_not (0.00s)
+        primitive_shadow_system_types_models_test.go:159: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|M._code"]
+            want: []
+            for {"resourceType":"M","code":"a","_code":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain/5.0.0/a_profile_of_the_model_that_is_an_XML_attribute (0.00s)
+        primitive_shadow_system_types_models_test.go:156: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|M._code"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|M.code"]
+            for {"resourceType":"M","code":"a","_code":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+    --- FAIL: TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain/5.0.0/a_profile_of_the_model_that_is_not (0.00s)
+        primitive_shadow_system_types_models_test.go:159: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|M._code"]
+            want: []
+            for {"resourceType":"M","code":"a","_code":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}
+--- FAIL: TestPrimitiveShadowProfileThatOmitsRepresentationAndFHIRType (0.12s)
+    --- FAIL: TestPrimitiveShadowProfileThatOmitsRepresentationAndFHIRType/4.0.1 (0.00s)
+        primitive_shadow_system_types_models_test.go:177: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.contact[0].id" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","meta":{"profile":["https://example.org/fhir/StructureDefinition/patient-bare-ids"]},"id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"name":[{"id":"n1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}],"contact":[{"id":"c1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"name":{"text":"x"}}]}
+    --- FAIL: TestPrimitiveShadowProfileThatOmitsRepresentationAndFHIRType/4.3.0 (0.00s)
+        primitive_shadow_system_types_models_test.go:177: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.contact[0].id" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","meta":{"profile":["https://example.org/fhir/StructureDefinition/patient-bare-ids"]},"id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"name":[{"id":"n1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}],"contact":[{"id":"c1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"name":{"text":"x"}}]}
+    --- FAIL: TestPrimitiveShadowProfileThatOmitsRepresentationAndFHIRType/5.0.0 (0.00s)
+        primitive_shadow_system_types_models_test.go:177: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.contact[0].id" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","meta":{"profile":["https://example.org/fhir/StructureDefinition/patient-bare-ids"]},"id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"name":[{"id":"n1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}],"contact":[{"id":"c1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"name":{"text":"x"}}]}
+--- FAIL: TestPrimitiveShadowRepresentationFromTheParentType (0.02s)
+    --- FAIL: TestPrimitiveShadowRepresentationFromTheParentType/4.0.1 (0.00s)
+        primitive_shadow_system_types_models_test.go:194: no STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE at the nested extension's url among ["error|EXTENSION_SUBEXTENSION_INVALID|Patient.extension[0].extension[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0].extension[0]._url"]
+            for {"resourceType":"Patient","extension":[{"url":"https://example.org/fhir/StructureDefinition/nested-ext","extension":[{"url":"inner","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueString":"x"}]}]}
+        primitive_shadow_system_types_models_test.go:198: unknown element "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0].extension[0]._url" for {"resourceType":"Patient","extension":[{"url":"https://example.org/fhir/StructureDefinition/nested-ext","extension":[{"url":"inner","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueString":"x"}]}]}
+    --- FAIL: TestPrimitiveShadowRepresentationFromTheParentType/4.3.0 (0.00s)
+        primitive_shadow_system_types_models_test.go:194: no STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE at the nested extension's url among ["error|EXTENSION_SUBEXTENSION_INVALID|Patient.extension[0].extension[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0].extension[0]._url"]
+            for {"resourceType":"Patient","extension":[{"url":"https://example.org/fhir/StructureDefinition/nested-ext","extension":[{"url":"inner","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueString":"x"}]}]}
+        primitive_shadow_system_types_models_test.go:198: unknown element "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0].extension[0]._url" for {"resourceType":"Patient","extension":[{"url":"https://example.org/fhir/StructureDefinition/nested-ext","extension":[{"url":"inner","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueString":"x"}]}]}
+    --- FAIL: TestPrimitiveShadowRepresentationFromTheParentType/5.0.0 (0.00s)
+        primitive_shadow_system_types_models_test.go:194: no STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE at the nested extension's url among ["error|EXTENSION_SUBEXTENSION_INVALID|Patient.extension[0].extension[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0].extension[0]._url"]
+            for {"resourceType":"Patient","extension":[{"url":"https://example.org/fhir/StructureDefinition/nested-ext","extension":[{"url":"inner","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueString":"x"}]}]}
+        primitive_shadow_system_types_models_test.go:198: unknown element "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0].extension[0]._url" for {"resourceType":"Patient","extension":[{"url":"https://example.org/fhir/StructureDefinition/nested-ext","extension":[{"url":"inner","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueString":"x"}]}]}
+--- FAIL: TestPrimitiveShadowContextUsesTheFHIRType (0.01s)
+    --- FAIL: TestPrimitiveShadowContextUsesTheFHIRType/4.0.1/Patient.contact.id (0.00s)
+        primitive_shadow_system_types_models_test.go:245: EXTENSION_INVALID_CONTEXT at Patient.contact[0].id = false, want true among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+            for {"resourceType":"Patient","contact":[{"id":"c1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/ctx-id","valueString":"v"}]},"name":{"text":"x"}}]}
+    --- FAIL: TestPrimitiveShadowContextUsesTheFHIRType/4.0.1/HumanName.id (0.00s)
+        primitive_shadow_system_types_models_test.go:245: EXTENSION_INVALID_CONTEXT at Patient.name[0].id = false, want true among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/ctx-id","valueString":"v"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowContextUsesTheFHIRType/4.3.0/Patient.contact.id (0.00s)
+        primitive_shadow_system_types_models_test.go:245: EXTENSION_INVALID_CONTEXT at Patient.contact[0].id = false, want true among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+            for {"resourceType":"Patient","contact":[{"id":"c1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/ctx-id","valueString":"v"}]},"name":{"text":"x"}}]}
+    --- FAIL: TestPrimitiveShadowContextUsesTheFHIRType/5.0.0/Patient.contact.id (0.00s)
+        primitive_shadow_system_types_models_test.go:245: EXTENSION_INVALID_CONTEXT at Patient.contact[0].id = false, want true among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+            for {"resourceType":"Patient","contact":[{"id":"c1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/ctx-id","valueString":"v"}]},"name":{"text":"x"}}]}
+--- FAIL: TestPrimitiveShadowIsWalkedByInvariantsAndExtensions (0.02s)
+    --- FAIL: TestPrimitiveShadowIsWalkedByInvariantsAndExtensions/4.0.1/an_extension's_own_invariant (0.00s)
+        primitive_shadow_system_types_models_test.go:302: Resource.id: no error|CONSTRAINT_FAILED[bad-1]|Patient.id.extension[0] among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]}}
+        primitive_shadow_system_types_models_test.go:302: Element.id: no error|CONSTRAINT_FAILED[bad-1]|Patient.name[0].id.extension[0] among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]},"family":"F"}]}
+        primitive_shadow_system_types_models_test.go:302: Extension.url: no error|CONSTRAINT_FAILED[bad-1]|Patient.extension[0].url.extension[0] among ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+            for {"resourceType":"Patient","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","_url":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]},"valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowIsWalkedByInvariantsAndExtensions/4.3.0/an_extension's_own_invariant (0.00s)
+        primitive_shadow_system_types_models_test.go:302: Resource.id: no error|CONSTRAINT_FAILED[bad-1]|Patient.id.extension[0] among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]}}
+        primitive_shadow_system_types_models_test.go:302: Element.id: no error|CONSTRAINT_FAILED[bad-1]|Patient.name[0].id.extension[0] among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]},"family":"F"}]}
+        primitive_shadow_system_types_models_test.go:302: Extension.url: no error|CONSTRAINT_FAILED[bad-1]|Patient.extension[0].url.extension[0] among ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+            for {"resourceType":"Patient","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","_url":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]},"valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowIsWalkedByInvariantsAndExtensions/5.0.0/an_extension's_own_invariant (0.00s)
+        primitive_shadow_system_types_models_test.go:302: Resource.id: no error|CONSTRAINT_FAILED[bad-1]|Patient.id.extension[0] among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]}}
+        primitive_shadow_system_types_models_test.go:302: Element.id: no error|CONSTRAINT_FAILED[bad-1]|Patient.name[0].id.extension[0] among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]},"family":"F"}]}
+        primitive_shadow_system_types_models_test.go:302: Extension.url: no error|CONSTRAINT_FAILED[bad-1]|Patient.extension[0].url.extension[0] among ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+            for {"resourceType":"Patient","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","_url":{"extension":[{"url":"https://example.org/fhir/StructureDefinition/bad-ext","valueString":"v"}]},"valueAddress":{"city":"X"}}]}
+--- FAIL: TestPrimitiveShadowNullIdInAContainedResource (0.01s)
+    --- FAIL: TestPrimitiveShadowNullIdInAContainedResource/4.0.1/_id_null (0.00s)
+        primitive_shadow_system_types_models_test.go:327: issues
+             got: ["error|REFERENCE_INVALID_TARGET|Patient.generalPractitioner[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+            want: ["error|CONSTRAINT_FAILED[dom-3]|Patient" "error|CONSTRAINT_FAILED[ref-1]|Patient.generalPractitioner[0]" "error|REFERENCE_CONTAINED_NOT_FOUND|Patient.generalPractitioner[0].reference" "error|STRUCTURE_OBJECT_EXPECTED|Patient.contained[0].id"]
+            for {"resourceType":"Patient","contained":[{"resourceType":"Basic","id":"b1","_id":null,"code":{"text":"t"}}],"generalPractitioner":[{"reference":"#b1"}]}
+    --- FAIL: TestPrimitiveShadowNullIdInAContainedResource/4.3.0/_id_null (0.00s)
+        primitive_shadow_system_types_models_test.go:327: issues
+             got: ["error|REFERENCE_INVALID_TARGET|Patient.generalPractitioner[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+            want: ["error|CONSTRAINT_FAILED[dom-3]|Patient" "error|CONSTRAINT_FAILED[ref-1]|Patient.generalPractitioner[0]" "error|REFERENCE_CONTAINED_NOT_FOUND|Patient.generalPractitioner[0].reference" "error|STRUCTURE_OBJECT_EXPECTED|Patient.contained[0].id"]
+            for {"resourceType":"Patient","contained":[{"resourceType":"Basic","id":"b1","_id":null,"code":{"text":"t"}}],"generalPractitioner":[{"reference":"#b1"}]}
+    --- FAIL: TestPrimitiveShadowNullIdInAContainedResource/5.0.0/_id_null (0.00s)
+        primitive_shadow_system_types_models_test.go:327: issues
+             got: ["error|REFERENCE_INVALID_TARGET|Patient.generalPractitioner[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+            want: ["error|CONSTRAINT_FAILED[ref-1]|Patient.generalPractitioner[0]" "error|REFERENCE_CONTAINED_NOT_FOUND|Patient.generalPractitioner[0].reference" "error|STRUCTURE_OBJECT_EXPECTED|Patient.contained[0].id"]
+            for {"resourceType":"Patient","contained":[{"resourceType":"Basic","id":"b1","_id":null,"code":{"text":"t"}}],"generalPractitioner":[{"reference":"#b1"}]}
+--- FAIL: TestPrimitiveShadowSystemTypes (0.01s)
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-root (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-root-noval (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-root-empty (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|Patient.id"]
+            for {"resourceType":"Patient","id":"p1","_id":{},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-root-array (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|Patient.id"]
+            for {"resourceType":"Patient","id":"p1","_id":[{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}],"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-root-unk (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id.zz"]
+            for {"resourceType":"Patient","id":"p1","_id":{"zz":1},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-root-idonly (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","id":"p1","_id":{"id":"i1"},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-root-unk2 (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["warning|EXTENSION_UNKNOWN|Patient.id.extension[0]"]
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-contained (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+            want: ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other"]
+            for {"resourceType":"Patient","contained":[{"resourceType":"Basic","id":"b1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"code":{"text":"t"}}],"link":[{"other":{"reference":"#b1"},"type":"seealso"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/res-bundle (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Bundle.entry[0].resource._id"]
+            want: []
+            for {"resourceType":"Bundle","type":"collection","entry":[{"fullUrl":"urn:uuid:9b1e3f4a-0000-4000-8000-000000000001","resource":{"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/bb-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|CONSTRAINT_FAILED[pat-1]|Patient.contact[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+            want: ["error|CONSTRAINT_FAILED[pat-1]|Patient.contact[0]" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.contact[0].id"]
+            for {"resourceType":"Patient","contact":[{"id":"c1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"gender":"male"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/dt-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/dt-id-noval (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/ext-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.extension[0].id"]
+            for {"resourceType":"Patient","extension":[{"id":"e1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/ext-url (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+            want: ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.extension[0].url"]
+            for {"resourceType":"Patient","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/dt-id-null (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":null,"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/dt-id-unk2 (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id" "warning|EXTENSION_UNKNOWN|Patient.name[0].id.extension[0]"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/dt-id-unkprop (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id.zz"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"zz":1},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/dt-id-idonly (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: []
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"id":"i1"},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/given-null (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._given[1]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].given[1].id" "warning|EXTENSION_UNKNOWN|Patient.name[0].given[1].id.extension[0]"]
+            for {"resourceType":"Patient","name":[{"family":"F","given":["a","b"],"_given":[null,{"_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]}}]}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/q-nested (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Questionnaire.item[0].item[0]._id" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].linkId.extension[0]"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Questionnaire.item[0].item[0].id" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].id.extension[0]" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].linkId.extension[0]"]
+            for {"resourceType":"Questionnaire","status":"draft","item":[{"linkId":"1","type":"group","item":[{"linkId":"1.1","_linkId":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"type":"string","id":"i","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]}}]}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/shadow-in-shadow (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._active._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.active.id"]
+            for {"resourceType":"Patient","active":true,"_active":{"id":"a1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/parameters-resource-empty (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|Parameters.parameter[0].resource.id"]
+            for {"resourceType":"Parameters","parameter":[{"name":"p","resource":{"resourceType":"Patient","id":"p1","_id":{}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.0.1/parameters-resource-ok (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+            want: []
+            for {"resourceType":"Parameters","parameter":[{"name":"p","resource":{"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-root (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-root-noval (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-root-empty (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|Patient.id"]
+            for {"resourceType":"Patient","id":"p1","_id":{},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-root-array (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|Patient.id"]
+            for {"resourceType":"Patient","id":"p1","_id":[{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}],"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-root-unk (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id.zz"]
+            for {"resourceType":"Patient","id":"p1","_id":{"zz":1},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-root-idonly (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","id":"p1","_id":{"id":"i1"},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-root-unk2 (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["warning|EXTENSION_UNKNOWN|Patient.id.extension[0]"]
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-contained (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+            want: ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other"]
+            for {"resourceType":"Patient","contained":[{"resourceType":"Basic","id":"b1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"code":{"text":"t"}}],"link":[{"other":{"reference":"#b1"},"type":"seealso"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/res-bundle (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Bundle.entry[0].resource._id"]
+            want: []
+            for {"resourceType":"Bundle","type":"collection","entry":[{"fullUrl":"urn:uuid:9b1e3f4a-0000-4000-8000-000000000001","resource":{"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/bb-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|CONSTRAINT_FAILED[pat-1]|Patient.contact[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+            want: ["error|CONSTRAINT_FAILED[pat-1]|Patient.contact[0]" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.contact[0].id"]
+            for {"resourceType":"Patient","contact":[{"id":"c1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"gender":"male"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/dt-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/dt-id-noval (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/ext-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.extension[0].id"]
+            for {"resourceType":"Patient","extension":[{"id":"e1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/ext-url (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+            want: ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.extension[0].url"]
+            for {"resourceType":"Patient","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/dt-id-null (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":null,"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/dt-id-unk2 (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id" "warning|EXTENSION_UNKNOWN|Patient.name[0].id.extension[0]"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/dt-id-unkprop (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id.zz"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"zz":1},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/dt-id-idonly (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: []
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"id":"i1"},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/given-null (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._given[1]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].given[1].id" "warning|EXTENSION_UNKNOWN|Patient.name[0].given[1].id.extension[0]"]
+            for {"resourceType":"Patient","name":[{"family":"F","given":["a","b"],"_given":[null,{"_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]}}]}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/q-nested (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Questionnaire.item[0].item[0]._id" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].linkId.extension[0]"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Questionnaire.item[0].item[0].id" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].id.extension[0]" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].linkId.extension[0]"]
+            for {"resourceType":"Questionnaire","status":"draft","item":[{"linkId":"1","type":"group","item":[{"linkId":"1.1","_linkId":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"type":"string","id":"i","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]}}]}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/shadow-in-shadow (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._active._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.active.id"]
+            for {"resourceType":"Patient","active":true,"_active":{"id":"a1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/parameters-resource-empty (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|Parameters.parameter[0].resource.id"]
+            for {"resourceType":"Parameters","parameter":[{"name":"p","resource":{"resourceType":"Patient","id":"p1","_id":{}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/4.3.0/parameters-resource-ok (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+            want: []
+            for {"resourceType":"Parameters","parameter":[{"name":"p","resource":{"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-root (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-root-noval (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-root-empty (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|Patient.id"]
+            for {"resourceType":"Patient","id":"p1","_id":{},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-root-array (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|Patient.id"]
+            for {"resourceType":"Patient","id":"p1","_id":[{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}],"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-root-unk (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id.zz"]
+            for {"resourceType":"Patient","id":"p1","_id":{"zz":1},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-root-idonly (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: []
+            for {"resourceType":"Patient","id":"p1","_id":{"id":"i1"},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-root-unk2 (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+            want: ["warning|EXTENSION_UNKNOWN|Patient.id.extension[0]"]
+            for {"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"active":true}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-contained (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+            want: ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other"]
+            for {"resourceType":"Patient","contained":[{"resourceType":"Basic","id":"b1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"code":{"text":"t"}}],"link":[{"other":{"reference":"#b1"},"type":"seealso"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/res-bundle (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Bundle.entry[0].resource._id"]
+            want: []
+            for {"resourceType":"Bundle","type":"collection","entry":[{"fullUrl":"urn:uuid:9b1e3f4a-0000-4000-8000-000000000001","resource":{"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/bb-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|CONSTRAINT_FAILED[pat-1]|Patient.contact[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+            want: ["error|CONSTRAINT_FAILED[pat-1]|Patient.contact[0]" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.contact[0].id"]
+            for {"resourceType":"Patient","contact":[{"id":"c1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"gender":"male"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/dt-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/dt-id-noval (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/ext-id (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.extension[0].id"]
+            for {"resourceType":"Patient","extension":[{"id":"e1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/ext-url (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+            want: ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.extension[0].url"]
+            for {"resourceType":"Patient","extension":[{"url":"http://hl7.org/fhir/StructureDefinition/patient-birthPlace","_url":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]},"valueAddress":{"city":"X"}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/dt-id-null (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_OBJECT_EXPECTED|Patient.name[0].id"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":null,"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/dt-id-unk2 (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].id" "warning|EXTENSION_UNKNOWN|Patient.name[0].id.extension[0]"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/dt-id-unkprop (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id.zz"]
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"zz":1},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/dt-id-idonly (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+            want: []
+            for {"resourceType":"Patient","name":[{"id":"n1","_id":{"id":"i1"},"family":"F"}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/given-null (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._given[1]._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.name[0].given[1].id" "warning|EXTENSION_UNKNOWN|Patient.name[0].given[1].id.extension[0]"]
+            for {"resourceType":"Patient","name":[{"family":"F","given":["a","b"],"_given":[null,{"_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]}}]}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/q-nested (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Questionnaire.item[0].item[0]._id" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].linkId.extension[0]"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Questionnaire.item[0].item[0].id" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].id.extension[0]" "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].linkId.extension[0]"]
+            for {"resourceType":"Questionnaire","status":"draft","item":[{"linkId":"1","type":"group","item":[{"linkId":"1.1","_linkId":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]},"type":"string","id":"i","_id":{"extension":[{"url":"http://unknown.test/ext","valueString":"A"}]}}]}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/shadow-in-shadow (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._active._id"]
+            want: ["error|STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE|Patient.active.id"]
+            for {"resourceType":"Patient","active":true,"_active":{"id":"a1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/parameters-resource-empty (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+            want: ["error|STRUCTURE_EMPTY_OBJECT|Parameters.parameter[0].resource.id"]
+            for {"resourceType":"Parameters","parameter":[{"name":"p","resource":{"resourceType":"Patient","id":"p1","_id":{}}}]}
+    --- FAIL: TestPrimitiveShadowSystemTypes/5.0.0/parameters-resource-ok (0.00s)
+        primitive_shadow_system_types_test.go:188: issues
+             got: ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+            want: []
+            for {"resourceType":"Parameters","parameter":[{"name":"p","resource":{"resourceType":"Patient","id":"p1","_id":{"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}}}]}
+--- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl (0.00s)
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/contained_Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.contained[0].id.extension[0]" among ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/bundle_entry_Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Bundle.entry[0].resource.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Bundle.entry[0].resource._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Parameters.parameter.resource (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Parameters.parameter[0].resource.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Element.id_of_a_data_type (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.name[0].id.extension[0]" among ["error|CONSTRAINT_FAILED[ele-1]|Patient.name[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Element.id_of_a_backbone (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.contact[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Element.id_of_an_item_of_an_array_shadow (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.name[0].given[1].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._given[1]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Element.id_of_a_contentReference (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Questionnaire.item[0].item[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Element.id_of_an_extension (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.extension[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.0.1/Extension.url (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.extension[0].url.extension[0]" among ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/contained_Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.contained[0].id.extension[0]" among ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/bundle_entry_Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Bundle.entry[0].resource.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Bundle.entry[0].resource._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Parameters.parameter.resource (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Parameters.parameter[0].resource.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Element.id_of_a_data_type (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.name[0].id.extension[0]" among ["error|CONSTRAINT_FAILED[ele-1]|Patient.name[0]" "error|CONSTRAINT_FAILED[ele-1]|Patient.name[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Element.id_of_a_backbone (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.contact[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Element.id_of_an_item_of_an_array_shadow (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.name[0].given[1].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._given[1]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Element.id_of_a_contentReference (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Questionnaire.item[0].item[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Element.id_of_an_extension (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.extension[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/4.3.0/Extension.url (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.extension[0].url.extension[0]" among ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/contained_Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.contained[0].id.extension[0]" among ["error|REFERENCE_INVALID_TARGET|Patient.link[0].other" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contained[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/bundle_entry_Resource.id (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Bundle.entry[0].resource.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Bundle.entry[0].resource._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Parameters.parameter.resource (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Parameters.parameter[0].resource.id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Parameters.parameter[0].resource._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Element.id_of_a_data_type (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.name[0].id.extension[0]" among ["error|CONSTRAINT_FAILED[ele-1]|Patient.name[0]" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Element.id_of_a_backbone (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.contact[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.contact[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Element.id_of_an_item_of_an_array_shadow (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.name[0].given[1].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.name[0]._given[1]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Element.id_of_a_contentReference (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Questionnaire.item[0].item[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Questionnaire.item[0].item[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Element.id_of_an_extension (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.extension[0].id.extension[0]" among ["error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._id"]
+    --- FAIL: TestPrimitiveShadowUnknownExtensionLikeTheControl/5.0.0/Extension.url (0.00s)
+        primitive_shadow_system_types_test.go:219: no "warning|EXTENSION_UNKNOWN|Patient.extension[0].url.extension[0]" among ["error|FIXED_VALUE_EXTRA|Patient.extension[0].url" "error|STRUCTURE_UNKNOWN_ELEMENT|Patient.extension[0]._url"]
+--- FAIL: TestPrimitiveShadowXMLAttributeDiagnostic (0.00s)
+    --- FAIL: TestPrimitiveShadowXMLAttributeDiagnostic/4.0.1/Element.id (0.00s)
+        primitive_shadow_system_types_test.go:253: 0 STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE issues, want 1: [{error structure Unknown element '_id' [Patient.name[0]._id] 0x4b4ba3f6eb10  STRUCTURE_UNKNOWN_ELEMENT} {warning invariant Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation) [Patient] 0x4b4ba3f6eb20  CONSTRAINT_FAILED}]
+    --- FAIL: TestPrimitiveShadowXMLAttributeDiagnostic/4.0.1/Extension.url (0.00s)
+        primitive_shadow_system_types_test.go:253: 0 STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE issues, want 1: [{error structure Unknown element '_url' [Patient.extension[0]._url] 0x4b4ba3f6f060  STRUCTURE_UNKNOWN_ELEMENT} {warning invariant Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation) [Patient] 0x4b4ba3f6f070  CONSTRAINT_FAILED} {error value Element 'extension' is present, but the fixed value the profile requires has none [Patient.extension[0].url] 0x4b4ba3f6f080  FIXED_VALUE_EXTRA}]
+    --- FAIL: TestPrimitiveShadowXMLAttributeDiagnostic/4.3.0/Element.id (0.00s)
+        primitive_shadow_system_types_test.go:253: 0 STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE issues, want 1: [{error structure Unknown element '_id' [Patient.name[0]._id] 0x4b4ba3f6f6e0  STRUCTURE_UNKNOWN_ELEMENT} {warning invariant Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation) [Patient] 0x4b4ba3f6f6f0  CONSTRAINT_FAILED}]
+    --- FAIL: TestPrimitiveShadowXMLAttributeDiagnostic/4.3.0/Extension.url (0.00s)
+        primitive_shadow_system_types_test.go:253: 0 STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE issues, want 1: [{error structure Unknown element '_url' [Patient.extension[0]._url] 0x4b4ba3f6fd00  STRUCTURE_UNKNOWN_ELEMENT} {warning invariant Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation) [Patient] 0x4b4ba3f6fd10  CONSTRAINT_FAILED} {error value Element 'extension' is present, but the fixed value the profile requires has none [Patient.extension[0].url] 0x4b4ba3f6fd20  FIXED_VALUE_EXTRA}]
+    --- FAIL: TestPrimitiveShadowXMLAttributeDiagnostic/5.0.0/Element.id (0.00s)
+        primitive_shadow_system_types_test.go:253: 0 STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE issues, want 1: [{error structure Unknown element '_id' [Patient.name[0]._id] 0x4b4ba3f9e330  STRUCTURE_UNKNOWN_ELEMENT} {warning invariant Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation) [Patient] 0x4b4ba3f9e340  CONSTRAINT_FAILED}]
+    --- FAIL: TestPrimitiveShadowXMLAttributeDiagnostic/5.0.0/Extension.url (0.00s)
+        primitive_shadow_system_types_test.go:253: 0 STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE issues, want 1: [{error structure Unknown element '_url' [Patient.extension[0]._url] 0x4b4ba3f9e870  STRUCTURE_UNKNOWN_ELEMENT} {warning invariant Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation) [Patient] 0x4b4ba3f9e880  CONSTRAINT_FAILED} {error value Element 'extension' is present, but the fixed value the profile requires has none [Patient.extension[0].url] 0x4b4ba3f9e890  FIXED_VALUE_EXTRA}]
+--- FAIL: TestPrimitiveShadowSweepHasNoUnknownElement (1.13s)
+    --- FAIL: TestPrimitiveShadowSweepHasNoUnknownElement/4.0.1 (0.33s)
+        primitive_shadow_system_types_test.go:406: 1071 objects swept; unknown elements: ["[Account._id]: Unknown element '_id'" "[Account.coverage[0]._id]: Unknown element '_id'" "[Account.guarantor[0]._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition.dynamicValue[0]._id]: Unknown element '_id'" "..."]
+    --- FAIL: TestPrimitiveShadowSweepHasNoUnknownElement/4.3.0 (0.39s)
+        primitive_shadow_system_types_test.go:406: 1126 objects swept; unknown elements: ["[Account._id]: Unknown element '_id'" "[Account.coverage[0]._id]: Unknown element '_id'" "[Account.guarantor[0]._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition.dynamicValue[0]._id]: Unknown element '_id'" "..."]
+    --- FAIL: TestPrimitiveShadowSweepHasNoUnknownElement/5.0.0 (0.41s)
+        primitive_shadow_system_types_test.go:406: 1502 objects swept; unknown elements: ["[Account._id]: Unknown element '_id'" "[Account.balance[0]._id]: Unknown element '_id'" "[Account.coverage[0]._id]: Unknown element '_id'" "[Account.diagnosis[0]._id]: Unknown element '_id'" "[Account.guarantor[0]._id]: Unknown element '_id'" "[Account.procedure[0]._id]: Unknown element '_id'" "[Account.relatedAccount[0]._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "[ActivityDefinition._id]: Unknown element '_id'" "..."]
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/validator	4.230s
+Warning: hl7.terminology.r5#7.0.1: package hl7.terminology.r5#7.0.1 not found at ~/.fhir/packages/hl7.terminology.r5#7.0.1
+--- FAIL: TestNormalizeNullShadowDropsTheValueAndItsShadow (0.00s)
+    --- FAIL: TestNormalizeNullShadowDropsTheValueAndItsShadow/4.0.1/_id_null (0.00s)
+        primitive_shadow_normalize_test.go:109: the value stays: map[_id:<nil> family:F id:n1]
+        primitive_shadow_normalize_test.go:112: the shadow stays: map[_id:<nil> family:F id:n1]
+        primitive_shadow_normalize_test.go:118: the JSON as left keeps them: {"resourceType":"Patient","name":[{"id":"n1","_id":null,"family":"F"}]}
+    --- FAIL: TestNormalizeNullShadowDropsTheValueAndItsShadow/4.3.0/_id_null (0.00s)
+        primitive_shadow_normalize_test.go:109: the value stays: map[_id:<nil> family:F id:n1]
+        primitive_shadow_normalize_test.go:112: the shadow stays: map[_id:<nil> family:F id:n1]
+        primitive_shadow_normalize_test.go:118: the JSON as left keeps them: {"resourceType":"Patient","name":[{"id":"n1","_id":null,"family":"F"}]}
+    --- FAIL: TestNormalizeNullShadowDropsTheValueAndItsShadow/5.0.0/_id_null (0.00s)
+        primitive_shadow_normalize_test.go:109: the value stays: map[_id:<nil> family:F id:n1]
+        primitive_shadow_normalize_test.go:112: the shadow stays: map[_id:<nil> family:F id:n1]
+        primitive_shadow_normalize_test.go:118: the JSON as left keeps them: {"resourceType":"Patient","name":[{"id":"n1","_id":null,"family":"F"}]}
+FAIL
+FAIL	github.com/gofhir/validator/v2/pkg/structural	4.436s
+FAIL

@@ -171,6 +171,10 @@ type ElementDefinition struct {
 	Slicing    *Slicing     `json:"slicing,omitempty"`
 	Base       *ElementBase `json:"base,omitempty"`
 
+	// Representation es ElementDefinition.representation (xmlAttr, xmlText, typeAttr, cdaText, xhtml): cómo se
+	// representa el elemento en una serialización que no es JSON.
+	Representation []string `json:"representation,omitempty"`
+
 	// ContentReference references another element's definition for recursive structures.
 	// Format: "#ElementPath" (e.g., "#Questionnaire.item" for Questionnaire.item.item)
 	ContentReference *string `json:"contentReference,omitempty"`

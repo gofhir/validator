@@ -294,9 +294,7 @@ func declaredUnresolved(profiles TypeProfiles, node *ElementNode) (first TypePro
 // typeCode, o el único tipo de node. Una fase que baja por un valor de un tipo que el elemento no
 // permite (la definición del tipo, no la del elemento) los toma de aquí.
 func (r *Registry) TypeChildrenOf(node *ElementNode, typeCode string) InstanceChildren {
-	if typeCode == "" && len(node.Def.Type) == 1 {
-		typeCode = node.Def.Type[0].Code
-	}
+	typeCode = r.ResolveTypeCode(node, typeCode)
 	if typeCode == "" {
 		return InstanceChildren{}
 	}
