@@ -240,16 +240,7 @@ func (v *Validator) validateLayer(ctx context.Context, layer registry.Layer, ins
 				continue
 			}
 			if cv.TypeCode != "" && v.registry.IsPrimitiveTypeCode(cv.TypeCode) {
-				// A primitive's extensions are in its "_key" sibling (json.html#primitive), an instance
-				// of its type; a single value written where an array goes is not checked, as HL7 does
-				// not.
-				if cv.Ext != nil && elementvalues.ShapeOf(child, cv) == elementvalues.RightShape {
-					sibling := path + "." + cv.Key
-					if cv.Array {
-						sibling = fmt.Sprintf("%s[%d]", sibling, cv.Index)
-					}
-					v.validateNode(ctx, layer.SD, child, cv.TypeCode, cv.Primitive(inst), cv.Ext, sibling, below, result)
-				}
+				v.validatePrimitiveSibling(ctx, layer.SD, child, cv, inst, path, below, result)
 				continue
 			}
 			if m, ok := cv.Value.(map[string]any); ok {
@@ -258,6 +249,20 @@ func (v *Validator) validateLayer(ctx context.Context, layer registry.Layer, ins
 			}
 		}
 	}
+}
+
+// validatePrimitiveSibling valida la sombra "_key" de cv, con su propiedad extension, de un valor primitivo de child en sd, que
+// inst, una instancia en path, escribe junto a él (json.html#primitive): una instancia de su tipo. Un valor único
+// escrito donde va un arreglo no se revisa, como HL7.
+func (v *Validator) validatePrimitiveSibling(ctx context.Context, sd *registry.StructureDefinition, child *registry.ElementNode, cv elementvalues.Value, inst map[string]any, path string, below registry.Descended, result *issue.Result) {
+	if cv.Ext == nil || elementvalues.ShapeOf(child, cv) != elementvalues.RightShape {
+		return
+	}
+	sibling := path + "." + cv.Key
+	if cv.Array {
+		sibling = fmt.Sprintf("%s[%d]", sibling, cv.Index)
+	}
+	v.validateNode(ctx, sd, child, cv.TypeCode, cv.Primitive(inst), cv.Ext, sibling, below, result)
 }
 
 // validateExtensionArray validates an array of extensions.
@@ -458,11 +463,38 @@ func (v *Validator) validateExtension(ctx context.Context, sd *registry.Structur
 			v.validateExtensionValue(ctx, children.SD, child, ext, sd.URL, extPath, result)
 		case name == keyExtension:
 			nested = child
+		case name != keyModifierExtension:
+			// Los demás hijos de la extensión (su id y su url) son elementos como cualquier otro: la sombra de un
+			// primitivo, "_id" o "_url", lleva lo que cualquier sombra: su id y su extension, que se validan igual.
+			v.validateExtensionSiblings(ctx, children.SD, child, ext, extPath, result)
 		}
 	}
 	if nestedExts, ok := ext[keyExtension]; ok {
 		v.validateNestedExtensions(ctx, children.SD, nested, nestedExts, sd.URL, extPath, result)
 	}
+}
+
+// validateExtensionSiblings valida las sombras de los valores primitivos que ext tiene para child, uno de los hijos
+// de la definición de la extensión que no es su valor ni sus subextensiones.
+func (v *Validator) validateExtensionSiblings(ctx context.Context, sd *registry.StructureDefinition, child *registry.ElementNode, ext map[string]any, extPath string, result *issue.Result) {
+	if !hasShadowOf(ext, child.Name()) {
+		return // sin su propiedad "_name" no hay sombra que validar: el caso común no asigna nada
+	}
+	for _, cv := range elementvalues.Of(child, ext, v.registry) {
+		if elementvalues.Written(child, cv, v.registry) && cv.TypeCode != "" && v.registry.IsPrimitiveTypeCode(cv.TypeCode) {
+			v.validatePrimitiveSibling(ctx, sd, child, cv, ext, extPath, nil, result)
+		}
+	}
+}
+
+// hasShadowOf dice si m tiene la propiedad "_name", la sombra del primitivo name (json.html#primitive), sin armar la clave.
+func hasShadowOf(m map[string]any, name string) bool {
+	for k := range m {
+		if len(k) == len(name)+1 && k[0] == '_' && k[1:] == name {
+			return true
+		}
+	}
+	return false
 }
 
 // validateExtensionValue valida los valores que ext tiene para valueNode, su elemento value[x] en sd:

@@ -11,6 +11,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"time"
 
@@ -19,9 +20,12 @@ import (
 	"github.com/gofhir/validator/v2/pkg/validator"
 )
 
+// version es la versión del binario. El release la fija al compilar con -ldflags "-X main.version=<versión>", que solo puede
+// cambiar una variable (no una constante); vacía, se toma de la información de compilación (cliVersion).
+var version string
+
 const (
-	version = "0.1.0"
-	usage   = `gofhir-validator - FHIR Resource Validator
+	usage = `gofhir-validator - FHIR Resource Validator
 
 Usage:
   gofhir-validator [options] <file>...
@@ -101,7 +105,7 @@ func main() {
 	}
 
 	if config.ShowVersion {
-		fmt.Printf("gofhir-validator v%s\n", version)
+		fmt.Printf("gofhir-validator v%s\n", cliVersion(version, debug.ReadBuildInfo))
 		os.Exit(0)
 	}
 
@@ -477,4 +481,17 @@ func getSeverityIcon(severity issue.Severity) string {
 	default:
 		return "     "
 	}
+}
+
+// cliVersion es la versión que informa -v, sin la "v" inicial: la que fijó el release (linked), o si no la del módulo en la
+// información de compilación (go install ...@vX.Y.Z la registra, y go build desde el repositorio la deriva de git, p. ej.
+// v2.3.0+dirty), o "dev" si no hay ninguna ("(devel)", fuera de un repositorio git).
+func cliVersion(linked string, buildInfo func() (*debug.BuildInfo, bool)) string {
+	if linked != "" {
+		return strings.TrimPrefix(linked, "v")
+	}
+	if info, ok := buildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return strings.TrimPrefix(info.Main.Version, "v")
+	}
+	return "dev"
 }

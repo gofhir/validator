@@ -7,7 +7,6 @@ import (
 	"sync"
 
 	"github.com/gofhir/validator/v2/pkg/loader"
-	"github.com/gofhir/validator/v2/pkg/primitive"
 	"github.com/gofhir/validator/v2/pkg/registry"
 	"github.com/gofhir/validator/v2/pkg/specs"
 )
@@ -130,7 +129,7 @@ func childOf(reg *registry.Registry, sd *registry.StructureDefinition, id, seg s
 		if len(n.Def.Type) != 1 {
 			return n, ""
 		}
-		return n, primitive.FHIRTypeOf(&n.Def.Type[0])
+		return n, registry.FHIRTypeOf(&n.Def.Type[0])
 	}
 	for i := 1; i < len(seg); i++ {
 		if n := tree.ByID(id + "." + seg[:i] + "[x]"); n != nil {

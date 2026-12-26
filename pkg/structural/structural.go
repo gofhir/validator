@@ -18,6 +18,9 @@ import (
 // resourceTypeKey es la propiedad JSON de FHIR que nombra el tipo de un recurso (json.html#resources).
 const resourceTypeKey = "resourceType"
 
+// extensionKey es la propiedad de un Element que lleva su extension (extensibility.html).
+const extensionKey = "extension"
+
 // typeParam es el parámetro «type» de los diagnósticos que nombran un tipo.
 const typeParam = "type"
 
@@ -111,6 +114,10 @@ type validationContext struct {
 	// underReference es mayor que cero mientras se sigue lo que cuelga de un elemento con contentReference (el elemento y todo lo que
 	// tiene dentro, también un recurso): ahí Normalize no quita nada y ele-1 se juzga como en main
 	underReference int
+	// shadowBase dice, del objeto de la sombra de un primitivo que se está recorriendo (su ruta, con la "_x"), la
+	// ruta del elemento que la lleva: sus propias sombras ("_id" de la de un primitivo) se informan en el elemento
+	// base, no en la propiedad (Patient.active.id, no Patient._active._id).
+	shadowBase map[string]string
 }
 
 // removesUnknown dice si Normalize quita de data la propiedad key, que ningún elemento del índice idx nombra: solo en un recorrido
@@ -458,9 +465,61 @@ func (v *Validator) validateShadow(data map[string]any, key string, value any, s
 	if _, isArray := data[baseKey].([]any); isArray && !base.elemDef.Repeats() {
 		return // its value is an array where one goes: reported, nothing in it checked
 	}
-	if v.checkShadowShape(data, baseKey, value, base, fhirPath+"."+baseKey, ctx, result) && !shapeOnly {
-		v.validateShadowContent(value, fhirPath+"."+key, ctx, result)
+	basePath := fhirPath + "." + baseKey
+	if inShadow, ok := ctx.shadowBase[fhirPath]; ok {
+		basePath = inShadow + "." + baseKey
 	}
+	if v.checkShadowShape(data, baseKey, value, base, basePath, ctx, result) && !shapeOnly {
+		v.reportExtensionOnXMLAttribute(value, baseKey, base, basePath, idx, result)
+		v.validateShadowContent(value, fhirPath+"."+key, basePath, ctx, result)
+	}
+}
+
+// reportExtensionOnXMLAttribute informa, en basePath, la propiedad extension que value, la sombra "_baseKey" del elemento
+// base, lleva sobre un elemento que se representa como atributo XML (ElementDefinition.representation: su propia
+// o la de su base): no las admite (element.html#id; R5 extensibility.html). El valor y su extension se
+// siguen validando. Solo "extension" cuenta: la sombra es un Element, que no define "modifierExtension".
+func (v *Validator) reportExtensionOnXMLAttribute(value any, baseKey string, base *resolvedElement, basePath string, idx *elementIndex, result *issue.Result) {
+	if !hasExtension(value) {
+		return
+	}
+	node := choiceNode(idx, base.elemDef)
+	if node == nil || !slices.Contains(v.registry.ElementRepresentation(node), registry.RepresentationXMLAttr) {
+		return
+	}
+	switch val := value.(type) {
+	case map[string]any:
+		result.AddErrorWithID(issue.DiagStructureExtensionOnXMLAttribute, map[string]any{"element": baseKey}, basePath)
+	case []any:
+		for i, item := range val {
+			if hasExtension(item) {
+				result.AddErrorWithID(issue.DiagStructureExtensionOnXMLAttribute, map[string]any{"element": baseKey}, fmt.Sprintf("%s[%d]", basePath, i))
+			}
+		}
+	}
+}
+
+// hasShadowKey dice si m tiene alguna propiedad "_x", la sombra de un primitivo (json.html#primitive).
+func hasShadowKey(m map[string]any) bool {
+	for k := range m {
+		if strings.HasPrefix(k, "_") {
+			return true
+		}
+	}
+	return false
+}
+
+// hasExtension dice si value, la sombra de un primitivo o un ítem de la de un arreglo, trae la propiedad extension.
+// Una sombra en arreglo la tiene si algún ítem la trae.
+func hasExtension(value any) bool {
+	switch val := value.(type) {
+	case map[string]any:
+		_, ok := val[extensionKey]
+		return ok
+	case []any:
+		return slices.ContainsFunc(val, hasExtension)
+	}
+	return false
 }
 
 // unknownExpression dice dónde se informa una clave desconocida de un objeto en fhirPath (definición
@@ -480,7 +539,10 @@ func unknownExpression(key, sdPath, fhirPath string, idx *elementIndex) string {
 }
 
 // shadowedElement returns the element a "_baseKey" property is the sibling of: a primitive element
-// of sdPath (only a primitive has one, json.html#primitive), present or not; nil for any other.
+// of sdPath (only a primitive has one, json.html#primitive), present or not; nil for any other. An
+// element typed with a FHIRPath system type (the id of a resource, an element or an extension's
+// url) is a primitive when its definition, or the base it derives from, declares the FHIR type that
+// is one (structuredefinition-fhir-type): a system type that names none has no shadow.
 func (v *Validator) shadowedElement(baseKey, sdPath string, idx *elementIndex) *resolvedElement {
 	resolved := v.resolveElementDefinition(sdPath+"."+baseKey, baseKey, idx)
 	if resolved == nil || resolved.elemDef == nil || len(resolved.elemDef.Type) == 0 {
@@ -490,10 +552,20 @@ func (v *Validator) shadowedElement(baseKey, sdPath string, idx *elementIndex) *
 	if typeName == "" {
 		typeName = resolved.elemDef.Type[0].Code
 	}
-	if !v.isPrimitiveType(typeName) {
+	if v.isPrimitiveType(typeName) {
+		return resolved
+	}
+	if !strings.HasPrefix(typeName, fhirPathTypes) {
 		return nil
 	}
-	return resolved
+	node := choiceNode(idx, resolved.elemDef)
+	if node == nil {
+		return nil
+	}
+	if fhirType := v.registry.ElementFHIRType(node); fhirType != "" && v.isPrimitiveType(fhirType) {
+		return resolved
+	}
+	return nil
 }
 
 // isPrimitiveType returns true if the type is a FHIR primitive type.
@@ -506,19 +578,36 @@ func (v *Validator) isPrimitiveType(typeName string) bool {
 // array of objects and nulls, each the primitive's id and extensions (json.html#primitive), as an
 // Element: what it holds besides them is unknown, and its extensions are Extensions, their values
 // checked and shaped as any other.
-func (v *Validator) validateShadowContent(value any, path string, ctx *validationContext, result *issue.Result) {
+func (v *Validator) validateShadowContent(value any, path, basePath string, ctx *validationContext, result *issue.Result) {
 	elementSD := v.registry.GetByType("Element")
 	if elementSD == nil {
 		return
 	}
 	idx := v.getOrBuildIndex(elementSD)
+	// Dentro de la sombra, su "_id" se informa en el elemento base (shadowBase). Solo una sombra con alguna propiedad
+	// "_x" lo necesita: sin ella no se arma nada.
+	inside := func(at, base string) {
+		if ctx.shadowBase == nil {
+			ctx.shadowBase = map[string]string{}
+		}
+		ctx.shadowBase[at] = base
+	}
 	switch val := value.(type) {
 	case map[string]any:
+		if hasShadowKey(val) {
+			inside(path, basePath)
+			defer delete(ctx.shadowBase, path)
+		}
 		v.validateElement(val, elementSD.Type, path, idx, ctx, result)
 	case []any:
 		for i, item := range val {
 			if m, ok := item.(map[string]any); ok {
-				v.validateElement(m, elementSD.Type, fmt.Sprintf("%s[%d]", path, i), idx, ctx, result)
+				at := fmt.Sprintf("%s[%d]", path, i)
+				if hasShadowKey(m) {
+					inside(at, fmt.Sprintf("%s[%d]", basePath, i))
+				}
+				v.validateElement(m, elementSD.Type, at, idx, ctx, result)
+				delete(ctx.shadowBase, at)
 			}
 		}
 	}

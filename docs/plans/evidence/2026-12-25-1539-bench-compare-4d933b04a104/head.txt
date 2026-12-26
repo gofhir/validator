@@ -1,0 +1,240 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidatePatientWithData 	    9344	    148846 ns/op	   88539 B/op	    1741 allocs/op
+BenchmarkValidateObservation     	    7767	    255740 ns/op	   75176 B/op	    1343 allocs/op
+BenchmarkValidatorCreation       	       1	1195677042 ns/op	276973984 B/op	  993507 allocs/op
+BenchmarkValidateRotating        	   10000	    450411 ns/op	      2312 first-pass-ms	      4778 resources	  317136 B/op	    5475 allocs/op
+BenchmarkValidatorLiveHeap       	       2	 726081834 ns/op	        98.26 live-MB	276982656 B/op	  993534 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient         	    2360	    522550 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure  	    3918	    336243 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values         	     716	   1888942 ns/op	 1625472 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateParallel     	   33108	     35562 ns/op	   26761 B/op	     404 allocs/op
+BenchmarkValidateParallel-4   	  109138	     16095 ns/op	   26721 B/op	     404 allocs/op
+BenchmarkValidateParallel-8   	   81075	     13403 ns/op	   26734 B/op	     404 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient-parallel           	    2805	    432406 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-4         	   10000	    137262 ns/op	  368034 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-8         	   10000	    108135 ns/op	  368050 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel    	    3758	    351507 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-4  	   10000	    118510 ns/op	  260343 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-8  	   16760	     76378 ns/op	  260355 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel           	     727	   1943815 ns/op	 1625470 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-4         	    2462	    598325 ns/op	 1625498 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-8         	    3334	    462067 ns/op	 1625563 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidatePatientWithData 	    8428	    120332 ns/op	   88566 B/op	    1741 allocs/op
+BenchmarkValidateObservation     	   12176	     96382 ns/op	   75066 B/op	    1342 allocs/op
+BenchmarkValidatorCreation       	       2	 719736854 ns/op	276973304 B/op	  993501 allocs/op
+BenchmarkValidateRotating        	   10000	    443492 ns/op	      2249 first-pass-ms	      4778 resources	  317135 B/op	    5475 allocs/op
+BenchmarkValidatorLiveHeap       	       2	 720327750 ns/op	        98.28 live-MB	277031840 B/op	  993536 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient         	    2809	    428475 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure  	    3760	    334076 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values         	     723	   1991704 ns/op	 1625473 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateParallel     	   34600	     34378 ns/op	   26758 B/op	     404 allocs/op
+BenchmarkValidateParallel-4   	  107067	     10423 ns/op	   26721 B/op	     404 allocs/op
+BenchmarkValidateParallel-8   	  133747	      7682 ns/op	   26722 B/op	     404 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient-parallel           	    2835	    457225 ns/op	  368026 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-4         	    9483	    146890 ns/op	  368032 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-8         	   12477	    102735 ns/op	  368048 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel    	    3788	    390058 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-4  	   10000	    101075 ns/op	  260342 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-8  	   15658	     81035 ns/op	  260352 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel           	     721	   1903980 ns/op	 1625470 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-4         	    2274	    702562 ns/op	 1625504 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-8         	    3163	    419521 ns/op	 1625542 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidatePatientWithData 	    8851	    123511 ns/op	   88553 B/op	    1741 allocs/op
+BenchmarkValidateObservation     	   11896	     99197 ns/op	   75071 B/op	    1342 allocs/op
+BenchmarkValidatorCreation       	       2	 727695021 ns/op	277027896 B/op	  993505 allocs/op
+BenchmarkValidateRotating        	    9688	    474304 ns/op	      2320 first-pass-ms	      4778 resources	  323501 B/op	    5584 allocs/op
+BenchmarkValidatorLiveHeap       	       2	 776511188 ns/op	        98.23 live-MB	277048320 B/op	  993534 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient         	    2672	    493535 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure  	    3896	    338683 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values         	     670	   1932415 ns/op	 1625474 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateParallel     	   32325	     34660 ns/op	   26763 B/op	     404 allocs/op
+BenchmarkValidateParallel-4   	  107631	     11145 ns/op	   26720 B/op	     404 allocs/op
+BenchmarkValidateParallel-8   	  135405	      8885 ns/op	   26719 B/op	     404 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient-parallel           	    2917	    488720 ns/op	  368026 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-4         	    8548	    141192 ns/op	  368031 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-8         	   10000	    102220 ns/op	  368043 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel    	    3762	    348927 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-4  	   10000	    102799 ns/op	  260341 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-8  	   14916	     98617 ns/op	  260352 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel           	     579	   1990362 ns/op	 1625472 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-4         	    2377	    622102 ns/op	 1625494 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-8         	    2313	    465127 ns/op	 1625552 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidatePatientWithData 	    9079	    124570 ns/op	   88546 B/op	    1741 allocs/op
+BenchmarkValidateObservation     	   11883	     97548 ns/op	   75071 B/op	    1342 allocs/op
+BenchmarkValidatorCreation       	       2	 718963000 ns/op	276912960 B/op	  993460 allocs/op
+BenchmarkValidateRotating        	   10000	    461148 ns/op	      2428 first-pass-ms	      4778 resources	  317135 B/op	    5475 allocs/op
+BenchmarkValidatorLiveHeap       	       2	 710257730 ns/op	        98.26 live-MB	276999136 B/op	  993532 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient         	    2707	    444258 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure  	    3768	    334641 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values         	     709	   1884306 ns/op	 1625472 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateParallel     	   33518	     40042 ns/op	   26760 B/op	     404 allocs/op
+BenchmarkValidateParallel-4   	  104085	     10692 ns/op	   26722 B/op	     404 allocs/op
+BenchmarkValidateParallel-8   	  151365	     10025 ns/op	   26719 B/op	     404 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient-parallel           	    2895	    490057 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-4         	    9056	    139678 ns/op	  368044 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-8         	   12928	     88674 ns/op	  368067 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel    	    3876	    373881 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-4  	   10000	    113056 ns/op	  260343 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-8  	   15968	     86196 ns/op	  260353 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel           	     722	   2239696 ns/op	 1625470 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-4         	    1806	   2752258 ns/op	 1625517 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-8         	    1420	    806168 ns/op	 1625570 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidatePatientWithData 	    9774	    119439 ns/op	   88528 B/op	    1741 allocs/op
+BenchmarkValidateObservation     	   11893	     97035 ns/op	   75071 B/op	    1342 allocs/op
+BenchmarkValidatorCreation       	       2	 737348521 ns/op	276896824 B/op	  993497 allocs/op
+BenchmarkValidateRotating        	   10000	    437407 ns/op	      2307 first-pass-ms	      4778 resources	  317135 B/op	    5475 allocs/op
+BenchmarkValidatorLiveHeap       	       2	 744916604 ns/op	        98.21 live-MB	276955508 B/op	  993534 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient         	    2914	    427559 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure  	    3838	    338862 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values         	     705	   1926808 ns/op	 1625472 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateParallel     	   32229	     35621 ns/op	   26763 B/op	     404 allocs/op
+BenchmarkValidateParallel-4   	  108654	     12604 ns/op	   26721 B/op	     404 allocs/op
+BenchmarkValidateParallel-8   	   75944	     16035 ns/op	   26730 B/op	     404 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient-parallel           	    2918	    439113 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-4         	    9994	    169542 ns/op	  368032 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-8         	   10000	    121252 ns/op	  368049 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel    	    3411	    337560 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-4  	   10000	    100005 ns/op	  260344 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-8  	   13094	     81978 ns/op	  260355 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel           	     699	   1877674 ns/op	 1625471 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-4         	    2473	    568398 ns/op	 1625502 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-8         	    3274	    418756 ns/op	 1625546 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidatePatientWithData 	    8529	    120478 ns/op	   88562 B/op	    1741 allocs/op
+BenchmarkValidateObservation     	   12201	     97610 ns/op	   75066 B/op	    1342 allocs/op
+BenchmarkValidatorCreation       	       2	 708892542 ns/op	276918376 B/op	  993462 allocs/op
+BenchmarkValidateRotating        	   10000	    438138 ns/op	      2184 first-pass-ms	      4778 resources	  317135 B/op	    5475 allocs/op
+BenchmarkValidatorLiveHeap       	       2	 719891396 ns/op	        98.28 live-MB	277081024 B/op	  993538 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient         	    2986	    423830 ns/op	  368027 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure  	    3862	    323905 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values         	     733	   1876466 ns/op	 1625472 B/op	   26547 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateParallel     	   34110	     34752 ns/op	   26759 B/op	     404 allocs/op
+BenchmarkValidateParallel-4   	  106154	     10775 ns/op	   26721 B/op	     404 allocs/op
+BenchmarkValidateParallel-8   	  160034	      7112 ns/op	   26718 B/op	     404 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+BenchmarkValidateProfiled/patient-parallel           	    2804	    436241 ns/op	  368026 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-4         	   10000	    130815 ns/op	  368032 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/patient-parallel-8         	   14578	     83423 ns/op	  368045 B/op	    6308 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel    	    3943	    328547 ns/op	  260337 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-4  	   12582	     93508 ns/op	  260341 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/blood-pressure-parallel-8  	   20001	     61223 ns/op	  260349 B/op	    4434 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel           	     681	   1849283 ns/op	 1625470 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-4         	    2404	    545303 ns/op	 1625499 B/op	   26547 allocs/op
+BenchmarkValidateProfiled/extension-values-parallel-8         	    3506	    351975 ns/op	 1625549 B/op	   26547 allocs/op
+PASS

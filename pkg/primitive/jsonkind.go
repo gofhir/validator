@@ -35,7 +35,7 @@ func JSONKind(typeName string) (kind string, ok bool) {
 // FHIRTypeOf es el tipo FHIR que declara t: el código, o, si es un tipo de FHIRPath (el `id` de un recurso),
 // el de la extensión structuredefinition-fhir-type.
 func FHIRTypeOf(t *registry.Type) string {
-	return extractFHIRType(t)
+	return registry.FHIRTypeOf(t)
 }
 
 // FormatRegex es la expresión regular, anclada, del texto del valor del primitivo typeName, tomada de la extensión

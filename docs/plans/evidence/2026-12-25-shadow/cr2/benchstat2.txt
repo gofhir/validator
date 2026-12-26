@@ -1,0 +1,16 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gofhir/validator/v2/pkg/validator
+cpu: Apple M4 Pro
+                        │ base2.txt │ head2.txt │
+                        │                                                                                   sec/op                                                                                   │                                                                          sec/op                                                                            vs base         │
+ValidatePatientWithData                                                                                                                                                                 123.1µ ± 28%                                                                                                                                                 124.9µ ± 9%  ~ (p=0.937 n=6)
+
+                        │ base2.txt │ head2.txt │
+                        │                                                                                    B/op                                                                                    │                                                                           B/op                                                                             vs base         │
+ValidatePatientWithData                                                                                                                                                                 86.46Ki ± 0%                                                                                                                                                86.46Ki ± 0%  ~ (p=0.675 n=6)
+
+                        │ base2.txt │ head2.txt │
+                        │                                                                                 allocs/op                                                                                  │                                                                        allocs/op                                                                         vs base           │
+ValidatePatientWithData                                                                                                                                                                  1.741k ± 0%                                                                                                                                               1.741k ± 0%  ~ (p=1.000 n=6) ¹
+¹ all samples are equal

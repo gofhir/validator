@@ -4,6 +4,8 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 ## Incremento activo
 
+**25-12-2026, pieza previa de ele-1 (#239): las sombras `_id`/`_url` de los tipos `System.*`,** [2026-12-25-primitive-shadow-system-types.md](2026-12-25-primitive-shadow-system-types.md). Rama `fix/primitive-shadow-system-types` (worktree `go-validator-wt-shadow`, desde `4d933b04`). Issue #244. Roberto aprobó el plan v4 (§8.2) el 25-12, sin otra ronda de plan. Paso 5 cerrado (tests en rojo, plan §9). Pasos 6 y 7 cerrados (plan §10: mutantes muertos, compare-baseline solo con el cambio esperado, asignaciones iguales a la base, make check verde). Code review convergido en la ronda 3 (plan §11.5) y pieza cerrada (§12). Commit local y diff para planes-44 antes del push; el PR sin merge. Después: ele-1 (#239), plan v12, cuando esta pieza esté en main. Después: implementación (Sonnet), mutaciones M1–M17, code review con Codex (cierra los 5 puntos de §8), y diff a planes-44 antes del push y el PR (sin merge). ele-1 sigue detenido en la ronda 1 de su plan v11.
+
 **Un solo evaluador de composiciones de ValueSet**, [2026-10-18-composition-evaluator.md](2026-10-18-composition-evaluator.md):
 los **incrementos 1 y 2 de 3 están cerrados**. El 1 es el punto fijo en el modo cargado
 ([evidence/2026-10-18-composition-evaluator-inc1/](evidence/2026-10-18-composition-evaluator-inc1/)). El 2

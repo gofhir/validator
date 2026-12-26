@@ -1,0 +1,72 @@
+== 4.0.1 ['4.0.1/bad-control.json']
+   error Patient.active.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.0.1 ['4.0.1/bad-elemid.json']
+   error Patient.name[0].id.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.0.1 ['4.0.1/bad-resid.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('https://example.org/fhir/StructureDefinition/bad-ext')
+   error Patient.id.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.0.1 ['4.0.1/bad-url.json']
+   error Patient.extension[0].url | No extensions allowed, as the specified fixed value doesn't contain any extensions
+   error Patient.extension[0].url.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.0.1 ['4.0.1/bare-ids.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('http://hl7.org/fhir/StructureDefinition/data-absent-reason')
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-bare-ids has no snapshot - validation is agains
+== 4.0.1 ['4.0.1/inv-name-with.json']
+== 4.0.1 ['4.0.1/inv-name-without.json']
+   error Patient.name[0] | Constraint failed: pssn-1: 'the id has an extension'
+== 4.0.1 ['4.0.1/inv-res-with.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('http://hl7.org/fhir/StructureDefinition/data-absent-reason')
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-id-ext has no snapshot - validation is against 
+== 4.0.1 ['4.0.1/inv-res-without.json']
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-id-ext has no snapshot - validation is against 
+== 4.0.1 ['4.0.1/nested-ext.json']
+   error Patient.extension[0].extension[0][url='inner'] | Sub-extension url 'inner' is not defined by the Extension https://example.org/fhir/StructureDefinition/nested-ext
+   error Patient.extension[0].extension[0].value.ofType(string) | This element is not allowed by the profile https://example.org/fhir/StructureDefinition/nested-ext
+== 4.3.0 ['4.3.0/bad-control.json']
+   error Patient.active.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.3.0 ['4.3.0/bad-elemid.json']
+   error Patient.name[0].id.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.3.0 ['4.3.0/bad-resid.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('https://example.org/fhir/StructureDefinition/bad-ext')
+   error Patient.id.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.3.0 ['4.3.0/bad-url.json']
+   error Patient.extension[0].url | No extensions allowed, as the specified fixed value doesn't contain any extensions
+   error Patient.extension[0].url.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 4.3.0 ['4.3.0/bare-ids.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('http://hl7.org/fhir/StructureDefinition/data-absent-reason')
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-bare-ids has no snapshot - validation is agains
+== 4.3.0 ['4.3.0/inv-name-with.json']
+== 4.3.0 ['4.3.0/inv-name-without.json']
+   error Patient.name[0] | Constraint failed: pssn-1: 'the id has an extension'
+== 4.3.0 ['4.3.0/inv-res-with.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('http://hl7.org/fhir/StructureDefinition/data-absent-reason')
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-id-ext has no snapshot - validation is against 
+== 4.3.0 ['4.3.0/inv-res-without.json']
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-id-ext has no snapshot - validation is against 
+== 4.3.0 ['4.3.0/nested-ext.json']
+   error Patient.extension[0].extension[0][url='inner'] | Sub-extension url 'inner' is not defined by the Extension https://example.org/fhir/StructureDefinition/nested-ext
+   error Patient.extension[0].extension[0].value.ofType(string) | This element is not allowed by the profile https://example.org/fhir/StructureDefinition/nested-ext
+== 5.0.0 ['5.0.0/bad-control.json']
+   error Patient.active.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 5.0.0 ['5.0.0/bad-elemid.json']
+   error Patient.name[0].id.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 5.0.0 ['5.0.0/bad-resid.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('https://example.org/fhir/StructureDefinition/bad-ext')
+   error Patient.id.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 5.0.0 ['5.0.0/bad-url.json']
+   error Patient.extension[0].url | No extensions allowed, as the specified fixed value doesn't contain any extensions
+   error Patient.extension[0].url.extension[0] | Constraint failed: bad-1: 'fails whenever it is walked'
+== 5.0.0 ['5.0.0/bare-ids.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('http://hl7.org/fhir/StructureDefinition/data-absent-reason')
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-bare-ids has no snapshot - validation is agains
+== 5.0.0 ['5.0.0/inv-name-with.json']
+== 5.0.0 ['5.0.0/inv-name-without.json']
+   error Patient.name[0] | Constraint failed: pssn-1: 'the id has an extension'
+== 5.0.0 ['5.0.0/inv-res-with.json']
+   error Patient.id | Extensions are not allowed on Resource.id ('http://hl7.org/fhir/StructureDefinition/data-absent-reason')
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-id-ext has no snapshot - validation is against 
+== 5.0.0 ['5.0.0/inv-res-without.json']
+   error Patient | StructureDefinition https://example.org/fhir/StructureDefinition/patient-id-ext has no snapshot - validation is against 
+== 5.0.0 ['5.0.0/nested-ext.json']
+   error Patient.extension[0].extension[0][url='inner'] | Sub-extension url 'inner' is not defined by the Extension https://example.org/fhir/StructureDefinition/nested-ext
+   error Patient.extension[0].extension[0].value.ofType(string) | This element is not allowed by the profile https://example.org/fhir/StructureDefinition/nested-ext
