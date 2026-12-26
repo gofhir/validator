@@ -1880,3 +1880,29 @@ Su ronda es la **3 de 3**, la última. Si no converge, se para y se avisa a Robe
 
 - **Regla 5, dependencias y riesgo:** como en §25.4. Nada nuevo se hardcodea, y `ctx.ambiguous` y la guarda de cobertura solo
   pueden llevar a «como main».
+
+### 26.3 Ronda 3 del plan (Codex, 26-12-2026, la última): no converge; incremento detenido
+
+Codex verificó las 191 referencias del núcleo contra los snapshots: sus destinos `BackboneElement` tienen expandidos todos los hijos del tipo (R4 55, R4B 58, R5 78). Lo que falla está en los modelos lógicos y en los perfiles.
+
+**Hallazgos de la ronda 2:**
+- **1, cerrado.** El contador viaja con el contexto al cambiar al índice del tipo.
+- **3, cerrado.**
+- **4, queda abierto como media.** La mutación de `integer64` numérico puede sobrevivir: `Normalize` convierte `100` en `"100"` en la misma clave.
+  - Corrección propuesta: comprobar la forma JSON generada antes de validar, con `primitive.JSONKind` (ADR-006), y comparar valores con índice.
+- **6, queda abierto como media.** Congelar evita el borrado, pero el recorrido congelado busca en línea e informa `value` como desconocida, así que el esperado «no se informa» está mal.
+  - Hay que esperar lo que hace main o recorrer por el tipo.
+
+**Hallazgos nuevos:**
+1. **Alta. La guarda de cobertura da exactitud falsa.**
+   - Si se expanden los hijos directos de `Timing` pero falta `repeat.bounds[x]`, el descenso en línea quita `boundsPeriod`.
+   - Un destino `Resource` abstracto pasa por alto los campos del recurso concreto.
+   - La unión de nombres no prueba lo mismo con varios tipos ni con `type.profile`.
+2. **Alta. Candidatos ambiguos.**
+   - La búsqueda por nombre exacto va antes que la de choice, así que un `valueQuantity` literal choca con `value[x]`.
+   - Dos slices de extensión con el mismo código pueden diferir en `type.profile`.
+   - Hay que juntar todos los candidatos de la clave escrita (sombras, reslices, perfiles) y copiar el contador en los contextos de recurso: `contained` y `Bundle.entry.resource`.
+3. **Media. `Normalize` y `ele-1` desalineados.**
+   - Un objeto ambiguo no se borra, pero no recibe el filtro de main en `ele-1`.
+
+**Lectura.** En tres rondas, cada regla de «exacta» que se deriva del snapshot dejó un hueco nuevo. Todos están en modelos lógicos o en perfiles, ninguno en el núcleo. Se para, según la carta, y las opciones van a Roberto.
