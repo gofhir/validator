@@ -1,0 +1,95 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "obs-memberof2",
+ "url": "http://example.org/fhir/StructureDefinition/obs-memberof2",
+ "name": "obsmemberof2",
+ "status": "draft",
+ "fhirVersion": "5.0.0",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "differential": {
+  "element": [
+   {
+    "id": "Observation.code",
+    "path": "Observation.code",
+    "constraint": [
+     {
+      "key": "mo-cc-whole",
+      "severity": "error",
+      "human": "cc whole",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical')"
+     },
+     {
+      "key": "mo-cc-whole-e",
+      "severity": "error",
+      "human": "cc whole empty",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical').empty()"
+     },
+     {
+      "key": "mo-cc-enum",
+      "severity": "error",
+      "human": "cc enum",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-enum')"
+     },
+     {
+      "key": "mo-cc-enum-e",
+      "severity": "error",
+      "human": "cc enum empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-enum').empty()"
+     },
+     {
+      "key": "mo-cc-two",
+      "severity": "error",
+      "human": "cc two",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-two')"
+     },
+     {
+      "key": "mo-cc-two-e",
+      "severity": "error",
+      "human": "cc two empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-two').empty()"
+     },
+     {
+      "key": "mo-cd-whole",
+      "severity": "error",
+      "human": "cd whole",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical')"
+     },
+     {
+      "key": "mo-cd-whole-e",
+      "severity": "error",
+      "human": "cd whole empty",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical').empty()"
+     },
+     {
+      "key": "mo-cd-enum",
+      "severity": "error",
+      "human": "cd enum",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-enum')"
+     },
+     {
+      "key": "mo-cd-enum-e",
+      "severity": "error",
+      "human": "cd enum empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-enum').empty()"
+     },
+     {
+      "key": "mo-cd-two",
+      "severity": "error",
+      "human": "cd two",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-two')"
+     },
+     {
+      "key": "mo-cd-two-e",
+      "severity": "error",
+      "human": "cd two empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-two').empty()"
+     }
+    ]
+   }
+  ]
+ }
+}

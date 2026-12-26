@@ -1,0 +1,119 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "obs-memberof3",
+ "url": "http://example.org/fhir/StructureDefinition/obs-memberof3",
+ "name": "obsmemberof3",
+ "status": "draft",
+ "fhirVersion": "4.3.0",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "differential": {
+  "element": [
+   {
+    "id": "Observation.code",
+    "path": "Observation.code",
+    "constraint": [
+     {
+      "key": "mo-cc-cond",
+      "severity": "error",
+      "human": "cc cond",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/condition-code')"
+     },
+     {
+      "key": "mo-cc-cond-e",
+      "severity": "error",
+      "human": "cc cond empty",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/condition-code').empty()"
+     },
+     {
+      "key": "mo-cc-allergy",
+      "severity": "error",
+      "human": "cc allergy",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical')"
+     },
+     {
+      "key": "mo-cc-allergy-e",
+      "severity": "error",
+      "human": "cc allergy empty",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical').empty()"
+     },
+     {
+      "key": "mo-cc-obs",
+      "severity": "error",
+      "human": "cc obs",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/observation-codes')"
+     },
+     {
+      "key": "mo-cc-obs-e",
+      "severity": "error",
+      "human": "cc obs empty",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/observation-codes').empty()"
+     },
+     {
+      "key": "mo-cc-nonex",
+      "severity": "error",
+      "human": "cc nonex",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/does-not-exist')"
+     },
+     {
+      "key": "mo-cc-nonex-e",
+      "severity": "error",
+      "human": "cc nonex empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/does-not-exist').empty()"
+     },
+     {
+      "key": "mo-cd-cond",
+      "severity": "error",
+      "human": "cd cond",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/condition-code')"
+     },
+     {
+      "key": "mo-cd-cond-e",
+      "severity": "error",
+      "human": "cd cond empty",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/condition-code').empty()"
+     },
+     {
+      "key": "mo-cd-allergy",
+      "severity": "error",
+      "human": "cd allergy",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical')"
+     },
+     {
+      "key": "mo-cd-allergy-e",
+      "severity": "error",
+      "human": "cd allergy empty",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical').empty()"
+     },
+     {
+      "key": "mo-cd-obs",
+      "severity": "error",
+      "human": "cd obs",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/observation-codes')"
+     },
+     {
+      "key": "mo-cd-obs-e",
+      "severity": "error",
+      "human": "cd obs empty",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/observation-codes').empty()"
+     },
+     {
+      "key": "mo-cd-nonex",
+      "severity": "error",
+      "human": "cd nonex",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/does-not-exist')"
+     },
+     {
+      "key": "mo-cd-nonex-e",
+      "severity": "error",
+      "human": "cd nonex empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/does-not-exist').empty()"
+     }
+    ]
+   }
+  ]
+ }
+}

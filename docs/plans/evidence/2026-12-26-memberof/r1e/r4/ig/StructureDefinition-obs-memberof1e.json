@@ -1,0 +1,95 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "obs-memberof1e",
+ "url": "http://example.org/fhir/StructureDefinition/obs-memberof1e",
+ "name": "obsmemberof1e",
+ "status": "draft",
+ "fhirVersion": "4.0.1",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "differential": {
+  "element": [
+   {
+    "id": "Observation.code",
+    "path": "Observation.code",
+    "constraint": [
+     {
+      "key": "mo-cc",
+      "severity": "error",
+      "human": "CodeableConcept itself",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical')"
+     },
+     {
+      "key": "mo-cc-e",
+      "severity": "error",
+      "human": "CodeableConcept itself empty",
+      "expression": "memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical').empty()"
+     },
+     {
+      "key": "mo-coding",
+      "severity": "error",
+      "human": "coding.first()",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical')"
+     },
+     {
+      "key": "mo-coding-e",
+      "severity": "error",
+      "human": "coding.first() empty",
+      "expression": "coding.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical').empty()"
+     },
+     {
+      "key": "mo-code",
+      "severity": "error",
+      "human": "coding.code.first() (bare code)",
+      "expression": "coding.code.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical')"
+     },
+     {
+      "key": "mo-code-e",
+      "severity": "error",
+      "human": "coding.code.first() (bare code) empty",
+      "expression": "coding.code.first().memberOf('http://hl7.org/fhir/ValueSet/allergyintolerance-clinical').empty()"
+     },
+     {
+      "key": "mo-novs",
+      "severity": "error",
+      "human": "CodeableConcept vs non-existent VS",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/does-not-exist')"
+     },
+     {
+      "key": "mo-novs-e",
+      "severity": "error",
+      "human": "CodeableConcept vs non-existent VS empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/does-not-exist').empty()"
+     },
+     {
+      "key": "mo-cc-onetwo",
+      "severity": "error",
+      "human": "CodeableConcept vs two includes, one lists the code",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-onetwo')"
+     },
+     {
+      "key": "mo-cc-onetwo-e",
+      "severity": "error",
+      "human": "CodeableConcept vs two includes, one lists the code empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-onetwo').empty()"
+     },
+     {
+      "key": "mo-coding-onetwo",
+      "severity": "error",
+      "human": "coding.first() vs two includes, one lists the code",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-onetwo')"
+     },
+     {
+      "key": "mo-coding-onetwo-e",
+      "severity": "error",
+      "human": "coding.first() vs two includes, one lists the code empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-onetwo').empty()"
+     }
+    ]
+   }
+  ]
+ }
+}

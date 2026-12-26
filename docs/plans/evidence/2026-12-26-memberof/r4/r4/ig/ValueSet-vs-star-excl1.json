@@ -1,0 +1,31 @@
+{
+ "resourceType": "ValueSet",
+ "id": "vs-star-excl1",
+ "url": "http://example.org/fhir/ValueSet/vs-star-excl1",
+ "name": "vs_star_excl1",
+ "status": "draft",
+ "compose": {
+  "include": [
+   {
+    "system": "http://example.org/fhir/CodeSystem/cs-ver",
+    "version": "*",
+    "concept": [
+     {
+      "code": "a"
+     }
+    ]
+   }
+  ],
+  "exclude": [
+   {
+    "system": "http://example.org/fhir/CodeSystem/cs-ver",
+    "version": "1",
+    "concept": [
+     {
+      "code": "a"
+     }
+    ]
+   }
+  ]
+ }
+}
