@@ -2116,3 +2116,34 @@ planes-44, con la decisión en manos de Roberto.
 | borrar con la base reemplazada | `WithBasePackages` con el mismo núcleo |
 
 El resto de §27 y §28 queda igual.
+
+### 29.1 Ronda 3 de la serie v14 (Codex, 26-12-2026, la última): no converge; incremento detenido
+
+**Cerrados:**
+- la identidad al clonar;
+- la release de R4;
+- el `Core` autodeclarado;
+- la base reemplazada;
+- el `boolean` ajeno en `_active`.
+
+**Abiertos:**
+1. **Alta: la identidad del núcleo embebido se puede falsificar.**
+   - `v.Registry().LoadFromPackages` no pasa por el filtro de `name#version` (`dependencies.go:122-132`) y asigna el ID que recibe.
+   - `GetPackages` expone el slice de los bytes embebidos.
+   - Hay que sellar las definiciones en una ingesta de confianza y proteger esos bytes.
+2. **Alta: «solo por nombre» contradice a HL7.**
+   - `_valueQuantity` sin `valueQuantity` queda conservada, aunque HL7 la quita (`choice_selection_test.go:92-96`).
+   - Una sombra solo es de confianza si su elemento es primitivo.
+3. **Media: la procedencia se detiene en la clave.** Un `boolean` primitivo ajeno acepta `_active`, y bajar por `Element` del
+   núcleo puede borrar `_active.x`. La procedencia tiene que viajar por los descendientes.
+4. **Media: el `ele-1` de un perfil explícito.**
+   - `Normalize` corre antes de elegir el perfil, así que el perfil ve el `name[0]` vacío ya normalizado.
+   - Su filtro no recibe el perfil (`validator.go:1068`, `:1120`).
+5. **Media: mutaciones que no aíslan.** El veto por nombre enmascara la guarda de consulta.
+
+**Lectura.** Son seis rondas en dos series (§24-§26, §27-§29). Cada vez que se acota el alcance, la revisión encuentra otro
+camino por el que borrar algo que main conserva. La causa de fondo: borrar datos del modelo exige que «desconocida» sea
+inequívoca, y en este recorrido depende de la resolución del registro, que se puede extender.
+
+Se para, según la carta. La recomendación de planes-44 es cerrar #239 sin integrar y registrar la diferencia con HL7: gofhir
+informa las desconocidas y no las borra. La decisión es de Roberto.
