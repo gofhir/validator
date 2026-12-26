@@ -1906,3 +1906,91 @@ Codex verificó las 191 referencias del núcleo contra los snapshots: sus destin
    - Un objeto ambiguo no se borra, pero no recibe el filtro de main en `ele-1`.
 
 **Lectura.** En tres rondas, cada regla de «exacta» que se deriva del snapshot dejó un hueco nuevo. Todos están en modelos lógicos o en perfiles, ninguno en el núcleo. Se para, según la carta, y las opciones van a Roberto.
+
+## 27. Plan v14: alcance acotado al núcleo (26-12-2026)
+
+**Decisión de Roberto (26-12, en la sesión de desarrollo):** «Acotar al núcleo». La opción elegida incluía «Plan v14 con una
+ronda nueva de 3», así que v14 abre una serie de revisión nueva, con tope de 3 rondas. Si esa serie no converge, la
+recomendación de planes-44 es cerrar #239 sin integrar y registrar la diferencia.
+
+### 27.1 Sondas previas (Sonnet, en una copia; evidencia en `scratchpad/ele1-v14probe/`)
+
+1. **Qué definición recibe `Normalize`.**
+   - `Validate` le pasa `coreSD`, la definición de `resourceType` (`validator.go:716`, `:943`).
+   - Un perfil (`meta.profile` u opción) se recorre aparte, sin `selecting`: informa y no borra (sonda A2).
+   - Al bajar, la definición cambia en cuatro lugares:
+     - los tipos complejos, con `GetByType`;
+     - `contained`, con `GetByType(resourceType)`;
+     - `Bundle.entry.resource` y `Parameters.parameter.resource`, con `validateResourceElement`;
+     - la `contentReference`, con un salto en el mismo índice.
+   - De las extensiones solo se recorre `Extension` del núcleo, nunca el perfil de la extensión (sonda E1).
+2. **Dos caminos dejan entrar con borrado algo que no es del núcleo, y el criterio de v14 cierra los dos.**
+   - **Un modelo lógico con URL `http://hl7.org/fhir/StructureDefinition/X`** (A5–A7): como raíz, en `contained` o en
+     `Bundle.entry.resource`.
+   - **Un perfil con la URL de un recurso del núcleo** (A8, N2): `GetByURL` lo prefiere, y `Normalize` **borra `Patient.name`**.
+     - Es un dato real, y la rama lo pierde hoy. main no, porque no borra.
+     - Es el único borrado indebido observado, y es una razón más para v14.
+3. **Censo del registro.** Las especializaciones del núcleo con snapshot son 187 en R4, 184 en R4B y 209 en R5.
+   - Hay 0 ambigüedades entre un literal `<x><Tipo>` y `<x>[x]`.
+   - Hay 0 slices con nombre. Los `slicing` (56, 57 y 66) están solo en `*.extension` y `*.modifierExtension`.
+4. **Las 191 `contentReference` del núcleo.**
+   - Todos sus destinos son `BackboneElement` o `Element`, ninguno con otro tipo.
+   - Los 191 tienen todos sus descendientes expandidos en el snapshot, no solo los hijos directos.
+5. **Veredicto:**
+   - la alta 1 de §26.3 (cobertura) no es alcanzable con v14;
+   - la alta 2 (candidatos ambiguos) tampoco.
+
+### 27.2 Alcance
+
+- **Regla única de borrado.** `removesUnknown` quita una clave solo si la definición del objeto que se recorre es del núcleo.
+  Una definición es del núcleo si cumple todo esto:
+  - su `PackageID` es el paquete base de la versión FHIR que cargó el validador. Ese dato lo pasa el validador al registro; no
+    hay una lista de nombres de paquetes;
+  - su `derivation` es `specialization`, o está vacía, como en las raíces abstractas (`Resource`, `Element` y `Base`);
+  - su `kind` no es `logical`.
+- La condición vale en cada cambio de definición, y se guarda en el `validationContext` igual que `underReference`.
+  - Cubre la raíz, `contained`, `Bundle.entry.resource`, `Parameters.parameter.resource` y los tipos complejos.
+  - Una definición que no es del núcleo sube un contador que también abarca su descenso.
+- **Bajo una `contentReference` del núcleo:** se sigue con un salto y se borra.
+  - Las 191 cumplen lo que v11 pedía con guardas (§27.1.4).
+  - Se quitan las guardas 4 y 7, la cobertura y `ctx.ambiguous`.
+  - Lo que garantiza la regla es el test del censo (§27.3).
+- **Fuera del núcleo**, es decir en modelos lógicos, perfiles y definiciones propias, todo queda como en main:
+  - la desconocida se informa y se conserva;
+  - `ele-1` usa el filtro de main, con la misma marca que hoy usa B para la referencia congelada (media 3 de §26.3).
+  - Queda documentado como diferencia conocida con HL7, que sí las descarta.
+- **Medias de §26.3:**
+  - **`integer64`:** el generador comprueba la forma JSON de cada valor con `primitive.JSONKind` (ADR-006) antes de validar,
+    y compara valores con índice en el modelo y en `Raw`.
+  - **`Quantity` congelado:** el esperado es el de main, que informa `value` y lo conserva.
+
+### 27.3 Criterio de salida y tests
+
+1. **Censo como test** (`TestCoreSpecializationsCensus`, R4, R4B y R5, desde el registro):
+   - 0 ambigüedades literal/choice;
+   - 0 slices con nombre fuera de `extension` y `modifierExtension`;
+   - todos los destinos de `contentReference` son de tipo inline y tienen sus descendientes completos.
+   Si una release futura rompe una de estas premisas, el test falla y la regla deja de ser segura.
+2. **Núcleo contra HL7** (de §26): comparador por identidad de invariante, variantes completas derivadas de la release y
+   supervivencia de claves.
+3. **Fuera del núcleo, igual a main** (informes, modelo y `Raw`), con fixtures:
+   - modelo lógico como raíz, en `contained` y en `Bundle.entry.resource`;
+   - perfil con la URL de `Patient` (A8, `Patient.name` conservado);
+   - el `Quantity` expandido a medias;
+   - el `Timing` parcial (N1);
+   - el literal `valueQuantity`.
+4. **`ProbeC`**, compare-baseline contra `d2c637cb` y hl7diff de los grupos que cambian.
+5. **Costo en el CI** dentro de §23.16, y `make check` en verde.
+
+**Mutaciones** (paso 7):
+
+| Mutación | Debe fallar |
+|---|---|
+| el núcleo sin la condición de `PackageID` | perfil con URL del núcleo (A8) |
+| sin `kind != logical` | modelo lógico con URL de HL7 (A5) |
+| sin el contador en `contained` o en `Bundle.entry` | sus fixtures |
+| congelar todo | núcleo contra HL7 |
+| `ele-1` sin el filtro fuera del núcleo | objeto vacío en un modelo lógico |
+| censo sin el chequeo de descendientes | un destino incompleto sintético |
+
+**Regla 5:** sin nombres nuevos; el paquete base sale del validador. **Dependencias:** ninguna.
