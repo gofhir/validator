@@ -1348,3 +1348,368 @@ en cadena y por slices queda para otro incremento.
 **Borde, fuera de B:** si el valor mismo del elemento con `contentReference` está mal escrito (un arreglo donde va un objeto)
 y se descarta, su dueño no queda bajo la referencia. Recibe `ele-1` como cualquier dueño de un valor descartado, que es la
 conducta nueva y la de HL7 en las sondas js_*.
+
+### 23.19 Revisión única de la opción B (Codex, sobre 274ca563): no converge
+
+**Alta confirmada:** un `contained` repetido cuyo elemento tiene `contentReference` pierde sus desconocidas.
+- **Causa:** `structural.go:612` despacha el arreglo de un path `.contained` directo a `validateContainedResources`, sin pasar por la
+  marca `underReference` de la rama de `contentReference` (`structural.go:755`).
+- **Sonda:** un modelo lógico `ProbeC`, con `ProbeC.r` de tipo `Resource` y el invariante `probe-1` (`abc.exists()`), y
+  `ProbeC.contained` con `contentReference: #ProbeC.r`. La instancia `{"contained":[{"resourceType":"Patient","abc":1,"name":[{"given":5}]}]}`
+  da:
+
+  | | `abc` en el modelo y en el gemelo | `probe-1` | Orden de los dos informes |
+  |---|---|---|---|
+  | main 130aabf6 | se conserva | no falla | arreglo esperado, desconocida |
+  | 274ca563 | se quita | falla en `ProbeC.contained[0]` | desconocida, arreglo esperado |
+
+  La salida está en `scratchpad/probeB/{main,cand}.txt`.
+- **Alcance:** ninguna definición del núcleo R4, R4B o R5 declara `contained` con `contentReference`. Solo lo alcanza un modelo
+  propio.
+- **Corrección propuesta:** en ese despacho, marcar `underReference` cuando `resolved.contentRefPath != ""`, y agregar el caso al
+  diferencial.
+
+**Baja, informada y sin verificar aquí:** `empty_array_metamorphic_test.go:482` olvida la referencia que envuelve a un recurso
+anidado (`Parameters.parameter.part.resource`).
+
+**Por la condición aprobada,** si aparecía otra alta, #239 quedaba en borrador y no se insistía. #239 queda en borrador. La decisión
+es del usuario.
+
+**Decisión (Roberto, 24-12-2026): opción (a).**
+- #239 queda en borrador, sin corregir y sin otra revisión, y v2.3.0 sale desde main, sin ele-1. Se retoma después de v2.3.0.
+- **Al retomar,** antes de corregir: listar todos los caminos que salen de un elemento con `contentReference` (`validateChildren`
+  con arreglos y con el despacho de `.contained`, `validateComplexElement`, los recursos contenidos y los de Bundle, choices,
+  `_x`, tipos de datos), para cubrirlos de una vez en el diferencial y no descubrirlos de a uno por ronda.
+
+### 23.20 Inventario de los caminos que pasan por una `contentReference` (análisis, 25-12-2026, sin cambios de código)
+
+**Encargo (Roberto, vía planes-44):** responder cuáles son todos los caminos del validador que pasan por una `contentReference` y
+cuánto falta para que `ele-1` quede bien en todos. Solo lectura y sondas temporales fuera del repo.
+
+**Dónde está la evidencia.** Las sondas corrieron en copias limpias del scratchpad de la sesión: `git archive` de main `4d933b04`
+(entre `130aabf6` y `4d933b04` no cambió nada en `pkg/` ni en `internal/`) y de `274ca563`. Directorio
+`/Volumes/dev/tmp/claude/claude-501/-Users-robertoaraneda-projects-personal-opensource-go-validator/11d0cc65-98da-4af5-bcc8-65c4743d06bd/scratchpad/ele1paths/`:
+- `scripts/` (`crefs.py`, `cases.py`, `allkids.py`, `cmp.py`, `hl7cmp.py`, `probe_paths_test.go`);
+- `crefs.json` y `spec-crefs.txt` (el inventario);
+- `out-*.jsonl` (las salidas de gofhir);
+- `hl7out/`, `hl7x/`, `hl7ctl/`, `prov/` (HL7 7.0.10).
+
+El scratchpad no es durable: si se decide seguir, los scripts pasan al repo como tests.
+
+#### 23.20.1 Cómo se aseguró que la lista está completa
+
+**Desde el código.** Todo objeto que recorre `Normalize` entra por `validateElement`. Los llamados son
+`normalize.go:238` y `structural.go:252, 517, 521, 691, 732, 756, 789, 811` (líneas de `274ca563`). Los contextos se crean en
+`normalize.go:235` y `structural.go:245, 432, 678, 720`.
+- La zona congelada empieza solo en `structural.go:755` (la rama de `contentReference` de `validateComplexElement`).
+- La heredan los contextos de un recurso contenido (`:686`) y de uno que guarda un elemento (`:728`).
+- Los únicos contextos con el contador en cero son la raíz (`:245`, `normalize.go:235`) y el de `markLoser` (`:432`). Este
+  último no edita: `selecting` es falso.
+- Por eso un objeto que cuelga de una referencia solo escapa de la zona si llega a él una rama que se decide **antes** de
+  `validateComplexElement`. La única es el despacho de `.contained` de `validateChildren` (`:611-614`).
+
+`grep` de `contentReference|contentRefPath|underReference|ContentJudged` en `pkg/` e `internal/` (producción). Las demás fases
+siguen la referencia por su cuenta, pero leen el modelo que dejó `Normalize` y no deciden qué se quita:
+- `primitive.go:383-460`;
+- `constraint/tree.go:221, 791`;
+- `cardinality.go:292`;
+- `extension/context.go:454, 539`;
+- `slicematch/path.go:654`;
+- `registry/instance_children.go:219`, `fhirpath_model.go:95`, `holders.go:111`;
+- `walker/discover.go`, `binding/walk.go`, `reference.go`;
+- `internal/tools/hl7diff/primitive.go:110`.
+
+**Desde los packages** (los embebidos en `pkg/specs`, que son los que carga el validador): 328 elementos con `contentReference`.
+- **191 en especializaciones** (R4 55, R4B 58, R5 78). `Normalize` recorre solo la definición del núcleo del recurso
+  (`validator.go:716` y `:943`), así que estos son los únicos que alcanza `Validate`. Todos tienen estas propiedades:
+  - son `#id` en la misma definición, sin URL;
+  - el destino existe, no es un slice, no es otra referencia y tiene hijos;
+  - el elemento no trae hijos desenrollados;
+  - ninguno termina en `.contained`.
+- **Características de los 191:**
+  - en 38 el elemento no se repite;
+  - en 74 hay otra referencia dentro del destino (recursión);
+  - en 48 el destino tiene choices;
+  - en 3 el destino guarda un recurso (`Parameters.parameter.part`, una por versión);
+  - en 119 el destino no es un ancestro (p. ej. `ValueSet.compose.exclude` → `include`).
+- **137 en perfiles del núcleo** (R4 32, R4B 30, R5 75). Solo los ve la fase estructural contra el perfil
+  (`validator.go:977`), que informa y no edita.
+  - 105 llevan URL (`http://…/Observation#Observation.referenceRange`) y su destino está en el índice del perfil.
+  - **Uno apunta a un slice:** R4 `provenance-relevant-history`, `#Provenance.agent:Author`.
+
+**Prueba de que el recorrido de un salto es exacto en el núcleo** (`allkids.py`): en cada uno de los 191 se pusieron todos los
+hijos directos del destino. Main no informa ninguno como desconocido (0 de 191). El salto por `contentRefPath` de main conoce
+exactamente los nombres que define la especificación en todo lo que alcanza `Validate`.
+
+#### 23.20.2 Tabla de caminos
+
+En «Main» y «#239»: «congela» quiere decir que no quita las desconocidas y que `ele-1` usa el filtro `ContentJudged` de main.
+La columna HL7 resume lo medido con HL7 7.0.10 (§23.20.3).
+
+| # | Camino (`274ca563`) | Lo alcanza | ¿#239 lo cubre? | Main | #239 | HL7 / especificación | Test que lo demuestra |
+|---|---|---|---|---|---|---|---|
+| 1 | `validateComplexElement`, rama `contentRefPath` (`structural.go:747-757`) | objeto en los 191 del núcleo y en modelos lógicos | sí | congela | igual a main (973/973) | quita la desconocida; `ele-1` en el objeto que queda sin hijos (`Questionnaire.item.item`, `ValueSet.compose.exclude`, `TestScript.test.action.assert`, …) | generador de los 191 × variantes, comparado con HL7 |
+| 2 | `validateChildren` con arreglo → cada ítem → 1 (`:615-621`) | los 153 repetidos | sí | congela | igual | igual que 1 | mismo |
+| 3 | `validateChildren`, despacho de `.contained` antes de 1 (`:611-614`) | ninguno del núcleo (0/328); solo un modelo propio (`ProbeC`) | **no** | conserva `abc` | quita `abc` y falla `probe-1` | sin dato de HL7 (no valida un modelo lógico); por regla, igual que fuera de la referencia | `ProbeC` en el diferencial |
+| 4 | Recursión: otra referencia dentro del destino (contador, `:755`) | 74 del núcleo; profundidad 3 medida | sí | congela | igual | `ele-1` en `Questionnaire.item.item.item` con solo una desconocida (R4, R4B, R5), y `que-1` en R4 | `depth3-*` |
+| 5 | Recurso que guarda el destino (`validateResourceElement`, `:697-733`; hereda el contador) | `Parameters.parameter.part.resource` | sí | congela | igual | `ele-1` en `…resource.name` con `name:[{"zz":1}]`, también en un Bundle anidado | `res-onlyunk-dt`, `res-bundle` |
+| 5b | Recurso vacío o sin `resourceType` ahí: sale antes de `validateElement` y no se marca | mismo | sin efecto medido | — | igual | sin `ele-1` (no aplica a la posición de un recurso) | `res-empty`, `res-nort` |
+| 6 | Recursos contenidos dentro de 5 (`validateContainedResources`, `:678-691`; hereda el contador) | mismo | sí | congela | igual | sin `ele-1` | `res-contained` |
+| 7 | Sombra `_x` (`validateShadowContent`, `:509-524`, mismo contexto) | destinos con primitivos | sí | congela | igual | sin `ele-1` (la sombra conserva `extension` o el valor) | `shadow-*` |
+| 8 | Choice: resolución (`:556-590`) y descarte (`discardLosingVariants`, `:384-419`; `markLoser`, `:432`, sin edición) | 48 destinos con choices | sí | congela | igual | `ele-1` en `initial` con solo una desconocida | `choice-*` |
+| 9 | Ediciones de forma bajo la referencia (`checkShape`, `shape.go:80-146`: drop, wrap, replace, empty) | todos | sí (el objeto envuelto vuelve a 1) | como main | igual | — | variantes del diferencial |
+| 10 | El valor mismo del elemento con referencia mal escrito (arreglo donde no se repite, primitivo) | 38 no repetidos | borde fuera de B (§23.18) | se quita | igual; el dueño queda fuera de la zona | como cualquier valor mal escrito | diferencial |
+| 11 | Referencia no exacta: a otra definición, a un slice, en cadena, destino con tipo sin todos sus hijos, elemento con hijos propios | 0 en el núcleo; modelos lógicos (`cref-chain`, `cref-gen*`, `cref-r4*`) | sí (congela) | congela, con desconocidas falsas | igual | seguir la referencia (`ElementDefinition.contentReference`); main ya informa de más | diferencial lógico |
+| 12 | Fase estructural contra el perfil (`ValidateDataSkipping`, `validator.go:977`; mismo salto, sin edición) | 137 de perfiles | n/a (no edita) | R4 `provenance-relevant-history`: «Unknown element 'who'» falso en `Provenance.entity.agent.who` | igual | HL7 7.0.10 no lo da | `prov/` (defecto previo, fuera de ele-1) |
+| 13 | Filtro de `ele-1` (`validator.go:1059-1069`, `normalize.go:427`, `constraint.go:72`) | todo lo marcado | sí | filtro en todo el recurso | filtro solo en la zona | `ele-1` sobre el modelo, sin filtro | — |
+| 14 | Oráculo del test `empty_array_metamorphic_test.go:482` | recurso anidado dentro de una referencia | — | — | olvida la referencia que lo envuelve (baja, solo test) | — | — |
+
+#### 23.20.3 Lo medido
+
+**Bajo la referencia #239 es idéntico a main en todas las fases.** Con `Validate`, 973 casos: los 191 del núcleo por 5
+variantes (`{"zz":1}`, `{}`, `{"zz":{"yy":1}}`, `{"id":"a","zz":1}` y una extensión con una desconocida), más 6 de recursos
+anidados en `Parameters.parameter.part`. El informe y el gemelo de `Normalize` son iguales en los 973; más 21 de choices,
+sombras y profundidad 3. La sonda es sensible: la mutante que no congela da 776 diferencias.
+
+**Contra HL7 7.0.10** (129 casos en R4, R4B y R5: 6 caminos × variantes, más los 21). Se compararon las invariantes de
+severidad error, por clave y ubicación sin índices:
+
+| | Coinciden con HL7 |
+|---|---|
+| main `4d933b04` | 40 / 129 |
+| #239 (`274ca563`) | 40 / 129 |
+| sin congelar (m2: no quita nada de la zona y sin filtro) | 125 / 129 |
+| prototipo de un solo punto (abajo) | 125 / 129 |
+
+- **Las 4 que no coinciden** son `bdl-15` y `dom-3` en recursos anidados en `Parameters`. Main las da igual: no vienen de la
+  referencia.
+- **Controles fuera de la referencia** (`hl7ctl/`): con un objeto vacío y con uno que solo trae una desconocida, #239 ya da
+  `ele-1` como HL7 en las tres versiones.
+- **Detalle de R4B:** bajo una referencia, HL7 da `ele-1` dos veces en R4B. m2 también.
+
+**Prototipo de «un solo punto»** (solo en la copia del scratchpad: `structural.go.singlepoint2`).
+- **Regla.** En la rama de `contentReference` se sigue la referencia sin congelar si se cumple todo esto:
+  - es `#id` (o la URL de la misma definición);
+  - `id` no nombra un slice;
+  - el destino está en el índice con `ID == Path` y no es otra referencia;
+  - el destino no tiene tipo, o es `BackboneElement` o `Element` (los mismos que ya distingue `validateComplexElement`);
+  - el destino tiene hijos;
+  - el elemento no trae hijos propios.
+- Si no, congela como B. El despacho de `.contained` también congela cuando la referencia no es exacta.
+- **Resultados:**
+  - núcleo: idéntico a m2 (973/973 y 21/21), es decir, 125/129 con HL7;
+  - `ProbeC`: idéntico a main;
+  - diferencial de 2500 casos: cambian 173. De ellos, 94 son del núcleo (lo buscado) y 79 son de modelos lógicos cuyo
+    destino cumple la regla (`chainB`, `viaDeep`, `viaRoot`, `hop1_bb*`, `viaMember`);
+  - en esos 79 solo se quitan claves que main ya informa como desconocidas, con el mismo índice por ruta que fuera de una
+    referencia;
+  - los demás casos lógicos (2301 de 2380) quedan como main.
+- **Las dos guardas que se agregaron después de la primera versión** (cambiaba 218) vienen de casos de las rondas anteriores:
+  - `ownFirst`: el elemento trae hijos propios;
+  - `viaTyped`: el destino es un `Quantity` con solo algunos hijos.
+
+#### 23.20.4 Opciones
+
+| Opción | Qué es | Costo | Riesgo | Resultado contra HL7 en lo que alcanza `Validate` |
+|---|---|---|---|---|
+| A. Completar #239 (B) | Marcar `underReference` en el despacho de `.contained` (camino 3), `ProbeC` en el diferencial y corregir el oráculo del camino 14 | ~10 líneas y 1 caso; una revisión acotada | bajo | 40/129: los 191 elementos del núcleo siguen sin `ele-1` ni quitar desconocidas bajo la referencia; queda una limitación conocida, contra el principio de no documentar limitaciones |
+| B. Rehacer con un solo punto | La regla del prototipo; el resto de B queda como respaldo para lo no exacto | ~40 líneas en `structural.go`. Tests: (1) el generador de los 191 × variantes con esperados de HL7 guardados en el repo; (2) el diferencial lógico, que se queda contra main salvo los casos exactos, con un oráculo metamórfico (el mismo destino escrito como backbone en línea debe dar lo mismo); (3) mutaciones: congelar todo, seguir todo, sin la marca de `.contained` y cada guarda quitada. Hasta 3 rondas de Codex | medio-bajo: el código nuevo es solo la regla, y sobre lo que no es exacto es main | 125/129; las 4 restantes, previas y ajenas |
+| C. Limitación conocida | Dejar #239 como está (con el camino 3 abierto) o cerrarla | nulo | #239 rompe su propio contrato en el camino 3 | 40/129 y el defecto de `ProbeC` |
+
+**Recomendación: B.** Es la única que deja `ele-1` como HL7 en todo lo que alcanza `Validate`. Las 191 referencias del núcleo
+cumplen la regla, y el salto de main es exacto en todas (0 de 191 desconocidas falsas). Lo que hizo fracasar las rondas 1 a 4
+(slices, cadenas, destinos con tipo, hijos propios, referencias a otra definición) queda congelado como main, sin código nuevo
+que lo recorra.
+
+**Hallazgos fuera de ele-1, para registrar:**
+1. **R4 `provenance-relevant-history`:** la fase del perfil da «Unknown element 'who'» falso en `Provenance.entity.agent`
+   (`contentReference` a un slice). HL7 no lo da. Está en main y en #239.
+2. **`bdl-15` y `dom-3`** en recursos anidados en `Parameters`: gofhir los da y HL7 no. Están en main; hay que clasificarlos.
+
+**Medición completa contra HL7 (25-12, después del resumen a planes-44).** Los 973 casos del generador se corrieron en HL7
+7.0.10, en tres corridas de 8 a 9 s cada una (`hl7all/`):
+- main y #239: 196/973;
+- prototipo: 959/973.
+
+Las 14 restantes son diferencias ya clasificadas:
+- `bdl-15` en R4 y R4B (12): errata deliberada de `registry/errata.go`. HL7 da la misma regla de la prosa con otro mensaje
+  («Except for transactions and batches, each entry in a Bundle must have a fullUrl»).
+- `dom-3` de un contenido roto (2): diferencia deliberada del incremento 2c.
+
+## 24. Plan v11: «un solo punto» (paso 2, 25-12-2026; el usuario pidió continuar)
+
+**Base.** La rama `fix/ele1-unknown-only` en `274ca563` (opción B). La maquinaria de B (`underReference`, `edits.reference`,
+`UnderContentReference`, `eleContentJudged`) se queda como respaldo para lo que no es exacto.
+
+### 24.1 Alcance
+
+- **Regla única.** En la rama de `contentReference` de `validateComplexElement`, la referencia se sigue sin congelar si es exacta.
+  Exacta quiere decir que cumple todo esto, leído del índice de la definición que se recorre:
+  1. `#id`, o `url#id` con la URL de esa misma definición;
+  2. `id` no nombra un slice (sin `:`);
+  3. el índice tiene un elemento con `ID == Path == id`, y ese elemento no tiene `contentReference` (no es una cadena);
+  4. el destino define sus hijos en línea: sin tipo, o con los tipos que `validateComplexElement` ya recorre en línea (los
+     mismos dos códigos que hoy usa en `structural.go:787`; se comparte la función, sin una lista nueva);
+  5. el destino tiene hijos en el índice;
+  6. el elemento con la referencia no trae hijos propios en el índice.
+- **Si no es exacta,** se congela como en B: no se quita nada y `ele-1` usa el filtro de main.
+- **Despacho de `.contained`** (`validateChildren`, `:611-614`): si el elemento tiene una referencia no exacta, el contador
+  `underReference` envuelve el despacho (camino 3 de §23.20).
+- **Costo de la regla:**
+  - «tiene hijos» (5 y 6) se calcula una vez al armar el índice, con un conjunto de rutas padre en `elementIndex.add`, y no
+    recorriendo el índice por objeto;
+  - el resultado de la regla se guarda en el índice por elemento.
+- **Oráculo del test** `empty_array_metamorphic_test.go:482`: que no olvide la referencia que envuelve a un recurso anidado
+  (camino 14).
+- **Fuera de alcance:**
+  - seguir una referencia no exacta (otra definición, slice, cadena, tipo, hijos propios), que queda como main;
+  - el «Unknown element 'who'» falso del perfil R4 `provenance-relevant-history` (§23.20, hallazgo 1), que va a otro incremento;
+  - `Primitive_ValueExt`.
+
+### 24.2 Criterio de salida
+
+1. **Núcleo contra HL7.** El generador de las referencias del núcleo (191 en R4, R4B y R5, leídas del registro y no de una
+   lista) da, con las variantes de §23.20.3 más las 21 de choices, sombras y profundidad, las mismas invariantes de severidad
+   error que HL7 7.0.10 (clave y ubicación sin índices).
+   - Se excluyen solo las diferencias ya clasificadas: `bdl-15` de la errata y `dom-3` del 2c.
+   - Los esperados de HL7 se guardan en el repo y no se generan con gofhir.
+2. **Modelos lógicos.**
+   - Los casos de referencia no exacta, iguales a main: el golden de `content_reference_main`, recortado a esos casos.
+   - Los de referencia exacta, iguales a su gemelo metamórfico: la misma definición con los hijos del destino escritos en
+     línea bajo el elemento y sin la referencia. Misma instancia, mismos informes salvo la ruta de la definición, mismo modelo
+     y mismo gemelo.
+3. **`ProbeC`** igual a main.
+4. **Sin regresión:**
+   - el control fuera de la referencia;
+   - compare-baseline contra `4d933b04`, sin grupos nuevos;
+   - hl7diff de los grupos que cambian, con PASS contra HL7.
+5. **Costo de los tests nuevos** medido con las banderas del CI, sin pasar el presupuesto de §23.16.
+6. **`make check`** en verde.
+
+### 24.3 Tests (paso 5, antes del código)
+
+- `TestContentReferenceCoreMatchesHL7`: el generador y los esperados de HL7 en `testdata/content_reference_hl7/` (salidas
+  reducidas de las corridas de §23.20).
+  - Los esperados se regeneran con un target aparte del Makefile, porque usa Java.
+  - Con las exclusiones aplicadas, falla en 773 de 973 contra `274ca563` y contra main, y en 0 con el prototipo (medido).
+- `TestContentReferenceExactMatchesInline`: el oráculo metamórfico de los modelos lógicos.
+- `TestContentReferenceIdenticalToMain`: se recorta a lo no exacto, y suma `ProbeC`.
+- Cada guarda de la regla tiene un fixture que la ejercita. Ya existen: `viaModel` (otra definición), `viaSlice`, la cadena,
+  `viaTyped`, el destino sin hijos de la ronda 4 y `ownFirst`. Falta uno para la URL de la misma definición.
+
+### 24.4 Mutaciones (paso 7, antes del review)
+
+| Mutación | Debe fallar |
+|---|---|
+| congelar todo (B) | núcleo contra HL7 |
+| seguir todo (m2) | lógicos no exactos contra main |
+| sin el contador en `.contained` | `ProbeC` |
+| quitar la guarda 1, 2, 3, 4, 5 o 6 (una por mutante) | su fixture |
+| quitar el filtro bajo la referencia | lógicos no exactos |
+| `exact` siempre falso solo en recursión (profundidad ≥ 2) | `depth3-*` contra HL7 |
+
+### 24.5 Excepciones a la regla 5 y dependencias
+
+- **Regla 5:** ninguna nueva. Los dos códigos de tipo en línea ya están en `validateComplexElement`, y la regla reusa esa
+  función.
+- **Dependencias:** ninguna.
+
+### 24.6 Riesgo
+
+- **Superficie:** la única conducta nueva es la de los destinos exactos. En el núcleo son las 191, y el salto de main es exacto
+  en todas: 0 desconocidas falsas con todos los hijos del destino (`allkids`).
+- **Si la regla se equivoca hacia «exacta»,** el peor caso es quitar una clave que main ya informa como desconocida. Lo
+  detecta el oráculo metamórfico.
+- **Si se equivoca hacia «no exacta»,** queda como main.
+
+### 24.7 Ronda 1 del plan v11 (Codex, 25-12-2026): no converge, con 2 altas, 3 medias y 1 baja, verificadas
+
+Codex leyó el plan, el código de `274ca563` y las salidas archivadas. No corrió tests. El agregado de planes-44 (atacar lo que el
+generador no produce) no le llegó a tiempo: va en la ronda 2. Cada hallazgo se verificó aquí con sondas en el scratchpad
+(`ele1paths/f2*`, `sweep-*`).
+
+1. **Alta, confirmada, y no es solo de la referencia: un descendiente con slices de tipos distintos.**
+   - **Caso:** en `cref-r4a-qp`, `member.detail` es `Quantity` en un slice y `HumanName` en otro. El índice por ruta guarda la
+     primera definición. Con `{"kind":"person","detail":{"given":["Ada"]}}`, `given` sale como desconocida.
+   - **main:** la informa y la conserva.
+   - **#239:** la quita fuera de la referencia (`member`).
+   - **Prototipo:** la quita también bajo la referencia (`viaMember`). En el orden PQ, nada se quita.
+   - **Alcance:** solo definiciones propias por el API de `Normalize`. Ninguna especialización del núcleo tiene slices.
+2. **Alta, confirmada, alcanza a `Validate` en el núcleo y no es solo de la referencia: `_id` y `_url`.**
+   - **Causa:** `shadowedElement` (`structural.go:484-499`) no reconoce como primitivo un tipo
+     `http://hl7.org/fhirpath/System.*`, y ese es el tipo de `Resource.id`, `Element.id` y `Extension.url`.
+   - **main** informa «Unknown element '_id'» en la raíz de un recurso, en un backbone y en un tipo de datos, y «'_url'» en una
+     extensión, en R4, R4B y R5.
+   - **HL7 7.0.10** acepta los cuatro y los lee como extensiones del `id` o del `url` (`f2/`, `f2b/`, `f2c/`).
+   - **#239** quita el `_id` en la raíz y en `Parameters.parameter.resource`. El prototipo lo extiende a lo que está bajo la
+     referencia.
+   - **Es pérdida de datos:** la extensión desaparece del modelo.
+   - **Barrido del núcleo** (`sweep.py`: 3699 objetos, uno por elemento con hijos y por variante de choice, con todos los hijos y
+     la sombra de cada primitivo): las únicas desconocidas falsas de main son `_id` (1071 en R4, 1126 en R4B y 1502 en R5).
+     Fuera de eso, el reconocimiento de desconocidas de main es exacto en el núcleo.
+3. **Media, aceptada: el comparador oculta diferencias.**
+   - Compara conjuntos, quita índices y el tipo del recurso anidado, y excluye `bdl-15` y `dom-3` por clave.
+   - Pasa a comparar multiconjuntos con la ruta escrita.
+   - Cada excepción queda acotada por versión, fixture, ruta y cantidad.
+4. **Media, aceptada: `allkids` generaba una sola variante de cada choice y `"x"` para todo.**
+   - El barrido del punto 2 ya genera cada variante con su forma JSON y la sombra `_x`.
+   - Pasa al test con los hijos de los destinos.
+5. **Media, aceptada: el oráculo de `empty_array_metamorphic_test.go:428` exige cero `ele-1` en toda referencia.**
+   - Bajo una referencia exacta, HL7 da `ele-1`.
+   - Se fijan los dos esperados, exacto y congelado, con fixtures propios.
+6. **Baja, aceptada:**
+   - la guarda 2 la implica la 3, y su mutación es equivalente: se quita;
+   - los dos códigos de tipo en línea requieren justificación según la carta §2, o derivarlos.
+
+**Efecto en los ejemplos oficiales (pedido de planes-44):** main y el prototipo dan los mismos informes de invariantes y
+desconocidas en los 10 968 ejemplos (R4 5306, R4B 2840, R5 2822). La versión no cambia ningún ejemplo oficial.
+
+**Conclusión de la ronda.** El riesgo de #239 no está en la referencia: #239 quita todo lo que main informa como desconocido, así
+que cada desconocida falsa de main se vuelve un borrado. En el núcleo hay una sola, `_id`/`_url` de los tipos `System.*`, y es un
+defecto de main. Las opciones van a Roberto (§24.8).
+
+### 24.8 Opciones para seguir (a decidir)
+
+- **(a) Pieza previa en main: las sombras de los tipos `System.*`.**
+  - El tipo FHIR del elemento sale de la extensión `structuredefinition-fhir-type` del tipo en el snapshot, sin lista nueva.
+  - Su oráculo es HL7 en los cuatro casos de §24.7.2, más el barrido en las tres versiones, que debe quedar con 0 desconocidas
+    falsas.
+  - Después sigue ele-1 con el plan v12: v11 más la guarda «sin slices en el destino ni debajo», el comparador por
+    multiconjuntos y los esperados dobles.
+  - **Para el hallazgo 1 fuera de la referencia:** `removesUnknown` no quita una clave cuyo padre tenga, en el índice, más de
+    una definición con tipos distintos. Afecta solo a definiciones propias.
+- **(b) Todo en #239,** sin pieza previa: mezcla un defecto de main con ele-1.
+- **(c) Detener ele-1** hasta tener (a) en main.
+
+**Recomendación: (a).**
+
+### 24.9 Qué dice la especificación de `_id` y `_url` (pedido de planes-44, 25-12-2026)
+
+HL7 7.0.10 acepte las cuatro formas, pero eso no prueba que la especificación las permita. El texto, versión por versión:
+
+| Elemento | R4 | R4B | R5 | Snapshot (las tres) | ¿`_x` permitido? |
+|---|---|---|---|---|---|
+| `Resource.id` | resource.html#id no lo restringe; aplica la regla de primitivos de json.html#primitive | igual | resource.html#id no lo restringe | tipo `System.String` (fhir-type `string` en R4, `id` en R4B y R5), **sin** `representation` | **sí** |
+| `Element.id` (backbone, tipo de datos) | element.html#id: «The `id` element does not have extensions itself» | element.html#id, misma frase | types.html: misma frase; datatypes.html y extensibility.html: «Extensions are not allowed on Extension.url or on Element.id; see ElementDefinition.representation» | `representation: xmlAttr` | **no** |
+| `Extension.url` | extensibility.html no lo dice | no lo dice | extensibility.html: «Extensions are not allowed on Extension.url…» | `representation: xmlAttr` | **no en R5**; en R4 y R4B se deriva de `xmlAttr`, como explica R5 |
+
+Las citas de R4 y R4B salen de una lectura con un agente (web-fetch), y las de R5, de `curl` y `grep` sobre las páginas
+(`scratchpad/spec/`). La de R5 element.html no existe: esa URL responde 300.
+
+**Lo que hace cada versión del código (v2.3.0 = `9605fcae`, verificado en el tag):**
+- **v2.3.0 y main:** dan «Unknown element» en los cuatro casos y conservan el valor en el modelo. No hay pérdida de datos
+  publicada.
+- **#239:** quitaría el valor en los cuatro casos.
+- **HL7 7.0.10:** conserva los cuatro.
+  - En `Element.id` y en `Resource.id` no da error de forma.
+  - En `Extension.url` de R4 da «No extensions allowed, as the specified fixed value doesn't contain an extension».
+  - Valida la extensión anidada en los cuatro.
+
+**Consecuencia para la pieza previa (opción a):** hay que separar qué informa `Validate` de qué quita `Normalize`.
+- **`Resource.id`:** `_id` es la sombra de un primitivo y se valida como tal. Hoy main tiene ahí un falso «Unknown element».
+- **`Element.id` y `Extension.url`:**
+  - `Validate` informa que no admiten extensiones. La regla sale de `representation: xmlAttr` del snapshot, no de una lista de
+    nombres.
+  - `Normalize` no lo quita en silencio. Queda a decidir si lo conserva, como HL7, o si lo quita después de informarlo.
+- **Duplicados:** `gh issue list` sobre `_id`, `_url`, `shadow` y `System.String`. El más cercano es #199 (los valores
+  primitivos dentro de `_x`), que es otro defecto. No hay duplicado.

@@ -281,7 +281,15 @@ siempre (también `resourceType` y una desconocida). Paso 2 hecho: [plan v1](202
   **Próximo:**
     - opción B (subagente Sonnet): reproducir los dos altos de la ronda 4, test diferencial contra main, manifiesto y compare-baseline;
     - CI de #240;
-    - revisión acotada.
+    - revisión acotada (Codex, sobre 274ca563): no converge, con una alta confirmada (§23.19). Roberto eligió la opción (a): #239 queda en borrador, y v2.3.0 sale desde main sin ele-1. Se retoma después de la release, listando primero todos los caminos que salen de una `contentReference`.
+    - **v2.3.0 publicada (25-12-2026):** tag sobre 9605fcae (#186), con «API changes» en el CHANGELOG y el Release y 6 binarios compilados con go1.27.5 (#241). Main CI 5ac7416e en verde.
+    - Issue gofhir/fhirpath#289: subir `buger/jsonparser` a v1.1.2 (GO-2026-4514). El código no la llama; el modo binario la marca por `-s -w`.
+    - **Defecto anterior a esta release:** el CLI informa `v0.1.0` con `-v` porque `version` es `const` en `cmd/gofhir-validator/main.go`, y `-X main.version` solo funciona con `var`. Ya pasaba en v2.2.0.
+    - **Al subir gofhir/server a v2.3.0:** correr `make verify-e2e-conformance`, porque el chequeo de reportes e2e lo exige.
+    - El defecto de `-v` del CLI se corrigió en #242 (main 4d933b04). Release-please abrió #243 (2.3.1); no se toca sin aprobación.
+    - **ele-1, análisis de caminos (25-12, plan §23.20, sin código):** 328 `contentReference` en los packages; `Normalize` solo alcanza las 191 del núcleo, todas exactas con un salto. #239 es idéntico a main en 973 casos; con HL7 7.0.10 coincide en 40/129 y un prototipo de «un solo punto» en 125/129 (las 4 restantes, previas). Recomendación: rehacer con un solo punto (opción B). Medición completa: 959/973 con HL7 (las 14 restantes, deliberadas). El usuario pidió continuar: plan v11 escrito (§24); Ronda 1 del plan (§24.7): 2 altas confirmadas que no son solo de la referencia. #239 quita lo que main informa como desconocido, y main da `_id`/`_url` desconocidos falsos (tipos `System.*`), que HL7 acepta. Los ejemplos oficiales no cambian (0 de 10 968). Opciones en §24.8; la recomendada es una pieza previa en main. Espera la decisión de Roberto.
+  - #240 fusionado (main db7e2f14, 24-12).
+  - Pendiente menor del CI: si alguien agrega un paquete a `HEAVY_PACKAGES` y no a `matrix.group`, ese paquete no corre en ningún grupo, y la comprobación actual no lo detecta.
   **Decisión del usuario (24-12):**
   - commit, push y PR (borrador mientras falte la ronda 3);
   - al terminar los arreglos, merge;
