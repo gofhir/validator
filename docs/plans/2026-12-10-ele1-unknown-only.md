@@ -2064,3 +2064,55 @@ Su ronda es la **2 de 3** de la serie v14.
 | sin la marca en `shape.go` | el `ele-1` con tipo no resuelto |
 
 El resto de §27 queda igual.
+
+### 28.1 Ronda 2 de la serie v14 (Codex, 26-12-2026): no converge
+
+- **Cerrados:** el camino de las sombras, el censo y la marca de `ele-1` en `shape.go`.
+- **Abiertos:**
+  - **Identidad del núcleo:** al clonar el registro hay que copiar `unpublishedCopy` y el inventario de packages.
+  - **Mutaciones:**
+    - falta un fixture con una definición de otra release junto a un solo núcleo;
+    - la marca de `shape.go` se tiene que comprobar por la `ele-1` emitida (`validator.go:1068`), no solo por `ContentJudged`.
+- **Altas nuevas:**
+  1. **Detección de la release.** El manifiesto de R4 declara solo `fhir-version-list`, y `PackageManifest` lo ignora. Por eso la
+     condición de la misma `fhirVersion` congelaría R4 completo.
+  2. **Núcleo autodeclarado.** `IsCore` acepta `Core` o `fhir.core`. Un package que pasa quien llama y dice ser `Core` autorizaría
+     a borrar contra un snapshot que nadie censó.
+  3. **Tipo ajeno que gana `GetByType("boolean")`.** `Patient._active` parece desconocida, y `reportUnknown` encola el borrado con
+     el índice de `Patient`, que sí es del núcleo, antes de bajar a la sombra. main la conserva.
+
+## 29. Plan v16 (26-12-2026): v15 corregido por la ronda 2
+
+Su ronda es la **3 de 3** de la serie v14, la última. Si no converge, se para y se cierra #239 sin integrar, como recomendó
+planes-44, con la decisión en manos de Roberto.
+
+1. **Núcleo = el núcleo embebido de la versión** (altas 1 y 2, abierto 1). Reemplaza a `fromCore`.
+   - Se borra solo si el validador cargó su conjunto embebido para la versión. Esos packages están en el binario, y el censo
+     los verifica en el CI.
+   - Con `WithBasePackages`, `PackageData` o cualquier reemplazo de la base, no se borra nada en todo el recorrido: queda como
+     en main.
+   - Una definición cuenta como del núcleo si su `PackageID` es el del package del núcleo embebido. El validador conoce ese
+     package, así que no se lee del manifiesto ni hace falta una lista de nombres.
+   - Así no depende de `fhir-version-list` ni de lo que el package dice ser.
+   - La marca se copia al clonar el registro, junto con `unpublishedCopy` y el inventario.
+2. **Cada definición que se consulta tiene que ser del núcleo** (alta 3).
+   - Al juzgar una clave se consulta la definición de su elemento y la de su tipo: `GetByType` para la sombra, el primitivo, el
+     tipo complejo y `Element`.
+   - Si alguna de esas consultas devuelve una definición que no es del núcleo, esa clave no se borra.
+3. **Solo se borran desconocidas por nombre** (alta 3, defensa en profundidad).
+   - `removesUnknown` quita una clave solo si su nombre no nombra ningún elemento del índice: ni directo, ni sin `_`, ni como
+     variante de choice.
+   - Una clave que nombra un elemento pero falla por su tipo (como `_active` con el tipo ajeno) se informa y se conserva, como
+     en main.
+   - Esto se lee del índice, sin listas.
+4. **Mutaciones** (abierto 2). Se agregan:
+
+| Mutación | Fixture que la aísla |
+|---|---|
+| sin la condición de release | una definición de otra release junto al núcleo embebido |
+| sin la marca de `shape.go` | se afirma la `ele-1` que emite `Validate` (`validator.go:1068`) |
+| sin la condición de consulta del núcleo | un `boolean` ajeno cargado primero; `_active` sobrevive en el modelo y en `Raw` |
+| sin la condición de «por nombre» | la misma `_active` con la consulta del núcleo desactivada |
+| borrar con la base reemplazada | `WithBasePackages` con el mismo núcleo |
+
+El resto de §27 y §28 queda igual.
