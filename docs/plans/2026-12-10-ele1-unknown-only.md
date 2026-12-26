@@ -1713,3 +1713,90 @@ Las citas de R4 y R4B salen de una lectura con un agente (web-fetch), y las de R
   - `Normalize` no lo quita en silencio. Queda a decidir si lo conserva, como HL7, o si lo quita después de informarlo.
 - **Duplicados:** `gh issue list` sobre `_id`, `_url`, `shadow` y `System.String`. El más cercano es #199 (los valores
   primitivos dentro de `_x`), que es otro defecto. No hay duplicado.
+
+## 25. Plan v12 (paso 2, 26-12-2026): v11 corregido por la ronda 1 y con la pieza previa en main
+
+**Decisión de Roberto (25-12):** opción (a) de §24.8. La pieza previa se integró en main como #245 (`d2c637cb`, plan
+[2026-12-25-primitive-shadow-system-types.md](2026-12-25-primitive-shadow-system-types.md)).
+
+**Rondas.** v12 es v11 corregido, así que su ronda adversarial es la **2 de 3** del plan (la 1 es §24.7). Si la 3 no
+converge, se para y se avisa con los hallazgos pendientes.
+
+**Base.** `fix/ele1-unknown-only` después de integrar main con un merge (`133c0ba3`, sin rebase). Con #245, las sombras
+de `Resource.id`, `Element.id` y `Extension.url` ya no son desconocidas, así que el hallazgo 2 de §24.7 deja de ser un borrado
+de #239.
+
+**Por qué cambiaron 3 filas de `main-baseline.json`.** Se regeneró en una copia de `d2c637cb` con
+`ELE1_BASELINE=write`. Solo cambió `probes-codex/patient-mixed.json`, una fila por versión: `name[10]` es
+`{"id":"s","_id":{}}`.
+- Antes de #245, main daba «Unknown element '_id'» en `Patient.name[10]._id`.
+- Ahora da `STRUCTURE_EMPTY_OBJECT` en `Patient.name[10].id`.
+- HL7 7.0.10 da lo mismo: «Object must have some content» en `Patient.name[10].id` (`testdata/ele1_unknown_only/hl7.json`, las
+  tres versiones), y la misma `ele-1` en `Patient.name[10]`.
+- El cambio es efecto de #245, no un ajuste para que el test pase. Las otras 365 filas quedaron idénticas.
+
+### 25.1 Cambios respecto de v11 (§24)
+
+1. **Guarda 2 quitada** (baja 6 de §24.7): la implica la 3 (`ID == Path` no admite `:`).
+2. **Guarda 4 derivada, no por código de tipo** (baja 6 de §24.7, carta §2):
+   - El destino define sus hijos en línea si el snapshot tiene hijos bajo su ruta. Eso ya lo dice la guarda 5, así que la 4 se
+     quita y la regla no nombra tipos.
+   - El `typeName == "BackboneElement" || typeName == "Element"` de `structural.go:875` es anterior a ele-1 y no se toca. Va al
+     backlog como deuda de la regla 5.
+3. **Guarda 7 nueva** (alta 1 de §24.7, bajo la referencia): ni el destino ni sus descendientes tienen slices en el índice.
+   - Se calcula al armar el índice, con el mismo conjunto de rutas padre de v11, y se guarda por elemento.
+   - Si hay slices, la referencia se congela como en B.
+4. **Fuera de la referencia, también por la alta 1:** `removesUnknown` no quita una clave si su objeto tiene, en el índice, más
+   de una definición con tipos distintos (slices de tipos distintos en la misma ruta).
+   - En ese caso la desconocida se informa y se conserva, como en main.
+   - El índice guarda una marca «tipos ambiguos» por ruta al agregar un elemento.
+   - Solo alcanza a definiciones propias: ninguna especialización del núcleo tiene slices.
+5. **Comparador por multiconjuntos** (media 3): compara multiconjuntos de (severidad, clave, ruta escrita con índices).
+   - Cada excepción queda acotada por versión, fixture, ruta y cantidad, y se lista en el test: `bdl-15` de la errata y `dom-3`
+     del 2c.
+   - Una excepción que no aparece hace fallar el test, así no queda una excepción muerta.
+6. **Variantes completas** (media 4): el generador de los hijos de los destinos usa el barrido de §24.7.2 (`sweep.py`).
+   - Genera cada variante de choice con su forma JSON y su sombra `_x`.
+   - Los esperados de HL7 se regeneran para esas variantes, con el target del Makefile que usa Java.
+7. **Esperados dobles en `empty_array_metamorphic_test.go`** (media 5):
+   - bajo una referencia exacta, `ele-1` como HL7;
+   - bajo una congelada, ninguna, como main.
+   - Cada caso tiene su fixture.
+8. **Barrido del núcleo con #245** (criterio nuevo): 0 desconocidas falsas en las tres versiones con los 3699 objetos de §24.7.2.
+   Se mide en el paso 5, antes del código, y queda en la evidencia.
+
+### 25.2 Criterio de salida
+
+El de §24.2, con dos cambios:
+- **Punto 1:** el comparador es el del cambio 5. HL7 7.0.10 es la referencia.
+- **Punto 4:** compare-baseline contra `d2c637cb`, no contra `4d933b04`.
+
+Se agregan:
+- **7.** Barrido del núcleo con 0 desconocidas falsas (cambio 8).
+- **8.** El caso de la alta 1 en `cref-r4a-qp`: dentro y fuera de la referencia, en los dos órdenes (QP y PQ), la desconocida
+  se informa y se conserva, como main.
+
+### 25.3 Tests (paso 5) y mutaciones (paso 7)
+
+**Tests:** los de §24.3, con estos cambios:
+- `TestContentReferenceCoreMatchesHL7` usa el comparador del cambio 5 y las variantes del cambio 6.
+- Fixtures nuevos:
+  - URL de la misma definición;
+  - slices en el destino y en un descendiente (guarda 7);
+  - tipos ambiguos fuera de la referencia (cambio 4);
+  - los dos esperados de `empty_array_metamorphic` (cambio 7).
+
+**Mutaciones:** las de §24.4, sin la de la guarda 2 (equivalente) ni la de la guarda 4 (quitada). Se agregan:
+
+| Mutación | Debe fallar |
+|---|---|
+| quitar la guarda 7 | fixture de slices bajo la referencia |
+| quitar la marca de tipos ambiguos en `removesUnknown` | fixture de tipos ambiguos (QP y PQ) |
+| comparador por conjuntos (sin multiplicidad) | un fixture con la misma invariante dos veces |
+| excepción sin uso | el test de excepciones muertas |
+
+### 25.4 Excepciones a la regla 5, dependencias y riesgo
+
+- **Regla 5:** ninguna nueva. La guarda 4 se deriva del snapshot.
+- **Dependencias:** ninguna.
+- **Riesgo:** el mismo de §24.6. La guarda 7 y la marca de tipos ambiguos solo pueden llevar a «como main».
