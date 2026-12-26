@@ -1,0 +1,32 @@
+# Delta exacto (multiconjunto) de los 7 grupos que cambian en compare-baseline: CLI de main 130aabf6 contra el candidato.
+# Mismas versiones y paquetes que corpus.json. Clave: archivo | severidad | expresión | diagnóstico (90 caracteres).
+## js: main 103 issues, candidate 114; -0 +11
+  + 1 js_a7_primitive_single_for_many.json | error | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_b1_sibling_shapes.json | error | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_b7_primitive_array_items.json | error | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_b9_null_minimum_and_repeats.json | error | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_b9_null_minimum_and_repeats.json | error | Patient.name[1] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_c2_single_for_many_sibling_context.json | error | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_d2_parent_invariants.json | error | Patient.contact[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_d3_single_for_many_dropped.json | error | Observation.effectiveTiming | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_e1_empty_objects.json | error | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_e1_empty_objects.json | error | Patient.extension[0].valueAddress | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 js_e2_empty_and_id_only.json | error | Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+## bn: main 10 issues, candidate 12; -0 +2
+  + 1 bn_cc_empty.json | error | Patient.maritalStatus | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 bn_cc_text_misshapen.json | error | Patient.maritalStatus | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+## hr: main 145 issues, candidate 146; -0 +1
+  + 1 hr_z5_arrays_for_one_extension.json | error | Bundle.entry[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+## ea-4.0.1: main 95 issues, candidate 97; -0 +2
+  + 1 ea_f07-pat1-omit.json | error | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 ea_f08-type-omit.json | error | Patient.identifier[0].type | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+## ea-4.3.0: main 103 issues, candidate 107; -0 +4
+  + 1 ea_f07-pat1-omit.json | error | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empt
+  + 1 ea_f07-pat1-omit.json | error | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 ea_f08-type-omit.json | error | Patient.identifier[0].type | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empt
+  + 1 ea_f08-type-omit.json | error | Patient.identifier[0].type | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+## ea-5.0.0: main 87 issues, candidate 89; -0 +2
+  + 1 ea_f07-pat1-omit.json | error | Patient.contact[0].name | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+  + 1 ea_f08-type-omit.json | error | Patient.identifier[0].type | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h
+## re: main 16 issues, candidate 17; -0 +1
+  + 1 re_02_misplaced_resource.json | error | Observation.subject | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in h

@@ -1,0 +1,29 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "probe-invariant-r4b",
+  "url": "http://example.org/StructureDefinition/probe-invariant-r4b",
+  "name": "ProbeInvariantR4B",
+  "status": "draft",
+  "fhirVersion": "4.3.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient",
+        "constraint": [
+          {
+            "key": "probe-1",
+            "severity": "error",
+            "human": "Exactly one child of name",
+            "expression": "name.children().count() = 1"
+          }
+        ]
+      }
+    ]
+  }
+}

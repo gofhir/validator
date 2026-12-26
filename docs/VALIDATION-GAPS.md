@@ -352,6 +352,31 @@ read.
 
 ---
 
+### GO-GAP-010: Unknown Properties Are Kept, so `ele-1` Differs from HL7
+
+A JSON property that no element names is reported as an unknown element, by us and by HL7 alike.
+HL7 then drops it from the model, and judges what remains. We keep it, so the verdicts differ on
+the object that holds it:
+
+- `ele-1` on an object whose only properties are unknown: HL7 reports it, we do not (the object
+  keeps its source content, and `ele-1` uses the content-judged filter);
+- profile rules that read the unknown property (a fixed value, closed slicing, a slice minimum, an
+  invariant that counts children): we may report them, HL7 does not read the property.
+
+An attempt to drop unknown properties in `Normalize` (#239) was closed without merging after six
+adversarial plan rounds in two series. Each one found a path where the deletion would remove a
+property main keeps, for example a profile published under a core resource URL, a spoofed core
+package, `_valueQuantity` without `valueQuantity`, or provenance lost below a primitive shadow.
+"Unknown" depends on how the registry resolves definitions, and callers can extend the registry.
+The record is in [`plans/2026-12-10-ele1-unknown-only.md`](plans/2026-12-10-ele1-unknown-only.md),
+§24 to §29.
+
+**Fix**: decide "unknown" from definitions the registry cannot be made to replace (the embedded
+core, sealed at load), and carry that provenance through every descent before any property is
+removed.
+
+---
+
 ## Implementation Priority
 
 ```text

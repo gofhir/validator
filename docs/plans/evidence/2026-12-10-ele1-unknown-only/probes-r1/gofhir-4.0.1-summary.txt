@@ -1,0 +1,99 @@
+== arr-empty.json
+    structure Patient.maritalStatus.coding[0] | 'coding' is an empty object: an element must have a value or children
+== arr-unknown.json
+    structure Patient.maritalStatus.coding[0].x | Unknown element 'x'
+== backbone.json
+    structure Patient.contact[0].x | Unknown element 'x'
+    invariant Patient.contact[0] | Constraint failed: pat-1: 'SHALL at least contain a contact's details or a reference to an orga
+== binding.json
+    structure Patient.maritalStatus.coding[0].x | Unknown element 'x'
+== bundle.json
+    structure Bundle.entry[0].x | Unknown element 'x'
+    structure Bundle.entry[1].resource.name[0].x | Unknown element 'x'
+    invariant Bundle | Constraint failed: bdl-15: 'Bundle resources where type is not transaction, transaction-respons
+    invariant Bundle.entry[0] | Constraint failed: bdl-5: 'must be a resource unless there's a request or response'
+== choice-valid-and-wrong.json
+    structure Patient.extension[0].valueFoo | Unknown element 'valueFoo'
+== choice-wrong-suffix.json
+    structure Patient.extension[0].valueFoo | Unknown element 'valueFoo'
+    invariant Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http:
+== comments-known.json
+    structure Patient.name[0].fhir_comments | Unknown element 'fhir_comments'
+== comments-only.json
+    structure Patient.name[0].fhir_comments | Unknown element 'fhir_comments'
+== comments-root.json
+    structure Patient.fhir_comments | Unknown element 'fhir_comments'
+== contained-invalid-type.json
+    structure Patient.contained[0] | Unknown resourceType 'NoSuchResource'
+    invariant Patient.managingOrganization | Constraint failed: ref-1: 'SHALL have a contained resource if a local reference is provided'
+    invalid Patient.managingOrganization.reference | Contained resource 'bad' not found. Reference is not defined within the resource
+== contained-valid-type.json
+    structure Patient.contained[0].x | Unknown element 'x'
+== extension-no-url.json
+    structure Patient.extension[0].x | Unknown element 'x'
+    required Patient.extension[0].url | Minimum cardinality of 'Patient.extension[0].url' is 1, but found 0
+    required Patient.extension[0] | Extension must have a 'url' property
+    invariant Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http:
+== extension-url.json
+    structure Patient.extension[0].x | Unknown element 'x'
+    invariant Patient.extension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http:
+== fixed-and-slice.json
+    structure Patient.identifier[0].x | Unknown element 'x'
+== id-and-unknown.json
+    structure Patient.name[0].x | Unknown element 'x'
+== id-only.json
+    invariant Patient.name[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http:/
+== invariant-known-unknown.json
+    structure Patient.name[0].x | Unknown element 'x'
+== known-and-unknown.json
+    structure Patient.name[0].x | Unknown element 'x'
+== later-version.json
+    structure Encounter.admission | Unknown element 'admission'
+    required Encounter.class | Minimum cardinality of 'Encounter.class' is 1, but found 0
+== misshapen-only.json
+    structure Patient.name[0].period | 'period' must be a JSON object, not a primitive value
+== modifier-no-url.json
+    structure Patient.modifierExtension[0].x | Unknown element 'x'
+    required Patient.modifierExtension[0].url | Minimum cardinality of 'Patient.modifierExtension[0].url' is 1, but found 0
+    required Patient.modifierExtension[0] | Extension must have a 'url' property
+    invariant Patient.modifierExtension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http:
+== modifier-url.json
+    structure Patient.modifierExtension[0].x | Unknown element 'x'
+    extension Patient.modifierExtension[0] | Unknown modifier extension 'http://example.org/ext'
+    invariant Patient.modifierExtension[0] | Constraint failed: ext-1: 'Must have either extensions or value[x], not both' (defined in http:
+== nested-unknown.json
+    structure Patient.name[0].x | Unknown element 'x'
+== obj-empty.json
+    structure Patient.maritalStatus.coding | 'coding' repeats: it must be a JSON array, not an object
+    structure Patient.maritalStatus.coding | 'coding' is an empty object: an element must have a value or children
+== obj-identifier-unknown.json
+    structure Patient.identifier | 'identifier' repeats: it must be a JSON array, not an object
+    structure Patient.identifier.x | Unknown element 'x'
+== obj-known.json
+    structure Patient.maritalStatus.coding | 'coding' repeats: it must be a JSON array, not an object
+== obj-unknown.json
+    structure Patient.maritalStatus.coding | 'coding' repeats: it must be a JSON array, not an object
+    structure Patient.maritalStatus.coding.x | Unknown element 'x'
+== pattern-known-unknown.json
+    structure Patient.name[0].x | Unknown element 'x'
+== primitive-array-unknown.json
+    structure Patient.name[0]._given[0].x | Unknown element 'x'
+== primitive-unknown.json
+    structure Patient._birthDate.x | Unknown element 'x'
+== primitive-value-unknown.json
+    structure Patient._birthDate.x | Unknown element 'x'
+== reference-unknown-subtree.json
+    structure Patient.managingOrganization.x | Unknown element 'x'
+    structure Patient.x | Unknown element 'x'
+== root-unknown.json
+    structure Patient.x | Unknown element 'x'
+== underscore-unknown.json
+    structure Patient.name[0]._x | Unknown element '_x'
+== unknown-array.json
+    structure Patient.name[0].x | Unknown element 'x'
+== unknown-plus-empty.json
+    structure Patient.name[0].period | 'period' is an empty object: an element must have a value or children
+    structure Patient.name[0].x | Unknown element 'x'
+== unknown-plus-misshapen.json
+    structure Patient.name[0].period | 'period' must be a JSON object, not a primitive value
+    structure Patient.name[0].x | Unknown element 'x'

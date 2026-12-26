@@ -1,0 +1,45 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "probe-slice-r4",
+  "url": "http://example.org/StructureDefinition/probe-slice-r4",
+  "name": "ProbeSliceR4",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "$this"
+            }
+          ],
+          "rules": "closed"
+        }
+      },
+      {
+        "id": "Patient.identifier:test",
+        "path": "Patient.identifier",
+        "sliceName": "test",
+        "min": 1,
+        "max": "1",
+        "fixedIdentifier": {
+          "system": "urn:test",
+          "value": "a"
+        }
+      }
+    ]
+  }
+}

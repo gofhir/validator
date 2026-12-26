@@ -1,0 +1,163 @@
+== main ./pkg/structural
+Thu Dec 24 18:32:53 -03 2026
+18:32  up 6 days, 9 mins, 26 users, load averages: 4.71 3.93 3.95
+exit=0
+       76.55 real        70.55 user         3.19 sys
+          1581449216  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/structural	74.652s	coverage: 88.2% of statements
+47.98 TestNormalizeChoiceUsesBaseTypesWithAProfile
+12.66 TestEmptyArrayReportedOnlyByNormalize
+12.16 TestNormalizeChoiceSurvivors
+0.11 TestValidateChoiceTypeComponentScope
+0.04 TestValidateChoiceTypeExclusivityDeterministic
+0.00 TestValidateValidPatient
+0.00 TestValidateUnknownElement
+0.00 TestValidateObservationChoiceTypes
+0.00 TestValidateNestedElements
+0.00 TestValidateDataKeepsAggregateChoiceDiagnostic
+18:34  up 6 days, 10 mins, 26 users, load averages: 4.69 4.09 4.01
+== cand ./pkg/structural
+Thu Dec 24 18:34:10 -03 2026
+18:34  up 6 days, 10 mins, 26 users, load averages: 4.69 4.09 4.01
+exit=0
+      184.71 real       175.10 user         7.59 sys
+          2253340672  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/structural	183.462s	coverage: 90.7% of statements
+51.27 TestValidatorOutputIsMainsWhenTheTwinCannotBeEncoded
+49.46 TestNormalizeChoiceUsesBaseTypesWithAProfile
+12.89 TestEmptyArrayReportedOnlyByNormalize
+12.48 TestNormalizeChoiceSurvivors
+11.99 TestNormalizeConcurrentWithEnsureSnapshotNeverRemovesAKnownKey
+11.90 TestNormalizeContentReferenceGeneratedTargets
+11.85 TestNormalizeContentReferenceJudgesAtTheTarget
+11.81 TestNormalizeContentReferenceUnresolvedTargetIsNotCached
+7.57 TestNormalizeWithoutSnapshotNestedLevel
+0.10 TestValidateChoiceTypeComponentScope
+18:37  up 6 days, 13 mins, 26 users, load averages: 4.95 5.02 4.45
+== main ./pkg/primitive
+Thu Dec 24 18:37:15 -03 2026
+18:37  up 6 days, 13 mins, 26 users, load averages: 4.95 5.02 4.45
+exit=0
+       51.22 real        45.99 user         1.80 sys
+          1802584064  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/primitive	49.956s	coverage: 67.9% of statements
+35.66 TestValidateSinglePrimitiveKeepsTheWrongJSONTypeError
+12.67 TestValidateStringType
+0.00 TestValidateUriType
+0.00 TestValidateResourceId
+0.00 TestValidateIntegerType
+0.00 TestValidateDateType
+0.00 TestValidateBooleanType
+0.00 TestResolveElementDefinitionRejectsKeysThatAreNotNames
+0.00 TestExtractRegexFromSD
+18:38  up 6 days, 14 mins, 26 users, load averages: 4.21 4.81 4.40
+== cand ./pkg/primitive
+Thu Dec 24 18:38:06 -03 2026
+18:38  up 6 days, 14 mins, 26 users, load averages: 4.21 4.81 4.40
+exit=0
+       64.27 real        58.51 user         2.04 sys
+          2096087040  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/primitive	63.245s	coverage: 78.7% of statements
+37.03 TestValidateSinglePrimitiveKeepsTheWrongJSONTypeError
+12.91 TestValidateStringType
+11.67 TestContentReferenceSpecialization
+0.00 TestValidateUriType
+0.00 TestValidateResourceId
+0.00 TestValidateIntegerType
+0.00 TestValidateDateType
+0.00 TestValidateBooleanType
+0.00 TestResolveElementDefinitionRejectsKeysThatAreNotNames
+0.00 TestExtractRegexFromSD
+18:39  up 6 days, 15 mins, 26 users, load averages: 5.78 5.09 4.53
+== main ./pkg/registry
+Thu Dec 24 18:39:10 -03 2026
+18:39  up 6 days, 15 mins, 26 users, load averages: 5.78 5.09 4.53
+exit=0
+      262.17 real       256.33 user         5.37 sys
+          2072494080  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/registry	260.200s	coverage: 84.0% of statements
+25.84 TestChoiceTypeBaseElement
+21.91 TestPrefixedValuesGeneratedSnapshots
+21.37 TestErrataCrossVersionA1Chains
+18.33 TestErrataCrossVersionRawOnlyDiffersInTheCorrectedLeaves
+17.67 TestMergeChoiceElementDefinitionResolution
+17.59 TestMergeChoiceOtherRelease
+13.01 TestRegistryLoadFromPackages
+12.86 TestRegistryGetByURL
+12.53 TestTypeProfilesOfAlternativesInTheSlicedElement
+11.99 TestTypeProfilesOf
+18:43  up 6 days, 19 mins, 26 users, load averages: 4.02 5.34 4.87
+== cand ./pkg/registry
+Thu Dec 24 18:43:32 -03 2026
+18:43  up 6 days, 19 mins, 26 users, load averages: 4.02 5.34 4.87
+exit=0
+      262.19 real       255.31 user         6.43 sys
+          1986248704  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/registry	260.248s	coverage: 83.9% of statements
+25.86 TestChoiceTypeBaseElement
+21.80 TestPrefixedValuesGeneratedSnapshots
+21.20 TestErrataCrossVersionA1Chains
+18.42 TestErrataCrossVersionRawOnlyDiffersInTheCorrectedLeaves
+17.75 TestMergeChoiceElementDefinitionResolution
+17.73 TestMergeChoiceOtherRelease
+12.95 TestRegistryLoadFromPackages
+12.83 TestRegistryGetByURL
+12.54 TestTypeProfilesOfAlternativesInTheSlicedElement
+11.87 TestTypeProfile
+18:47  up 6 days, 24 mins, 26 users, load averages: 3.71 4.50 4.60
+DONE
+== after ./pkg/structural
+Thu Dec 24 18:55:03 -03 2026
+18:55  up 6 days, 31 mins, 26 users, load averages: 5.08 4.66 4.61
+exit=0
+      100.57 real       134.07 user         4.54 sys
+          2613379072  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/structural	98.544s	coverage: 90.7% of statements
+49.62 TestNormalizeChoiceUsesBaseTypesWithAProfile
+21.35 TestValidatorOutputIsMainsWhenTheTwinCannotBeEncoded
+12.82 TestEmptyArrayReportedOnlyByNormalize
+12.68 TestNormalizeChoiceSurvivors
+0.10 TestValidateChoiceTypeComponentScope
+0.04 TestValidateChoiceTypeExclusivityDeterministic
+0.04 TestNormalizeContentReferenceGeneratedTargets
+0.03 TestNoEditsDoNotRestoreTheContentJudgedFilter
+0.02 TestNormalizeUnknownResolvesWithTheRegistryOfTheRelease
+0.01 TestNormalizeContentReferenceUnresolvedTargetIsNotCached
+18:56  up 6 days, 33 mins, 26 users, load averages: 4.82 4.62 4.59
+== after ./pkg/primitive
+Thu Dec 24 18:56:43 -03 2026
+18:56  up 6 days, 33 mins, 26 users, load averages: 4.82 4.62 4.59
+exit=0
+       52.17 real        47.03 user         1.87 sys
+          1801437184  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/primitive	51.313s	coverage: 78.7% of statements
+36.57 TestValidateSinglePrimitiveKeepsTheWrongJSONTypeError
+13.05 TestContentReferenceSpecialization
+0.00 TestValidateUriType
+0.00 TestValidateStringType
+0.00 TestValidateResourceId
+0.00 TestValidateIntegerType
+0.00 TestValidateDateType
+0.00 TestValidateBooleanType
+0.00 TestResolveElementDefinitionRejectsKeysThatAreNotNames
+0.00 TestExtractRegexFromSD
+18:57  up 6 days, 34 mins, 26 users, load averages: 4.37 4.54 4.56
+== after ./pkg/registry
+Thu Dec 24 18:57:36 -03 2026
+18:57  up 6 days, 34 mins, 26 users, load averages: 4.37 4.54 4.56
+exit=0
+      261.46 real       254.44 user         6.39 sys
+          2079834112  maximum resident set size
+ok  	github.com/gofhir/validator/v2/pkg/registry	260.544s	coverage: 83.9% of statements
+25.92 TestChoiceTypeBaseElement
+21.88 TestPrefixedValuesGeneratedSnapshots
+21.38 TestErrataCrossVersionA1Chains
+18.43 TestErrataCrossVersionRawOnlyDiffersInTheCorrectedLeaves
+17.98 TestMergeChoiceOtherRelease
+17.77 TestMergeChoiceElementDefinitionResolution
+12.87 TestRegistryLoadFromPackages
+12.82 TestRegistryGetByURL
+12.61 TestTypeProfilesOfAlternativesInTheSlicedElement
+11.91 TestTypeProfilesOf
+19:01  up 6 days, 38 mins, 26 users, load averages: 4.15 4.41 4.50
+AFTERDONE

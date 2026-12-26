@@ -152,14 +152,42 @@ sale la regla (borrador en §3.1, sin publicar).
 > data-absent-reason ...]}}` in R4, R4B and R5. resource.html#id, json.html#primitive and extensibility.html (R4, R4B, R5 and
 > the current build) do not say Resource.id cannot be extended, and unlike Element.id the element carries no
 > `representation: xmlAttr`. Is there a ruling we can cite, and should the specification say so?
+>
+> The only reference we found is the change that added the rule (PR #2455, "2026 05 gg comparisons", with no
+> description; commit bb6b74973).
+>
+> Related: `{"resourceType":"Patient","_id":{"extension":[... data-absent-reason ...]}}` (a shadow with no value) gets
+> "Invalid Resource id: Invalid Characters ('null')" in R4, R4B and R5. json.html#primitive allows a primitive with
+> extensions and no value, and the validator accepts it elsewhere (`_birthDate`, `_language`, `_implicitRules`,
+> `meta._versionId` get no such error). Is Resource.id meant to be the exception?
 
 ### 3.2 Defecto de HL7: `_id` en `Element.id`
 > `{"resourceType":"Patient","name":[{"id":"n1","_id":{"extension":[...]},"family":"F"}]}` validates without an error in
 > R4, R4B and R5 (7.0.10). element.html#id says "The id element does not have extensions itself", and R5 extensibility.html
 > says "Extensions are not allowed on Extension.url or on Element.id; see ElementDefinition.representation". Expected: an
 > issue on Patient.name[0].id.
+>
+> The same happens with the id of a primitive's own shadow: `{"resourceType":"Patient","active":true,"_active":{"id":"a1",
+> "_id":{"extension":[...]}}}` validates without an error. Expected: an issue on Patient.active.id.
 
 Antes de publicarlos, buscar duplicados en `hapifhir/org.hl7.fhir.core` y en Zulip.
+
+**Duplicados, búsqueda del 25-12-2026:**
+- **`hapifhir/org.hl7.fhir.core`, issues y PRs.** Se buscó:
+  - `"Element.id" extension`;
+  - `"_id" extension validator`;
+  - `xmlAttr extension`;
+  - `FHIR_RESOURCE_ID_CANT_BE_EXTENDED`;
+  - `"Invalid Resource id" null`;
+  - `id element does not have extensions`.
+
+  Solo aparece el PR #2455, que agregó la regla sin discutirla.
+- **Zulip (chat.fhir.org) y Jira de HL7:** sus API exigen sesión, y los buscadores web no indexan los mensajes. Sigue sin verificar: la búsqueda tiene que hacerla Roberto con su cuenta.
+  - Términos sugeridos: `FHIR_RESOURCE_ID_CANT_BE_EXTENDED`, `extend Resource.id`, `Element.id extension`, `xmlAttr`.
+  - El único respaldo público conocido de la regla es el mensaje de 2022 («You also can't extend Resource.id»).
+- **Antecedentes en §3.1** (sugerencia de planes-44): se citan el PR #2455 y el mensaje de 2022.
+  - El mensaje se conoce por un resumen de búsqueda web: no se guardó su enlace ni se leyó el hilo.
+  - Roberto no busca en Zulip (25-12): se quitó la mención del mensaje de 2022 y la pregunta va como issue en `hapifhir/org.hl7.fhir.core`, donde sí se buscaron duplicados. El defecto de §3.2 se corrige nosotros con un PR en core y otro en fhir-test-cases, que siguen el flujo de los fixes anteriores.
 
 ## 4. Ronda adversarial 1 (Codex, 25-12-2026) y observaciones de planes-44
 
@@ -593,3 +621,23 @@ Las correcciones de 1 y 2 están en curso (Sonnet), con los tests primero.
   - la pregunta a HL7 sobre `Resource.id` (§3.1);
   - el defecto de HL7 de `_id` en `Element.id` (§3.2).
 - **Sigue:** retomar ele-1 (#239) cuando esta pieza esté en main.
+
+## 13. Publicaciones en HL7 (25-12-2026)
+- **§3.1, pregunta sobre `Resource.id`:** publicada como issue, con la aprobación de Roberto: https://github.com/hapifhir/org.hl7.fhir.core/issues/3000.
+  - Se publicó en GitHub y no en Zulip, porque la regla solo existe en el código del validador y ahí sí se buscaron duplicados.
+  - Texto: `scratchpad/hl7F/resid/issue.md`.
+- **§3.2, defecto de `Element.id`:** publicado con la aprobación de Roberto (25-12), sin merge:
+  - issue https://github.com/hapifhir/org.hl7.fhir.core/issues/3003;
+  - corrección https://github.com/hapifhir/org.hl7.fhir.core/pull/3004 (rama `fix-extensions-on-xml-attribute` del fork);
+  - casos https://github.com/FHIR/fhir-test-cases/pull/370 (36 casos `xmlattr-*`, 12 por versión).
+  - La regla está en `InstanceValidator.checkChildByDefinition`, en la rama de los hijos `Extension`, antes de resolver la URL. Lee `representation` de la definición del contenedor y reporta en la ruta de cada extensión, con un texto que no depende de la definición usada.
+  - `ValidationTests` completa (1473 casos): master falla 27, exactamente los nuevos; con la corrección, 0.
+  - Ronda adversarial con Codex, 3 rondas, convergió en la tercera:
+    - Ronda 1: la regla solo se disparaba con URL resuelta y cortaba las demás revisiones; se corrigió.
+    - Ronda 2: errores duplicados bajo un perfil, y hermanas con la misma URL que colapsaban; se corrigió.
+    - Ronda 3: dos detalles de texto, corregidos.
+
+## 14. Merge (26-12-2026)
+
+- #245 se integró en main como `d2c637cb` (squash, con aprobación de Roberto); el CI de main quedó en verde (CI, Release, Deploy Documentation).
+- La rama de ele-1 (`fix/ele1-unknown-only`) integró main con un merge (`133c0ba3`). La línea base de main del manifiesto de ele-1 cambió en 3 filas (`probes-codex/patient-mixed.json`, una por versión): `name[10]._id: {}` ya no da «Unknown element» sino `STRUCTURE_EMPTY_OBJECT` en `name[10].id`, como HL7 («Object must have some content»).

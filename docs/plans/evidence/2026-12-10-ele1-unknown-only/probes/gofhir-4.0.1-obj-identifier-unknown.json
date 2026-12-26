@@ -1,0 +1,28 @@
+[
+  {
+    "resource": "<scratchpad>/ele1/in/obj-identifier-unknown.json",
+    "valid": false,
+    "errors": 2,
+    "warnings": 0,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'identifier' repeats: it must be a JSON array, not an object",
+        "expression": [
+          "Patient.identifier"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "Unknown element 'x'",
+        "expression": [
+          "Patient.identifier.x"
+        ]
+      }
+    ],
+    "duration": "4.609ms"
+  }
+]
