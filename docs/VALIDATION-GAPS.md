@@ -375,6 +375,28 @@ The record is in [`plans/2026-12-10-ele1-unknown-only.md`](plans/2026-12-10-ele1
 core, sealed at load), and carry that provenance through every descent before any property is
 removed.
 
+### GO-GAP-011: `memberOf()` Differs from HL7 in Five Declared Cases
+
+`memberOf()` follows HL7 validator 7.0.10 wherever the spec allows. The measurements are three-valued: true, false, or
+empty, told apart with `.empty()` twins. They cover R4, R4B and R5 and are recorded in
+[`plans/2026-12-26-memberof.md`](plans/2026-12-26-memberof.md). The cases that differ on purpose are these:
+
+- **D1.** A Coding with no `code`, evaluated directly. We answer false and HL7 answers true. No concept is named.
+- **D2.** A SNOMED CT code that a ValueSet enumerates in its `compose`. We answer true from the enumeration. HL7 answers
+  empty without a terminology server.
+- **D3.** A code system that no include of a fully resolved ValueSet names. We answer false. HL7 answers empty with
+  `-tx n/a`.
+- **D4.** A Coding with no `system`, carrying a version different from the version of the only include. We do not infer
+  the system, so we answer false. HL7 ignores the version and answers true.
+- **D5.** A Coding with a system against an include `*` with a versioned exclude. We answer by the spec. HL7 answers
+  empty.
+
+Open dependencies:
+- A bare `{"code": x}` cannot be told apart from a code-only Coding until gofhir/fhirpath#294 is fixed.
+- Version-pinned includes and excludes are ignored when the CodeSystem is loaded in several versions:
+  gofhir/validator#248. This also gives a known false positive on a CodeableConcept.
+- One code's Unresolved answer from an Authority hides other codes of the same ValueSet: gofhir/validator#247.
+
 ---
 
 ## Implementation Priority

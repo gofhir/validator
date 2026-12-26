@@ -1,0 +1,946 @@
+[
+  {
+    "resource": "inst/n1-nosys-active.json",
+    "valid": false,
+    "errors": 9,
+    "warnings": 2,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+        "expression": [
+          "Observation.code.coding[0]"
+        ]
+      }
+    ],
+    "duration": "5.204ms"
+  },
+  {
+    "resource": "inst/n2-nosys-active-ver.json",
+    "valid": false,
+    "errors": 9,
+    "warnings": 2,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+        "expression": [
+          "Observation.code.coding[0]"
+        ]
+      }
+    ],
+    "duration": "258µs"
+  },
+  {
+    "resource": "inst/n3-nosys-display.json",
+    "valid": false,
+    "errors": 12,
+    "warnings": 3,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole: 'cd whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum: 'cd enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two: 'cd two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: cod-1: 'A Coding SHOULD NOT have a display unless a code is also present.  Computation on Coding.display alone is generally unsafe.  Consider using CodeableConcept.text' (defined in http://hl7.org/fhir/StructureDefinition/Coding) (Best Practice Recommendation)",
+        "expression": [
+          "Observation.code.coding[0]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+        "expression": [
+          "Observation.code.coding[0]"
+        ]
+      }
+    ],
+    "duration": "217µs"
+  },
+  {
+    "resource": "inst/n4-sys-nocode.json",
+    "valid": false,
+    "errors": 12,
+    "warnings": 2,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole: 'cd whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum: 'cd enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two: 'cd two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "code-invalid",
+        "diagnostics": "No code is provided for the code system 'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical'",
+        "expression": [
+          "Observation.code.coding[0].code"
+        ]
+      }
+    ],
+    "duration": "222µs"
+  },
+  {
+    "resource": "inst/n5-sys-nocode-display.json",
+    "valid": false,
+    "errors": 12,
+    "warnings": 3,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole: 'cd whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum: 'cd enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two: 'cd two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: cod-1: 'A Coding SHOULD NOT have a display unless a code is also present.  Computation on Coding.display alone is generally unsafe.  Consider using CodeableConcept.text' (defined in http://hl7.org/fhir/StructureDefinition/Coding) (Best Practice Recommendation)",
+        "expression": [
+          "Observation.code.coding[0]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "code-invalid",
+        "diagnostics": "No code is provided for the code system 'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical'",
+        "expression": [
+          "Observation.code.coding[0].code"
+        ]
+      }
+    ],
+    "duration": "219µs"
+  },
+  {
+    "resource": "inst/n6-control.json",
+    "valid": false,
+    "errors": 9,
+    "warnings": 1,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      }
+    ],
+    "duration": "218µs"
+  },
+  {
+    "resource": "inst/n7-second-nosys.json",
+    "valid": false,
+    "errors": 12,
+    "warnings": 3,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole: 'cd whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum: 'cd enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two: 'cd two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "CodeSystem is unknown and can't be validated: http://example.org/other for 'x'",
+        "expression": [
+          "Observation.code.coding[0].system"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+        "expression": [
+          "Observation.code.coding[1]"
+        ]
+      }
+    ],
+    "duration": "244µs"
+  },
+  {
+    "resource": "inst/n8-condition-active.json",
+    "valid": false,
+    "errors": 11,
+    "warnings": 1,
+    "info": 1,
+    "issues": [
+      {
+        "severity": "information",
+        "code": "informational",
+        "diagnostics": "Validating against 2 profiles: [http://example.org/fhir/StructureDefinition/obs-memberof2 http://example.org/fhir/StructureDefinition/obs-memberof2]"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole: 'cc whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-whole-e: 'cc whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum: 'cc enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-enum-e: 'cc enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two: 'cc two'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cc-two-e: 'cc two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole: 'cd whole'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-whole-e: 'cd whole empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum: 'cd enum'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-enum-e: 'cd enum empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      },
+      {
+        "severity": "error",
+        "code": "invariant",
+        "diagnostics": "Constraint failed: mo-cd-two-e: 'cd two empty'",
+        "expression": [
+          "Observation.code"
+        ]
+      }
+    ],
+    "duration": "224µs"
+  }
+]

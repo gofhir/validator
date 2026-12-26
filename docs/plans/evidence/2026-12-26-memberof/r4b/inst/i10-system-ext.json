@@ -1,0 +1,28 @@
+{
+ "resourceType": "Observation",
+ "id": "i10-system-ext",
+ "meta": {
+  "profile": [
+   "http://example.org/fhir/StructureDefinition/obs-memberof"
+  ]
+ },
+ "status": "final",
+ "code": {
+  "coding": [
+   {
+    "_system": {
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+       "valueCode": "unknown"
+      }
+     ]
+    },
+    "code": "active"
+   }
+  ]
+ },
+ "subject": {
+  "display": "x"
+ }
+}

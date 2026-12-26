@@ -1,0 +1,30 @@
+{
+ "resourceType": "ValueSet",
+ "id": "vs-onetwo",
+ "url": "http://example.org/fhir/ValueSet/vs-onetwo",
+ "name": "vs_onetwo",
+ "status": "draft",
+ "compose": {
+  "include": [
+   {
+    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+    "concept": [
+     {
+      "code": "active"
+     },
+     {
+      "code": "inactive"
+     }
+    ]
+   },
+   {
+    "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+    "concept": [
+     {
+      "code": "resolved"
+     }
+    ]
+   }
+  ]
+ }
+}

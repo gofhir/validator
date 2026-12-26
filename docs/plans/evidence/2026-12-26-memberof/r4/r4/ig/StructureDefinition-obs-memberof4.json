@@ -1,0 +1,95 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "obs-memberof4",
+ "url": "http://example.org/fhir/StructureDefinition/obs-memberof4",
+ "name": "obsmemberof4",
+ "status": "draft",
+ "fhirVersion": "4.0.1",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "differential": {
+  "element": [
+   {
+    "id": "Observation.code",
+    "path": "Observation.code",
+    "constraint": [
+     {
+      "key": "mo-cc-pin1",
+      "severity": "error",
+      "human": "cc pin1",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-pin1')"
+     },
+     {
+      "key": "mo-cc-pin1-e",
+      "severity": "error",
+      "human": "cc pin1 empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-pin1').empty()"
+     },
+     {
+      "key": "mo-cc-star-excl1",
+      "severity": "error",
+      "human": "cc star-excl1",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-star-excl1')"
+     },
+     {
+      "key": "mo-cc-star-excl1-e",
+      "severity": "error",
+      "human": "cc star-excl1 empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-star-excl1').empty()"
+     },
+     {
+      "key": "mo-cc-pin2c",
+      "severity": "error",
+      "human": "cc pin2c",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-pin2c')"
+     },
+     {
+      "key": "mo-cc-pin2c-e",
+      "severity": "error",
+      "human": "cc pin2c empty",
+      "expression": "memberOf('http://example.org/fhir/ValueSet/vs-pin2c').empty()"
+     },
+     {
+      "key": "mo-cd-pin1",
+      "severity": "error",
+      "human": "cd pin1",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-pin1')"
+     },
+     {
+      "key": "mo-cd-pin1-e",
+      "severity": "error",
+      "human": "cd pin1 empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-pin1').empty()"
+     },
+     {
+      "key": "mo-cd-star-excl1",
+      "severity": "error",
+      "human": "cd star-excl1",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-star-excl1')"
+     },
+     {
+      "key": "mo-cd-star-excl1-e",
+      "severity": "error",
+      "human": "cd star-excl1 empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-star-excl1').empty()"
+     },
+     {
+      "key": "mo-cd-pin2c",
+      "severity": "error",
+      "human": "cd pin2c",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-pin2c')"
+     },
+     {
+      "key": "mo-cd-pin2c-e",
+      "severity": "error",
+      "human": "cd pin2c empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-pin2c').empty()"
+     }
+    ]
+   }
+  ]
+ }
+}
