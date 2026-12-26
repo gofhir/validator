@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.3.1](https://github.com/gofhir/validator/compare/v2.3.0...v2.3.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **cli:** report the release's version with -v ([#242](https://github.com/gofhir/validator/issues/242)) ([4d933b0](https://github.com/gofhir/validator/commit/4d933b04a104b47e264185d68f47a0a4a9acdac8))
+* **constraint:** evaluate memberOf on a CodeableConcept and on a Coding without system as HL7 does ([6afe529](https://github.com/gofhir/validator/commit/6afe529b09ad2a1a2263510357b098999e0e9269))
+* **constraint:** evaluate memberOf on a CodeableConcept and on a Coding without system as HL7 does ([#250](https://github.com/gofhir/validator/issues/250)) ([6afe529](https://github.com/gofhir/validator/commit/6afe529b09ad2a1a2263510357b098999e0e9269))
+* **structural:** accept the JSON shadow of Resource.id, Element.id and Extension.url, and report extensions on an XML attribute ([#245](https://github.com/gofhir/validator/issues/245)) ([d2c637c](https://github.com/gofhir/validator/commit/d2c637cb362d23373f3ed29703a038c30e1edd54)), closes [#244](https://github.com/gofhir/validator/issues/244)
+
 ## [2.3.0](https://github.com/gofhir/validator/compare/v2.2.0...v2.3.0) (2026-12-25)
 
 
