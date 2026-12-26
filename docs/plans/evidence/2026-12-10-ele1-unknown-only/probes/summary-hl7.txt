@@ -1,0 +1,87 @@
+===== 4.0.1
+== arr-empty.json
+    error | invalid |  | Patient.maritalStatus.coding[0] | Object must have some content
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.0.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== arr-unknown.json
+    error | structure |  | Patient.maritalStatus.coding[0] | Unrecognized property 'x'
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.0.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-empty.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    error | invalid |  | Patient.maritalStatus.coding | Object must have some content
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.0.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-identifier-unknown.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | structure |  | Patient.identifier | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-known.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    warning | invalid | Coding_has_no_system__cannot_validate | Patient.maritalStatus.coding[0] | Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+    warning | code-invalid | Terminology_TX_NoValid_2_CC | Patient.maritalStatus | None of the codings provided are in the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = null#M)
+== obj-unknown.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    error | structure |  | Patient.maritalStatus.coding | Unrecognized property 'x'
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.0.1)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+===== 4.3.0
+== arr-empty.json
+    error | invalid |  | Patient.maritalStatus.coding[0] | Object must have some content
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== arr-unknown.json
+    error | structure |  | Patient.maritalStatus.coding[0] | Unrecognized property 'x'
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-empty.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    error | invalid |  | Patient.maritalStatus.coding | Object must have some content
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-identifier-unknown.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | structure |  | Patient.identifier | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-known.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    warning | invalid | Coding_has_no_system__cannot_validate | Patient.maritalStatus.coding[0] | Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+    warning | code-invalid | Terminology_TX_NoValid_2_CC | Patient.maritalStatus | None of the codings provided are in the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.3.0), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = null#M)
+== obj-unknown.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    error | structure |  | Patient.maritalStatus.coding | Unrecognized property 'x'
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'MaritalStatus' (http://hl7.org/fhir/ValueSet/marital-status|4.3.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+===== 5.0.0
+== arr-empty.json
+    error | invalid |  | Patient.maritalStatus.coding[0] | Object must have some content
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'Marital Status Codes' (http://hl7.org/fhir/ValueSet/marital-status|5.0.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== arr-unknown.json
+    error | structure |  | Patient.maritalStatus.coding[0] | Unrecognized property 'x'
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'Marital Status Codes' (http://hl7.org/fhir/ValueSet/marital-status|5.0.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-empty.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    error | invalid |  | Patient.maritalStatus.coding | Object must have some content
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'Marital Status Codes' (http://hl7.org/fhir/ValueSet/marital-status|5.0.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+== obj-identifier-unknown.json
+    error | invalid |  | Patient.identifier | The property identifier must be a JSON Array, not an Object (at Patient)
+    error | structure |  | Patient.identifier | Unrecognized property 'x'
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.identifier[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+    warning | invariant | http://hl7.org/fhir/StructureDefinition/Identifier#ident-1 | Patient.identifier[0] | Constraint failed: ident-1: 'Identifier with no value has limited utility.  If communicating that an identifier value has been suppressed or missing, the value element SHOULD be present with an extension indicating the missing semantic - e.g. data-absent-reason' (defined in http://hl7.org/fhir/StructureDefinition/Identifier)
+== obj-known.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    warning | invalid | Coding_has_no_system__cannot_validate | Patient.maritalStatus.coding[0] | Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+    warning | code-invalid | Terminology_TX_NoValid_2_CC | Patient.maritalStatus | None of the codings provided are in the value set 'Marital Status Codes' (http://hl7.org/fhir/ValueSet/marital-status|5.0.0), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = null#M)
+== obj-unknown.json
+    error | invalid |  | Patient.maritalStatus.coding | The property coding must be a JSON Array, not an Object (at Patient.maritalStatus)
+    error | structure |  | Patient.maritalStatus.coding | Unrecognized property 'x'
+    warning | code-invalid | Terminology_TX_Code_ValueSet_Ext | Patient.maritalStatus | No code provided, and a code should be provided from the value set 'Marital Status Codes' (http://hl7.org/fhir/ValueSet/marital-status|5.0.0)
+    error | invariant | http://hl7.org/fhir/StructureDefinition/Element#ele-1 | Patient.maritalStatus.coding[0] | Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)

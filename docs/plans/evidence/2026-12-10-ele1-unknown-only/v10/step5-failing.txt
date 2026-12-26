@@ -1,0 +1,48 @@
+Paso 5 (plan v10, §19): tests escritos antes del código, medidos contra main (130aabf6, código de producción sin tocar).
+Fecha 24-12-2026. Rama fix/ele1-unknown-only.
+
+Cómo se validó el oráculo sin implementar nada: una copia de scratch de main con la línea validator.go:1102 desconectada (sin la
+supresión de ele-1 y sin quitar desconocidas) corre el manifiesto y falla SOLO donde el plan quita desconocidas (los objetos con
+solo desconocidas de §15.2), en los 4 perfiles de §16.1/§17.8 y en dom3-unknown; todo lo demás pasa. Es decir, la parte del
+manifiesto que no depende de quitar desconocidas (normalización de ubicaciones, R4B duplicado, residuos) es coherente con HL7.
+
+Datos nuevos: pkg/validator/testdata/ele1_unknown_only/ (in/, ig/, ig-r2/, hl7.json por gen_hl7.py, main-baseline.json y
+rollback-main-baseline.json congelados contra main). Mediciones HL7 7.0.8 nuevas: docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/
+(hl7/*.json y *.txt, in/, run-hl7.sh): 5 sondas de control × 3 versiones.
+
+== FALLAN en main (donde el plan cambia el comportamiento) ==
+pkg/validator
+  TestEle1UnknownOnlyManifest            171 filas de 365: ele-1 que HL7 da y main no (objetos con solo desconocidas, vacíos y valores
+                                         quitados; R4B ×2), FIXED_VALUE_EXTRA, SLICING_*, probe-1 que main da y HL7 no, dom-3 de
+                                         dom3-unknown y SLICING_CARDINALITY_MIN de profile-discriminator-misshapen que faltan
+  TestUnknownOnlyExtensionKeepsExt1AndUrlDiagnostics (6 subtests)   falta el ele-1 de la extensión con solo desconocidas
+  TestProfileControlsOverUnknownProperties (16 subtests: los 4 perfiles × 3 versiones + v10)  errores de perfil sobre la desconocida que siguen (los controles que deben seguir fallando pasan)
+  TestUnknownKeyResolverEle1Texts (3)    falta el ele-1 de pat-name-given
+  TestUnknownKeyResolver (pat-name-given ×3) ele-1 ahora esperado en gofhir (antes excluido como diff de HL7)
+  TestOrphanContainedAfterTheUnknownIsRemoved (3: dom3-unknown) falta el dom-3 en el padre
+  TestJSONShape (d2, e1, e2)             ele-1 en contact[0], en el Address vacío/contact[0].name y en name[0] (HL7, probes-r2/summary-hl7.txt)
+  TestEmptyArrayMetamorphic (4)          el twin omitido ya trae el ele-1 que HL7 da sobre {}; la multiplicidad compartida se cuenta una vez
+  TestInvalidResourceMatchesHL7 (6: b-/c-ref-HumanName ×3) ele-1 en el objeto cuyo `name` desconocido se quita, sin exclusiones
+  TestChoiceKeySweep (con -choice-key-sweep=<archivo>)  145 DIFF, todas «dom-3 que da la clave borrada y no la alterada» (antes KNOWN); TOTAL 146 incluye 1 DIFF previa distinta
+pkg/structural
+  TestNormalizeChoiceSurvivors (3 filas)  _valueQuantity y valueFoo salen (HL7 los rechaza)
+  TestNormalizeRemovesUnknownProperties (17), TestNormalizeKeepsResourceTypeInAResourcePosition (2), TestNormalizeIssueOrderCoercionsDiscardsThenKeys (3),
+  TestNormalizeUnknownOrderByLiteralKey, TestNormalizeUnknownUnderRepeatedPrimitiveShadow, TestNormalizeUnknownRemovalKeepsExactNumbers,
+  TestNormalizeAppliesUnknownRemovalWhenTheTwinIsEncoded, TestNormalizeUnknownInsideAReplacedBrokenResource   Normalize no quita ni informa las desconocidas
+  TestNormalizeUnknownResolvesWithTheRegistryOfTheRelease (admission ×3, refcr-ext R4)  idem, por release
+  TestNormalizeWithoutSnapshotNestedLevel   el hermano con snapshot conserva la desconocida (la protección sin snapshot ya se cumple por no quitar nada)
+  TestNormalizeUnknownRollsBackWhenTheTwinCannotBeEncoded (once/coercion,discard and unknown) el segundo recorrido aplica la coerción (§17.5)
+  TestNormalizeLostResourceIsPublishedOnlyWhenTheEditsApply (always, once) main publica LostResource sin haber editado
+  TestNormalizeRetryDoesNotApplyEdits      el reintento codifica de nuevo y aplica ediciones
+  TestLegacyContentAPIIsDeprecated         falta el párrafo Deprecated de las tres APIs viejas
+  TestNoEditsDoNotRestoreTheContentJudgedFilter (6), TestContentJudgedFilterIsRestoredOnlyOnRollback (3: encoded)  el filtro de ContentJudged sigue conectado: sin ele-1 en los objetos vacíos
+
+== PASAN en main (el plan no cambia el comportamiento: contratos que tienen que seguir) ==
+pkg/constraint  TestValidateOptionsContentJudgedFiltersEle1 (contrato de la API vieja, medido en main)
+pkg/structural  TestNormalizeLegacyContentMethodsWithUnknowns, TestNormalizeWithoutSnapshotRemovesNothing, TestNormalizeUnknownBelowADroppedValueIsNotReportedTwice,
+                TestValidatorOutputIsMainsWhenTheTwinCannotBeEncoded (siempre y una vez), TestNormalizeRollsBackWhenTheTwinCannotBeEncoded (menos el caso de coerción de «once»)
+pkg/validator   TestUnknownShadowCoordinates, TestEle1UnknownOnlyPermutedKeysGiveTheSameIssues, TestEle1UnknownOnlyManifestCoverage, TestEle1UnknownOnlyClosingCount
+                (cuenta del cierre: filas con ele-1 distinto de HL7 en main 158; el cambio resuelve 155; quedan 3 = el residuo de índice name[43])
+
+Comando de la barrida: go test ./pkg/validator -run TestChoiceKeySweep -choice-key-sweep=<archivo> -timeout 60m
+(sin la bandera hace skip). Lint: GOTOOLCHAIN=go1.25.13 make lint -> 0 issues.

@@ -1,0 +1,65 @@
+4.0.1 {"resourceType":"Patient","maritalStatus":{"coding":[{}]}} <nil>
+STRUCTURE_EMPTY_OBJECT [Patient.maritalStatus.coding[0]] 'coding' is an empty object: an element must have a value or children
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+4.0.1 {"resourceType":"Patient","maritalStatus":{"coding":[{"id":"a"}]}} <nil>
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+CONSTRAINT_FAILED [Patient.maritalStatus.coding[0]] Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+4.0.1 {"resourceType":"Patient","maritalStatus":{"coding":[{"x":1}]}} <nil>
+STRUCTURE_UNKNOWN_ELEMENT [Patient.maritalStatus.coding[0].x] Unknown element 'x'
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+4.0.1 {"resourceType":"Patient","contact":[{"name":{"id":"a"}}]} <nil>
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+CONSTRAINT_FAILED [Patient.contact[0].name] Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+4.0.1 {"resourceType":"Patient","contact":[{"name":{"id":"a","x":1}}]} <nil>
+STRUCTURE_UNKNOWN_ELEMENT [Patient.contact[0].name.x] Unknown element 'x'
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+4.3.0 {"resourceType":"Patient","maritalStatus":{"coding":[{}]}} <nil>
+STRUCTURE_EMPTY_OBJECT [Patient.maritalStatus.coding[0]] 'coding' is an empty object: an element must have a value or children
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+4.3.0 {"resourceType":"Patient","maritalStatus":{"coding":[{"id":"a"}]}} <nil>
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+CONSTRAINT_FAILED [Patient.maritalStatus.coding[0]] Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+CONSTRAINT_FAILED [Patient.maritalStatus.coding[0]] Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+4.3.0 {"resourceType":"Patient","maritalStatus":{"coding":[{"x":1}]}} <nil>
+STRUCTURE_UNKNOWN_ELEMENT [Patient.maritalStatus.coding[0].x] Unknown element 'x'
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+4.3.0 {"resourceType":"Patient","contact":[{"name":{"id":"a"}}]} <nil>
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+CONSTRAINT_FAILED [Patient.contact[0].name] Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+CONSTRAINT_FAILED [Patient.contact[0].name] Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+4.3.0 {"resourceType":"Patient","contact":[{"name":{"id":"a","x":1}}]} <nil>
+STRUCTURE_UNKNOWN_ELEMENT [Patient.contact[0].name.x] Unknown element 'x'
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+5.0.0 {"resourceType":"Patient","maritalStatus":{"coding":[{}]}} <nil>
+STRUCTURE_EMPTY_OBJECT [Patient.maritalStatus.coding[0]] 'coding' is an empty object: an element must have a value or children
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+5.0.0 {"resourceType":"Patient","maritalStatus":{"coding":[{"id":"a"}]}} <nil>
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+CONSTRAINT_FAILED [Patient.maritalStatus.coding[0]] Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+5.0.0 {"resourceType":"Patient","maritalStatus":{"coding":[{"x":1}]}} <nil>
+STRUCTURE_UNKNOWN_ELEMENT [Patient.maritalStatus.coding[0].x] Unknown element 'x'
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+BINDING_TEXT_ONLY_WARNING [Patient.maritalStatus] No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)
+CODING_NO_SYSTEM [Patient.maritalStatus.coding[0]] Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+5.0.0 {"resourceType":"Patient","contact":[{"name":{"id":"a"}}]} <nil>
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+CONSTRAINT_FAILED [Patient.contact[0].name] Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)
+5.0.0 {"resourceType":"Patient","contact":[{"name":{"id":"a","x":1}}]} <nil>
+STRUCTURE_UNKNOWN_ELEMENT [Patient.contact[0].name.x] Unknown element 'x'
+CONSTRAINT_FAILED [Patient] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)

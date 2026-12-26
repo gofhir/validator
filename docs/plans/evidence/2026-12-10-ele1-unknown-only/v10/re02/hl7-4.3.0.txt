@@ -1,0 +1,39 @@
+FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (27 days old)
+  Java:   24 from /Library/Java/JavaVirtualMachines/jdk-24.jdk/Contents/Home on aarch64 (64bit). 6144MB available
+  Paths:  Current = <repo>, Package Cache = ~/.fhir/packages
+  Params: testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json -version 4.3.0 -tx n/a -no-http-access -output docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/re02/hl7-4.3.0.json
+  Locale: Chile/CL
+  Jurisdiction: Chile
+Loading
+  Loading FHIR v4.3.0 from hl7.fhir.r4b.core#4.3.0
+  Load hl7.terminology.r4#6.2.0 - 4288 resources (00:01.806)
+  Load hl7.fhir.uv.extensions.r4#5.2.0 - 759 resources (00:00.568)
+  Loaded FHIR - 8372 resources (00:00.000)
+  Terminology Cache at $TMPDIR/default-tx-cache/r4
+  Terminology server null - Version n/a: No Terminology Server (00:00.004)
+Error fetching https://packages2.fhir.org/packages/hl7.terminology: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.terminology from server: https://packages2.fhir.org/packages
+Error fetching https://packages.fhir.org/hl7.terminology: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.terminology from server: https://packages.fhir.org
+Failed to determine latest version of package hl7.terminology from server: build.fhir.org
+Latest version of package hl7.terminology found locally is 7.5.0 - using that
+  Load hl7.terminology#7.5.0 - 4190 resources (00:01.104)
+Error fetching https://packages2.fhir.org/packages/hl7.fhir.uv.extensions: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.fhir.uv.extensions from server: https://packages2.fhir.org/packages
+Error fetching https://packages.fhir.org/hl7.fhir.uv.extensions: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.fhir.uv.extensions from server: https://packages.fhir.org
+Failed to determine latest version of package hl7.fhir.uv.extensions from server: build.fhir.org
+Latest version of package hl7.fhir.uv.extensions found locally is 5.4.1 - using that
+  Load hl7.terminology.r5#7.5.0 - 4190 resources (00:00.076)
+  Load hl7.fhir.uv.extensions#5.4.1 - 885 resources (00:00.242)
+  Package Summary: [hl7.fhir.r4b.core#4.3.0, hl7.fhir.xver-extensions#0.1.0, hl7.terminology.r4#6.2.0, hl7.fhir.uv.extensions.r4#5.2.0, hl7.terminology#7.5.0, hl7.terminology.r5#7.5.0, hl7.fhir.uv.extensions#5.4.1]
+  Get set... 
+  ...go! (00:00.253)
+Cached new session. Cache size = 1
+Sources to validate: testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json
+Validating
+  Validate testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json
+ 00:00.088
+Done. Times: Loading: 00:04.096, validation: 00:00.088. Memory = 381Mb
+
+Done. Times: Loading: 00:04.096, validation: 00:00.088. Max Memory = 6Gb

@@ -1,0 +1,414 @@
+go run ./internal/tools/hl7diff same -baseline 130aabf6 -heavy
+# hl7diff same: baseline 130aabf6 vs working tree
+
+decisions: identical (15 files, 26 lines)
+
+multimatch: identical (3 files, 9 lines)
+
+core-probes: identical (7 files, 12 lines)
+
+type-profile-probes: identical (47 files, 92 lines)
+
+nested-resource-probes: identical (4 files, 6 lines)
+
+review-probes: identical (5 files, 9 lines)
+
+extension-probes: identical (14 files, 27 lines)
+
+primitive-extension-probes: identical (5 files, 5 lines)
+
+context-probes: identical (33 files, 131 lines)
+
+context-eval-probes: identical (31 files, 55 lines)
+
+context-scope-probes: identical (198 files, 371 lines)
+
+interface-probes: identical (9 files, 35 lines)
+
+interface-probes-r5: identical (16 files, 20 lines)
+
+interface-probes-r4b: identical (9 files, 36 lines)
+
+constraint-probes: identical (81 files, 162 lines)
+
+invariant-probes: identical (61 files, 107 lines)
+
+fixedpattern-probes: identical (50 files, 86 lines)
+
+target-probes: identical (71 files, 104 lines)
+
+nested-slicing-probes: identical (18 files, 24 lines)
+
+## json-shape-probes: 97 lines differ (34 files, 103 baseline lines)
+
+- sorted line 19
+  base: {"file":"testdata/m12-slice-scoping/probes/js_a7_primitive_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name[0].given"],"diagnostics":"'given' repeats: it must be a JSON array, not a primitive value","location":{"Line":1,"Column":133}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a7_primitive_single_for_many.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.name[0]"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":125}}
+- sorted line 20
+  base: {"file":"testdata/m12-slice-scoping/probes/js_a7_primitive_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.name[0].family"],"diagnostics":"'family' is a primitive: it must be a simple value, not an array","location":{"Line":1,"Column":146}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a7_primitive_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name[0].given"],"diagnostics":"'given' repeats: it must be a JSON array, not a primitive value","location":{"Line":1,"Column":133}}
+- sorted line 21
+  base: {"file":"testdata/m12-slice-scoping/probes/js_a8_complex_primitive.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name"],"diagnostics":"'name' repeats: it must be a JSON array, not a primitive value","location":{"Line":1,"Column":123}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a7_primitive_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.name[0].family"],"diagnostics":"'family' is a primitive: it must be a simple value, not an array","location":{"Line":1,"Column":146}}
+- sorted line 22
+  base: {"file":"testdata/m12-slice-scoping/probes/js_a8_complex_primitive.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.identifier[1]"],"diagnostics":"'identifier' must be a JSON object, not a primitive value","location":{"Line":1,"Column":193}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a8_complex_primitive.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name"],"diagnostics":"'name' repeats: it must be a JSON array, not a primitive value","location":{"Line":1,"Column":123}}
+- sorted line 23
+  base: {"file":"testdata/m12-slice-scoping/probes/js_a8_complex_primitive.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' must be a JSON object, not a primitive value","location":{"Line":1,"Column":145}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a8_complex_primitive.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.identifier[1]"],"diagnostics":"'identifier' must be a JSON object, not a primitive value","location":{"Line":1,"Column":193}}
+- sorted line 24
+  base: {"file":"testdata/m12-slice-scoping/probes/js_a9_complex_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.identifier"],"diagnostics":"'identifier' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":151}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a8_complex_primitive.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' must be a JSON object, not a primitive value","location":{"Line":1,"Column":145}}
+- sorted line 25
+  base: {"file":"testdata/m12-slice-scoping/probes/js_a9_complex_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name"],"diagnostics":"'name' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":123}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a9_complex_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.identifier"],"diagnostics":"'identifier' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":151}}
+- sorted line 26
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b1_sibling_shapes.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name[0].given"],"diagnostics":"'_given' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":133}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_a9_complex_single_for_many.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name"],"diagnostics":"'name' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":123}}
+- sorted line 27
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b1_sibling_shapes.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.birthDate"],"diagnostics":"'_birthDate' must be a JSON object, not an array","location":{"Line":1,"Column":173}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b1_sibling_shapes.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.name[0]"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":125}}
+- sorted line 28
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b1_sibling_shapes.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.gender"],"diagnostics":"'_gender' must be a JSON object, not a primitive value","location":{"Line":1,"Column":216}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b1_sibling_shapes.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Patient.name[0].given"],"diagnostics":"'_given' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":133}}
+- sorted line 29
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b2_nulls.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.name[0]"],"diagnostics":"'name' must be a JSON object, not null","location":{"Line":1,"Column":139}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b1_sibling_shapes.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.birthDate"],"diagnostics":"'_birthDate' must be a JSON object, not an array","location":{"Line":1,"Column":173}}
+- sorted line 30
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b2_nulls.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.active"],"diagnostics":"'active' is a primitive: it must be a simple value, not null","location":{"Line":1,"Column":125}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b1_sibling_shapes.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.gender"],"diagnostics":"'_gender' must be a JSON object, not a primitive value","location":{"Line":1,"Column":216}}
+- sorted line 31
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b3_entry_object.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Bundle.entry[0]"],"diagnostics":"Constraint failed: bdl-5: 'must be a resource unless there's a request or response'","location":{"Line":1,"Column":53}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b2_nulls.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.name[0]"],"diagnostics":"'name' must be a JSON object, not null","location":{"Line":1,"Column":139}}
+- sorted line 32
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b3_entry_object.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Bundle.entry"],"diagnostics":"'entry' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":53}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b2_nulls.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.active"],"diagnostics":"'active' is a primitive: it must be a simple value, not null","location":{"Line":1,"Column":125}}
+- sorted line 33
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b3_entry_object.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Bundle.entry[0].resource"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":123}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b3_entry_object.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Bundle.entry[0]"],"diagnostics":"Constraint failed: bdl-5: 'must be a resource unless there's a request or response'","location":{"Line":1,"Column":53}}
+- sorted line 34
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b4_array_for_one_content.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' must be a JSON object, not an array","location":{"Line":1,"Column":175}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b3_entry_object.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Bundle.entry"],"diagnostics":"'entry' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":53}}
+- sorted line 35
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b4_array_for_one_content.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.birthDate"],"diagnostics":"'birthDate' is a primitive: it must be a simple value, not an array","location":{"Line":1,"Column":147}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b3_entry_object.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Bundle.entry[0].resource"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":123}}
+- sorted line 36
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b4_array_for_one_content.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.gender"],"diagnostics":"'gender' is a primitive: it must be a simple value, not an array","location":{"Line":1,"Column":125}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b4_array_for_one_content.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' must be a JSON object, not an array","location":{"Line":1,"Column":175}}
+- sorted line 37
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b5_single_null_with_sibling.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.birthDate"],"diagnostics":"'birthDate' is a primitive: it must be a simple value, not null","location":{"Line":1,"Column":128}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b4_array_for_one_content.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.birthDate"],"diagnostics":"'birthDate' is a primitive: it must be a simple value, not an array","location":{"Line":1,"Column":147}}
+- sorted line 38
+  base: {"file":"testdata/m12-slice-scoping/probes/js_b6_misshapen_minimum.json","severity":"error","code":"required","messageId":"CARDINALITY_MIN","expression":["Observation.code"],"diagnostics":"Minimum cardinality of 'Observation.code' is 1, but found 0","location":{"Line":1,"Column":156}}
+  head: {"file":"testdata/m12-slice-scoping/probes/js_b4_array_for_one_content.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.gender"],"diagnostics":"'gender' is a primitive: it must be a simple value, not an array","location":{"Line":1,"Column":125}}
+
+## binding-probes: 12 lines differ (5 files, 10 baseline lines)
+
+- sorted line 2
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_empty.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' is an empty object: an element must have a value or children","location":{"Line":1,"Column":132}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_empty.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.maritalStatus"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":132}}
+- sorted line 3
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_empty.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.maritalStatus"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)","location":{"Line":1,"Column":132}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_empty.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' is an empty object: an element must have a value or children","location":{"Line":1,"Column":132}}
+- sorted line 4
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_id_only.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.maritalStatus"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":132}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_empty.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.maritalStatus"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)","location":{"Line":1,"Column":132}}
+- sorted line 5
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_id_only.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.maritalStatus"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)","location":{"Line":1,"Column":132}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_id_only.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.maritalStatus"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":132}}
+- sorted line 6
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_required_no_code.json","severity":"error","code":"code-invalid","messageId":"BINDING_REQUIRED_NO_CODE","expression":["AllergyIntolerance.clinicalStatus"],"diagnostics":"No code provided, and a code is required from the value set 'http://hl7.org/fhir/ValueSet/allergyintolerance-clinical|4.0.1'","location":{"Line":1,"Column":144}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_id_only.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.maritalStatus"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)","location":{"Line":1,"Column":132}}
+- sorted line 7
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_required_no_code.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["AllergyIntolerance.clinicalStatus"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":144}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_required_no_code.json","severity":"error","code":"code-invalid","messageId":"BINDING_REQUIRED_NO_CODE","expression":["AllergyIntolerance.clinicalStatus"],"diagnostics":"No code provided, and a code is required from the value set 'http://hl7.org/fhir/ValueSet/allergyintolerance-clinical|4.0.1'","location":{"Line":1,"Column":144}}
+- sorted line 8
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_text_misshapen.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.maritalStatus.text"],"diagnostics":"'text' is a primitive: it must be a simple value, not an object","location":{"Line":1,"Column":140}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_required_no_code.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["AllergyIntolerance.clinicalStatus"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":144}}
+- sorted line 9
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_cc_text_misshapen.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.maritalStatus"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)","location":{"Line":1,"Column":132}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_text_misshapen.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.maritalStatus"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":132}}
+- sorted line 10
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_coding_no_code.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["AuditEvent.type"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":126}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_text_misshapen.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Patient.maritalStatus.text"],"diagnostics":"'text' is a primitive: it must be a simple value, not an object","location":{"Line":1,"Column":140}}
+- sorted line 11
+  base: {"file":"testdata/m12-slice-scoping/probes/bn_coding_no_code.json","severity":"warning","code":"processing","messageId":"CODING_NO_SYSTEM","expression":["AuditEvent.type"],"diagnostics":"Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided","location":{"Line":1,"Column":126}}
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_cc_text_misshapen.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.maritalStatus"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)","location":{"Line":1,"Column":132}}
+- sorted line 12
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_coding_no_code.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["AuditEvent.type"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":126}}
+- sorted line 13
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/bn_coding_no_code.json","severity":"warning","code":"processing","messageId":"CODING_NO_SYSTEM","expression":["AuditEvent.type"],"diagnostics":"Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided","location":{"Line":1,"Column":126}}
+
+binding-walk-probes: identical (14 files, 32 lines)
+
+extension-walk-probes: identical (20 files, 42 lines)
+
+binding-profile-probes: identical (10 files, 19 lines)
+
+valueset-membership-probes: identical (43 files, 52 lines)
+
+holder-profile-probes: identical (50 files, 93 lines)
+
+reference-walk-probes: identical (56 files, 137 lines)
+
+package-example-cpg-probes: identical (4 files, 10 lines)
+
+package-example-cql-probes: identical (2 files, 3 lines)
+
+unknown-codesystem-probes: identical (521 files, 1035 lines)
+
+fullurl-probes: identical (48 files, 135 lines)
+
+fullurl-probes-r4b: identical (1 files, 3 lines)
+
+fullurl-probes-r5: identical (4 files, 8 lines)
+
+## held-resource-probes: 15 lines differ (39 files, 147 baseline lines)
+
+- sorted line 135
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z5_arrays_for_one_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Bundle.entry[0].response"],"diagnostics":"'response' must be a JSON object, not an array","location":{"Line":1,"Column":76}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z5_arrays_for_one_extension.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Bundle.entry[0]"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":65}}
+- sorted line 136
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z5_arrays_for_one_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Bundle.entry[1].request"],"diagnostics":"'request' must be a JSON object, not an array","location":{"Line":1,"Column":350}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z5_arrays_for_one_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Bundle.entry[0].response"],"diagnostics":"'response' must be a JSON object, not an array","location":{"Line":1,"Column":76}}
+- sorted line 137
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z6_datatype_array_for_one_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' must be a JSON object, not an array","location":{"Line":1,"Column":42}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z5_arrays_for_one_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Bundle.entry[1].request"],"diagnostics":"'request' must be a JSON object, not an array","location":{"Line":1,"Column":350}}
+- sorted line 138
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z6_datatype_array_for_one_extension.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z6_datatype_array_for_one_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_OBJECT_EXPECTED","expression":["Patient.maritalStatus"],"diagnostics":"'maritalStatus' must be a JSON object, not an array","location":{"Line":1,"Column":42}}
+- sorted line 139
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z7_unknown_element_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Patient.foo"],"diagnostics":"Unknown element 'foo'","location":{"Line":1,"Column":122}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z6_datatype_array_for_one_extension.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+- sorted line 140
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Bundle.entry"],"diagnostics":"'entry' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":53}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z7_unknown_element_extension.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Patient.foo"],"diagnostics":"Unknown element 'foo'","location":{"Line":1,"Column":122}}
+- sorted line 141
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Bundle.entry.resource._name"],"diagnostics":"Unknown element '_name'","location":{"Line":1,"Column":424}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"error","code":"structure","messageId":"STRUCTURE_ARRAY_EXPECTED","expression":["Bundle.entry"],"diagnostics":"'entry' repeats: it must be a JSON array, not an object","location":{"Line":1,"Column":53}}
+- sorted line 142
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Bundle.entry.resource.birthDate"],"diagnostics":"'birthDate' is a primitive: it must be a simple value, not an object","location":{"Line":1,"Column":506}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Bundle.entry.resource._name"],"diagnostics":"Unknown element '_name'","location":{"Line":1,"Column":424}}
+- sorted line 143
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"warning","code":"extension","messageId":"EXTENSION_UNKNOWN","expression":["Bundle.entry[0].extension[0]"],"diagnostics":"Unknown extension 'http://example.org/e-entry'","location":{"Line":1,"Column":108}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"error","code":"structure","messageId":"STRUCTURE_VALUE_EXPECTED","expression":["Bundle.entry.resource.birthDate"],"diagnostics":"'birthDate' is a primitive: it must be a simple value, not an object","location":{"Line":1,"Column":506}}
+- sorted line 144
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"warning","code":"extension","messageId":"EXTENSION_UNKNOWN","expression":["Bundle.entry[0].resource.extension[0]"],"diagnostics":"Unknown extension 'http://example.org/e-choice'","location":{"Line":1,"Column":591}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"warning","code":"extension","messageId":"EXTENSION_UNKNOWN","expression":["Bundle.entry[0].extension[0]"],"diagnostics":"Unknown extension 'http://example.org/e-entry'","location":{"Line":1,"Column":108}}
+- sorted line 145
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"warning","code":"extension","messageId":"EXTENSION_UNKNOWN","expression":["Bundle.entry[0].resource.name[0].given[0].extension[0]"],"diagnostics":"Unknown extension 'http://example.org/e-given'","location":{"Line":1,"Column":352}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"warning","code":"extension","messageId":"EXTENSION_UNKNOWN","expression":["Bundle.entry[0].resource.extension[0]"],"diagnostics":"Unknown extension 'http://example.org/e-choice'","location":{"Line":1,"Column":591}}
+- sorted line 146
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z9_complex_key_sibling.json","severity":"error","code":"required","messageId":"CARDINALITY_MIN","expression":["Observation.code"],"diagnostics":"Minimum cardinality of 'Observation.code' is 1, but found 0","location":{"Line":1,"Column":145}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z8_element_extensions.json","severity":"warning","code":"extension","messageId":"EXTENSION_UNKNOWN","expression":["Bundle.entry[0].resource.name[0].given[0].extension[0]"],"diagnostics":"Unknown extension 'http://example.org/e-given'","location":{"Line":1,"Column":352}}
+- sorted line 147
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z9_complex_key_sibling.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation._code"],"diagnostics":"Unknown element '_code'","location":{"Line":1,"Column":145}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z9_complex_key_sibling.json","severity":"error","code":"required","messageId":"CARDINALITY_MIN","expression":["Observation.code"],"diagnostics":"Minimum cardinality of 'Observation.code' is 1, but found 0","location":{"Line":1,"Column":145}}
+- sorted line 148
+  base: {"file":"testdata/m12-slice-scoping/probes/hr_z9_complex_key_sibling.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation._interpretation"],"diagnostics":"Unknown element '_interpretation'","location":{"Line":1,"Column":270}}
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z9_complex_key_sibling.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation._code"],"diagnostics":"Unknown element '_code'","location":{"Line":1,"Column":145}}
+- sorted line 149
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/hr_z9_complex_key_sibling.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation._interpretation"],"diagnostics":"Unknown element '_interpretation'","location":{"Line":1,"Column":270}}
+
+choice-variant-probes: identical (27 files, 44 lines)
+
+content-reference-probes: identical (32 files, 68 lines)
+
+content-reference-probes-r4b: identical (32 files, 68 lines)
+
+content-reference-probes-r5: identical (33 files, 44 lines)
+
+## empty-array-probes: 7 lines differ (37 files, 95 baseline lines)
+
+- sorted line 92
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.contact[0].name"],"diagnostics":"'name' is an empty object: an element must have a value or children","location":{"Line":1,"Column":45}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.contact[0].name"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":45}}
+- sorted line 93
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.contact[0].name"],"diagnostics":"'name' is an empty object: an element must have a value or children","location":{"Line":1,"Column":45}}
+- sorted line 94
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.identifier[0].type"],"diagnostics":"'type' is an empty object: an element must have a value or children","location":{"Line":1,"Column":48}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+- sorted line 95
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.identifier[0].type"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/identifier-type' (extensible)","location":{"Line":1,"Column":48}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.identifier[0].type"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":48}}
+- sorted line 96
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.identifier[0].type"],"diagnostics":"'type' is an empty object: an element must have a value or children","location":{"Line":1,"Column":48}}
+- sorted line 97
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.identifier[0].type"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/identifier-type' (extensible)","location":{"Line":1,"Column":48}}
+- sorted line 98
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+
+## empty-array-probes-r4b: 9 lines differ (37 files, 103 baseline lines)
+
+- sorted line 100
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.contact[0].name"],"diagnostics":"'name' is an empty object: an element must have a value or children","location":{"Line":1,"Column":45}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.contact[0].name"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":45}}
+- sorted line 101
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.contact[0].name"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":45}}
+- sorted line 102
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.identifier[0].type"],"diagnostics":"'type' is an empty object: an element must have a value or children","location":{"Line":1,"Column":48}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.contact[0].name"],"diagnostics":"'name' is an empty object: an element must have a value or children","location":{"Line":1,"Column":45}}
+- sorted line 103
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.identifier[0].type"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/identifier-type' (extensible)","location":{"Line":1,"Column":48}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+- sorted line 104
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.identifier[0].type"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children unless an empty Parameters resource' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":48}}
+- sorted line 105
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.identifier[0].type"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":48}}
+- sorted line 106
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.identifier[0].type"],"diagnostics":"'type' is an empty object: an element must have a value or children","location":{"Line":1,"Column":48}}
+- sorted line 107
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.identifier[0].type"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/identifier-type' (extensible)","location":{"Line":1,"Column":48}}
+- sorted line 108
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+
+## empty-array-probes-r5: 7 lines differ (37 files, 87 baseline lines)
+
+- sorted line 84
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.contact[0].name"],"diagnostics":"'name' is an empty object: an element must have a value or children","location":{"Line":1,"Column":45}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.contact[0].name"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":45}}
+- sorted line 85
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.contact[0].name"],"diagnostics":"'name' is an empty object: an element must have a value or children","location":{"Line":1,"Column":45}}
+- sorted line 86
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.identifier[0].type"],"diagnostics":"'type' is an empty object: an element must have a value or children","location":{"Line":1,"Column":48}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f07-pat1-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+- sorted line 87
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.identifier[0].type"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/identifier-type' (extensible)","location":{"Line":1,"Column":48}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient.identifier[0].type"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":1,"Column":48}}
+- sorted line 88
+  base: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"error","code":"structure","messageId":"STRUCTURE_EMPTY_OBJECT","expression":["Patient.identifier[0].type"],"diagnostics":"'type' is an empty object: an element must have a value or children","location":{"Line":1,"Column":48}}
+- sorted line 89
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"code-invalid","messageId":"BINDING_TEXT_ONLY_WARNING","expression":["Patient.identifier[0].type"],"diagnostics":"No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/identifier-type' (extensible)","location":{"Line":1,"Column":48}}
+- sorted line 90
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/ea_f08-type-omit.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Patient"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+
+resolve-probes: identical (19 files, 31 lines)
+
+## resource-element-probes: 16 lines differ (6 files, 17 baseline lines)
+
+- sorted line 4
+  base: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation._status.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":9,"Column":17}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Observation.subject"],"diagnostics":"Constraint failed: ele-1: 'All FHIR elements must have a @value or children' (defined in http://hl7.org/fhir/StructureDefinition/Element)","location":{"Line":17,"Column":11}}
+- sorted line 5
+  base: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.code.birthDate"],"diagnostics":"Unknown element 'birthDate'","location":{"Line":15,"Column":14}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation._status.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":9,"Column":17}}
+- sorted line 6
+  base: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.code.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":14,"Column":17}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.code.birthDate"],"diagnostics":"Unknown element 'birthDate'","location":{"Line":15,"Column":14}}
+- sorted line 7
+  base: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.subject.birthDate"],"diagnostics":"Unknown element 'birthDate'","location":{"Line":19,"Column":14}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.code.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":14,"Column":17}}
+- sorted line 8
+  base: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.subject.gender"],"diagnostics":"Unknown element 'gender'","location":{"Line":20,"Column":11}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.subject.birthDate"],"diagnostics":"Unknown element 'birthDate'","location":{"Line":19,"Column":14}}
+- sorted line 9
+  base: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.subject.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":18,"Column":17}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.subject.gender"],"diagnostics":"Unknown element 'gender'","location":{"Line":20,"Column":11}}
+- sorted line 10
+  base: {"file":"testdata/m12-slice-scoping/probes/re_03_entry_two_resource_types.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Bundle.entry[0].resource.foo"],"diagnostics":"Unknown element 'foo'","location":{"Line":16,"Column":10}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_02_misplaced_resource.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.subject.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":18,"Column":17}}
+- sorted line 11
+  base: {"file":"testdata/m12-slice-scoping/probes/re_03_entry_two_resource_types.json","severity":"error","code":"value","messageId":"TYPE_INVALID_FORMAT","expression":["Bundle.entry[0].resource.birthDate"],"diagnostics":"Value '2020-13-45' does not match expected format for type date","location":{"Line":17,"Column":16}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_03_entry_two_resource_types.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Bundle.entry[0].resource.foo"],"diagnostics":"Unknown element 'foo'","location":{"Line":16,"Column":10}}
+- sorted line 12
+  base: {"file":"testdata/m12-slice-scoping/probes/re_03_entry_two_resource_types.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Bundle.entry[0].resource"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":12,"Column":14}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_03_entry_two_resource_types.json","severity":"error","code":"value","messageId":"TYPE_INVALID_FORMAT","expression":["Bundle.entry[0].resource.birthDate"],"diagnostics":"Value '2020-13-45' does not match expected format for type date","location":{"Line":17,"Column":16}}
+- sorted line 13
+  base: {"file":"testdata/m12-slice-scoping/probes/re_04_profile_of_other_type.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Patient.code"],"diagnostics":"Unknown element 'code'","location":{"Line":9,"Column":8}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_03_entry_two_resource_types.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Bundle.entry[0].resource"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":12,"Column":14}}
+- sorted line 14
+  base: {"file":"testdata/m12-slice-scoping/probes/re_04_profile_of_other_type.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Patient.status"],"diagnostics":"Unknown element 'status'","location":{"Line":8,"Column":10}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_04_profile_of_other_type.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Patient.code"],"diagnostics":"Unknown element 'code'","location":{"Line":9,"Column":8}}
+- sorted line 15
+  base: {"file":"testdata/m12-slice-scoping/probes/re_04_profile_of_other_type.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Observation"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_04_profile_of_other_type.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Patient.status"],"diagnostics":"Unknown element 'status'","location":{"Line":8,"Column":10}}
+- sorted line 16
+  base: {"file":"testdata/m12-slice-scoping/probes/re_05_datatype_with_resourcetype.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.valueQuantity.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":8,"Column":17}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_04_profile_of_other_type.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Observation"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+- sorted line 17
+  base: {"file":"testdata/m12-slice-scoping/probes/re_05_datatype_with_resourcetype.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Observation"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_05_datatype_with_resourcetype.json","severity":"error","code":"structure","messageId":"STRUCTURE_UNKNOWN_ELEMENT","expression":["Observation.valueQuantity.resourceType"],"diagnostics":"Unknown element 'resourceType'","location":{"Line":8,"Column":17}}
+- sorted line 18
+  base: {"file":"testdata/m12-slice-scoping/probes/re_06_type_discriminator_single_type.json"}
+  head: {"file":"testdata/m12-slice-scoping/probes/re_05_datatype_with_resourcetype.json","severity":"warning","code":"invariant","messageId":"CONSTRAINT_FAILED","expression":["Observation"],"diagnostics":"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)","location":{"Line":1,"Column":2}}
+- sorted line 19
+  base: 
+  head: {"file":"testdata/m12-slice-scoping/probes/re_06_type_discriminator_single_type.json"}
+
+canonical-probes: identical (17 files, 19 lines)
+
+r5-probes: identical (8 files, 12 lines)
+
+r4b-probes: identical (1 files, 1 lines)
+
+narrative-ucum-probes: identical (49 files, 82 lines)
+
+narrative-ucum-probes-r4b: identical (49 files, 82 lines)
+
+narrative-ucum-probes-r5: identical (49 files, 82 lines)
+
+deqm-probes: identical (15 files, 66 lines)
+
+deqm-examples: identical (108 files, 453 lines)
+
+uscore-probes: identical (7 files, 18 lines)
+
+uscore-examples: identical (183 files, 409 lines)
+
+ips: identical (44 files, 88 lines)
+
+mcode-examples: identical (179 files, 471 lines)
+
+aucore-examples: identical (65 files, 131 lines)
+
+chcore-examples: identical (48 files, 76 lines)
+
+clcore-examples: identical (20 files, 24 lines)
+
+r4-core-examples: identical (5301 files, 55362 lines)
+
+coding-no-system-probes: identical (12 files, 39 lines)
+
+coding-no-system-probes-r4b: identical (12 files, 39 lines)
+
+coding-no-system-probes-r5: identical (6 files, 17 lines)
+
+**DIFFERENT**
+report: ~/Library/Caches/gofhir-hl7diff/1cd63cd0ce9f/same-report.md
+exit status 1
+make: *** [compare-baseline] Error 1
+      158.18 real       153.77 user        10.93 sys
+           644169728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2066804  page reclaims
+               10717  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+               23033  signals received
+               51778  voluntary context switches
+              345230  involuntary context switches
+            60212401  instructions retired
+            28660314  cycles elapsed
+             1442008  peak memory footprint

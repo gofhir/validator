@@ -1,0 +1,36 @@
+[
+  {
+    "resource": "<scratchpad>/ele1/in/arr-empty.json",
+    "valid": false,
+    "errors": 1,
+    "warnings": 2,
+    "info": 0,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "structure",
+        "diagnostics": "'coding' is an empty object: an element must have a value or children",
+        "expression": [
+          "Patient.maritalStatus.coding[0]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "code-invalid",
+        "diagnostics": "No code provided, and a code should be provided from the value set 'http://hl7.org/fhir/ValueSet/marital-status' (extensible)",
+        "expression": [
+          "Patient.maritalStatus"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "diagnostics": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+        "expression": [
+          "Patient.maritalStatus.coding[0]"
+        ]
+      }
+    ],
+    "duration": "5.825ms"
+  }
+]

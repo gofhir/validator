@@ -1,0 +1,33 @@
+FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (27 days old)
+  Java:   24 from /Library/Java/JavaVirtualMachines/jdk-24.jdk/Contents/Home on aarch64 (64bit). 6144MB available
+  Paths:  Current = <repo>/docs/plans/evidence/2026-12-10-ele1-unknown-only/v10, Package Cache = ~/.fhir/packages
+  Params: <repo>/docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/in/closed-slice-control.json -version 5.0.0 -tx n/a -no-http-access -ig <repo>/docs/plans/evidence/2026-12-10-ele1-unknown-only/probes-r1/ig-5.0.0 -profile http://example.org/StructureDefinition/probe-slice-r5 -output <repo>/docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/hl7/hl7-5.0.0-closed-slice-control-slice.json
+  Locale: Chile/CL
+  Jurisdiction: Chile
+Loading
+  Loading FHIR v5.0.0 from hl7.fhir.r5.core#5.0.0
+  Load hl7.terminology.r5#6.2.0 - 4288 resources (00:01.771)
+  Load hl7.fhir.uv.extensions.r5#5.2.0 - 759 resources (00:00.020)
+  Loaded FHIR - 8001 resources (00:00.000)
+  Terminology Cache at $TMPDIR/default-tx-cache/r5
+  Terminology server null - Version n/a: No Terminology Server (00:00.005)
+Error fetching https://packages2.fhir.org/packages/hl7.terminology: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.terminology from server: https://packages2.fhir.org/packages
+Error fetching https://packages.fhir.org/hl7.terminology: Access to the internet is not allowed by local security policy
+Failed to determine latest version of package hl7.terminology from server: https://packages.fhir.org
+Failed to determine latest version of package hl7.terminology from server: build.fhir.org
+Latest version of package hl7.terminology found locally is 7.5.0 - using that
+  Load hl7.terminology#7.5.0 - 4190 resources (00:01.087)
+  Load <repo>/docs/plans/evidence/2026-12-10-ele1-unknown-only/probes-r1/ig-5.0.0 - 4 resources (00:00.003)
+  Package Summary: [hl7.fhir.r5.core#5.0.0, hl7.fhir.xver-extensions#0.1.0, hl7.terminology.r5#6.2.0, hl7.fhir.uv.extensions.r5#5.2.0, hl7.terminology#7.5.0]
+  Get set... 
+  ...go! (00:00.174)
+Cached new session. Cache size = 1
+Sources to validate: <repo>/docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/in/closed-slice-control.json
+Validating
+  Profiles: [http://example.org/StructureDefinition/probe-slice-r5]
+  Validate <repo>/docs/plans/evidence/2026-12-10-ele1-unknown-only/v10/in/closed-slice-control.json
+ 00:00.095
+Done. Times: Loading: 00:03.101, validation: 00:00.095. Memory = 385Mb
+
+Done. Times: Loading: 00:03.101, validation: 00:00.095. Max Memory = 6Gb

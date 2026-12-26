@@ -1,0 +1,72 @@
+# hl7diff: baseline 130aabf6 vs working tree
+
+HL7 validator: validator_cli-7.0.8.jar sha256:c7c901a978bf9edc, java version "24" 2025-03-18
+
+json-shape-probes: packages: the HL7 validator loaded hl7.fhir.r4.core#4.0.1,hl7.fhir.xver-extensions#0.1.0,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.2.0,hl7.terminology#7.5.0,hl7.terminology.r5#7.5.0,hl7.fhir.uv.extensions#5.4.1; gofhir ran with the base packages hl7.fhir.r4.core#4.0.1,hl7.fhir.uv.extensions.r4#5.4.1,hl7.terminology.r4#7.5.0, the baseline with the same
+
+## json-shape-probes: PASS
+
+files: 34, findings: 0, unexplained errors removed: 11, declared divergences: 0
+
+
+binding-probes: packages: the HL7 validator loaded hl7.fhir.r4.core#4.0.1,hl7.fhir.xver-extensions#0.1.0,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.2.0,hl7.terminology#7.5.0,hl7.terminology.r5#7.5.0,hl7.fhir.uv.extensions#5.4.1; gofhir ran with the base packages hl7.fhir.r4.core#4.0.1,hl7.fhir.uv.extensions.r4#5.4.1,hl7.terminology.r4#7.5.0, the baseline with the same
+
+## binding-probes: PASS
+
+files: 5, findings: 0, unexplained errors removed: 2, declared divergences: 0
+
+
+held-resource-probes: packages: the HL7 validator loaded hl7.fhir.r4.core#4.0.1,hl7.fhir.xver-extensions#0.1.0,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.2.0,hl7.terminology#7.5.0,hl7.terminology.r5#7.5.0,hl7.fhir.uv.extensions#5.4.1,acme.held#0.1.0; gofhir ran with the base packages hl7.fhir.r4.core#4.0.1,hl7.fhir.uv.extensions.r4#5.4.1,hl7.terminology.r4#7.5.0, the baseline with the same
+
+## held-resource-probes: PASS
+
+files: 39, findings: 0, unexplained errors removed: 1, declared divergences: 8
+
+
+empty-array-probes: packages: the HL7 validator loaded hl7.fhir.r4.core#4.0.1,hl7.fhir.xver-extensions#0.1.0,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.2.0,hl7.terminology#7.5.0,hl7.terminology.r5#7.5.0,hl7.fhir.uv.extensions#5.4.1; gofhir ran with the base packages hl7.fhir.r4.core#4.0.1,hl7.fhir.uv.extensions.r4#5.4.1,hl7.terminology.r4#7.5.0, the baseline with the same
+
+## empty-array-probes: PASS
+
+files: 37, findings: 0, unexplained errors removed: 2, declared divergences: 4
+
+
+empty-array-probes-r4b: packages: the HL7 validator loaded hl7.fhir.r4b.core#4.3.0,hl7.fhir.xver-extensions#0.1.0,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.2.0,hl7.terminology#7.5.0,hl7.terminology.r5#7.5.0,hl7.fhir.uv.extensions#5.4.1; gofhir ran with the base packages hl7.fhir.r4b.core#4.3.0,hl7.fhir.uv.extensions.r4#5.4.1,hl7.terminology.r4#7.5.0, the baseline with the same
+
+## empty-array-probes-r4b: PASS
+
+files: 37, findings: 0, unexplained errors removed: 4, declared divergences: 4
+
+
+empty-array-probes-r5: packages: the HL7 validator loaded hl7.fhir.r5.core#5.0.0,hl7.fhir.xver-extensions#0.1.0,hl7.terminology.r5#6.2.0,hl7.fhir.uv.extensions.r5#5.2.0,hl7.terminology#7.5.0; gofhir ran with the base packages hl7.fhir.r5.core#5.0.0,hl7.fhir.uv.extensions.r5#5.2.0,hl7.terminology.r5#7.5.0, the baseline with the same
+
+## empty-array-probes-r5: PASS
+
+files: 37, findings: 0, unexplained errors removed: 2, declared divergences: 2
+
+
+resource-element-probes: packages: the HL7 validator loaded hl7.fhir.r4.core#4.0.1,hl7.fhir.xver-extensions#0.1.0,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.2.0,hl7.terminology#7.5.0,hl7.terminology.r5#7.5.0,hl7.fhir.uv.extensions#5.4.1,acme.reselem#0.1.0; gofhir ran with the base packages hl7.fhir.r4.core#4.0.1,hl7.fhir.uv.extensions.r4#5.4.1,hl7.terminology.r4#7.5.0, the baseline with the same
+
+## resource-element-probes: PASS
+
+files: 6, findings: 0, unexplained errors removed: 1, declared divergences: 0
+
+
+report: ~/Library/Caches/gofhir-hl7diff/1cd63cd0ce9f/report.md
+      926.03 real       184.67 user        15.08 sys
+          1230372864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              951963  page reclaims
+               10612  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  90  messages sent
+                 197  messages received
+                2604  signals received
+               49971  voluntary context switches
+              492788  involuntary context switches
+          1832746078  instructions retired
+          1425061389  cycles elapsed
+            21561944  peak memory footprint
