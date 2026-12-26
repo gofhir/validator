@@ -1,0 +1,45 @@
+{
+ "resourceType": "StructureDefinition",
+ "id": "obs-nover",
+ "url": "http://example.org/fhir/StructureDefinition/obs-nover",
+ "name": "Obsnover",
+ "status": "draft",
+ "fhirVersion": "4.3.0",
+ "kind": "resource",
+ "abstract": false,
+ "type": "Observation",
+ "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+ "derivation": "constraint",
+ "differential": {
+  "element": [
+   {
+    "id": "Observation.code",
+    "path": "Observation.code",
+    "constraint": [
+     {
+      "key": "mot",
+      "severity": "error",
+      "human": "memberOf true",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-nover') = true"
+     },
+     {
+      "key": "mof",
+      "severity": "error",
+      "human": "memberOf false",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-nover') = false"
+     },
+     {
+      "key": "moe",
+      "severity": "error",
+      "human": "memberOf empty",
+      "expression": "coding.first().memberOf('http://example.org/fhir/ValueSet/vs-nover').empty()"
+     }
+    ],
+    "binding": {
+     "strength": "required",
+     "valueSet": "http://example.org/fhir/ValueSet/vs-nover"
+    }
+   }
+  ]
+ }
+}

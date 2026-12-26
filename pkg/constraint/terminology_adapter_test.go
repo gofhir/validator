@@ -222,6 +222,36 @@ func TestFhirpathTermService_MemberOfInferredCandidateCarriesIncludeVersion(t *t
 	if auth.opts.SystemVersion != "1" {
 		t.Errorf("SystemVersion = %q, want %q", auth.opts.SystemVersion, "1")
 	}
+	if auth.opts.CodingVersion != "" {
+		t.Errorf("CodingVersion = %q reached the Authority, want empty (local-only)", auth.opts.CodingVersion)
+	}
+}
+
+// El Coding con version propia llega a la Authority con SystemVersion como hasta ahora y sin CodingVersion,
+// que es solo del camino local (gofhir/validator#248).
+func TestFhirpathTermService_MemberOfDoesNotSendCodingVersionToAuthority(t *testing.T) {
+	const (
+		vsURL  = "http://example.org/ValueSet/vs-cvauth"
+		system = "http://example.org/cs-cvauth"
+	)
+	reg := vsRegistry(t, vsURL, `{"include":[{"system":"`+system+`","concept":[{"code":"a"}]}]}`)
+	auth := &recordingAuthority{}
+	reg.SetAuthority(auth)
+	svc := &fhirpathTermService{termRegistry: reg}
+
+	got, err := svc.MemberOf(context.Background(), map[string]any{"system": system, "version": "2", "code": "a"}, vsURL)
+	if err != nil || !got {
+		t.Fatalf("MemberOf = %v, %v; want true, nil", got, err)
+	}
+	if auth.calls != 1 {
+		t.Fatalf("authority calls = %d, want 1", auth.calls)
+	}
+	if auth.opts.SystemVersion != "2" {
+		t.Errorf("SystemVersion = %q, want %q", auth.opts.SystemVersion, "2")
+	}
+	if auth.opts.CodingVersion != "" {
+		t.Errorf("CodingVersion = %q reached the Authority, want empty (local-only)", auth.opts.CodingVersion)
+	}
 }
 
 // vsRegistry arma un registro con un único ValueSet con el compose dado.
@@ -396,11 +426,12 @@ func versionedRegistry(t *testing.T, vsURL, system, compose string) *terminology
 }
 
 // G1: con el CodeSystem cargado solo en la version 1, un Coding de otra version debería decidirse por la
-// composición del value set, como los bindings (pkg/binding/binding.go codingInValueSet, VersionMembership). Eso es
-// gofhir/validator#248 y no está en #205: los casos que dependen de ello van `blocked` (t.Skip) con lo que se espera. (a) el include fija la version 1: la 2 no es miembro (HL7 7.0.10 lo confirma, evidencia r4,
-// vs-pin1). (b) el include es "*" y un exclude fija la version 1: con system explícito la 2 no está excluida, así
-// que es miembro; con el system sin inferencia (un include "*" no lo fija) no es miembro, como HL7 (r4, vs-star-excl1).
-// Evidencia: docs/plans/evidence/2026-12-26-memberof/r4/.
+// composición del value set, como los bindings (gofhir/validator#248, plan v4 §8.1: w cargada y v ≠ w no selecciona).
+// (a) el include fija la version 1: la 2 no es miembro. Con solo la 1 cargada HL7 da vacío (NDEF): diferencia
+// declarada, porque w está cargada y v ≠ w. (b) el include es "*" y un exclude fija la version 1: con system
+// explícito la 2 no está excluida, así que es miembro (HL7 toma "*" como literal y da vacío: declarada); con el
+// system sin inferencia (un include "*" no lo fija) no es miembro, como HL7 (r4, vs-star-excl1).
+// Evidencia: docs/plans/evidence/2026-12-26-memberof/r4/ y 2026-12-26-version-membership/.
 func TestFhirpathTermService_MemberOfCodingOfVersionNotLoaded(t *testing.T) {
 	const (
 		vsURL  = "http://example.org/ValueSet/vs-g1"
@@ -414,24 +445,20 @@ func TestFhirpathTermService_MemberOfCodingOfVersionNotLoaded(t *testing.T) {
 		compose string
 		in      map[string]any
 		want    bool
-		blocked bool // depende de la pertenencia por version local: gofhir/validator#248
 	}{
 		{"explicit system, version not loaded, include pinned to 1", pinned,
-			map[string]any{"system": system, "version": "2", "code": "a"}, false, true},
+			map[string]any{"system": system, "version": "2", "code": "a"}, false},
 		{"explicit system, version loaded, include pinned to 1", pinned,
-			map[string]any{"system": system, "version": "1", "code": "a"}, true, false},
+			map[string]any{"system": system, "version": "1", "code": "a"}, true},
 		{"explicit system, version not loaded, star include excluded in 1", starExcl,
-			map[string]any{"system": system, "version": "2", "code": "a"}, true, true},
+			map[string]any{"system": system, "version": "2", "code": "a"}, true},
 		{"inferred system, version not loaded, star include excluded in 1", starExcl,
-			map[string]any{"version": "2", "code": "a"}, false, false},
+			map[string]any{"version": "2", "code": "a"}, false},
 		{"inferred system, version loaded, star include excluded in 1", starExcl,
-			map[string]any{"version": "1", "code": "a"}, false, false},
+			map[string]any{"version": "1", "code": "a"}, false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if tt.blocked {
-				t.Skip("blocked: version-aware local membership is gofhir/validator#248")
-			}
 			reg := versionedRegistry(t, vsURL, system, tt.compose)
 			svc := &fhirpathTermService{termRegistry: reg}
 			got, err := svc.MemberOf(context.Background(), tt.in, vsURL)
@@ -442,12 +469,10 @@ func TestFhirpathTermService_MemberOfCodingOfVersionNotLoaded(t *testing.T) {
 	}
 }
 
-// Falso positivo conocido, causado por gofhir/validator#248 (blocked): un CodeableConcept cuyo único coding es de
-// otra version que la que fija el include (la 2, contra un include fijado a la 1) da true, porque la consulta
-// local ignora la version. Con #205 el CodeableConcept ya se evalúa por sus codings (en main era siempre false),
-// así que este false positivo es nuevo; HL7 7.0.10 da false (r4, vs-pin1).
-func TestFhirpathTermService_MemberOfCodeableConceptOtherVersionThanPinnedKnownFalsePositive(t *testing.T) {
-	t.Skip("blocked: version-aware local membership is gofhir/validator#248")
+// Un CodeableConcept cuyo único coding es de otra version que la que fija el include (la 2, contra un include
+// fijado a la 1, con solo la 1 cargada) no es miembro (gofhir/validator#248; era el falso positivo de #205). HL7
+// da vacío (NDEF) con solo la 1 cargada y false con las dos: diferencia declarada, w está cargada y v ≠ w.
+func TestFhirpathTermService_MemberOfCodeableConceptOtherVersionThanPinned(t *testing.T) {
 	const (
 		vsURL  = "http://example.org/ValueSet/vs-g1cc"
 		system = "http://example.org/cs-g1cc"
@@ -458,7 +483,7 @@ func TestFhirpathTermService_MemberOfCodeableConceptOtherVersionThanPinnedKnownF
 	cc := map[string]any{"coding": []any{map[string]any{"system": system, "version": "2", "code": "a"}}}
 	got, err := svc.MemberOf(context.Background(), cc, vsURL)
 	if err != nil || got {
-		t.Errorf("MemberOf = %v, %v; want false, nil (HL7)", got, err)
+		t.Errorf("MemberOf = %v, %v; want false, nil (#248)", got, err)
 	}
 }
 
@@ -532,5 +557,79 @@ func TestFhirpathTermService_MemberOfCodeableConceptWithNothingToAsk(t *testing.
 				t.Errorf("MemberOf = %v, %v; want false, nil", got, err)
 			}
 		})
+	}
+}
+
+// H1 (gofhir/validator#248, plan v4 §8.1): la versión que una cláusula implica no es la versión propia del Coding.
+// Un Coding sin system y sin versión se infiere al sistema del único include (v1); su versión propia es vacía, así
+// que un exclude de la edición 2 se evalúa como hoy (unchanged from main) y lo saca, sin comparar la 1 inferida con
+// la 2. Con una versión propia v1 explícita, el exclude de la 2 no lo selecciona (w=2 está cargada y v1 ≠ w).
+func TestFhirpathTermService_MemberOfInferredVersionIsNotTheCodingsOwn(t *testing.T) {
+	const (
+		vsURL  = "http://example.org/ValueSet/vs-h1"
+		system = "http://example.org/cs-h1"
+	)
+	reg := terminology.NewRegistry()
+	pkgs := make([]*loader.Package, 0, 3)
+	for _, ed := range []string{"1", "2"} {
+		cs := `{"resourceType":"CodeSystem","url":"` + system + `","version":"` + ed + `","status":"active","content":"complete","concept":[{"code":"a"}]}`
+		pkgs = append(pkgs, &loader.Package{Name: "h1-cs", Version: ed, Resources: map[string]json.RawMessage{"CodeSystem/cs" + ed: json.RawMessage(cs)}})
+	}
+	vs := `{"resourceType":"ValueSet","url":"` + vsURL + `","status":"active","compose":{` +
+		`"include":[{"system":"` + system + `","version":"1","concept":[{"code":"a"}]}],` +
+		`"exclude":[{"system":"` + system + `","version":"2","concept":[{"code":"a"}]}]}}`
+	pkgs = append(pkgs, &loader.Package{Name: "h1-vs", Version: "1", Resources: map[string]json.RawMessage{"ValueSet/vs": json.RawMessage(vs)}})
+	if err := reg.LoadFromPackages(pkgs); err != nil {
+		t.Fatalf("load: %v", err)
+	}
+	svc := &fhirpathTermService{termRegistry: reg}
+	tests := []struct {
+		name string
+		in   map[string]any
+		want bool
+	}{
+		{"inferred system, no own version (unchanged from main)", map[string]any{"code": "a"}, false},
+		{"explicit system, no own version (unchanged from main)", map[string]any{"system": system, "code": "a"}, false},
+		{"explicit system, own version 1: the exclude of 2 does not select it", map[string]any{"system": system, "version": "1", "code": "a"}, true},
+		{"explicit system, own version 2: the include of 1 does not select it", map[string]any{"system": system, "version": "2", "code": "a"}, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := svc.MemberOf(context.Background(), tt.in, vsURL)
+			if err != nil || got != tt.want {
+				t.Errorf("MemberOf = %v, %v; want %v, nil", got, err, tt.want)
+			}
+		})
+	}
+}
+
+// M4 (gofhir/validator#248, plan §8.1): el Coding sin system ni versión que se reconoce como Coding (trae
+// display; {"code":"a"} suelto es un code ambiguo y no se infiere) toma del include el system y la edición 1,
+// pero su versión propia sigue vacía: la regla no se aplica (unchanged from main) y el exclude cs|2 [a], con
+// ambas ediciones cargadas, lo saca. Si el adaptador pasara la «1» inferida como versión propia, el exclude
+// fijado a la 2 no lo seleccionaría y daría true.
+func TestFhirpathTermService_MemberOfInferredCodingKeepsEmptyOwnVersion(t *testing.T) {
+	const (
+		vsURL  = "http://example.org/ValueSet/vs-m4"
+		system = "http://example.org/cs-m4"
+	)
+	reg := terminology.NewRegistry()
+	pkgs := make([]*loader.Package, 0, 3)
+	for _, ed := range []string{"1", "2"} {
+		cs := `{"resourceType":"CodeSystem","url":"` + system + `","version":"` + ed + `","status":"active","content":"complete","concept":[{"code":"a"}]}`
+		pkgs = append(pkgs, &loader.Package{Name: "m4-cs", Version: ed, Resources: map[string]json.RawMessage{"CodeSystem/cs" + ed: json.RawMessage(cs)}})
+	}
+	vs := `{"resourceType":"ValueSet","url":"` + vsURL + `","status":"active","compose":{` +
+		`"include":[{"system":"` + system + `","version":"1","concept":[{"code":"a"}]}],` +
+		`"exclude":[{"system":"` + system + `","version":"2","concept":[{"code":"a"}]}]}}`
+	pkgs = append(pkgs, &loader.Package{Name: "m4-vs", Version: "1", Resources: map[string]json.RawMessage{"ValueSet/vs": json.RawMessage(vs)}})
+	if err := reg.LoadFromPackages(pkgs); err != nil {
+		t.Fatalf("load: %v", err)
+	}
+	svc := &fhirpathTermService{termRegistry: reg}
+
+	got, err := svc.MemberOf(context.Background(), map[string]any{"code": "a", "display": "A"}, vsURL)
+	if err != nil || got {
+		t.Errorf("MemberOf = %v, %v; want false, nil (el exclude cs|2 saca a)", got, err)
 	}
 }

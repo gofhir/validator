@@ -169,6 +169,31 @@ func TestLookupOptionsReachAuthority(t *testing.T) {
 	}
 }
 
+// CodingVersion es solo de la evaluación local (#248): ninguno de los dos caminos hacia la Authority la reenvía, y
+// SystemVersion llega como la pasó quien llama.
+func TestCodingVersionDoesNotReachAuthority(t *testing.T) {
+	r, system, vsURL := localRegistry()
+	a := &chainAuthority{knownVS: map[string]bool{vsURL: true}}
+	r.SetAuthority(a)
+	opts := LookupOptions{SystemVersion: "1", CodingVersion: "2"}
+
+	if _, err := r.ResolveCodeInValueSet(context.Background(), system, "red", vsURL, opts); err != nil {
+		t.Fatalf("ResolveCodeInValueSet: %v", err)
+	}
+	if a.lastOpts.CodingVersion != "" || a.lastOpts.SystemVersion != "1" {
+		t.Errorf("ValueSet: authority got CodingVersion=%q SystemVersion=%q, want \"\" and \"1\"",
+			a.lastOpts.CodingVersion, a.lastOpts.SystemVersion)
+	}
+
+	if _, err := r.ResolveCodeInCodeSystem(context.Background(), system, "red", opts); err != nil {
+		t.Fatalf("ResolveCodeInCodeSystem: %v", err)
+	}
+	if a.lastOpts.CodingVersion != "" || a.lastOpts.SystemVersion != "1" {
+		t.Errorf("CodeSystem: authority got CodingVersion=%q SystemVersion=%q, want \"\" and \"1\"",
+			a.lastOpts.CodingVersion, a.lastOpts.SystemVersion)
+	}
+}
+
 func TestResolveCodeInCodeSystemUsesAuthority(t *testing.T) {
 	r := NewRegistry()
 	const system = "http://example.org/CodeSystem/authored"

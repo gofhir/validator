@@ -7,7 +7,6 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -41,7 +40,6 @@ const (
 	classEqual    cellClass = iota // gofhir da lo que HL7
 	classDeclared                  // diferencia declarada en el plan (D1, D2, D3): se espera lo del plan
 	classDeferred                  // mapa ambiguo {"code": x}: espera el tipo de la entrada en fhirpath
-	classBlocked                   // defecto previo de pkg/terminology (versión del include/exclude ignorada): se salta
 )
 
 // declared es una celda que no es igual a HL7.
@@ -50,8 +48,6 @@ type declared struct {
 	want  string // true, false o empty: lo que se espera de gofhir (solo las declaradas)
 	why   string
 }
-
-const blockedWhy = "known defect: ResolveCodeInValueSet ignores include/exclude version when several versions are loaded; see gofhir/validator#248"
 
 var (
 	// D1: un Coding sin code, evaluado directo. HL7 7.0.10 lo da por miembro; un Coding sin code no nombra ningún
@@ -74,10 +70,10 @@ var (
 	// version 1. Qué version de a toma un Coding sin version no lo define la especificación y HL7 da vacío; gofhir da
 	// false (su resolvedor excluye el code listado en el exclude, sin mirar las versions).
 	d5nover = declared{classDeclared, "false", "D5: Coding sin version contra un include * con exclude de la version 1; la especificación no define su version; HL7 da vacío"}
-	// blocked: con el CodeSystem cargado en más de una version, ResolveCodeInValueSet ignora include.version y
-	// exclude.version. Lo esperado es lo que dan HL7 o la especificación; se salta hasta corregirlo (gofhir/validator#248).
-	blockedFalse = declared{class: classBlocked, want: "false", why: blockedWhy}
-	blockedTrue  = declared{class: classBlocked, want: "true", why: blockedWhy}
+	// D5 con versión (#248, plan v4 §8.2): el Coding trae la versión 2 y el include es "*" con un exclude de la
+	// versión 1. HL7 toma "*" como texto literal y da vacío; la especificación no excluye la versión 2 (el exclude
+	// fija la 1 y la 1 está cargada), así que es miembro.
+	d5star = declared{classDeclared, "true", "D5: include * con exclude de la version 1 y un Coding de la version 2; HL7 toma * como literal y da vacío"}
 	// amb: el mapa {"code": x} de un Coding con solo code se confunde con un `code` suelto; fhirpath no entrega el tipo.
 	amb = declared{class: classDeferred, why: "gofhir/fhirpath#294: MemberOf does not receive the input type"}
 )
@@ -152,12 +148,8 @@ var cells = map[string]declared{
 	"r4/v2a-nosys/cc-pin1": d4,
 	"r4/v2a-nosys/cd-pin1": d4,
 	// D5 (r4)
-	"r4/v2a-sys/cc-star-excl1":     blockedTrue,
-	"r4/v2a-sys/cd-star-excl1":     blockedTrue,
-	"r4/v2a-sys/cc-pin1":           blockedFalse,
-	"r4/v2a-sys/cd-pin1":           blockedFalse,
-	"r4/c-v1-sys/cc-pin2c":         blockedFalse,
-	"r4/c-v1-sys/cd-pin2c":         blockedFalse,
+	"r4/v2a-sys/cc-star-excl1":     d5star,
+	"r4/v2a-sys/cd-star-excl1":     d5star,
 	"r4/v1a-sys/cc-star-excl1":     d5false,
 	"r4/v1a-sys/cd-star-excl1":     d5false,
 	"r4/c-v1-sys/cc-star-excl1":    d5false,
@@ -393,8 +385,6 @@ func TestMemberOfThroughEngine(t *testing.T) {
 						switch {
 						case isDeclared && d.class == classDeferred:
 							declaredClass = "deferred"
-						case isDeclared && d.class == classBlocked:
-							declaredClass = "blocked"
 						case isDeclared:
 							declaredClass = d.why[:2]
 						}
@@ -410,17 +400,12 @@ func TestMemberOfThroughEngine(t *testing.T) {
 							if d.want == hl7 {
 								t.Errorf("%s: declarada como diferencia pero HL7 da lo mismo (%s): reclasificar", cell, hl7)
 							}
-						case d.class == classBlocked:
-							counts["blocked"]++
 						default:
 							counts["deferred"]++
 						}
 						t.Run(cell, func(t *testing.T) {
 							if isDeclared && d.class == classDeferred {
 								t.Skipf("%s (HL7 da %s)", d.why, hl7)
-							}
-							if isDeclared && d.class == classBlocked {
-								t.Skipf("%s (se espera %s)", d.why, d.want)
 							}
 							want, why := hl7, "HL7"
 							if isDeclared {
@@ -438,8 +423,8 @@ func TestMemberOfThroughEngine(t *testing.T) {
 					}
 				}
 			}
-			t.Logf("FHIR %s: equal=%d declared=%d (D1=%d D2=%d D3=%d D4=%d D5=%d) deferred=%d blocked=%d", ver.fhir,
-				counts["equal"], counts["declared"], counts["D1"], counts["D2"], counts["D3"], counts["D4"], counts["D5"], counts["deferred"], counts["blocked"])
+			t.Logf("FHIR %s: equal=%d declared=%d (D1=%d D2=%d D3=%d D4=%d D5=%d) deferred=%d", ver.fhir,
+				counts["equal"], counts["declared"], counts["D1"], counts["D2"], counts["D3"], counts["D4"], counts["D5"], counts["deferred"])
 		})
 	}
 	for cell := range cells {
@@ -582,9 +567,6 @@ func classify(term *terminology.Registry, codeJSON json.RawMessage, expression, 
 			return "D1"
 		}
 	}
-	if versionBlocked(term, term.GetValueSet(url), targets) {
-		return "blocked"
-	}
 	if hl7 == "true" && systemlessVersionMismatch(term.GetValueSet(url), targets) {
 		return "D4"
 	}
@@ -621,48 +603,6 @@ func classify(term *terminology.Registry, codeJSON json.RawMessage, expression, 
 		return "equal"
 	}
 	return "D3"
-}
-
-// versionBlocked dice si la pertenencia de la entrada completa por la version de los include y exclude del value
-// set (el compose por concept[], según ValueSet.compose.include.version) difiere de la que ignora esas versions, y
-// al menos un coding trae una version concreta que SÍ está cargada (con más de una cargada): es el caso que
-// ResolveCodeInValueSet decide mal (gofhir/validator#248). Un coding de una version no cargada, o de un sistema con
-// una sola version, cuenta igual en las dos lecturas. Un CodeableConcept es miembro si alguno de sus codings lo es.
-func versionBlocked(term *terminology.Registry, vs *terminology.ValueSet, targets []map[string]any) bool {
-	member := func(clauses []terminology.Include, system, version, code string, byVersion bool) bool {
-		for _, inc := range clauses {
-			if inc.System != system || len(inc.Filter) > 0 || len(inc.ValueSet) > 0 {
-				continue
-			}
-			if byVersion && inc.Version != "" && inc.Version != "*" && inc.Version != version {
-				continue
-			}
-			for _, k := range inc.Concept {
-				if k.Code == code {
-					return true
-				}
-			}
-		}
-		return false
-	}
-	aware, ignoring, loadedVersion := false, false, false
-	for _, c := range targets {
-		system, _ := c["system"].(string)
-		version, _ := c["version"].(string)
-		code, _ := c["code"].(string)
-		if system == "" || code == "" {
-			continue
-		}
-		ign := member(vs.Compose.Include, system, version, code, false) && !member(vs.Compose.Exclude, system, version, code, false)
-		awr := ign
-		if version != "" && slices.Contains(term.CodeSystemVersions(system), version) && len(term.CodeSystemVersions(system)) > 1 {
-			loadedVersion = true
-			awr = member(vs.Compose.Include, system, version, code, true) && !member(vs.Compose.Exclude, system, version, code, true)
-		}
-		aware = aware || awr
-		ignoring = ignoring || ign
-	}
-	return loadedVersion && aware != ignoring
 }
 
 // systemlessVersionMismatch dice si todos los codings no traen system pero sí una version concreta, y el value set

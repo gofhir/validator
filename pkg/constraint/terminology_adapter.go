@@ -63,16 +63,17 @@ func (ts *fhirpathTermService) memberOfCoding(ctx context.Context, coding map[st
 	if system == "" && inCoding {
 		return ts.memberInferred(ctx, vsURL, code, version)
 	}
-	return ts.member(ctx, vsURL, system, code, version)
+	return ts.member(ctx, vsURL, system, code, version, version)
 }
 
 // member resuelve code, de system, contra el value set: Valid es true, Invalid false, y Unresolved
 // (un código que no se puede decidir sin su sistema) un error.
-func (ts *fhirpathTermService) member(ctx context.Context, vsURL, system, code, version string) (bool, error) {
-	// La pertenencia por version local (version no cargada, o varias cargadas) no se decide aquí: es el
-	// defecto previo de pkg/terminology, gofhir/validator#248. Solo se reenvía la version a la Authority.
+// La version es la que se reenvía a la Authority (la del Coding, o la inferida del include); own es la
+// versión propia del Coding, la única que usa la evaluación local para no seleccionarlo en una cláusula
+// que fija otra edición cargada (gofhir/validator#248): la inferida no es la propia.
+func (ts *fhirpathTermService) member(ctx context.Context, vsURL, system, code, version, own string) (bool, error) {
 	res, err := ts.termRegistry.ResolveCodeInValueSet(terminology.WithStrictMembership(ctx), system, code, vsURL,
-		terminology.LookupOptions{SystemVersion: version})
+		terminology.LookupOptions{SystemVersion: version, CodingVersion: own})
 	if err != nil {
 		return false, errUndetermined
 	}
@@ -119,12 +120,13 @@ func (ts *fhirpathTermService) memberInferred(ctx context.Context, vsURL, code, 
 	if iv != "" && version != "" && version != iv {
 		return false, nil
 	}
+	own := version
 	if version == "" {
 		version = iv
 	}
 	for _, c := range inc.Concept {
 		if c.Code == code {
-			return ts.member(ctx, vsURL, inc.System, code, version)
+			return ts.member(ctx, vsURL, inc.System, code, version, own)
 		}
 	}
 	return false, nil

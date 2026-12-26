@@ -773,14 +773,17 @@ func (r *Registry) ResolveCodeInValueSet(ctx context.Context, system, code, valu
 			return CodeResult{Resolution: Unresolved}, nil
 		}
 
-		res, err := a.ResolveCodeInValueSet(ctx, system, code, valueSetURL, opts)
+		// CodingVersion es solo del camino local: la Authority recibe SystemVersion y nada más.
+		forwarded := opts
+		forwarded.CodingVersion = ""
+		res, err := a.ResolveCodeInValueSet(ctx, system, code, valueSetURL, forwarded)
 		if err == nil && res.Resolution == Unresolved {
 			r.markUnresolved(valueSetURL)
 		}
 		return res, err
 	}
 
-	member, found := r.localAnswer(ctx, valueSetURL, system, code)
+	member, found := r.localAnswer(ctx, valueSetURL, system, opts.CodingVersion, code)
 	res := localCodeResult(member != answerOut, found)
 	res.SystemInValueSet = r.localMembership(valueSetURL, system)
 	res.Assumed = found && member == answerUnknown
@@ -854,14 +857,14 @@ func localCodeResult(valid, found bool) CodeResult {
 // validateCodeLocally answers from the registry's own copies, falling back to a
 // configured Provider. A code whose membership is not known here is accepted (fail-open).
 func (r *Registry) validateCodeLocally(ctx context.Context, valueSetURL, system, code string) (isValid, found bool) {
-	member, found := r.localAnswer(ctx, valueSetURL, system, code)
+	member, found := r.localAnswer(ctx, valueSetURL, system, "", code)
 	return member != answerOut, found
 }
 
 // localAnswer tells whether code is a member of the ValueSet valueSetURL from the registry's own
 // copies (memberOf), asking a configured provider for a ValueSet not held and for an external
 // system's codes; found is false when neither holds the ValueSet.
-func (r *Registry) localAnswer(ctx context.Context, valueSetURL, system, code string) (member answer, found bool) {
+func (r *Registry) localAnswer(ctx context.Context, valueSetURL, system, version, code string) (member answer, found bool) {
 	vs := r.GetValueSet(valueSetURL)
 	if vs == nil {
 		// Not held by this registry. A configured provider may still know it —
@@ -876,7 +879,7 @@ func (r *Registry) localAnswer(ctx context.Context, valueSetURL, system, code st
 			return inOrOut(valid), true
 		}
 	}
-	return r.memberOf(vs, system, code), true
+	return r.memberOf(vs, system, version, code), true
 }
 
 // inOrOut is a decided answer.
@@ -1350,7 +1353,10 @@ func (r *Registry) ValidateCodeInCodeSystemContext(ctx context.Context, system, 
 // external systems and for CodeSystems it does not hold.
 func (r *Registry) ResolveCodeInCodeSystem(ctx context.Context, system, code string, opts LookupOptions) (CodeResult, error) {
 	if a, authoritative := r.authorityFor(); authoritative {
-		return a.ResolveCodeInCodeSystem(ctx, system, code, opts)
+		// CodingVersion es solo del camino local: la Authority recibe SystemVersion y nada más.
+		forwarded := opts
+		forwarded.CodingVersion = ""
+		return a.ResolveCodeInCodeSystem(ctx, system, code, forwarded)
 	}
 
 	// A declared Coding.version asks to be checked against that version of the

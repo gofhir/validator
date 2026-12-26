@@ -1,0 +1,29 @@
+{
+ "resourceType": "ValueSet",
+ "id": "vs-two-ed",
+ "url": "http://example.org/fhir/ValueSet/vs-two-ed",
+ "name": "Vstwoed",
+ "status": "active",
+ "compose": {
+  "include": [
+   {
+    "system": "http://example.org/fhir/CodeSystem/cs-ver",
+    "version": "1",
+    "concept": [
+     {
+      "code": "a"
+     }
+    ]
+   },
+   {
+    "system": "http://example.org/fhir/CodeSystem/cs-ver",
+    "version": "2",
+    "concept": [
+     {
+      "code": "c"
+     }
+    ]
+   }
+  ]
+ }
+}
