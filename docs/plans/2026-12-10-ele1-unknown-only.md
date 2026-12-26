@@ -1994,3 +1994,73 @@ recomendación de planes-44 es cerrar #239 sin integrar y registrar la diferenci
 | censo sin el chequeo de descendientes | un destino incompleto sintético |
 
 **Regla 5:** sin nombres nuevos; el paquete base sale del validador. **Dependencias:** ninguna.
+
+### 27.4 Ronda 1 de la serie v14 (Codex, 26-12-2026): no converge, con 3 altas y 2 medias, verificadas
+
+Verificado aquí: `loader.Package.IsCore()` (`loader.go:94`), `GetByType("Element")` en las sombras (`structural.go:582`),
+`WithBasePackages` (`validator.go:140`) y el hijo vacío que se anota antes del descenso (`shape.go:125-132`).
+
+1. **Alta: identidad del paquete base.**
+   - `WithBasePackages` acepta una lista que puede omitir el núcleo o traer varias versiones.
+   - Si un IG reexporta una definición del núcleo y gana la resolución, conserva el `PackageID` del IG.
+2. **Alta: falta un camino en el inventario.** Es `validateShadowContent`, que baja con `GetByType("Element")`. Una
+   especialización que no es del núcleo y gana como `Element` hereda el contexto.
+3. **Alta: la sonda del censo no afirmaba nada.** Cuenta `crOK` y sigue de largo. Codex leyó los packages por su cuenta: 209,
+   206 y 231 definiciones elegibles, y las 55, 58 y 78 referencias completas con los descendientes heredados del tipo.
+4. **Media: `ele-1` con tipo no resuelto.** El hijo vacío se anota en `shape.go` antes de bajar. Si el tipo no se resuelve
+   (`structural.go:883-887`), la marca de B no llega, y `validator.go:1068` da un resultado distinto del de main.
+5. **Media: mutaciones que no aíslan cada condición.**
+   - Sin `PackageID`, A8 sigue excluida por `derivation=constraint`.
+   - Sin la condición de `kind`, A5 sigue excluida por `custom#0.0.0`.
+
+## 28. Plan v15 (26-12-2026): v14 corregido por la ronda 1
+
+Su ronda es la **2 de 3** de la serie v14.
+
+1. **Núcleo por manifiesto, marcado al cargar** (hallazgo 1).
+   - Al cargar un package, el registro marca cada definición con `fromCore = pkg.IsCore()`. `IsCore` lee el `type` del
+     manifiesto (`fhir.core`), así que no hace falta una lista de nombres.
+   - La marca se conserva al clonar el registro.
+   - Una definición es del núcleo si cumple tres condiciones:
+     - `fromCore`;
+     - la `fhirVersion` de su package es la del validador;
+     - hay **un solo** package del núcleo cargado para esa versión.
+   - Si falta el núcleo o hay más de uno, no se borra nada en todo el recorrido.
+   - Una copia reexportada por un IG trae el `PackageID` del IG, así que no es del núcleo y se conserva. Es el lado seguro.
+2. **El estado se calcula al entrar a `validateElement`** (hallazgo 2).
+   - Se mira `idx.sd`, la definición que de verdad se recorre, y no el lugar desde donde se llega.
+   - Un objeto que no es del núcleo sube `ctx.outsideCore` durante su descenso. Eso cubre de una vez:
+     - las sombras (`GetByType("Element")`);
+     - los tipos complejos;
+     - la `contentReference`;
+     - las extensiones.
+   - Los contextos nuevos de recurso (`:767`, `:809`, incluido `Parameters`) copian el contador del ancestro.
+     - Un recurso del núcleo que cuelga de un ancestro que no es del núcleo no borra.
+   - Fixture:
+     - una especialización ajena que gana como `Element`, en `Patient._active`;
+     - se mira el modelo y `Raw`.
+3. **Censo como test real** (hallazgo 3). `TestCoreSpecializationsCensus` afirma sobre el predicado de producción:
+   - 0 ambigüedades;
+   - 0 slices con nombre fuera de `extension` y `modifierExtension`;
+   - para cada `contentReference`, el canónico local, el `ID` y la ruta del destino;
+   - los descendientes completos, incluidos los heredados del tipo del destino.
+   Antes del salto, producción comprueba el canónico local, el `ID` y la ruta. Si algo falla, se congela, como en B.
+   Fixtures:
+   - un destino sintético al que le falta un descendiente;
+   - un canónico ajeno con un `ID` local que coincide.
+4. **`ele-1` alineado con `Normalize`** (hallazgo 4).
+   - Fuera del núcleo y bajo congelado, el hijo se marca como «juzgado por la fuente» en `shape.go`, al anotarlo.
+   - No se espera a bajar, así que un tipo no resuelto queda cubierto.
+   - Test: un elemento con `ele-1` y tipo no resuelto. El veredicto de `ContentJudged` debe ser igual al de main.
+5. **Mutaciones que aíslan cada condición** (hallazgo 5):
+
+| Mutación | Fixture que la aísla |
+|---|---|
+| sin `fromCore` | especialización de recurso con la URL de `Patient`, en un package que no es del núcleo |
+| sin `kind != logical` | especialización lógica dentro de un package del núcleo sintético |
+| sin `derivation` | `constraint` dentro de un package del núcleo sintético |
+| sin «un solo núcleo» | dos packages del núcleo de la misma versión |
+| sin copiar el contador al recurso | un ancestro que no es del núcleo con un recurso del núcleo dentro |
+| sin la marca en `shape.go` | el `ele-1` con tipo no resuelto |
+
+El resto de §27 queda igual.
