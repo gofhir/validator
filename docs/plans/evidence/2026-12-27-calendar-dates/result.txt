@@ -1,0 +1,79 @@
+d0 2021-02-29 go - - - | hl7 e e e << Not a valid date format: '2021-02-29'
+d1 1900-02-29 go - - - | hl7 e e e << Not a valid date format: '1900-02-29'
+d2 2024-04-31 go - - - | hl7 e e e << Not a valid date format: '2024-04-31'
+d3 2000-02-29 go - - - | hl7 - - -  
+d4 2020-02-29 go - - - | hl7 - - -  
+d5 2021 go - - - | hl7 - - -  
+d6 2021-02 go - - - | hl7 - - -  
+d7 2021-02-28 go - - - | hl7 - - -  
+d8 2021-06-31 go - - - | hl7 e e e << Not a valid date format: '2021-06-31'
+d9 2021-12-31 go - - - | hl7 - - -  
+d10 2021-01-32 go e e e | hl7 e e e  Not a valid date format: '2021-01-32'
+d11 2021-00 go e e e | hl7 e e e  Not a valid date format: '2021-00'
+d12 2021-13 go e e e | hl7 e e e  Not a valid date format: '2021-13'
+d13 2021-02-00 go e e e | hl7 e e e  Not a valid date format: '2021-02-00'
+d14 0000 go e e e | hl7 e e e  Not a valid date format: '0000'
+d15 0001 go - - - | hl7 w w w << The value '0001' is outside the range of reasonable years - check for data entry error
+d16 0000-01-01 go e e e | hl7 e e e  Not a valid date format: '0000-01-01'
+d17 0001-01-01 go - - - | hl7 w w w << The value '0001-01-01' is outside the range of reasonable years - check for data entry error
+d18 1000-02-29 go - - - | hl7 w w w << The value '1000-02-29' is outside the range of reasonable years - check for data entry error
+d19 1582-10-10 go - - - | hl7 w w w << The value '1582-10-10' is outside the range of reasonable years - check for data entry error
+d20 1700-02-29 go - - - | hl7 e e e << Not a valid date format: '1700-02-29'
+d21 9999-12-31 go - - - | hl7 w w w << The value '9999-12-31' is outside the range of reasonable years - check for data entry error
+d22 2100-02-29 go - - - | hl7 e e e << Not a valid date format: '2100-02-29'
+d23 2400-02-29 go - - - | hl7 w w w << The value '2400-02-29' is outside the range of reasonable years - check for data entry error
+d24 2021-02-30 go - - - | hl7 e e e << Not a valid date format: '2021-02-30'
+t0 2021-02-29T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '2021-02-29T10:00:00Z'
+t1 1900-02-29T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '1900-02-29T10:00:00Z'
+t2 2024-04-31T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '2024-04-31T10:00:00Z'
+t3 2000-02-29T10:00:00Z go - - - | hl7 - - -  
+t4 2020-02-29T10:00:00Z go - - - | hl7 - - -  
+t5 2021-02-28T10:00:00Z go - - - | hl7 - - -  
+t6 1700-02-29T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '1700-02-29T10:00:00Z'
+t7 2021-02-29 go - - - | hl7 e e e << Not a valid date/time format: '2021-02-29'
+t8 2021-02 go - - - | hl7 - - -  
+t9 2021 go - - - | hl7 - - -  
+t10 2021-02-28T10:00:00+14:00 go - - - | hl7 - - -  
+t11 2021-02-28T10:00:00+14:30 go e e e | hl7 e e e  Not a valid date/time format: '2021-02-28T10:00:00+14:30'
+t12 2021-02-28T10:00:00+15:00 go e e e | hl7 e e e  Not a valid date/time format: '2021-02-28T10:00:00+15:00'
+t13 2021-02-28T10:00:00-12:00 go - - - | hl7 - - -  
+t14 2021-02-28T10:00:00-14:00 go - - - | hl7 - - -  
+t15 2021-02-28T24:00:00Z go e e e | hl7 e e e  Not a valid date/time format: '2021-02-28T24:00:00Z'
+t16 2021-02-28T23:59:60Z go - - - | hl7 - - -  
+t17 2016-12-31T23:59:60Z go - - - | hl7 - - -  
+t18 2021-02-28T10:00:60Z go - - - | hl7 - - -  
+t19 2021-02-29T23:59:60Z go - - - | hl7 e e e << Not a valid date/time format: '2021-02-29T23:59:60Z'
+t20 2021-02-29T10:00:00.123+02:00 go - - - | hl7 e e e << Not a valid date/time format: '2021-02-29T10:00:00.123+02:00'
+t21 2021-02-28T10:00:00.123456789Z go - - - | hl7 - - -  
+t22 2021-02-28T10:00:00.1234567890Z go - - e | hl7 - - e  Element value '2021-02-28T10:00:00.1234567890Z' does not meet dateTime regex '([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[
+t23 2021-02-28T10:00 go e e e | hl7 ee ee ee << If a date has a time, it must have a timezone|Not a valid date/time format: '2021-02-28T10:00'
+t24 2021-02-28T10:00Z go e e e | hl7 e e e  Not a valid date/time format: '2021-02-28T10:00Z'
+t25 2021-02-29T10:00Z go e e e | hl7 e e e  Not a valid date/time format: '2021-02-29T10:00Z'
+t26 2021-02-28T10:00:00 go e e - | hl7 e e e << If a date has a time, it must have a timezone
+i0 2021-02-29T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '2021-02-29T10:00:00Z'
+i1 1900-02-29T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '1900-02-29T10:00:00Z'
+i2 2024-04-31T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '2024-04-31T10:00:00Z'
+i3 2000-02-29T10:00:00Z go - - - | hl7 - - -  
+i4 2020-02-29T10:00:00Z go - - - | hl7 - - -  
+i5 2021-02-28T10:00:00Z go - - - | hl7 - - -  
+i6 1700-02-29T10:00:00Z go - - - | hl7 e e e << Not a valid date/time format: '1700-02-29T10:00:00Z'
+i7 2021-02-28T10:00:00+14:00 go - - - | hl7 - - -  
+i8 2021-02-28T10:00:00+14:30 go e e e | hl7 e e e  Not a valid instant format: '2021-02-28T10:00:00+14:30'
+i9 2021-02-28T10:00:00+15:00 go e e e | hl7 e e e  Not a valid instant format: '2021-02-28T10:00:00+15:00'
+i10 2021-02-28T10:00:00-12:00 go - - - | hl7 - - -  
+i11 2021-02-28T10:00:00-14:00 go - - - | hl7 - - -  
+i12 2021-02-28T24:00:00Z go e e e | hl7 e e e  Not a valid instant format: '2021-02-28T24:00:00Z'
+i13 2021-02-28T23:59:60Z go - - - | hl7 - - -  
+i14 2016-12-31T23:59:60Z go - - - | hl7 - - -  
+i15 2021-02-28T10:00:60Z go - - - | hl7 - - -  
+i16 2021-02-29T23:59:60Z go - - - | hl7 e e e << Not a valid date/time format: '2021-02-29T23:59:60Z'
+i17 2021-02-29T10:00:00.123+02:00 go - - - | hl7 e e e << Not a valid date/time format: '2021-02-29T10:00:00.123+02:00'
+i18 2021-02-28T10:00:00.123456789Z go - - - | hl7 - - -  
+i19 2021-02-28T10:00:00.1234567890Z go - - e | hl7 - - e  Element value '2021-02-28T10:00:00.1234567890Z' does not meet instant regex '([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)-(0[1-9]|1[0-2])-(0[1-9
+i20 2021-02-28T10:00:00 go e e e | hl7 e e e  Not a valid instant format: '2021-02-28T10:00:00'
+m0 10:00:00 go - - - | hl7 - - -  
+m1 24:00:00 go e e e | hl7 e e e  The time '24:00:00' is not a valid time
+m2 23:59:60 go - - - | hl7 - - -  
+m3 10:00:60 go - - - | hl7 - - -  
+m4 10:00 go e e e | hl7 e e e  The time '10:00' is not a valid time
+m5 25:00:00 go e e e | hl7 e e e  The time '25:00:00' is not a valid time

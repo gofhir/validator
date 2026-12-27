@@ -488,7 +488,7 @@ func TestExtractRegexFromSD(t *testing.T) {
 				t.Skipf("StructureDefinition for %s not found", tt.typeName)
 			}
 
-			pattern := extractRegexFromSD(sd)
+			pattern := extractRegex(valueElement(sd))
 			if tt.expectPattern && pattern == "" {
 				t.Errorf("Expected regex pattern for %s but got empty", tt.typeName)
 			}

@@ -4,6 +4,8 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 ## Incremento activo
 
+**27-12-2026, #255, primer PR: fechas que no existen,** [2026-12-27-calendar-dates.md](2026-12-27-calendar-dates.md). Rama `fix/calendar-dates` (worktree `go-validator-wt-versions`, desde `82c78a51`, v2.4.0 publicada). Pasos 1 a 3 hechos (ronda 1 de Codex y ajustes en §5). Paso 4: aprobado por Roberto (27-12). Pasos 5 a 7 hechos (§6), mutaciones 39 de 39. El code review no convergió en la ronda 3; Roberto decidió corregir los dos hallazgos sin cuarta ronda, y está hecho (§7). `make check` y corpus pasan (§8). Commit, push y PR autorizados por Roberto (27-12); falta su decisión sobre el merge.
+
 **Cerrado: #247, un `Unresolved` de un código no marca el value set entero,** mergeado como #252 (`e8d49664`, 27-12-2026); plan [2026-12-27-unresolved-cache-per-query.md](2026-12-27-unresolved-cache-per-query.md). Borrador de issue sin publicar en su §9 (respaldo del binding base que depende del TTL, carreras de `Clone` y del cambio de Authority).
 
 **Cerrado: #249, el binding reenvía la versión del Coding a la Authority,** mergeado como #266 (`b867c5f8`, 27-12-2026); plan [2026-12-26-binding-version-authority.md](2026-12-26-binding-version-authority.md), cierre en §13 y §14. Siguiente frente: lo decide Roberto entre la cola anterior (#199, #217, #208, #206/#207/#202, #200) y la hoja de ruta de #254 ([2026-12-27-validator/](2026-12-27-validator/README.md), issues #253 y #255 a #265).

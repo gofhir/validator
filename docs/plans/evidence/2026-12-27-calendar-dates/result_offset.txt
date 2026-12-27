@@ -1,0 +1,20 @@
+z0 2021Z go e e e | hl7 e e e  Not a valid date/time format: '2021Z'
+z1 2021+ go e e e | hl7 e e e  Not a valid date/time format: '2021+'
+z2 2021- go e e e | hl7 e e e  Not a valid date/time format: '2021-'
+z3 2021+02:00 go e e e | hl7 e e e  Not a valid date/time format: '2021+02:00'
+z4 2021-02Z go e e - | hl7 e e e << Not a valid date/time format: '2021-02Z'
+z5 2021-02+02:00 go e e - | hl7 e e e << Not a valid date/time format: '2021-02+02:00'
+z6 2021-02- go e e - | hl7 e e e << Not a valid date/time format: '2021-02-'
+z7 2021-02-28Z go e e - | hl7 e e e << Not a valid date/time format: '2021-02-28Z'
+z8 2021-02-28+ go e e - | hl7 e e e << Not a valid date/time format: '2021-02-28+'
+z9 2021-02-28- go e e - | hl7 e e e << Not a valid date/time format: '2021-02-28-'
+z10 2021-02-28+02:00 go e e - | hl7 e e e << Not a valid date/time format: '2021-02-28+02:00'
+z11 2021-02-29+02:00 go e e - | hl7 e e e << Not a valid date/time format: '2021-02-29+02:00'
+z12 2021-02-28T10:00:00+ go e e - | hl7 e e e << Not a valid date/time format: '2021-02-28T10:00:00+'
+z13 2021-02-28T10:00:00- go e e - | hl7 e e e << Not a valid date/time format: '2021-02-28T10:00:00-'
+z14 2021-02-28T10:00:00.5+ go e e - | hl7 e e e << Not a valid date/time format: '2021-02-28T10:00:00.5+'
+z15 2021-02-28T10:00:00.5 go e e - | hl7 e e e << If a date has a time, it must have a timezone
+z16 2021-02-29T10:00:00 go e e - | hl7 e e e << If a date has a time, it must have a timezone
+z17 2021-02-28T10:00:00-05:00 go - - - | hl7 - - -  
+z18 2021-02-28T10:00:00Z go - - - | hl7 - - -  
+z19 2021-02-28T10:00:00-00:00 go - - - | hl7 - - -  

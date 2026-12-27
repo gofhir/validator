@@ -25,10 +25,11 @@ const (
 
 // Validator performs primitive type validation of FHIR resources.
 type Validator struct {
-	registry     *registry.Registry
-	walker       *walker.Walker
-	regexCache   map[string]*regexp.Regexp
-	regexCacheMu sync.RWMutex
+	registry *registry.Registry
+	walker   *walker.Walker
+	// formatCache holds what each primitive type's definition asks of its text, by type name
+	formatCache   map[string]typeFormat
+	formatCacheMu sync.RWMutex
 	// idxCache caches element indexes by SD URL
 	idxCache sync.Map // map[string]*elementIndex
 }
@@ -36,9 +37,9 @@ type Validator struct {
 // New creates a new primitive type Validator.
 func New(reg *registry.Registry) *Validator {
 	return &Validator{
-		registry:   reg,
-		walker:     walker.New(reg),
-		regexCache: make(map[string]*regexp.Regexp),
+		registry:    reg,
+		walker:      walker.New(reg),
+		formatCache: make(map[string]typeFormat),
 	}
 }
 
@@ -611,67 +612,90 @@ func jsonTypeName(t jsonType) string {
 	}
 }
 
-// validateStringFormat validates a string value against the regex pattern from the SD.
-func (v *Validator) validateStringFormat(value, typeName, fhirPath string, result *issue.Result) {
-	regex := v.getRegexForType(typeName)
-	if regex == nil {
-		return
-	}
+// validateStringFormat validates a value's text against what the SD of its type asks: the regex
+// pattern and, for dates and times, what a regex cannot check. A value gets one format error. It
+// reports whether the text is valid.
+func (v *Validator) validateStringFormat(value, typeName, fhirPath string, result *issue.Result) bool {
+	format := v.formatOfType(typeName)
 
 	// The regex must match the entire string
-	if !regex.MatchString(value) {
-		result.AddErrorWithID(
-			issue.DiagTypeInvalidFormat,
-			map[string]any{"value": truncateValue(value), "type": typeName},
-			fhirPath,
-		)
+	if (format.regex == nil || format.regex.MatchString(value)) && format.temporal.accepts(value) {
+		return true
 	}
+	result.AddErrorWithID(
+		issue.DiagTypeInvalidFormat,
+		map[string]any{"value": truncateValue(value), "type": typeName},
+		fhirPath,
+	)
+	return false
 }
 
-// getRegexForType returns the compiled regex for a primitive type.
-func (v *Validator) getRegexForType(typeName string) *regexp.Regexp {
-	// Check cache first
-	v.regexCacheMu.RLock()
-	if cached, ok := v.regexCache[typeName]; ok {
-		v.regexCacheMu.RUnlock()
+// typeFormat is what a primitive type's definition asks of its text.
+type typeFormat struct {
+	sd       *registry.StructureDefinition // the definition it was read from
+	regex    *regexp.Regexp                // nil if the definition has none
+	temporal temporalKind
+}
+
+// formatOfType returns the format of a primitive type, cached for its definition: another one
+// loaded later for the same name is read again. A name that is no primitive type, or one with no
+// snapshot yet, asks nothing and is not remembered.
+func (v *Validator) formatOfType(typeName string) typeFormat {
+	sd := v.registry.GetByType(typeName)
+	if sd == nil {
+		return typeFormat{}
+	}
+	v.formatCacheMu.RLock()
+	cached := v.formatCache[typeName]
+	v.formatCacheMu.RUnlock()
+	if cached.sd == sd {
 		return cached
 	}
-	v.regexCacheMu.RUnlock()
 
-	compiled := FormatRegex(v.registry, typeName)
-	if compiled == nil {
-		return nil
+	element := valueElement(sd)
+	if element == nil {
+		return typeFormat{}
 	}
+	format := typeFormat{sd: sd, regex: compileFormat(element), temporal: temporalKindOf(element)}
 
-	// Cache the compiled regex
-	v.regexCacheMu.Lock()
-	v.regexCache[typeName] = compiled
-	v.regexCacheMu.Unlock()
+	v.formatCacheMu.Lock()
+	v.formatCache[typeName] = format
+	v.formatCacheMu.Unlock()
 
-	return compiled
+	return format
 }
 
-// extractRegexFromSD extracts the regex pattern from a primitive type StructureDefinition.
-func extractRegexFromSD(sd *registry.StructureDefinition) string {
-	if sd.Snapshot == nil {
-		return ""
+// valueElement returns the value element of the primitive type sd, `<type>.value`, or nil when sd
+// is no primitive type or its snapshot is not available yet. It never generates the snapshot, which
+// another goroutine may be doing: Tree looks for it under its lock, and an empty tree with no
+// issues is one with no snapshot. Once there, a snapshot is not replaced, so it can be read. The
+// element is looked for by path, as a definition may lack the ids the tree is built from.
+func valueElement(sd *registry.StructureDefinition) *registry.ElementDefinition {
+	if sd == nil || sd.Kind != registry.KindPrimitiveType {
+		return nil
 	}
+	if tree := sd.Tree(); tree.Root() == nil && len(tree.Issues()) == 0 {
+		return nil
+	}
+	elements := sd.Snapshot.Element
+	valuePath := elements[0].Path + ".value"
+	for i := range elements {
+		if elements[i].Path == valuePath {
+			return &elements[i]
+		}
+	}
+	return nil
+}
 
-	valuePath := sd.Type + ".value"
-
-	for _, elem := range sd.Snapshot.Element {
-		if elem.Path == valuePath {
-			// Look for regex extension in the type
-			for _, t := range elem.Type {
-				for _, ext := range t.Extension {
-					if ext.URL == "http://hl7.org/fhir/StructureDefinition/regex" {
-						return ext.ValueString
-					}
-				}
+// extractRegex extracts the regex pattern from the value element of a primitive type.
+func extractRegex(value *registry.ElementDefinition) string {
+	for _, t := range value.Type {
+		for _, ext := range t.Extension {
+			if ext.URL == "http://hl7.org/fhir/StructureDefinition/regex" {
+				return ext.ValueString
 			}
 		}
 	}
-
 	return ""
 }
 
@@ -740,17 +764,13 @@ func (v *Validator) ValidateSinglePrimitive(value any, typeName, fhirPath string
 	}
 
 	// For string-based types, validate regex pattern from SD
-	if actualType == jsonTypeString {
-		strVal, ok := value.(string)
-		if ok {
-			v.validateStringFormat(strVal, typeName, fhirPath, result)
-		}
+	if strVal, ok := value.(string); ok {
+		return v.validateStringFormat(strVal, typeName, fhirPath, result)
 	}
 
 	// For numeric types, validate regex
 	if actualType == jsonTypeNumber && isNumericStringType(typeName) {
-		numStr := formatNumericValue(value, typeName)
-		v.validateStringFormat(numStr, typeName, fhirPath, result)
+		return v.validateStringFormat(formatNumericValue(value, typeName), typeName, fhirPath, result)
 	}
 
 	return true
