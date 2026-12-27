@@ -115,7 +115,9 @@ type LookupOptions struct {
 	//
 	// A code can be valid in one version of a CodeSystem and absent from another,
 	// so a Coding that declares a version is asking to be checked against that
-	// version specifically.
+	// version specifically. An Authority that cannot decide in it answers Unresolved.
+	// For ResolveCodeInValueSet, the Registry may then ask the same question without
+	// version, only to learn whether the ValueSet resolves.
 	SystemVersion string
 
 	// CodingVersion is the Coding's own version, used only by the local evaluation of ValueSet

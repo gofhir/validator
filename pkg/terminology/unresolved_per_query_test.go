@@ -341,7 +341,7 @@ func TestUnresolvedCacheConcurrentUse(t *testing.T) {
 	answers := map[asked]Resolution{}
 	queries := make([]asked, 30)
 	for i := range queries {
-		queries[i] = asked{system: "sys", code: fmt.Sprint(i), valueSet: queryVS}
+		queries[i] = asked{system: "sys", code: fmt.Sprint(i), valueSet: queryVS, version: []string{"", "2"}[i%2]}
 		answers[queries[i]] = []Resolution{Unresolved, Valid, Invalid}[i%3]
 	}
 	r, _ := newQueryRegistry(&queryAuthority{answers: answers})
@@ -352,7 +352,7 @@ func TestUnresolvedCacheConcurrentUse(t *testing.T) {
 			defer wg.Done()
 			for i := range 200 {
 				q := queries[(g+i)%len(queries)]
-				res, err := r.ResolveCodeInValueSet(context.Background(), q.system, q.code, q.valueSet, LookupOptions{})
+				res, err := r.ResolveCodeInValueSet(context.Background(), q.system, q.code, q.valueSet, LookupOptions{SystemVersion: q.version})
 				if err != nil || res.Resolution != answers[q] {
 					t.Errorf("%+v: %v, %v; want %v", q, res.Resolution, err, answers[q])
 					return

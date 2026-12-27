@@ -594,7 +594,7 @@ func (v *Validator) codingInValueSet(ctx context.Context, coding map[string]any,
 
 	// Check ValueSet.
 	res, err := v.termRegistry.ResolveCodeInValueSet(ctx, system, code, binding.ValueSet,
-		terminology.LookupOptions{CodingVersion: version})
+		codingLookup(system, version))
 	if err != nil || res.Resolution == terminology.Unresolved {
 		// Undecidable. Reported at CC level rather than per coding, so a
 		// CodeableConcept with several codings yields one issue.
@@ -607,6 +607,16 @@ func (v *Validator) codingInValueSet(ctx context.Context, coding map[string]any,
 	}
 
 	return terminology.Valid
+}
+
+// codingLookup returns the options of a Coding's membership question. Its version is that of its
+// system's code system (Coding.version), so it is sent as SystemVersion only with a system.
+func codingLookup(system, version string) terminology.LookupOptions {
+	opts := terminology.LookupOptions{CodingVersion: version}
+	if system != "" {
+		opts.SystemVersion = version
+	}
+	return opts
 }
 
 // systemlessCodingInValueSet decide un Coding con código y sin system: no es miembro cuando el value
@@ -716,7 +726,7 @@ func (v *Validator) validateCodingBinding(ctx context.Context, coding map[string
 
 	// Validate against the ValueSet binding
 	res, err := v.termRegistry.ResolveCodeInValueSet(ctx, system, code, binding.ValueSet,
-		terminology.LookupOptions{CodingVersion: version})
+		codingLookup(system, version))
 	if err != nil || res.Resolution == terminology.Unresolved {
 		codeDisplay := code
 		if system != "" {

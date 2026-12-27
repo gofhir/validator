@@ -245,3 +245,120 @@ a aviso. Propuesta, sin revisar todavía:
 - un `Unresolved` con versión no marca el canonical.
 Costo: un value set inexistente, consultado solo con versión, da error y no aviso en el elemento con texto, que es
 lo que `main` da cuando ese elemento va primero.
+
+## 10. Plan v5 (27-12-2026), sobre #247 mergeado (`e8d49664`); reemplaza §8 y la propuesta de §9
+
+Rama `fix/binding-coding-version`.
+
+**Reenvío (`pkg/binding`).** `codingInValueSet` y `validateCodingBinding` envían
+`LookupOptions{SystemVersion: version, CodingVersion: version}` cuando `system != ""`; sin system, solo
+`CodingVersion`, como hoy. Sin Authority, `SystemVersion` no se lee: nada cambia.
+
+**Marca del canonical (`Registry.ResolveCodeInValueSet`).** Un `Unresolved` a una consulta con `SystemVersion` no dice
+si falta esa versión o el value set. Para saberlo, el Registry hace la misma consulta sin versión, que es la que el
+binding hace en `main`:
+- si también queda `Unresolved`, se recuerda la consulta con versión y se marca el canonical, como hoy;
+- si se decide, o da error, se recuerda la consulta con versión y no se marca el canonical.
+
+El veredicto sigue siendo el de la consulta con versión, `Unresolved`: la respuesta sin versión no se usa como
+pertenencia, porque sería la de otra edición.
+
+**Por qué no la propuesta de §9.** Sin marca, un value set inexistente consultado solo con versión daría error, y no
+aviso, en un elemento con solo texto: peor que `main` y que HL7. Con la consulta sin versión, la marca queda como en
+`main` en los dos casos, y `walk.go` no cambia. El respaldo que depende del TTL sigue en el issue aparte.
+
+**Diferencias con `main`, declaradas.**
+- Un Coding con versión se decide en ella, y su veredicto puede cambiar en cualquier sentido. Si la Authority no puede
+  decidir esa versión, un `Invalid` o un `Valid` de otra edición pasa a «sin decidir». Es lo que pide #249.
+- `memberOf`, que ya envía la versión, deja de marcar el canonical por una versión que falta.
+- Una consulta con versión que queda sin decidir cuesta dos llamadas la primera vez.
+
+**Fuera del alcance.** El Provider (sin versión en su interfaz) y los dos defectos del servidor congelado (§3 y §5 del
+plan del contrato): se reportan en su repo.
+
+**Tests.** Authority falsa que registra cada consulta.
+- V1: CodeableConcept y Coding suelto con versión `2`, `*` y una URI: la Authority recibe exactamente esa versión y
+  `CodingVersion` vacía; sin versión, y con `"system": ""` y versión, recibe `""`. Reemplaza a M10.
+- V2: el veredicto del binding sigue la versión (`Valid` en una, `Invalid` en otra), y coincide con `memberOf`, en el
+  validador completo, en R4, R4B y R5, con un CodeSystem cargado aquí en otra versión.
+- V3, Registry: consulta con versión sin decidir y sin versión decidida (`Valid` e `Invalid`): `Unresolved`, y
+  `ResolvesValueSet` true. Las dos sin decidir: false. Error en la segunda: true, y no se propaga.
+- V4: repetir la consulta con versión no cuesta llamadas. Escalonado: la marca no vence antes que la consulta con
+  versión, aunque la consulta sin versión estuviera ya en la caché.
+- V5, validador completo en las tres versiones: el caso de §9 (elemento posterior solo con texto) da error si el value
+  set existe y aviso si no, y con el value set del perfil inexistente y un Coding con versión el binding base informa.
+- V6: `memberOf` sin code tras una versión sin decidir da false si el value set existe.
+
+**Mutaciones.** Quitar cada reenvío; enviar la versión sin system; marcar siempre el canonical con versión; no marcarlo
+nunca; usar la respuesta sin versión como veredicto; propagar su error; marcar con el instante de la consulta sin
+versión; no recordar la consulta con versión.
+
+**Criterio de salida.** Tests y mutaciones, corpus IDENTICAL contra `e8d49664`, `make check`.
+
+## 11. Revisión del plan v5 (Codex, 27-12-2026): 3 altos, 2 medios, 1 bajo; ajustes finales
+
+1. **Alto, rechazado como defecto; se declara.** Un concepto con un coding `Unresolved` sin versión y `Valid` en la suya
+   deja de comprobarse contra el binding base. En `main` se comprobaba solo porque el value set se daba por no
+   encontrado. Ahora la Authority muestra que lo tiene y que el concepto cumple, y «conformar con él es conformar con el
+   base» (`walk.go:79-82`). Es el mismo resultado que `main` da si ese coding es `Valid` sin versión. Si la consulta con
+   versión da error de transporte, no hay marca ni respaldo, como con cualquier error en `main`.
+2. **Alto, rechazado** por el motivo de #247 §5.2: si la marca venciera con la evidencia más vieja, la consulta con
+   versión, todavía en la caché, perdería el respaldo del binding base. La marca renovada solo dice, unos segundos más,
+   que un value set que no se resuelve no se resuelve.
+3. **Alto, aceptado.** Repetir la función entera vuelve a preguntar `Supports`, y una cancelación entre las dos
+   consultas puede marcar el canonical como no soportado. La consulta sin versión:
+   - se busca primero en la caché;
+   - si no está, va directa a la Authority, sin otro `Supports`;
+   - si da error, no se recuerda nada, y la próxima vez se reintentan las dos;
+   - si queda `Unresolved`, se recuerdan las dos consultas y la marca, con el mismo instante.
+4. **Medio, aceptado: se declara y se prueba.** Un slice que se decide por pertenencia a un value set también queda sin
+   decidir si la Authority no conoce la versión, y un `SLICING_CARDINALITY_MAX` pasa a aviso informativo.
+5. **Medio, anterior a la rama, aceptado en los tests.** Dos `Unresolved` no prueban que el value set no exista. V5 y V6
+   se enuncian por lo que responde la Authority, no por si el value set existe.
+6. **Bajo, aceptado.** V1 cubre también la ausencia de `system`. Mutaciones nuevas: la consulta sin versión pierde la
+   pertenencia estricta o el idioma; no usa la caché; repite `Supports`; recuerda algo tras un error.
+
+V3 cuenta `Supports` y consultas por separado, también con TTL 0. **Plan final: §10 con estos ajustes.**
+
+## 12. Pasos 5 a 7 (27-12-2026)
+
+- **Tests antes del cambio.** Fallan, en cada paquete, los que cubren el reenvío y la consulta sin versión; en el
+  validador, los mismos 8 casos en R4, R4B y R5. Los controles que ya pasaban están señalados en los comentarios.
+- **Dos ajustes al revisar la implementación.**
+  - Una consulta sin versión que ya estaba en la caché no se renueva: renovarla podía aplazar sin límite que se
+    volviera a preguntar. La marca del canonical sí lleva el instante nuevo (§11, punto 2).
+  - Con TTL 0 no se hace la consulta sin versión: no hay nada que recordar.
+- **Mutaciones.** Mueren 23 de 23.
+- **Corpus contra `e8d49664`** (`make compare-baseline`): 62 grupos idénticos. Se corrió con el código anterior a las
+  correcciones de la ronda 1, que solo tocan el camino con Authority; el corpus no conecta ninguna.
+
+## 13. Code review (Codex)
+
+**Ronda 1: no converge (3 medios, 2 bajos).**
+1. **Medio, aceptado.** Un `Supports(false)` que llegaba durante la consulta con versión se tomaba por la respuesta a la
+   consulta sin versión, y alargaba la marca. Ahora solo cuenta la consulta recordada (`freshQuery`).
+2. **Medio, aceptado.** Faltaban tests de la cancelación entre las dos consultas y de la concurrencia con versión.
+3. **Medio, anterior a la rama.** `Clone` lee el TTL sin el candado: ya está en el borrador de issue de #247 (§9).
+4. **Bajo, aceptado.** El test del límite no repetía la consulta sin versión.
+5. **Bajo, aceptado.** Tres comentarios imprecisos.
+
+Mutaciones completas tras las correcciones: mueren 27 de 27, con las cuatro que salen de esta ronda.
+
+**Ronda 2: no converge (1 medio, 2 bajos), los tres aceptados.**
+1. **Medio.** Entre leer la consulta sin versión y registrar la otra se soltaba el candado; un cambio del TTL en ese
+   hueco dejaba una marca basada en una respuesta ya borrada. Ahora las dos cosas van en un solo tramo
+   (`settledUnresolved`). No hay test: se probó una carrera de 3000 repeticiones y no detectaba el hueco (0 de 10), así
+   que se quitó. La propiedad se cumple por construcción.
+2. **Bajo.** El test del `Supports(false)` no comprobaba que la consulta sin versión se hiciera.
+3. **Bajo.** El comentario del TTL no decía que la segunda consulta exige la caché activa.
+
+Mutaciones completas sobre el código final: mueren 28 de 28.
+
+**Ronda 3: converge.** Los tres hallazgos de la ronda 2 están corregidos y no hay nuevos. Para el hueco del candado,
+Codex describe un test con `go test -overlay` que reemplaza el mutex; no se agrega: es infraestructura de test nueva
+para una propiedad que se ve en una sola función.
+
+## 14. Cierre (27-12-2026)
+
+`make check` sobre el código final: sale con 0, lint sin avisos, ningún paquete falla (`pkg/validator`, 446 s; 521 s en
+total).
