@@ -199,9 +199,9 @@ type Registry struct {
 
 	// unresolvedMu guards the negative cache below.
 	unresolvedMu sync.Mutex
-	// unresolved marks the canonicals an Authority could not resolve, for some query or
-	// at all. ResolvesValueSet reads any fresh mark; membership skips the Authority only
-	// for one that Supports(false) left.
+	// unresolved marks the canonicals an Authority could not resolve, for some query (one
+	// asked without a SystemVersion) or at all. ResolvesValueSet reads any fresh mark;
+	// membership skips the Authority only for one that Supports(false) left.
 	unresolved map[string]unresolvedMark
 	// unresolvedQueries remembers the queries an Authority answered Unresolved, so that
 	// repeating one costs no round-trip while another one is still asked. It holds at
@@ -263,9 +263,10 @@ func NewRegistry() *Registry {
 // SetUnresolvedCacheTTL bounds how long an Authority's "unresolvable" answer is
 // reused. An Unresolved answer is reused for the same query only (ValueSet, system,
 // code, the LookupOptions sent and strict membership), a false Supports for every
-// code of the canonical. Queries are bounded, so one may be asked again before its
-// TTL. Zero disables the cache, at the cost of one backend call per occurrence of
-// an undecidable code.
+// code of the canonical. With the cache enabled, a new Unresolved answer to a
+// membership question with a SystemVersion costs a second call, without it, unless
+// that one is remembered too (see rememberUnresolved). Queries are bounded, so one may be asked again before its TTL. Zero disables the cache, at the cost of one
+// backend call per occurrence of an undecidable code.
 func (r *Registry) SetUnresolvedCacheTTL(ttl time.Duration) {
 	r.unresolvedMu.Lock()
 	defer r.unresolvedMu.Unlock()
@@ -309,6 +310,12 @@ func (r *Registry) answersUnresolved(q unresolvedQuery) bool {
 	if r.freshMark(q.valueSet) && r.fresh(r.unresolved[q.valueSet].unsupportedAt) {
 		return true
 	}
+	return r.freshQuery(q)
+}
+
+// freshQuery reports whether q itself was recently left undecided, whatever Supports said
+// of its canonical. The caller holds unresolvedMu.
+func (r *Registry) freshQuery(q unresolvedQuery) bool {
 	at, ok := r.unresolvedQueries[q]
 	return ok && r.fresh(at)
 }
@@ -324,23 +331,82 @@ func (r *Registry) markUnsupported(url string) {
 	r.unresolved[url] = unresolvedMark{at: now, unsupportedAt: now}
 }
 
-// markUnresolved records that q was left undecided, and marks its canonical at the
-// same instant, so the mark never expires before the query does. What Supports said of
-// the canonical meanwhile is kept.
-func (r *Registry) markUnresolved(q unresolvedQuery) {
+// rememberUnresolved records that a left q undecided, and marks its canonical unless a shows
+// that it holds it. An Unresolved to a question in a SystemVersion does not say whether that
+// version or the ValueSet is missing, so the same question without version tells: left
+// undecided, the canonical is marked; decided, it is not; failed, nothing is remembered and
+// both are asked next time. Its answer is never used as q's membership, and its error is not
+// q's. Known undecided already, it is neither asked nor renewed, so it is asked again when
+// its own TTL ends. With the cache disabled there is nothing to learn.
+func (r *Registry) rememberUnresolved(ctx context.Context, a Authority, q unresolvedQuery) {
+	if q.opts.SystemVersion == "" {
+		r.recordUnresolved(true, q)
+		return
+	}
+	plain := q
+	plain.opts.SystemVersion = ""
+	if r.settledUnresolved(q, plain) {
+		return
+	}
+	// Supports was just asked about this canonical, and ctx keeps the strictness of q.
+	res, err := a.ResolveCodeInValueSet(ctx, plain.system, plain.code, plain.valueSet, plain.opts)
+	switch {
+	case err != nil:
+	case res.Resolution == Unresolved:
+		r.recordUnresolved(true, q, plain)
+	default:
+		r.recordUnresolved(false, q)
+	}
+}
+
+// settledUnresolved reports whether nothing has to be asked about q: the cache is disabled, or
+// plain, q without version, is known undecided, and then q is recorded. Both under one lock, so
+// that no reset of the cache falls between reading plain and recording q.
+func (r *Registry) settledUnresolved(q, plain unresolvedQuery) bool {
 	r.unresolvedMu.Lock()
 	defer r.unresolvedMu.Unlock()
+	if r.unresolvedTTL <= 0 {
+		return true
+	}
+	if !r.freshQuery(plain) {
+		return false
+	}
+	r.recordUnresolvedLocked(true, q)
+	return true
+}
+
+// recordUnresolved records that queries, all of one canonical, were left undecided and, with
+// mark, marks the canonical at the same instant, so the mark never expires before a query
+// does. What Supports said of the canonical meanwhile is kept.
+func (r *Registry) recordUnresolved(mark bool, queries ...unresolvedQuery) {
+	r.unresolvedMu.Lock()
+	defer r.unresolvedMu.Unlock()
+	r.recordUnresolvedLocked(mark, queries...)
+}
+
+// recordUnresolvedLocked is recordUnresolved for a caller that holds unresolvedMu.
+func (r *Registry) recordUnresolvedLocked(mark bool, queries ...unresolvedQuery) {
 	if r.unresolvedTTL <= 0 {
 		return
 	}
 	now := r.now()
-	mark := r.unresolved[q.valueSet]
-	mark.at = now
-	r.unresolved[q.valueSet] = mark
-	if _, ok := r.unresolvedQueries[q]; !ok && len(r.unresolvedQueries) >= maxUnresolvedQueries {
+	if mark {
+		m := r.unresolved[queries[0].valueSet]
+		m.at = now
+		r.unresolved[queries[0].valueSet] = m
+	}
+	added := 0
+	for _, q := range queries {
+		if _, ok := r.unresolvedQueries[q]; !ok {
+			added++
+		}
+	}
+	if len(r.unresolvedQueries)+added > maxUnresolvedQueries {
 		clear(r.unresolvedQueries)
 	}
-	r.unresolvedQueries[q] = now
+	for _, q := range queries {
+		r.unresolvedQueries[q] = now
+	}
 }
 
 // SetProvider configures an external terminology provider for validating
@@ -847,7 +913,7 @@ func (r *Registry) ResolveCodeInValueSet(ctx context.Context, system, code, valu
 
 		res, err := a.ResolveCodeInValueSet(ctx, system, code, valueSetURL, forwarded)
 		if err == nil && res.Resolution == Unresolved {
-			r.markUnresolved(query)
+			r.rememberUnresolved(ctx, a, query)
 		}
 		return res, err
 	}
@@ -1332,10 +1398,11 @@ func (r *Registry) conceptOf(system, code string) (*CodeSystem, *CodeSystemCode)
 }
 
 // ResolvesValueSet reports whether the value set url names can be resolved here, where membership
-// in it is decided: by the authority, when one decides (it supports it, and neither declined it nor
-// left a query of it undecided within the TTL); otherwise held, or supported by an authority that is
-// not the only source. A provider tells only whether a code is a member, not whether it holds a value
-// set: one is not resolved for it.
+// in it is decided: by the authority, when one decides (it supports it, and within the TTL neither
+// declined it nor left a query of it undecided, one in a SystemVersion counting only when undecided
+// without it too); otherwise held, or supported by an authority that is not the only source. A
+// provider tells only whether a code is a member, not whether it holds a value set: one is not
+// resolved for it.
 func (r *Registry) ResolvesValueSet(ctx context.Context, url string) bool {
 	a, authoritative := r.authorityFor()
 	if authoritative {
