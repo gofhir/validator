@@ -199,11 +199,14 @@ type Registry struct {
 
 	// unresolvedMu guards the negative cache below.
 	unresolvedMu sync.Mutex
-	// unresolved remembers canonicals an Authority reported as unresolvable, so a
-	// resource referencing an unknown ValueSet many times costs one round-trip
-	// rather than one per occurrence. Keyed by canonical URL, which is sound
-	// because "I do not hold this ValueSet" does not vary by code.
-	unresolved map[string]time.Time
+	// unresolved marks the canonicals an Authority could not resolve, for some query or
+	// at all. ResolvesValueSet reads any fresh mark; membership skips the Authority only
+	// for one that Supports(false) left.
+	unresolved map[string]unresolvedMark
+	// unresolvedQueries remembers the queries an Authority answered Unresolved, so that
+	// repeating one costs no round-trip while another one is still asked. It holds at
+	// most maxUnresolvedQueries.
+	unresolvedQueries map[unresolvedQuery]time.Time
 	// unresolvedTTL bounds how long a negative entry is trusted. Short by design:
 	// a host with an authoring API can start holding a ValueSet at any moment, and
 	// this cache has no way to be invalidated from outside. Zero disables it.
@@ -213,9 +216,28 @@ type Registry struct {
 }
 
 // DefaultUnresolvedCacheTTL bounds how long an Authority's "unresolvable" answer
-// is reused. It trades a small staleness window for not issuing one network call
-// per occurrence of an unknown canonical.
+// is reused: Unresolved for the same query, a false Supports for the whole
+// canonical. It trades a small staleness window for not issuing one network call
+// per occurrence.
 const DefaultUnresolvedCacheTTL = 5 * time.Second
+
+// unresolvedMark is when a canonical was last reported unresolvable, for some query or
+// at all, and when Supports last declined it, which holds for every code (zero: never).
+type unresolvedMark struct {
+	at            time.Time
+	unsupportedAt time.Time
+}
+
+// unresolvedQuery identifies a membership question: all that the Authority is sent,
+// and whether membership is strict.
+type unresolvedQuery struct {
+	valueSet, system, code string
+	opts                   LookupOptions
+	strict                 bool
+}
+
+// maxUnresolvedQueries bounds the remembered queries; reaching it forgets them all.
+const maxUnresolvedQueries = 4096
 
 // NewRegistry creates a new terminology Registry.
 func NewRegistry() *Registry {
@@ -231,50 +253,94 @@ func NewRegistry() *Registry {
 		expansionCache:       make(map[*ValueSet]expandedCodes),
 		answerCache:          make(map[memberKey]answer),
 		hierarchyCache:       make(map[*CodeSystem]map[string][]string),
-		unresolved:           make(map[string]time.Time),
+		unresolved:           make(map[string]unresolvedMark),
+		unresolvedQueries:    make(map[unresolvedQuery]time.Time),
 		unresolvedTTL:        DefaultUnresolvedCacheTTL,
 		now:                  time.Now,
 	}
 }
 
 // SetUnresolvedCacheTTL bounds how long an Authority's "unresolvable" answer is
-// reused for the same canonical. Zero disables the cache, at the cost of one
-// backend call per occurrence of an unknown canonical.
+// reused. An Unresolved answer is reused for the same query only (ValueSet, system,
+// code, the LookupOptions sent and strict membership), a false Supports for every
+// code of the canonical. Queries are bounded, so one may be asked again before its
+// TTL. Zero disables the cache, at the cost of one backend call per occurrence of
+// an undecidable code.
 func (r *Registry) SetUnresolvedCacheTTL(ttl time.Duration) {
 	r.unresolvedMu.Lock()
 	defer r.unresolvedMu.Unlock()
 	r.unresolvedTTL = ttl
 	// Drop what was cached under the previous policy rather than let entries
 	// outlive a shortened TTL.
-	r.unresolved = make(map[string]time.Time)
+	clear(r.unresolved)
+	clear(r.unresolvedQueries)
 }
 
-// isKnownUnresolved reports whether url was recently reported unresolvable.
+// fresh reports whether an entry recorded at at is still trusted. The caller holds
+// unresolvedMu.
+func (r *Registry) fresh(at time.Time) bool {
+	return r.now().Sub(at) < r.unresolvedTTL
+}
+
+// isKnownUnresolved reports whether url was recently reported unresolvable, for
+// any query.
 func (r *Registry) isKnownUnresolved(url string) bool {
 	r.unresolvedMu.Lock()
 	defer r.unresolvedMu.Unlock()
-	if r.unresolvedTTL <= 0 {
-		return false
-	}
-	at, ok := r.unresolved[url]
-	if !ok {
-		return false
-	}
-	if r.now().Sub(at) >= r.unresolvedTTL {
+	return r.freshMark(url)
+}
+
+// freshMark reports whether url has a mark still trusted, and drops an expired one. The
+// caller holds unresolvedMu.
+func (r *Registry) freshMark(url string) bool {
+	mark, ok := r.unresolved[url]
+	if ok && !r.fresh(mark.at) {
 		delete(r.unresolved, url)
 		return false
 	}
-	return true
+	return ok
 }
 
-// markUnresolved records that url could not be resolved.
-func (r *Registry) markUnresolved(url string) {
+// answersUnresolved reports whether q is known to have no answer: its canonical is
+// unsupported, or q itself was recently left undecided.
+func (r *Registry) answersUnresolved(q unresolvedQuery) bool {
+	r.unresolvedMu.Lock()
+	defer r.unresolvedMu.Unlock()
+	if r.freshMark(q.valueSet) && r.fresh(r.unresolved[q.valueSet].unsupportedAt) {
+		return true
+	}
+	at, ok := r.unresolvedQueries[q]
+	return ok && r.fresh(at)
+}
+
+// markUnsupported records that Supports declined url.
+func (r *Registry) markUnsupported(url string) {
 	r.unresolvedMu.Lock()
 	defer r.unresolvedMu.Unlock()
 	if r.unresolvedTTL <= 0 {
 		return
 	}
-	r.unresolved[url] = r.now()
+	now := r.now()
+	r.unresolved[url] = unresolvedMark{at: now, unsupportedAt: now}
+}
+
+// markUnresolved records that q was left undecided, and marks its canonical at the
+// same instant, so the mark never expires before the query does. What Supports said of
+// the canonical meanwhile is kept.
+func (r *Registry) markUnresolved(q unresolvedQuery) {
+	r.unresolvedMu.Lock()
+	defer r.unresolvedMu.Unlock()
+	if r.unresolvedTTL <= 0 {
+		return
+	}
+	now := r.now()
+	mark := r.unresolved[q.valueSet]
+	mark.at = now
+	r.unresolved[q.valueSet] = mark
+	if _, ok := r.unresolvedQueries[q]; !ok && len(r.unresolvedQueries) >= maxUnresolvedQueries {
+		clear(r.unresolvedQueries)
+	}
+	r.unresolvedQueries[q] = now
 }
 
 // SetProvider configures an external terminology provider for validating
@@ -298,6 +364,10 @@ func (r *Registry) SetProvider(p Provider) {
 //
 // If a also implements Provider, that narrower port is retained so callers of
 // the older paths keep working.
+//
+// Unresolved answers are cached per query (SetUnresolvedCacheTTL), which does not
+// tell apart other values of the context. An Authority whose answers depend on
+// them (a tenant) needs one registry per view, or a TTL of 0.
 func (r *Registry) SetAuthority(a Authority) {
 	r.providerMu.Lock()
 	defer r.providerMu.Unlock()
@@ -756,29 +826,28 @@ func (r *Registry) ValidateCodeContext(ctx context.Context, valueSetURL, system,
 // extending with.
 func (r *Registry) ResolveCodeInValueSet(ctx context.Context, system, code, valueSetURL string, opts LookupOptions) (CodeResult, error) {
 	if a, authoritative := r.authorityFor(); authoritative {
-		// A canonical the authority just said it cannot resolve will not become
-		// resolvable for the next code in the same resource. Without this, a
-		// misspelled binding URL in a large Bundle costs one round-trip per
-		// occurrence.
-		if r.isKnownUnresolved(valueSetURL) {
+		// CodingVersion es solo del camino local: la Authority recibe SystemVersion y nada más.
+		forwarded := opts
+		forwarded.CodingVersion = ""
+
+		// A query just left undecided is not asked again: without this, a misspelled
+		// binding URL in a large Bundle costs one round-trip per occurrence.
+		query := unresolvedQuery{valueSet: valueSetURL, system: system, code: code, opts: forwarded, strict: strictMembership(ctx)}
+		if r.answersUnresolved(query) {
 			return CodeResult{Resolution: Unresolved}, nil
 		}
 
 		// Supports is the authority's own short-circuit: false means nothing in its
 		// chain could decide this canonical, so asking would spend a round-trip to
-		// learn what it already told us. Remembered like any other unresolvable
-		// answer.
+		// learn what it already told us.
 		if !a.Supports(ctx, valueSetURL) {
-			r.markUnresolved(valueSetURL)
+			r.markUnsupported(valueSetURL)
 			return CodeResult{Resolution: Unresolved}, nil
 		}
 
-		// CodingVersion es solo del camino local: la Authority recibe SystemVersion y nada más.
-		forwarded := opts
-		forwarded.CodingVersion = ""
 		res, err := a.ResolveCodeInValueSet(ctx, system, code, valueSetURL, forwarded)
 		if err == nil && res.Resolution == Unresolved {
-			r.markUnresolved(valueSetURL)
+			r.markUnresolved(query)
 		}
 		return res, err
 	}
@@ -1263,10 +1332,10 @@ func (r *Registry) conceptOf(system, code string) (*CodeSystem, *CodeSystemCode)
 }
 
 // ResolvesValueSet reports whether the value set url names can be resolved here, where membership
-// in it is decided: by the authority, when one decides (it supports it and did not report it
-// unresolvable, which is remembered as ResolveCodeInValueSet remembers it); otherwise held, or
-// supported by an authority that is not the only source. A provider tells only whether a code is a
-// member, not whether it holds a value set: one is not resolved for it.
+// in it is decided: by the authority, when one decides (it supports it, and neither declined it nor
+// left a query of it undecided within the TTL); otherwise held, or supported by an authority that is
+// not the only source. A provider tells only whether a code is a member, not whether it holds a value
+// set: one is not resolved for it.
 func (r *Registry) ResolvesValueSet(ctx context.Context, url string) bool {
 	a, authoritative := r.authorityFor()
 	if authoritative {
@@ -1274,7 +1343,7 @@ func (r *Registry) ResolvesValueSet(ctx context.Context, url string) bool {
 			return false
 		}
 		if !a.Supports(ctx, url) {
-			r.markUnresolved(url)
+			r.markUnsupported(url)
 			return false
 		}
 		return true

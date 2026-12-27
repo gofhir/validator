@@ -373,19 +373,12 @@ func (a codeAuthority) ResolveCodeInCodeSystem(context.Context, string, string, 
 func (a codeAuthority) Supports(context.Context, string) bool { return true }
 
 // F3: un coding indeterminado de un CodeableConcept no puede ocultar a otro miembro, en ningún orden.
-// Limitación conocida: la caché negativa de pkg/terminology (terminology.go:763-778, markUnresolved) se
-// indexa por la URL del value set, y también se marca cuando la Authority responde Unresolved por un
-// solo code; el code siguiente del mismo value set recibe Unresolved sin consultarse. Por eso el orden
-// "unresolved first" se omite; el inverso sí debe pasar.
 func TestFhirpathTermService_MemberOfCodeableConceptUnresolvedDoesNotHideMember(t *testing.T) {
 	const vsURL = "http://example.org/ValueSet/vs-f3"
 	c1 := map[string]any{"system": "http://example.org/cs", "code": "c1"}
 	c2 := map[string]any{"system": "http://example.org/cs", "code": "c2"}
 	for name, list := range map[string][]map[string]any{"unresolved first": {c1, c2}, "unresolved last": {c2, c1}} {
 		t.Run(name, func(t *testing.T) {
-			if name == "unresolved first" {
-				t.Skip("known limitation: pkg/terminology negative cache is keyed by ValueSet URL; see gofhir/validator#247")
-			}
 			reg := terminology.NewRegistry()
 			reg.SetAuthority(codeAuthority{unresolved: map[string]bool{"c1": true}})
 			svc := &fhirpathTermService{termRegistry: reg}

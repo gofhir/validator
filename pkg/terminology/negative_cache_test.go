@@ -34,10 +34,10 @@ func (a *countingAuthority) Supports(context.Context, string) bool { return true
 
 const missingVS = "http://example.org/ValueSet/typo-in-the-profile"
 
-// TestUnresolvedIsCachedPerCanonical is the reason the cache is mandatory: with an
-// optimistic Supports, every occurrence of an unknown canonical would otherwise
+// TestRepeatedUnresolvedQueryIsAskedOnce is the reason the cache is mandatory: with an
+// optimistic Supports, every repetition of an undecidable query would otherwise
 // reach the backend.
-func TestUnresolvedIsCachedPerCanonical(t *testing.T) {
+func TestRepeatedUnresolvedQueryIsAskedOnce(t *testing.T) {
 	r := NewRegistry()
 	a := &countingAuthority{resolution: Unresolved}
 	r.SetAuthority(a)
@@ -54,13 +54,13 @@ func TestUnresolvedIsCachedPerCanonical(t *testing.T) {
 	}
 
 	if a.calls.Load() != 1 {
-		t.Errorf("authority called %d times for the same unknown canonical, want 1", a.calls.Load())
+		t.Errorf("authority called %d times for the same query, want 1", a.calls.Load())
 	}
 }
 
 // TestDecidedAnswersAreNotCached guards against the cache swallowing real
-// verdicts: only "unresolvable" is safe to remember per canonical, because Valid
-// and Invalid depend on the code.
+// verdicts: only "unresolvable" is remembered, for the query that got it or, when
+// Supports declines it, for the canonical.
 func TestDecidedAnswersAreNotCached(t *testing.T) {
 	r := NewRegistry()
 	a := &countingAuthority{resolution: Invalid}
@@ -155,9 +155,9 @@ func TestUnresolvedCacheCanBeDisabled(t *testing.T) {
 	}
 }
 
-// TestUnresolvedCacheIsPerCanonical checks the key: two unknown ValueSets are two
-// entries, not one.
-func TestUnresolvedCacheIsPerCanonical(t *testing.T) {
+// TestUnresolvedCacheTellsCanonicalsApart checks the key: the same code in two unknown
+// ValueSets is two entries, not one.
+func TestUnresolvedCacheTellsCanonicalsApart(t *testing.T) {
 	r := NewRegistry()
 	a := &countingAuthority{resolution: Unresolved}
 	r.SetAuthority(a)
