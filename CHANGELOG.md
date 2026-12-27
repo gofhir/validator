@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.4.1](https://github.com/gofhir/validator/compare/v2.4.0...v2.4.1) (2026-12-27)
+
+
+### Validation results
+
+Validating the same resource can now give errors that 2.4.0 did not report, or stop reporting some. Review any code or tests that depend on exact validation results before upgrading.
+
+* **Dates that do not exist** are reported as `TYPE_INVALID_FORMAT` in `date`, `dateTime` and `instant`: `2021-02-29` or `2021-04-31`. They passed until now. `1000-02-29` is also an error, by the Gregorian calendar; the HL7 validator only warns about it.
+* **In R5, a `dateTime`** has a complete timezone if and only if it has a time, so `2021-02-28T10:00:00` and `2021-02-28Z` are reported as `TYPE_INVALID_FORMAT`. R4 and R4B already reported them.
+* **An absolute reference with an uppercase scheme** (`HTTPS://example.org/Patient/1`) is no longer `REFERENCE_INVALID_FORMAT`. The type of its target is now checked, so one the element does not allow is `REFERENCE_INVALID_TARGET`. The HL7 validator accepts these references except inside a Bundle; here they are accepted there too.
+* **`ValidateSinglePrimitive`** of `pkg/primitive` returns `false` when it reports a format error, as its documentation says. It returned `true`.
+
+
+### Bug Fixes
+
+* **primitive:** reject days that do not exist, and an R5 dateTime with a wrong timezone ([#270](https://github.com/gofhir/validator/issues/270)) ([97ad837](https://github.com/gofhir/validator/commit/97ad8379aca36094d20b27f8f7fedb14a6d1a43e))
+* **reference:** accept an absolute reference whose URL scheme has uppercase letters ([#273](https://github.com/gofhir/validator/issues/273)) ([e3e0c44](https://github.com/gofhir/validator/commit/e3e0c443bcaca4fa6f1e44e920d6d3ea7ed214a5)), closes [#272](https://github.com/gofhir/validator/issues/272)
+
 ## [2.4.0](https://github.com/gofhir/validator/compare/v2.3.0...v2.4.0) (2026-12-27)
 
 
