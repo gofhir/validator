@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.4.0](https://github.com/gofhir/validator/compare/v2.3.0...v2.4.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* **binding:** send a Coding's version to the terminology Authority ([#266](https://github.com/gofhir/validator/issues/266)) ([b867c5f](https://github.com/gofhir/validator/commit/b867c5f8db2901bbd8025220b95981a88d301342)), closes [#249](https://github.com/gofhir/validator/issues/249)
+* **cli:** report the release's version with -v ([#242](https://github.com/gofhir/validator/issues/242)) ([4d933b0](https://github.com/gofhir/validator/commit/4d933b04a104b47e264185d68f47a0a4a9acdac8))
+* **constraint:** evaluate memberOf on a CodeableConcept and on a Coding without system as HL7 does ([6afe529](https://github.com/gofhir/validator/commit/6afe529b09ad2a1a2263510357b098999e0e9269))
+* **constraint:** evaluate memberOf on a CodeableConcept and on a Coding without system as HL7 does ([#250](https://github.com/gofhir/validator/issues/250)) ([6afe529](https://github.com/gofhir/validator/commit/6afe529b09ad2a1a2263510357b098999e0e9269))
+* **structural:** accept the JSON shadow of Resource.id, Element.id and Extension.url, and report extensions on an XML attribute ([#245](https://github.com/gofhir/validator/issues/245)) ([d2c637c](https://github.com/gofhir/validator/commit/d2c637cb362d23373f3ed29703a038c30e1edd54)), closes [#244](https://github.com/gofhir/validator/issues/244)
+* **terminology:** remember an Authority's Unresolved per query, not for the whole ValueSet ([#252](https://github.com/gofhir/validator/issues/252)) ([e8d4966](https://github.com/gofhir/validator/commit/e8d496648683a8e2975e84b32bc5b5c1d11d11e9)), closes [#247](https://github.com/gofhir/validator/issues/247)
+* **terminology:** stop a clause pinned to a loaded version from selecting a Coding of another version ([#251](https://github.com/gofhir/validator/issues/251)) ([69ccb0e](https://github.com/gofhir/validator/commit/69ccb0e784e47a561f74eaf41558edb723d01173)), closes [#248](https://github.com/gofhir/validator/issues/248)
+
+
+### Documentation
+
+* **plans:** record [#249](https://github.com/gofhir/validator/issues/249) as merged and drop a resolved dependency from GO-GAP-011 ([#268](https://github.com/gofhir/validator/issues/268)) ([ed40769](https://github.com/gofhir/validator/commit/ed40769499cdc29599a126f5da76b8f612dbaa8b))
+
 ## [2.3.0](https://github.com/gofhir/validator/compare/v2.2.0...v2.3.0) (2026-12-25)
 
 
