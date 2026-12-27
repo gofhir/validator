@@ -1,0 +1,60 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"github.com/gofhir/fhirpath/funcs"
+	"github.com/gofhir/validator/v2/pkg/logger"
+	"github.com/gofhir/validator/v2/pkg/validator"
+	"os"
+	"sort"
+	"time"
+)
+
+func main() {
+	logger.Disable()
+	funcs.SetTraceLogger(funcs.NullTraceLogger{})
+	ctx := context.Background()
+	t := time.Now()
+	v, err := validator.New()
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("build ms", time.Since(t).Milliseconds())
+	for _, s := range os.Args[1:] {
+		b, err := os.ReadFile("cases/" + s + ".json")
+		if err != nil {
+			panic(err)
+		}
+		n := 200
+		if s == "many" {
+			n = 100
+		}
+		a := make([]int, n)
+		d := make([]int, n)
+		for i := -n / 2; i < n; i++ {
+			t = time.Now()
+			r, err := v.Validate(ctx, b)
+			elapsed := time.Since(t)
+			if err == nil && r.HasErrors() {
+				panic(s)
+			}
+			if err != nil {
+				panic(err)
+			}
+			if i >= 0 {
+				a[i] = int(elapsed)
+				d[i] = int(r.Stats.Duration)
+			}
+			if i == 0 {
+				fmt.Println("result", s, len(r.Issues))
+				for _, x := range r.Issues[:min(6, len(r.Issues))] {
+					fmt.Println(x.Severity, x.Expression, x.Diagnostics)
+				}
+			}
+		}
+		sort.Ints(a)
+		sort.Ints(d)
+		fmt.Println("time", s, a[n/2], a[n*95/100], a[n*99/100], "stats", d[n/2])
+	}
+}
