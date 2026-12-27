@@ -41,11 +41,17 @@ func FHIRTypeOf(t *registry.Type) string {
 // FormatRegex es la expresión regular, anclada, del texto del valor del primitivo typeName, tomada de la extensión
 // `regex` de su definición, o nil si no tiene. Compila cada vez: quien la usa mucho la guarda.
 func FormatRegex(reg *registry.Registry, typeName string) *regexp.Regexp {
-	typeSD := reg.GetByType(typeName)
-	if typeSD == nil || typeSD.Kind != "primitive-type" {
+	element := valueElement(reg.GetByType(typeName))
+	if element == nil {
 		return nil
 	}
-	pattern := extractRegexFromSD(typeSD)
+	return compileFormat(element)
+}
+
+// compileFormat compila la regex que declara value, el elemento del valor de un primitivo, o da nil si no hay o no
+// compila.
+func compileFormat(value *registry.ElementDefinition) *regexp.Regexp {
+	pattern := extractRegex(value)
 	if pattern == "" {
 		return nil
 	}

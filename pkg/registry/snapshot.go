@@ -10,6 +10,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/gofhir/validator/v2/internal/systemtype"
 )
 
 // elementDefinitionURL es la definición del tipo de los elementos de un snapshot (profiling.html: un
@@ -35,7 +37,7 @@ const (
 
 // fhirPathSystemTypes is the prefix of the FHIRPath system types (System.String) a primitive's value
 // element is typed with (structuredefinition.html).
-const fhirPathSystemTypes = "http://hl7.org/fhirpath/System."
+const fhirPathSystemTypes = systemtype.Prefix
 
 // errSnapshotCycle is returned for a StructureDefinition whose snapshot is needed to generate its
 // own: a profile its own elements, directly or through others, declare as their type.
