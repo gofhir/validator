@@ -399,9 +399,8 @@ empty, told apart with `.empty()` twins. They cover R4, R4B and R5 and are recor
   version. We answer false. HL7 answers true in `memberOf()` but reports the code as not in the ValueSet in the binding,
   contradicting itself.
 
-Open dependencies:
+Open dependency:
 - A bare `{"code": x}` cannot be told apart from a code-only Coding until gofhir/fhirpath#294 is fixed.
-- One code's Unresolved answer from an Authority hides other codes of the same ValueSet: gofhir/validator#247.
 
 ---
 
