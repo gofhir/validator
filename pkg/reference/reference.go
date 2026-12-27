@@ -185,13 +185,19 @@ func extractIDFromFullURL(fullURL string) string {
 	return fullURL[lastSlash+1:]
 }
 
+// httpScheme matches the scheme of an http or https URL, which is case-insensitive (RFC 3986 §3.1). Its letters are
+// ASCII: (?i) would also take U+017F (long s) for an "s".
+const httpScheme = `^[Hh][Tt]{2}[Pp][Ss]?://`
+
 // Reference format patterns.
 var (
+	httpSchemePattern = regexp.MustCompile(httpScheme)
+
 	// Relative reference: ResourceType/id or ResourceType/id/_history/vid.
 	relativeRefPattern = regexp.MustCompile(`^[A-Za-z]+/[A-Za-z0-9\-.]+(?:/_history/[A-Za-z0-9\-.]+)?$`)
 
 	// Absolute URL reference (with optional _history/vid).
-	absoluteRefPattern = regexp.MustCompile(`^https?://\S+/[A-Za-z]+/[A-Za-z0-9\-.]+(?:/_history/[A-Za-z0-9\-.]+)?$`)
+	absoluteRefPattern = regexp.MustCompile(httpScheme + `\S+/[A-Za-z]+/[A-Za-z0-9\-.]+(?:/_history/[A-Za-z0-9\-.]+)?$`)
 
 	// Fragment reference (contained resource).
 	// "#" alone is a contained resource's reference to the resource that contains it
@@ -1024,7 +1030,7 @@ func (v *Validator) extractResourceType(ref string) string {
 	}
 
 	// Absolute URL: extract ResourceType from path.
-	if strings.HasPrefix(ref, "http://") || strings.HasPrefix(ref, "https://") {
+	if httpSchemePattern.MatchString(ref) {
 		// Find the last valid resource type in the path.
 		for i := len(parts) - 2; i >= 0; i-- {
 			candidate := parts[i]
