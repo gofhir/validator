@@ -38,7 +38,8 @@ func (r *Registry) Clone() *Registry {
 		provider:             r.provider,
 		authority:            r.authority,
 		authoritative:        r.authoritative,
-		unresolved:           make(map[string]time.Time),
+		unresolved:           make(map[string]unresolvedMark),
+		unresolvedQueries:    make(map[unresolvedQuery]time.Time),
 		unresolvedTTL:        r.unresolvedTTL,
 		now:                  r.now,
 	}

@@ -71,8 +71,8 @@ var sharedAuthorityFixture = sync.OnceValue(func() authorityFixture {
 	)
 	if err == nil {
 		// Subtests retarget the shared authority, and the negative cache would
-		// correctly refuse to ask again for a canonical a previous subtest reported
-		// unresolvable — answering the next one from the cache instead. Disabled here
+		// correctly refuse to repeat a query a previous subtest left
+		// unresolved — answering the next one from the cache instead. Disabled here
 		// so sharing a validator does not leak state between subtests; the cache has
 		// its own tests in pkg/terminology.
 		v.TerminologyRegistry().SetUnresolvedCacheTTL(0)
