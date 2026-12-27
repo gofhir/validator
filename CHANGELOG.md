@@ -3,11 +3,34 @@
 ## [2.4.0](https://github.com/gofhir/validator/compare/v2.3.0...v2.4.0) (2026-12-27)
 
 
+### Validation results
+
+Validating the same resource can now give issues that 2.3.0 did not report, stop reporting some, or report them with another severity. Review any code or tests that depend on exact validation results before upgrading.
+
+For every user:
+
+* **`memberOf()`** now answers true, false or undetermined. It was always false for a CodeableConcept, and it matched a Coding with no `system` against any system. Constraints that call it can change their result.
+* **Versioned ValueSets:** an include or exclude pinned to a loaded CodeSystem version no longer selects a Coding that declares another version. A code accepted until now can be reported as not in the ValueSet, and an excluded one can be accepted.
+* **`_id` and `_url`:** the JSON shadow of `Resource.id`, `Element.id` and `Extension.url` is no longer an unknown element. Extensions on `Element.id` or `Extension.url` are reported with the new `STRUCTURE_EXTENSION_ON_XML_ATTRIBUTE`.
+
+The cases where `memberOf()` differs from the HL7 validator on purpose are listed as D1 to D7 in GO-GAP-011 of `docs/VALIDATION-GAPS.md`.
+
+### If you configure a terminology Authority
+
+* **It now receives `Coding.version`** as `LookupOptions.SystemVersion`, from bindings and from `memberOf()`. When it cannot decide in that version, a binding error becomes the informational `BINDING_UNRESOLVED` (still an error under the `UnresolvedError` policy), and a slice discriminated by a ValueSet is left undecided.
+* **Expect more calls.** An undecided code no longer hides the other codes of its ValueSet, so a ValueSet the Authority does not know costs one call per distinct code instead of one in all. An undecided code with a version costs a second call. Both are remembered for the unresolved cache's TTL.
+
+### API additions
+
+* `terminology.LookupOptions.CodingVersion`: the Coding's own version, for the local evaluation only. An Authority never receives it. Code that builds `LookupOptions` without field names must add them.
+* `registry.ElementDefinition.Representation`, `registry.RepresentationXMLAttr`, `registry.FHIRTypeOf`, `registry.DeclaredFHIRType`, `registry.IsSystemTyped`, and the `Registry` methods `ElementFHIRType`, `ElementRepresentation` and `ResolveTypeCode`.
+* `issue.DiagStructureExtensionOnXMLAttribute`.
+
+
 ### Bug Fixes
 
 * **binding:** send a Coding's version to the terminology Authority ([#266](https://github.com/gofhir/validator/issues/266)) ([b867c5f](https://github.com/gofhir/validator/commit/b867c5f8db2901bbd8025220b95981a88d301342)), closes [#249](https://github.com/gofhir/validator/issues/249)
 * **cli:** report the release's version with -v ([#242](https://github.com/gofhir/validator/issues/242)) ([4d933b0](https://github.com/gofhir/validator/commit/4d933b04a104b47e264185d68f47a0a4a9acdac8))
-* **constraint:** evaluate memberOf on a CodeableConcept and on a Coding without system as HL7 does ([6afe529](https://github.com/gofhir/validator/commit/6afe529b09ad2a1a2263510357b098999e0e9269))
 * **constraint:** evaluate memberOf on a CodeableConcept and on a Coding without system as HL7 does ([#250](https://github.com/gofhir/validator/issues/250)) ([6afe529](https://github.com/gofhir/validator/commit/6afe529b09ad2a1a2263510357b098999e0e9269))
 * **structural:** accept the JSON shadow of Resource.id, Element.id and Extension.url, and report extensions on an XML attribute ([#245](https://github.com/gofhir/validator/issues/245)) ([d2c637c](https://github.com/gofhir/validator/commit/d2c637cb362d23373f3ed29703a038c30e1edd54)), closes [#244](https://github.com/gofhir/validator/issues/244)
 * **terminology:** remember an Authority's Unresolved per query, not for the whole ValueSet ([#252](https://github.com/gofhir/validator/issues/252)) ([e8d4966](https://github.com/gofhir/validator/commit/e8d496648683a8e2975e84b32bc5b5c1d11d11e9)), closes [#247](https://github.com/gofhir/validator/issues/247)
