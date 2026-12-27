@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.1](https://github.com/gofhir/validator/compare/v2.4.0...v2.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **primitive:** reject days that do not exist, and an R5 dateTime with a wrong timezone ([#270](https://github.com/gofhir/validator/issues/270)) ([97ad837](https://github.com/gofhir/validator/commit/97ad8379aca36094d20b27f8f7fedb14a6d1a43e)), closes [#255](https://github.com/gofhir/validator/issues/255)
+* **reference:** accept an absolute reference whose URL scheme has uppercase letters ([#273](https://github.com/gofhir/validator/issues/273)) ([e3e0c44](https://github.com/gofhir/validator/commit/e3e0c443bcaca4fa6f1e44e920d6d3ea7ed214a5)), closes [#272](https://github.com/gofhir/validator/issues/272)
+
 ## [2.4.0](https://github.com/gofhir/validator/compare/v2.3.0...v2.4.0) (2026-12-27)
 
 
