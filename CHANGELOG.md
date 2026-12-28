@@ -3,10 +3,23 @@
 ## [2.4.2](https://github.com/gofhir/validator/compare/v2.4.1...v2.4.2) (2026-12-28)
 
 
+### Validation results
+
+Validating the same resource can now give errors that 2.4.1 did not report, or stop reporting some. Review any code or tests that depend on exact validation results before upgrading.
+
+* **An element the resource's own type does not have** is reported as `STRUCTURE_UNKNOWN_ELEMENT`, even if the profile's snapshot declares it. It passed until now.
+* **Two versions of one profile or type** no longer share the rules of the first one used, so elements accepted or rejected by the wrong version change their result.
+* **Paths:** a resource checked against a profile of a base type, or of another type, reports its errors under its own type (`Patient.id`, not `DomainResource.id`), and the same error is no longer repeated under two paths.
+* **`contentReference`:** false unknown elements are gone when it leads to another definition or to a datatype, or never ends.
+* **Slices of a recursive element** (`Questionnaire.item.item`): when the snapshot lists only some of a slice's children, or none, format errors in the items are now reported.
+
+New in the API: `Registry.InstanceType`.
+
+
 ### Bug Fixes
 
 * **primitive:** check the format of the elements beside a slice ([#277](https://github.com/gofhir/validator/issues/277)) ([b4fed44](https://github.com/gofhir/validator/commit/b4fed4458bd0f0b39a6c342721d0e22f7f30ec65)), closes [#276](https://github.com/gofhir/validator/issues/276)
-* **structural:** keep each definition's own index, and report the elements a resource's type lacks ([#274](https://github.com/gofhir/validator/issues/274)) ([061edf8](https://github.com/gofhir/validator/commit/061edf8cdd212d5ca776b2d29d5a5414d04b86cf)), closes [#255](https://github.com/gofhir/validator/issues/255)
+* **structural:** keep each definition's own index, and report the elements a resource's type lacks ([#274](https://github.com/gofhir/validator/issues/274)) ([061edf8](https://github.com/gofhir/validator/commit/061edf8cdd212d5ca776b2d29d5a5414d04b86cf)), refs [#255](https://github.com/gofhir/validator/issues/255)
 
 ## [2.4.1](https://github.com/gofhir/validator/compare/v2.4.0...v2.4.1) (2026-12-27)
 
