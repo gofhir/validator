@@ -204,7 +204,9 @@ For very large batches (thousands of resources), consider using a worker pool pa
 
 ## Strict Mode
 
-Strict mode treats warnings as errors. This is useful for enforcing higher conformance standards, where any deviation -- even one that would normally produce a warning -- causes the validation to report errors.
+Strict mode reports every warning of the validation result as an error, best practices such as `dom-6` (a resource without narrative) included, so a resource with any warning is invalid. Nothing else of an issue changes, and `information` issues are left as they are.
+
+Warnings about packages or resources that could not be loaded are written to the log, not to the validation result, so strict mode does not cover them.
 
 **CLI:**
 

@@ -179,7 +179,7 @@ gofhir-validator -ig my.org.extensions#1.0.0 resource.json
 ```
 
 {{< callout type="info" >}}
-Las extensiones desconocidas producen **advertencias**, no errores. El recurso aun se valida contra todas las demas reglas. Esto coincide con el enfoque de la especificacion FHIR: las extensiones desconocidas no deben bloquear el procesamiento, pero los implementadores deben estar conscientes de ellas.
+Una extension desconocida en `extension` produce una **advertencia**, o un error en modo estricto (`-strict`). En `modifierExtension` es siempre un **error**, porque puede cambiar el significado del elemento que la contiene. El recurso aun se valida contra todas las demas reglas. Esto coincide con el enfoque de la especificacion FHIR: las extensiones desconocidas que no son modificadoras no deben bloquear el procesamiento, pero los implementadores deben estar conscientes de ellas.
 {{< /callout >}}
 
 ### 9. Advertencias de Terminologia

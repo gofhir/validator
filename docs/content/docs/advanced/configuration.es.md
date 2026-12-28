@@ -204,7 +204,9 @@ Para lotes muy grandes (miles de recursos), considera usar un patron de pool de 
 
 ## Modo Estricto
 
-El modo estricto trata las advertencias como errores. Esto es util para aplicar estandares de conformidad mas altos, donde cualquier desviacion -- incluso una que normalmente produciria una advertencia -- hace que la validacion reporte errores.
+El modo estricto informa como error toda advertencia del resultado de la validacion, incluidas las buenas practicas como `dom-6` (un recurso sin narrativa), por lo que un recurso con cualquier advertencia es invalido. Nada mas del issue cambia, y los issues `information` quedan como estan.
+
+Los avisos sobre paquetes o recursos que no se pudieron cargar van al log, no al resultado de la validacion, asi que el modo estricto no los incluye.
 
 **CLI:**
 

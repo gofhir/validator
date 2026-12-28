@@ -7,6 +7,10 @@ weight: 3
 
 This page shows how to integrate the GoFHIR Validator into your continuous integration and delivery pipelines to catch invalid FHIR resources before they reach production.
 
+{{< callout type="info" >}}
+The pipeline examples (GitHub Actions, the quality gate script, GitLab CI and the Go test) use strict mode: every warning of the validation result is an error, best practices such as `dom-6` (a resource without narrative) included, so a resource with any warning fails the pipeline. `information` issues are unchanged. Warnings about packages that could not be loaded go to the log, not to the result: `-strict` does not cover them.
+{{< /callout >}}
+
 ## GitHub Actions
 
 The following workflow validates all FHIR resources on every push and pull request:
@@ -83,15 +87,16 @@ fi
 
 echo "Validating $# FHIR resource(s)..."
 
-# Run validation and check for failures
-gofhir-validator -output json "$@" | jq -e '[.[] | select(.valid == false)] | length == 0' > /dev/null 2>&1
+# Run validation; the exit code says whether every resource is valid
+results=$(mktemp)
+trap 'rm -f "$results"' EXIT
 
-if [ $? -eq 0 ]; then
+if gofhir-validator -output json -strict -- "$@" > "$results"; then
     echo "All resources passed validation"
     exit 0
 else
     echo "Validation failed. Details:"
-    gofhir-validator -output json "$@" | jq '.[] | select(.valid == false) | {file: .filename, errors: [.issues[] | select(.severity == "error") | .diagnostics]}'
+    jq '.[] | select(.valid == false) | {file: .resource, errors: [.issues[] | select(.severity == "error") | .diagnostics]}' "$results"
     exit 1
 fi
 ```
@@ -222,7 +227,7 @@ var v *validator.Validator
 
 func TestMain(m *testing.M) {
 	var err error
-	v, err = validator.New()
+	v, err = validator.New(validator.WithStrictMode(true))
 	if err != nil {
 		panic(err)
 	}

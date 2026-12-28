@@ -148,7 +148,9 @@ func parseArgs(args []string) (*Config, error) {
 		"checked against the ValueSets and CodeSystems loaded, which is what happens without -tx too.\n"+
 		"A server URL is not supported")
 	fs.BoolVar(&config.NoTerminology, "no-terminology", false, "Skip all terminology and binding validation")
-	fs.BoolVar(&config.Strict, "strict", false, "Treat warnings as errors")
+	fs.BoolVar(&config.Strict, "strict", false, "Report every warning of the validation result as an error, best practices such as dom-6 included.\n"+
+		"Information issues are unchanged; warnings about packages that could not be loaded go to the log\n"+
+		"and are not covered")
 	fs.BoolVar(&config.Quiet, "quiet", false, "Only show errors and warnings")
 	fs.BoolVar(&config.Verbose, "verbose", false, "Show detailed output")
 	fs.BoolVar(&config.ShowVersion, "v", false, "Show version")

@@ -32,7 +32,7 @@ cat resource.json | gofhir-validator -
 | `-package-file` | Archivo(s) de paquete `.tgz` local(es) (separados por coma) | -- |
 | `-package-url` | URL(s) remota(s) de paquete `.tgz` (separadas por coma) | -- |
 | `-output` | Formato de salida: `text` o `json` | `text` |
-| `-strict` | Tratar warnings como errores | `false` |
+| `-strict` | Informar como error toda advertencia del resultado de la validacion | `false` |
 | `-tx` | Servidor de terminologia, como en el HL7 validator: `n/a` para ninguno. Los codigos se validan contra las ValueSets y CodeSystems cargados, igual que sin `-tx`; no se admite la URL de un servidor | -- |
 | `-no-terminology` | Omitir toda la validacion de terminologia y bindings | `false` |
 | `-quiet` | Mostrar solo errores y warnings | `false` |
@@ -45,8 +45,8 @@ cat resource.json | gofhir-validator -
 | Codigo | Significado |
 |--------|-------------|
 | `0` | Valido -- no se encontraron errores |
-| `1` | Invalido -- se encontraron uno o mas errores |
-| `2` | Error del sistema (archivos faltantes, opciones incorrectas, paquete no encontrado) |
+| `1` | Invalido -- se encontraron uno o mas errores --, una entrada que no se pudo leer, o el validador no pudo iniciar |
+| `2` | Opciones incorrectas |
 
 ## Variables de Entorno
 
@@ -175,11 +175,13 @@ gofhir-validator -output json patient.json
 
 ### Modo Estricto
 
-Tratar todos los warnings como errores:
+Informar como error toda advertencia del resultado de la validacion, incluidas las buenas practicas como `dom-6` (un recurso sin narrativa); los issues `information` no cambian:
 
 ```bash
 gofhir-validator -strict patient.json
 ```
+
+Los avisos sobre paquetes que no se pudieron cargar van al log, no al resultado: `-strict` no los incluye y no cambian el codigo de salida.
 
 ### Deshabilitar Validacion de Terminologia
 
