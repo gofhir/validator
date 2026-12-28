@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/gofhir/validator/v2/internal/valueformat"
 	"github.com/gofhir/validator/v2/internal/versionorder"
 	"github.com/gofhir/validator/v2/pkg/issue"
 	fhirprim "github.com/gofhir/validator/v2/pkg/primitive"
@@ -60,7 +61,7 @@ func repeats(resolved *resolvedElement) bool {
 // object (a complex type, a resource, an element whose content is another's), and whether that is
 // known: an element of several types is not, outside a choice.
 func (v *Validator) primitiveKind(resolved *resolvedElement) (primitive, known bool) {
-	if resolved.contentRefPath != "" || v.registry.HoldsResource(resolved.elemDef) {
+	if resolved.elemDef.ContentReference != nil || v.registry.HoldsResource(resolved.elemDef) {
 		return false, true
 	}
 	typeName := resolved.resolvedType
@@ -179,15 +180,40 @@ func (v *Validator) noteJSONKind(data map[string]any, key string, index int, val
 // fhirPathTypes es el prefijo de los códigos de tipo de FHIRPath que algunos elementos declaran (el id de un recurso).
 const fhirPathTypes = "http://hl7.org/fhirpath/"
 
+// numberFormat es la regex del texto de un primitivo numérico y la definición de la que se leyó.
+type numberFormat struct {
+	sd *registry.StructureDefinition
+	re *regexp.Regexp
+}
+
 // formatOf es la regex del texto del primitivo numérico typeName (la extensión regex de su definición), o nil.
+// Vale mientras el tipo sea de la definición de la que se leyó; un tipo sin definición o sin snapshot no se
+// guarda.
 func (v *Validator) formatOf(typeName string) *regexp.Regexp {
-	if cached, ok := v.formats.Load(typeName); ok {
-		re, _ := cached.(*regexp.Regexp)
-		return re
+	sd := v.registry.GetByType(typeName)
+	if sd == nil {
+		return nil
 	}
-	re := fhirprim.FormatRegex(v.registry, typeName)
-	v.formats.Store(typeName, re)
-	return re
+	if cached, ok := v.formats.Load(typeName); ok {
+		if f, _ := cached.(numberFormat); f.sd == sd {
+			return f.re
+		}
+	}
+	format, ok := numberFormatOf(sd)
+	if ok {
+		v.formats.Store(typeName, format)
+	}
+	return format.re
+}
+
+// numberFormatOf lee el formato de sd, y no del tipo por su nombre, que mientras tanto puede haber pasado a ser de
+// otra definición. Es false si sd no tiene snapshot todavía.
+func numberFormatOf(sd *registry.StructureDefinition) (numberFormat, bool) {
+	value := valueformat.Element(sd)
+	if value == nil {
+		return numberFormat{}, false
+	}
+	return numberFormat{sd, valueformat.Regex(value)}, true
 }
 
 // isResource dice si m, un objeto en posición de recurso, es un recurso como lo lee el validador de HL7

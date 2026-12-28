@@ -39,10 +39,11 @@ func TestResourceElementsByDefinition(t *testing.T) {
 			"error TYPE_INVALID_FORMAT @ Bundle.entry[0].resource.birthDate",
 			"warning CONSTRAINT_FAILED @ Bundle.entry[0].resource",
 		}},
-		// A resource validated against a profile of another type: its resourceType is its own.
+		// A resource validated against a profile of another type: its resourceType is its own, and so is the path of
+		// the elements the profile lacks (HL7 7.0.10: Observation.code and Observation.status).
 		{"04_profile_of_other_type", []string{
-			"error STRUCTURE_UNKNOWN_ELEMENT @ Patient.code",
-			"error STRUCTURE_UNKNOWN_ELEMENT @ Patient.status",
+			"error STRUCTURE_UNKNOWN_ELEMENT @ Observation.code",
+			"error STRUCTURE_UNKNOWN_ELEMENT @ Observation.status",
 			"warning CONSTRAINT_FAILED @ Observation",
 		}},
 		// A datatype has no resourceType, though it names the datatype.

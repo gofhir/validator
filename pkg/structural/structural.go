@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/gofhir/validator/v2/internal/defcache"
 	"github.com/gofhir/validator/v2/internal/elementvalues"
 	"github.com/gofhir/validator/v2/internal/objectkeys"
 	"github.com/gofhir/validator/v2/pkg/issue"
@@ -54,9 +55,9 @@ func jsonTypeName(v any) string {
 // Validator performs structural validation of FHIR resources.
 type Validator struct {
 	registry *registry.Registry
-	// idxCache caches element indexes by SD URL for faster repeated lookups
-	idxCache sync.Map // map[string]*elementIndex
-	// formats guarda la regex del texto de cada primitivo numérico, por nombre del tipo (*regexp.Regexp, o nil)
+	// idxCache caches element indexes by StructureDefinition for faster repeated lookups
+	idxCache defcache.Cache[elementIndex]
+	// formats guarda la regex del texto de cada primitivo numérico, por nombre del tipo (numberFormat)
 	formats sync.Map
 }
 
@@ -77,15 +78,22 @@ type elementIndex struct {
 	// choiceTypes maps choice type base paths (without [x]) to their ElementDefinitions
 	// e.g., "Patient.deceased" -> ElementDefinition for "Patient.deceased[x]"
 	choiceTypes map[string]*registry.ElementDefinition
+	// parents son las rutas que tienen hijos en el snapshot: los elementos definidos en línea
+	parents map[string]bool
+}
+
+// typePosition es dónde está, en la definición del tipo del recurso, el objeto que se comprueba contra otra
+// definición: una propiedad que ahí no está es desconocida aunque la otra definición la tenga. El valor cero no
+// comprueba nada: la definición comprobada es la del tipo, o no hay con qué comprobarlo.
+type typePosition struct {
+	idx  *elementIndex
+	path string
 }
 
 // resolvedElement contains the ElementDefinition and the resolved type name (for choice types).
 type resolvedElement struct {
 	elemDef      *registry.ElementDefinition
 	resolvedType string // The actual type code from the SD (e.g., "CodeableConcept", "boolean")
-	// contentRefPath is set when the element has a contentReference (e.g., "#Questionnaire.item")
-	// It contains the resolved path (without the # prefix)
-	contentRefPath string
 }
 
 // validationContext holds context for validation traversal.
@@ -114,20 +122,25 @@ func (c *validationContext) skips(m map[string]any) bool {
 	return c.placeholder != nil && c.placeholder(m)
 }
 
-// buildElementIndex creates an index for fast element lookup from a StructureDefinition.
-func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
+// buildElementIndex creates an index for fast element lookup from a StructureDefinition and its
+// snapshot, which is nil when it has none yet.
+func buildElementIndex(sd *registry.StructureDefinition, snapshot *registry.Snapshot) *elementIndex {
 	idx := &elementIndex{
 		sd:          sd,
 		byPath:      make(map[string]*registry.ElementDefinition),
 		choiceTypes: make(map[string]*registry.ElementDefinition),
+		parents:     make(map[string]bool),
 	}
 
-	if sd.Snapshot == nil {
+	if snapshot == nil {
 		return idx
 	}
 
-	for i := range sd.Snapshot.Element {
-		elem := &sd.Snapshot.Element[i]
+	for i := range snapshot.Element {
+		elem := &snapshot.Element[i]
+		if dot := strings.LastIndexByte(elem.Path, '.'); dot >= 0 && !inSlice(elem.ID) {
+			idx.parents[elem.Path[:dot]] = true
+		}
 		// The element itself, not a slice's: a snapshot lists an element before its slices, whose
 		// elements share its paths and may allow fewer types (a slice of Parameters.parameter whose
 		// value[x] is a boolean leaves another parameter's valueString the element's).
@@ -146,23 +159,78 @@ func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
 	return idx
 }
 
-// getOrBuildIndex returns a cached element index or builds and caches a new one.
-func (v *Validator) getOrBuildIndex(sd *registry.StructureDefinition) *elementIndex {
-	if sd == nil || sd.URL == "" {
-		return buildElementIndex(sd)
-	}
+// inSlice reports whether id, an element's, is under a slice (":name"): the element is a child of the slice, not of
+// the element the slice divides, which shares its path.
+func inSlice(id string) bool {
+	dot := strings.LastIndexByte(id, '.')
+	return dot >= 0 && strings.Contains(id[:dot], ":")
+}
 
-	// Check cache
-	if cached, ok := v.idxCache.Load(sd.URL); ok {
-		if idx, ok := cached.(*elementIndex); ok {
-			return idx
+// getOrBuildIndex returns a cached element index or builds one (defcache).
+func (v *Validator) getOrBuildIndex(sd *registry.StructureDefinition) *elementIndex {
+	return v.idxCache.Get(v.registry, sd, buildElementIndex)
+}
+
+// typePositionOf es la posición, en la definición de su tipo (typeName), de un valor comprobado contra sd. Es el
+// valor cero si sd es la definición del tipo o un modelo lógico, que define sus propios elementos aunque su tipo
+// se llame como otro, o si la del tipo no está o no tiene snapshot: sin evidencia no se afirma que falte un elemento.
+func (v *Validator) typePositionOf(typeName string, sd *registry.StructureDefinition) typePosition {
+	typeSD := v.registry.GetByType(typeName)
+	if typeSD == nil || typeSD == sd || sd.Kind == registry.KindLogical {
+		return typePosition{}
+	}
+	return v.positionIn(v.getOrBuildIndex(typeSD), typeSD.Type)
+}
+
+// positionIn es la posición path de idx, o el valor cero si idx no la tiene.
+func (v *Validator) positionIn(idx *elementIndex, path string) typePosition {
+	if idx.byPath[path] == nil {
+		return typePosition{}
+	}
+	return typePosition{idx, path}
+}
+
+// followReference sigue las contentReference desde def, un elemento de idx, hasta el que define su contenido: uno con
+// hijos en su snapshot, o uno sin contentReference (def mismo si no tiene). El destino puede ser de otra definición,
+// la que nombra el canonical. Es nil si una no resuelve o la cadena no termina.
+func (v *Validator) followReference(idx *elementIndex, def *registry.ElementDefinition) (*elementIndex, *registry.ElementDefinition) {
+	for hops := 0; def.ContentReference != nil && !idx.parents[def.Path]; hops++ {
+		if hops >= registry.MaxContentReferenceHops {
+			return nil, nil
+		}
+		sd, target, _ := v.registry.ContentReferenceTarget(idx.sd, idx.sd.Tree().ByID(def.ID))
+		if target == nil {
+			return nil, nil
+		}
+		if sd != idx.sd {
+			idx = v.getOrBuildIndex(sd)
+		}
+		def = target.Def
+	}
+	return idx, def
+}
+
+// typeContent es la posición en el tipo del contenido de def, un elemento de at cuyo valor es del tipo
+// typeName: el mismo índice si está definido en línea, el del elemento al que apunta su contentReference, o el
+// de su tipo de dato. Es el valor cero cuando no se puede determinar.
+func (v *Validator) typeContent(at typePosition, def *registry.ElementDefinition, typeName string) typePosition {
+	idx, target := v.followReference(at.idx, def)
+	switch {
+	case target == nil:
+		return typePosition{}
+	case idx.parents[target.Path]:
+		return typePosition{idx, target.Path}
+	case target != def:
+		typeName = ""
+		if len(target.Type) == 1 {
+			typeName = target.Type[0].Code
 		}
 	}
-
-	// Build and cache
-	idx := buildElementIndex(sd)
-	v.idxCache.Store(sd.URL, idx)
-	return idx
+	typeSD := v.registry.GetByType(typeName)
+	if typeSD == nil || typeSD.Kind == registry.KindPrimitiveType {
+		return typePosition{}
+	}
+	return v.positionIn(v.getOrBuildIndex(typeSD), typeSD.Type)
 }
 
 // Validate validates the structure of a FHIR resource against its StructureDefinition.
@@ -214,7 +282,8 @@ func (v *Validator) ValidateDataSkipping(data map[string]any, sd *registry.Struc
 	}
 
 	// Validate the root element and all children
-	v.validateElement(data, rootType, rootType, idx, ctx, result)
+	instanceType := v.registry.InstanceType(data, sd)
+	v.validateElement(data, rootType, instanceType, idx, v.typePositionOf(instanceType, sd), ctx, result)
 
 	return result
 }
@@ -277,6 +346,7 @@ func (v *Validator) validateElement(
 	sdPath string, // Path in StructureDefinition (e.g., "Patient.name")
 	fhirPath string, // Path for FHIRPath expression in issues (e.g., "Patient.name[0]")
 	idx *elementIndex,
+	at typePosition, // Position in the definition of the resource's type, when idx is another's
 	ctx *validationContext,
 	result *issue.Result,
 ) {
@@ -297,12 +367,12 @@ func (v *Validator) validateElement(
 		if slices.Contains(discarded, key) {
 			continue
 		}
-		v.validateKey(data, key, sdPath, fhirPath, idx, ctx, result, false)
+		v.validateKey(data, key, sdPath, fhirPath, idx, at, ctx, result, false)
 	}
 }
 
 // validateKey valida key, una propiedad de data. Con shapeOnly, solo su forma: no baja a su contenido.
-func (v *Validator) validateKey(data map[string]any, key, sdPath, fhirPath string, idx *elementIndex, ctx *validationContext, result *issue.Result, shapeOnly bool) {
+func (v *Validator) validateKey(data map[string]any, key, sdPath, fhirPath string, idx *elementIndex, at typePosition, ctx *validationContext, result *issue.Result, shapeOnly bool) {
 	value := data[key]
 	// A resource's own type (json.html#resources), not an element, at the resource's root:
 	// handled separately.
@@ -313,7 +383,7 @@ func (v *Validator) validateKey(data map[string]any, key, sdPath, fhirPath strin
 	// Handle shadow elements (_elementName) for primitive extensions
 	// Per FHIR spec, for any primitive element "foo", there can be "_foo" containing id and extension
 	if strings.HasPrefix(key, "_") {
-		v.validateShadow(data, key, value, sdPath, fhirPath, idx, ctx, result, shapeOnly)
+		v.validateShadow(data, key, value, sdPath, fhirPath, idx, at, ctx, result, shapeOnly)
 		return
 	}
 
@@ -324,20 +394,46 @@ func (v *Validator) validateKey(data map[string]any, key, sdPath, fhirPath strin
 	// Try to find the ElementDefinition
 	resolved := v.resolveElementDefinition(elementSDPath, key, idx)
 
+	// The element of the resource's type, which has to have it too
+	var typeDef *registry.ElementDefinition
+	var typeName string
+	if resolved != nil && at.idx != nil {
+		path := elementSDPath
+		if at.path != sdPath {
+			path = at.path + "." + key
+		}
+		if typeDef, typeName = v.lookupElement(path, key, at.idx); typeDef == nil {
+			resolved = nil
+		}
+	}
+
 	if resolved == nil {
 		// Unknown element - report error
 		result.AddErrorWithID(
 			issue.DiagStructureUnknownElement,
 			map[string]any{"element": key},
-			unknownExpression(key, sdPath, fhirPath, idx),
+			unknownExpression(key, sdPath, fhirPath, idx, at),
 		)
 		return
 	}
 
 	// The value's shape (json.html), then its children, by its type
 	if content, ok := v.checkShape(data, key, value, resolved, elementFHIRPath, ctx, result); ok && !shapeOnly {
-		v.validateChildren(content, resolved, elementSDPath, elementFHIRPath, idx, ctx, result)
+		var inside typePosition
+		if typeDef != nil && hasMembers(content) {
+			inside = v.typeContent(at, typeDef, typeName)
+		}
+		v.validateChildren(content, resolved, elementSDPath, elementFHIRPath, idx, inside, ctx, result)
 	}
+}
+
+// hasMembers dice si value es un objeto o un arreglo: solo en ellos hay propiedades que comprobar.
+func hasMembers(value any) bool {
+	switch value.(type) {
+	case map[string]any, []any:
+		return true
+	}
+	return false
 }
 
 // discardLosingVariants descarta, de data, las alternativas de cada elemento de elección de sdPath que no se leen, como
@@ -396,7 +492,7 @@ func (v *Validator) markLoser(data map[string]any, key, sdPath, fhirPath string,
 	scratch := &validationContext{rootSD: ctx.rootSD, rootIdx: ctx.rootIdx, edits: &edits{}}
 	res := issue.GetPooledResult()
 	defer issue.ReleaseResult(res)
-	v.validateKey(data, key, sdPath, fhirPath, idx, scratch, res, true)
+	v.validateKey(data, key, sdPath, fhirPath, idx, typePosition{}, scratch, res, true)
 	marks := scratch.edits.holders.has(data)
 	for _, x := range scratch.edits.byElement {
 		if !x.wrapped && !x.onlyCoerces() {
@@ -411,12 +507,18 @@ func (v *Validator) markLoser(data map[string]any, key, sdPath, fhirPath string,
 // validateShadow validates key, a "_key" property of data at fhirPath: a primitive's sibling, its
 // shape then its structure (only id and extension), reported at its element, as HL7 does; else an
 // unknown element.
-func (v *Validator) validateShadow(data map[string]any, key string, value any, sdPath, fhirPath string, idx *elementIndex, ctx *validationContext, result *issue.Result, shapeOnly bool) {
+func (v *Validator) validateShadow(data map[string]any, key string, value any, sdPath, fhirPath string, idx *elementIndex, at typePosition, ctx *validationContext, result *issue.Result, shapeOnly bool) {
 	baseKey := key[1:]
 	base := v.shadowedElement(baseKey, sdPath, idx)
+	if base != nil && at.idx != nil {
+		// The resource's type has to have the primitive too
+		if def, typeName := v.lookupElement(at.path+"."+baseKey, baseKey, at.idx); def == nil || !v.takesShadow(def, typeName, at.idx) {
+			base = nil
+		}
+	}
 	if base == nil {
 		// The base element doesn't exist or isn't a primitive
-		result.AddErrorWithID(issue.DiagStructureUnknownElement, map[string]any{"element": key}, unknownExpression(key, sdPath, fhirPath, idx))
+		result.AddErrorWithID(issue.DiagStructureUnknownElement, map[string]any{"element": key}, unknownExpression(key, sdPath, fhirPath, idx, at))
 		return
 	}
 	if _, isArray := data[baseKey].([]any); isArray && !base.elemDef.Repeats() {
@@ -484,10 +586,14 @@ func hasExtension(value any) bool {
 // ("Unrecognized property 'contact.name'" en el padre), y en padre + clave en los demás casos. Una clave
 // no es un nombre si tiene un punto, o si, sin un "_" inicial (la sombra de un primitivo), es
 // exactamente la ruta de un choice ("value[x]", cuya propiedad JSON lleva el tipo). Las claves "" y "_"
-// no cumplen ninguna de las dos condiciones: se informan en padre + clave.
-func unknownExpression(key, sdPath, fhirPath string, idx *elementIndex) string {
+// no cumplen ninguna de las dos condiciones: se informan en padre + clave. La ruta de choice se mira en la
+// definición del tipo del recurso cuando hay posición en ella (at): así sale igual contra cada perfil.
+func unknownExpression(key, sdPath, fhirPath string, idx *elementIndex, at typePosition) string {
 	if strings.Contains(key, ".") {
 		return fhirPath
+	}
+	if at.idx != nil {
+		idx, sdPath = at.idx, at.path
 	}
 	if ed := idx.byPath[sdPath+"."+strings.TrimPrefix(key, "_")]; ed != nil && strings.HasSuffix(ed.Path, "[x]") {
 		return fhirPath
@@ -502,27 +608,33 @@ func unknownExpression(key, sdPath, fhirPath string, idx *elementIndex) string {
 // is one (structuredefinition-fhir-type): a system type that names none has no shadow.
 func (v *Validator) shadowedElement(baseKey, sdPath string, idx *elementIndex) *resolvedElement {
 	resolved := v.resolveElementDefinition(sdPath+"."+baseKey, baseKey, idx)
-	if resolved == nil || resolved.elemDef == nil || len(resolved.elemDef.Type) == 0 {
+	if resolved == nil || !v.takesShadow(resolved.elemDef, resolved.resolvedType, idx) {
 		return nil
 	}
-	typeName := resolved.resolvedType
+	return resolved
+}
+
+// takesShadow reports whether def, an element of idx whose value has the type typeName (or ""), is
+// a primitive, the only elements with a "_" sibling.
+func (v *Validator) takesShadow(def *registry.ElementDefinition, typeName string, idx *elementIndex) bool {
+	if len(def.Type) == 0 {
+		return false
+	}
 	if typeName == "" {
-		typeName = resolved.elemDef.Type[0].Code
+		typeName = def.Type[0].Code
 	}
 	if v.isPrimitiveType(typeName) {
-		return resolved
+		return true
 	}
 	if !strings.HasPrefix(typeName, fhirPathTypes) {
-		return nil
+		return false
 	}
-	node := choiceNode(idx, resolved.elemDef)
+	node := choiceNode(idx, def)
 	if node == nil {
-		return nil
+		return false
 	}
-	if fhirType := v.registry.ElementFHIRType(node); fhirType != "" && v.isPrimitiveType(fhirType) {
-		return resolved
-	}
-	return nil
+	fhirType := v.registry.ElementFHIRType(node)
+	return fhirType != "" && v.isPrimitiveType(fhirType)
 }
 
 // isPrimitiveType returns true if the type is a FHIR primitive type.
@@ -555,7 +667,7 @@ func (v *Validator) validateShadowContent(value any, path, basePath string, ctx 
 			inside(path, basePath)
 			defer delete(ctx.shadowBase, path)
 		}
-		v.validateElement(val, elementSD.Type, path, idx, ctx, result)
+		v.validateElement(val, elementSD.Type, path, idx, typePosition{}, ctx, result)
 	case []any:
 		for i, item := range val {
 			if m, ok := item.(map[string]any); ok {
@@ -563,7 +675,7 @@ func (v *Validator) validateShadowContent(value any, path, basePath string, ctx 
 				if hasShadowKey(m) {
 					inside(at, fmt.Sprintf("%s[%d]", basePath, i))
 				}
-				v.validateElement(m, elementSD.Type, at, idx, ctx, result)
+				v.validateElement(m, elementSD.Type, at, idx, typePosition{}, ctx, result)
 				delete(ctx.shadowBase, at)
 			}
 		}
@@ -578,32 +690,32 @@ func (v *Validator) resolveElementDefinition(
 	elementName string,
 	idx *elementIndex,
 ) *resolvedElement {
+	elemDef, typeName := v.lookupElement(elementPath, elementName, idx)
+	if elemDef == nil {
+		return nil
+	}
+
+	return &resolvedElement{
+		elemDef:      elemDef,
+		resolvedType: typeName,
+	}
+}
+
+// lookupElement is resolveElementDefinition without building a resolvedElement: the element, or nil,
+// and the type its value has, or "".
+func (v *Validator) lookupElement(elementPath, elementName string, idx *elementIndex) (elemDef *registry.ElementDefinition, typeName string) {
 	// 1. Prueba la coincidencia exacta de ruta: la clave nombra el elemento mismo, no una ruta ("contact.name") ni un
 	// choice por su ruta ("value[x]"), que JSON escribe con su tipo (formats.html#choice)
-	if elemDef := idx.byPath[elementPath]; registry.MatchesExactly(elementName, elemDef) {
-		typeName := ""
-		if len(elemDef.Type) == 1 {
-			typeName = elemDef.Type[0].Code
+	if def := idx.byPath[elementPath]; registry.MatchesExactly(elementName, def) {
+		if len(def.Type) == 1 {
+			typeName = def.Type[0].Code
 		}
-
-		// Check if this element uses contentReference (for recursive structures)
-		// e.g., Questionnaire.item.item has contentReference: "#Questionnaire.item"
-		var contentRefPath string
-		if elemDef.ContentReference != nil && *elemDef.ContentReference != "" {
-			// The element it names, "#id" or "[canonical]#id" (ElementDefinition.contentReference)
-			_, contentRefPath, _ = registry.SplitContentReference(*elemDef.ContentReference)
-		}
-
-		return &resolvedElement{
-			elemDef:        elemDef,
-			resolvedType:   typeName,
-			contentRefPath: contentRefPath,
-		}
+		return def, typeName
 	}
 
 	// 2. Try resolving as choice type
 	if !registry.IsElementName(elementName) {
-		return nil
+		return nil, ""
 	}
 	// Look for a choice type whose base matches the beginning of elementName.
 	// Scope to choice types defined as a direct child of elementPath's parent,
@@ -625,17 +737,13 @@ func (v *Validator) resolveElementDefinition(
 			// (formats.html#choice; json.html: los nombres distinguen mayúsculas): un tipo que solo
 			// declara el perfil no existe (#180), y uno que el perfil no permite y la base sí es un
 			// valor de tipo equivocado, que las demás fases comparan con los tipos del perfil
-			matchedType := v.baseChoiceType(idx, choiceElemDef, elementName)
-			if matchedType != "" {
-				return &resolvedElement{
-					elemDef:      choiceElemDef,
-					resolvedType: matchedType,
-				}
+			if matchedType := v.baseChoiceType(idx, choiceElemDef, elementName); matchedType != "" {
+				return choiceElemDef, matchedType
 			}
 		}
 	}
 
-	return nil
+	return nil, ""
 }
 
 // validateChildren validates the children of an element based on its type.
@@ -645,13 +753,14 @@ func (v *Validator) validateChildren(
 	sdPath string,
 	fhirPath string,
 	idx *elementIndex,
+	at typePosition,
 	ctx *validationContext,
 	result *issue.Result,
 ) {
 	switch val := value.(type) {
 	case map[string]any:
 		// Complex element - get the type's StructureDefinition
-		v.validateComplexElement(val, resolved, sdPath, fhirPath, idx, ctx, result)
+		v.validateComplexElement(val, resolved, sdPath, fhirPath, idx, at, ctx, result)
 
 	case []any:
 		// Check if this is a contained resources array
@@ -663,7 +772,7 @@ func (v *Validator) validateChildren(
 		// Array - validate each element
 		for i, item := range val {
 			arrayFHIRPath := fmt.Sprintf("%s[%d]", fhirPath, i)
-			v.validateChildren(item, resolved, sdPath, arrayFHIRPath, idx, ctx, result)
+			v.validateChildren(item, resolved, sdPath, arrayFHIRPath, idx, at, ctx, result)
 		}
 
 	default:
@@ -732,7 +841,7 @@ func (v *Validator) validateContainedResources(contained []any, baseFhirPath str
 
 		// Validate the contained resource against its own SD
 		containedFhirPath := fmt.Sprintf("%s[%d]", baseFhirPath, i)
-		v.validateElement(resourceMap, resourceType, containedFhirPath, containedIdx, containedCtx, result)
+		v.validateElement(resourceMap, resourceType, containedFhirPath, containedIdx, typePosition{}, containedCtx, result)
 	}
 }
 
@@ -771,7 +880,7 @@ func (v *Validator) validateResourceElement(data map[string]any, fhirPath string
 	}
 
 	// Validate the resource against its own SD
-	v.validateElement(data, resourceType, fhirPath, resourceIdx, resourceCtx, result)
+	v.validateElement(data, resourceType, fhirPath, resourceIdx, typePosition{}, resourceCtx, result)
 }
 
 // validateComplexElement validates a complex element against its type's StructureDefinition.
@@ -781,15 +890,21 @@ func (v *Validator) validateComplexElement(
 	sdPath string,
 	fhirPath string,
 	currentIdx *elementIndex, // Index of the current SD (for inline elements)
+	at typePosition,
 	ctx *validationContext,
 	result *issue.Result,
 ) {
 	// Handle contentReference - for recursive structures like Questionnaire.item.item
 	// The contentReference points to another element whose definition should be used
-	if resolved.contentRefPath != "" {
-		// Use the referenced path for looking up child elements
-		// e.g., for Questionnaire.item.item, use Questionnaire.item as the base path
-		v.validateElement(data, resolved.contentRefPath, fhirPath, currentIdx, ctx, result)
+	if resolved.elemDef.ContentReference != nil {
+		idx, target := v.followReference(currentIdx, resolved.elemDef)
+		switch {
+		case target == nil: // The content can't be determined: nothing is said of it
+		case idx.parents[target.Path]:
+			v.validateElement(data, target.Path, fhirPath, idx, at, ctx, result)
+		default:
+			v.validateComplexElement(data, &resolvedElement{elemDef: target}, target.Path, fhirPath, idx, at, ctx, result)
+		}
 		return
 	}
 
@@ -821,7 +936,7 @@ func (v *Validator) validateComplexElement(
 	if typeName == "BackboneElement" || typeName == "Element" {
 		// Use the current SD index (not root) with the current sdPath
 		// This ensures we look up inline elements in the correct SD (e.g., Dosage.doseAndRate.type)
-		v.validateElement(data, sdPath, fhirPath, currentIdx, ctx, result)
+		v.validateElement(data, sdPath, fhirPath, currentIdx, at, ctx, result)
 		return
 	}
 
@@ -834,7 +949,7 @@ func (v *Validator) validateComplexElement(
 	}
 
 	// Check the kind of the type's SD to determine if we should recurse
-	if typeSD.Kind == "primitive-type" {
+	if typeSD.Kind == registry.KindPrimitiveType {
 		// Primitive types don't have children to validate structurally
 		return
 	}
@@ -842,8 +957,13 @@ func (v *Validator) validateComplexElement(
 	// Build element index for the type's SD (cached)
 	typeIdx := v.getOrBuildIndex(typeSD)
 
+	// The type of the resource goes into the same definition: nothing left to compare
+	if at.idx == typeIdx && at.path == typeName {
+		at = typePosition{}
+	}
+
 	// Validate children against the type's SD
-	v.validateElement(data, typeName, fhirPath, typeIdx, ctx, result)
+	v.validateElement(data, typeName, fhirPath, typeIdx, at, ctx, result)
 }
 
 // GetElementsChecked returns the number of elements that were checked.

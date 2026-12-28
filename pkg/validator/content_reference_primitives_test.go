@@ -285,8 +285,10 @@ func crNormalize(issues []string, from, to string) []string {
 // La expectativa es la relación metamórfica, no un resultado guardado: aquí no se escribe ningún nombre
 // de recurso, elemento ni tipo.
 func TestContentReferencePrimitivesMetamorphic(t *testing.T) {
+	t.Parallel()
 	for _, version := range crVersions {
 		t.Run(version, func(t *testing.T) {
+			t.Parallel() // cada versión tiene su validador
 			v := crValidator(t, version)
 			reg := v.Registry()
 			urls := reg.AllURLs()

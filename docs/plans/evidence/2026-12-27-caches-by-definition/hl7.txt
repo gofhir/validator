@@ -1,0 +1,56 @@
+== HL7 7.0.10: evnew, evgone x Evidence|4.3.0
+ --
+    error ['Evidence'] Unrecognized property 'assertion'
+    error ['Evidence.exposureBackground'] This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Evidence|4.3.0
+    error ['Evidence'] Evidence.variableDefinition: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Evidence|4.3.0)
+    warning ['Evidence.status'] ValueSet 'http://hl7.org/fhir/ValueSet/publication-status|4.3.0' not found
+    warning ['Evidence'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+ --
+    error ['Evidence.subtitle'] This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Evidence|4.3.0
+    error ['Evidence.exposureBackground'] This element is not allowed by the profile http://hl7.org/fhir/StructureDefinition/Evidence|4.3.0
+    error ['Evidence'] Evidence.variableDefinition: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Evidence|4.3.0)
+    warning ['Evidence.status'] ValueSet 'http://hl7.org/fhir/ValueSet/publication-status|4.3.0' not found
+    warning ['Evidence'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== HL7 7.0.10: evnew, evgone x evp (derived from Evidence|4.3.0)
+ --
+    error ['Evidence'] Unrecognized property 'assertion'
+    error ['Evidence.exposureBackground'] This element is not allowed by the profile http://example.org/StructureDefinition/evp|1
+    error ['Evidence'] Evidence.variableDefinition: minimum required = 1, but only found 0 (from http://example.org/StructureDefinition/evp|1)
+    warning ['Evidence.status'] ValueSet 'http://hl7.org/fhir/ValueSet/publication-status|4.3.0' not found
+    warning ['Evidence'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+ --
+    error ['Evidence.subtitle'] This element is not allowed by the profile http://example.org/StructureDefinition/evp|1
+    error ['Evidence.exposureBackground'] This element is not allowed by the profile http://example.org/StructureDefinition/evp|1
+    error ['Evidence'] Evidence.variableDefinition: minimum required = 1, but only found 0 (from http://example.org/StructureDefinition/evp|1)
+    warning ['Evidence.status'] ValueSet 'http://hl7.org/fhir/ValueSet/publication-status|4.3.0' not found
+    warning ['Evidence'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== HL7 7.0.10: ad x ActivityDefinition|4.3.0
+ --
+    error ['ActivityDefinition'] Unrecognized property 'subjectCanonical'
+    warning ['ActivityDefinition.status'] ValueSet 'http://hl7.org/fhir/ValueSet/publication-status|4.3.0' not found
+    warning ['ActivityDefinition'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== HL7 7.0.10: ad, no profile
+ --
+    error ['ActivityDefinition'] Unrecognized property 'subjectCanonical'
+    warning ['ActivityDefinition'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== HL7 7.0.10: pat x xtype|1
+ --
+    error ['Patient.birthDate'] Not a valid date format: '2021-13-01'
+    warning ['Patient'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== HL7 7.0.10: obs x xtype|2
+ --
+    error ['Observation.effective.ofType(dateTime)'] Not a valid date/time format: '2021-13-01'
+    warning ['Observation'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    warning ['Observation'] Best Practice Recommendation: In general, all observations should have a subject
+    warning ['Observation'] Best Practice Recommendation: In general, all observations should have a performer
+== HL7 7.0.10: ghost, birthDate as string, explicit
+    error ['Patient'] Unrecognized property 'ghost'
+    error ['Patient.birthDate'] The Profile 'http://example.org/StructureDefinition/ghost|1' definition allows for the type string but found type date
+    error ['Patient.birthDate'] Element value '2021-13-01' does not meet date regex '([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?'
+    warning ['Patient'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+== HL7 7.0.10: ghost, birthDate as string, meta.profile
+    error ['Patient'] Unrecognized property 'ghost'
+    error ['Patient.birthDate'] Not a valid date format: '2021-13-01'
+    warning ['Patient'] Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+    error ['Patient.birthDate'] The Profile 'http://example.org/StructureDefinition/ghost|1' definition allows for the type string but found type date
+    error ['Patient.birthDate'] Element value '2021-13-01' does not meet date regex '([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?'

@@ -5,6 +5,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/gofhir/validator/v2/internal/valueformat"
 	"github.com/gofhir/validator/v2/pkg/loader"
 	"github.com/gofhir/validator/v2/pkg/registry"
 )
@@ -488,12 +489,12 @@ func TestExtractRegexFromSD(t *testing.T) {
 				t.Skipf("StructureDefinition for %s not found", tt.typeName)
 			}
 
-			pattern := extractRegex(valueElement(sd))
-			if tt.expectPattern && pattern == "" {
+			re := valueformat.Regex(valueformat.Element(sd))
+			if tt.expectPattern && re == nil {
 				t.Errorf("Expected regex pattern for %s but got empty", tt.typeName)
 			}
-			if pattern != "" {
-				t.Logf("%s regex: %s", tt.typeName, pattern)
+			if re != nil {
+				t.Logf("%s regex: %s", tt.typeName, re)
 			}
 		})
 	}

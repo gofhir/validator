@@ -1,0 +1,77 @@
+--- a/pkg/structural/structural.go
++++ b/pkg/structural/structural.go
+@@ -94,6 +94,8 @@
+ 	rootSD *registry.StructureDefinition
+ 	// rootIdx is the element index for the root SD
+ 	rootIdx *elementIndex
++	// typeIdx is the index of the type's own definition when the root is checked against another one
++	typeIdx *elementIndex
+ 	// edits, when set, records how the misshapen values leave the instance (Normalize); it is the
+ 	// same for the resources the root holds
+ 	edits *edits
+@@ -153,7 +155,7 @@
+ 	}
+ 
+ 	// Check cache
+-	if cached, ok := v.idxCache.Load(sd.URL); ok {
++	if cached, ok := v.idxCache.Load(sd); ok {
+ 		if idx, ok := cached.(*elementIndex); ok {
+ 			return idx
+ 		}
+@@ -161,7 +163,7 @@
+ 
+ 	// Build and cache
+ 	idx := buildElementIndex(sd)
+-	v.idxCache.Store(sd.URL, idx)
++	v.idxCache.Store(sd, idx)
+ 	return idx
+ }
+ 
+@@ -211,6 +213,9 @@
+ 		rootSD:      sd,
+ 		rootIdx:     idx,
+ 		placeholder: placeholder,
++	}
++	if typeSD := v.registry.GetByType(rootType); typeSD != nil && typeSD != sd {
++		ctx.typeIdx = v.getOrBuildIndex(typeSD)
+ 	}
+ 
+ 	// Validate the root element and all children
+@@ -324,6 +329,9 @@
+ 	// Try to find the ElementDefinition
+ 	resolved := v.resolveElementDefinition(elementSDPath, key, idx)
+ 
++	if ctx.typeIdx != nil && idx == ctx.rootIdx && !v.typeHas(ctx.typeIdx, sdPath, key) {
++		resolved, idx = nil, ctx.typeIdx
++	}
+ 	if resolved == nil {
+ 		// Unknown element - report error
+ 		result.AddErrorWithID(
+@@ -337,7 +345,27 @@
+ 	// The value's shape (json.html), then its children, by its type
+ 	if content, ok := v.checkShape(data, key, value, resolved, elementFHIRPath, ctx, result); ok && !shapeOnly {
+ 		v.validateChildren(content, resolved, elementSDPath, elementFHIRPath, idx, ctx, result)
++	}
++}
++
++func (v *Validator) typeHas(idx *elementIndex, sdPath, key string) bool {
++	if v.resolveElementDefinition(sdPath+"."+key, key, idx) != nil {
++		return true
+ 	}
++	at := ""
++	for _, name := range strings.Split(sdPath, ".") {
++		if at == "" {
++			at = name
++			continue
++		}
++		at += "." + name
++		if ed := idx.byPath[at]; ed != nil && ed.ContentReference != nil {
++			if _, id, ok := registry.SplitContentReference(*ed.ContentReference); ok {
++				at = id
++			}
++		}
++	}
++	return at != sdPath && v.resolveElementDefinition(at+"."+key, key, idx) != nil
+ }
+ 
+ // discardLosingVariants descarta, de data, las alternativas de cada elemento de elección de sdPath que no se leen, como

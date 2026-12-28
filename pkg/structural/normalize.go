@@ -203,7 +203,8 @@ func (v *Validator) normalize(data map[string]any, raw []byte, sd *registry.Stru
 	ctx := &validationContext{rootSD: sd, rootIdx: idx, edits: &edits{}, selecting: selecting}
 	all := issue.GetPooledResult()
 	defer issue.ReleaseResult(all)
-	v.validateElement(data, sd.Type, sd.Type, idx, ctx, all)
+	// sd es la definición del tipo del recurso: no hay otra posición que comprobar
+	v.validateElement(data, sd.Type, sd.Type, idx, typePosition{}, ctx, all)
 	n.empty, n.hadContent = ctx.edits.empties, ctx.edits.holders
 	n.lost = ctx.edits.lost
 	survivors := ctx.edits.settle(data)

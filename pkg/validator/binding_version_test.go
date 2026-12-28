@@ -89,8 +89,10 @@ func bvResources() [][]byte {
 // Ya pasan antes del cambio: en V2, la versión vacía; en V5, "value set not found" y "base
 // binding, everything undecided"; en el slice, "unversioned".
 func TestBindingCodingVersion(t *testing.T) {
+	t.Parallel()
 	for _, version := range []string{"4.0.1", "4.3.0", "5.0.0"} {
 		t.Run(version, func(t *testing.T) {
+			t.Parallel() // cada versión tiene su validador
 			auth := &bvAuthority{}
 			v, err := New(WithVersion(version), WithTerminologyAuthority(auth), WithConformanceResources(bvResources()))
 			if err != nil {
