@@ -32,7 +32,7 @@ cat resource.json | gofhir-validator -
 | `-package-file` | Local `.tgz` package file(s) (comma-separated) | -- |
 | `-package-url` | Remote `.tgz` package URL(s) (comma-separated) | -- |
 | `-output` | Output format: `text` or `json` | `text` |
-| `-strict` | Treat warnings as errors | `false` |
+| `-strict` | Report every warning of the validation result as an error | `false` |
 | `-tx` | Terminology server, as in the HL7 validator: `n/a` for none. Codes are checked against the ValueSets and CodeSystems loaded, as without `-tx`; a server URL is not supported | -- |
 | `-no-terminology` | Skip all terminology and binding validation | `false` |
 | `-quiet` | Only show errors and warnings | `false` |
@@ -45,8 +45,8 @@ cat resource.json | gofhir-validator -
 | Code | Meaning |
 |------|---------|
 | `0` | Valid -- no errors found |
-| `1` | Invalid -- one or more errors found |
-| `2` | System error (missing files, bad options, package not found) |
+| `1` | Invalid -- one or more errors found -- or an input that could not be read, or the validator could not start |
+| `2` | Bad options |
 
 ## Environment Variables
 
@@ -175,11 +175,13 @@ gofhir-validator -output json patient.json
 
 ### Strict Mode
 
-Treat all warnings as errors:
+Report every warning of the validation result as an error, best practices such as `dom-6` (a resource without narrative) included; `information` issues are unchanged:
 
 ```bash
 gofhir-validator -strict patient.json
 ```
+
+Warnings about packages that could not be loaded go to the log, not to the result: `-strict` does not cover them, and they do not change the exit code.
 
 ### Disabling Terminology Validation
 

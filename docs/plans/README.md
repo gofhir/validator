@@ -6,7 +6,9 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 **Cerrado: #272, referencias con el esquema en mayúsculas,** mergeado como #273 (`e3e0c443`, 27-12-2026) y publicado en la **v2.4.1**, con las fechas de #270. HL7 las rechaza dentro de un Bundle; aquí se aceptan (RFC 3986 §3.1).
 
-**28-12-2026, CI: `pkg/validator` en dos trabajos.** Rama `ci/split-validator-tests` (worktree `go-validator-wt-versions`, desde `b4fed445`), PR abierto. El paquete tardó entre 335 y 537 s de los 600 permitidos con casi el mismo código, según el runner. `^Test[A-D]` va en un trabajo y el resto en otro. Después: la versión 2.4.2 (PR #275), cuyas notas deben avisar de los recursos que pasan a dar error y no decir que cierra #255; luego #255: `-strict` con un perfil desconocido, perfiles obligatorios y DELETE.
+**28-12-2026, #255, tercer PR: `-strict`,** [2026-12-28-strict-mode.md](2026-12-28-strict-mode.md). Rama `fix/strict-unknown-profile` (worktree `go-validator-wt-versions`, desde `10f80053`), con PR abierto. La opción nunca se leyó. Roberto decidió subir también las buenas prácticas (§2). Plan v2 aprobado, implementado y con mutaciones (§6). Code review de Codex convergido en 3 rondas. Falta el CI y la autorización para el merge. Quedan de #255: perfiles obligatorios y DELETE.
+
+**Cerrado: v2.4.2,** publicada el 28-12-2026 (#275, `10f80053`) con #274, #277 (#276) y la división de `pkg/validator` en dos trabajos del CI (#278, `^Test[A-D]` y el resto).
 
 **Cerrado: #276, los hijos de un slice ocultan errores de formato de los demás,** mergeado como #277 (`b4fed445`, 28-12-2026); plan [2026-12-28-primitive-slice-children.md](2026-12-28-primitive-slice-children.md).
 

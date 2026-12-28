@@ -179,7 +179,7 @@ gofhir-validator -ig my.org.extensions#1.0.0 resource.json
 ```
 
 {{< callout type="info" >}}
-Unknown extensions produce **warnings**, not errors. The resource is still validated against all other rules. This matches the FHIR specification's approach: unknown extensions should not block processing, but implementers should be aware of them.
+An unknown extension in `extension` produces a **warning**, or an error in strict mode (`-strict`). In `modifierExtension` it is always an **error**, because it can change the meaning of the element that holds it. The resource is still validated against all other rules. This matches the FHIR specification's approach: unknown extensions that are not modifiers should not block processing, but implementers should be aware of them.
 {{< /callout >}}
 
 ### 9. Terminology Warnings

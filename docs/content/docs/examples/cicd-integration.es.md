@@ -7,6 +7,10 @@ weight: 3
 
 Esta pagina muestra como integrar el GoFHIR Validator en tus pipelines de integracion continua y entrega continua para detectar recursos FHIR invalidos antes de que lleguen a produccion.
 
+{{< callout type="info" >}}
+Los ejemplos de pipeline (GitHub Actions, el script de quality gate, GitLab CI y el test de Go) usan el modo estricto: toda advertencia del resultado de la validacion es un error, incluidas las buenas practicas como `dom-6` (un recurso sin narrativa), por lo que un recurso con cualquier advertencia hace fallar el pipeline. Los issues `information` no cambian. Los avisos sobre paquetes que no se pudieron cargar van al log, no al resultado: `-strict` no los incluye.
+{{< /callout >}}
+
 ## GitHub Actions
 
 El siguiente workflow valida todos los recursos FHIR en cada push y pull request:
@@ -83,15 +87,16 @@ fi
 
 echo "Validando $# recurso(s) FHIR..."
 
-# Ejecutar validacion y verificar fallos
-gofhir-validator -output json "$@" | jq -e '[.[] | select(.valid == false)] | length == 0' > /dev/null 2>&1
+# Ejecutar la validacion; el codigo de salida dice si todos los recursos son validos
+results=$(mktemp)
+trap 'rm -f "$results"' EXIT
 
-if [ $? -eq 0 ]; then
+if gofhir-validator -output json -strict -- "$@" > "$results"; then
     echo "Todos los recursos pasaron la validacion"
     exit 0
 else
     echo "Validacion fallida. Detalles:"
-    gofhir-validator -output json "$@" | jq '.[] | select(.valid == false) | {file: .filename, errors: [.issues[] | select(.severity == "error") | .diagnostics]}'
+    jq '.[] | select(.valid == false) | {file: .resource, errors: [.issues[] | select(.severity == "error") | .diagnostics]}' "$results"
     exit 1
 fi
 ```
@@ -222,7 +227,7 @@ var v *validator.Validator
 
 func TestMain(m *testing.M) {
 	var err error
-	v, err = validator.New()
+	v, err = validator.New(validator.WithStrictMode(true))
 	if err != nil {
 		panic(err)
 	}

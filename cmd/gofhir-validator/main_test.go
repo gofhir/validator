@@ -1,6 +1,9 @@
 package main
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -77,4 +80,110 @@ func TestDownloadFlags(t *testing.T) {
 	if c.Registry != "https://example.org/packages" || !c.NoDownload {
 		t.Errorf("registry %q, no-download %v", c.Registry, c.NoDownload)
 	}
+}
+
+// Con -strict, un warning es un error en la salida de texto y en la JSON, y el código de salida es 1; sin él, 0.
+func TestStrictFlagOutputsAndExitCode(t *testing.T) {
+	// Sin narrativa: su único issue es el warning de la buena práctica dom-6.
+	const resource = `{"resourceType":"Patient","active":true}`
+	dir := t.TempDir()
+	const clean = `{"resourceType":"Patient","text":{"status":"generated","div":"<div xmlns=\"http://www.w3.org/1999/xhtml\">x</div>"}}`
+	first, second, last := filepath.Join(dir, "a.json"), filepath.Join(dir, "b.json"), filepath.Join(dir, "c.json")
+	for f, body := range map[string]string{first: resource, second: resource, last: clean} {
+		if err := os.WriteFile(f, []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// capture corre el CLI con args y stdin, y devuelve su salida estándar y su código de salida.
+	capture := func(args []string, stdin string) (string, int) {
+		t.Helper()
+		config, err := parseArgs(append([]string{"-quiet", "-no-terminology", "-no-download"}, args...))
+		if err != nil {
+			t.Fatal(err)
+		}
+		in, out := filepath.Join(dir, "stdin"), filepath.Join(dir, "stdout")
+		if err = os.WriteFile(in, []byte(stdin), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		inFile, err := os.Open(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer inFile.Close()
+		outFile, err := os.Create(out)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer outFile.Close()
+		previousIn, previousOut := os.Stdin, os.Stdout
+		os.Stdin, os.Stdout = inFile, outFile
+		defer func() { os.Stdin, os.Stdout = previousIn, previousOut }()
+		code := run(config)
+		written, err := os.ReadFile(out)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(written), code
+	}
+
+	for _, c := range []struct {
+		name string
+		args []string
+		code int
+		want []string // cada uno, una vez por archivo
+	}{
+		{name: "text, several files", args: []string{"-strict", first, second}, code: 1,
+			want: []string{"Status: INVALID", "Errors: 1, Warnings: 0, Info: 0", "ERROR [invariant]"}},
+		{name: "text without -strict", args: []string{first, second}, code: 0,
+			want: []string{"Status: VALID", "Errors: 0, Warnings: 1, Info: 0", "WARN  [invariant]"}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, code := capture(c.args, "")
+			if code != c.code {
+				t.Errorf("exit code %d, want %d", code, c.code)
+			}
+			for _, w := range c.want {
+				if strings.Count(got, w) != 2 {
+					t.Errorf("want %q twice in:\n%s", w, got)
+				}
+			}
+		})
+	}
+
+	// El último recurso es válido: el código de salida es el del conjunto.
+	t.Run("JSON, stdin, a file and a clean file", func(t *testing.T) {
+		got, code := capture([]string{"-strict", "-output", "json", "-", first, last}, resource)
+		if code != 1 {
+			t.Errorf("exit code %d, want 1", code)
+		}
+		// Un mapa y no ValidationOutput: un campo que falta en la salida no puede pasar por su valor cero.
+		var outputs []map[string]any
+		if err := json.Unmarshal([]byte(got), &outputs); err != nil {
+			t.Fatalf("%v in:\n%s", err, got)
+		}
+		want := []struct {
+			resource   string
+			valid      bool
+			errors     float64
+			severities []string
+		}{{"stdin", false, 1, []string{"error"}}, {first, false, 1, []string{"error"}}, {last, true, 0, nil}}
+		if len(outputs) != len(want) {
+			t.Fatalf("%d outputs, want %d:\n%s", len(outputs), len(want), got)
+		}
+		for i, w := range want {
+			o := outputs[i]
+			var severities []string
+			issues, _ := o["issues"].([]any)
+			for _, is := range issues {
+				fields, _ := is.(map[string]any)
+				severity, _ := fields["severity"].(string)
+				severities = append(severities, severity)
+			}
+			if o["resource"] != w.resource || o["valid"] != w.valid || o["errors"] != w.errors || o["warnings"] != 0.0 || o["info"] != 0.0 ||
+				!slices.Equal(severities, w.severities) {
+				t.Errorf("output %d: %v, want %+v, no warnings and no information", i, o, w)
+			}
+		}
+	})
 }

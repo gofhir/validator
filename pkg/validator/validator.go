@@ -81,7 +81,7 @@ type ConformancePackage struct {
 type Config struct {
 	FHIRVersion          string                   // e.g., "4.0.1", "4.3.0", "5.0.0"
 	Profiles             []string                 // Additional profiles to validate against
-	StrictMode           bool                     // Treat warnings as errors
+	StrictMode           bool                     // Report every warning of the validation result as an error (see WithStrictMode)
 	PackagePath          string                   // Path to FHIR package cache
 	BasePackages         []PackageSpec            // The base packages to load instead of the version's embedded set
 	AdditionalPackages   []PackageSpec            // Additional packages to load (e.g., US Core)
@@ -126,7 +126,10 @@ func WithProfile(profileURL string) Option {
 	}
 }
 
-// WithStrictMode enables strict mode (warnings become errors).
+// WithStrictMode enables strict mode: every warning of a validation result, best practices such
+// as dom-6 included, is reported as an error. Nothing else of the issue changes, and information
+// issues are left as they are. Warnings about packages or resources that could not be loaded go to
+// the log, not to the result, so strict mode does not cover them.
 func WithStrictMode(strict bool) Option {
 	return func(c *Config) {
 		c.StrictMode = strict
@@ -834,6 +837,8 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	// La misma invariante que falla con el mismo texto en una ubicación, como error y como advertencia, queda como error
 	// (entre todos los perfiles validados).
 	result.Issues = constraint.CollapseSeverities(ctx, result.Issues)
+	// Al final y en un solo punto: la elección de slices y perfiles decide con las severidades de cada comprobación.
+	v.applyStrictMode(result.Issues)
 	result.Stats.Duration = time.Since(startTime).Nanoseconds()
 
 	// Located in the source as written: the issues of the shape check name its paths, the others
@@ -849,6 +854,18 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	)
 
 	return resultOrAbort(result, positions.Err())
+}
+
+// applyStrictMode sube a error, con StrictMode, la severidad de cada warning; no toca nada más de los issues.
+func (v *Validator) applyStrictMode(issues []issue.Issue) {
+	if !v.config.StrictMode {
+		return
+	}
+	for i := range issues {
+		if issues[i].Severity == issue.SeverityWarning {
+			issues[i].Severity = issue.SeverityError
+		}
+	}
 }
 
 // resultOrAbort devuelve result o, si el índice de posiciones falló (se le pidió un recurso que no

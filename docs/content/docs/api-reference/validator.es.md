@@ -140,7 +140,7 @@ v, _ := validator.New(
 func WithStrictMode(strict bool) Option
 ```
 
-Cuando se habilita, las advertencias se promueven a errores. Util en pipelines de CI donde se requiere tolerancia cero para cualquier issue.
+Cuando se habilita, toda advertencia del resultado de la validacion se promueve a error, incluidas las buenas practicas como `dom-6`; los issues `information` no cambian. Los avisos sobre paquetes o recursos que no se pudieron cargar van al log y no estan incluidos.
 
 ```go
 v, _ := validator.New(
@@ -360,7 +360,7 @@ La estructura `Config` contiene todos los valores de configuracion establecidos 
 type Config struct {
     FHIRVersion          string                   // e.g., "4.0.1", "4.3.0", "5.0.0"
     Profiles             []string                 // Profiles to validate against
-    StrictMode           bool                     // Treat warnings as errors
+    StrictMode           bool                     // Report every warning of the result as an error
     PackagePath          string                   // Path to FHIR package cache
     BasePackages         []PackageSpec            // Base packages to load instead of the embedded set
     AdditionalPackages   []PackageSpec            // Additional packages to load, with their dependencies
