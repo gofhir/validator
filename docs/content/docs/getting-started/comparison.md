@@ -35,7 +35,7 @@ Both tools follow similar command-line conventions. The table below maps the mos
 | `-output json` | `-output` | Output format |
 | `-tx n/a` | `-tx n/a` | No terminology server: codes are checked against the definitions loaded |
 | `-no-terminology` | -- | Skip all terminology and binding validation |
-| `-strict` | -- | Report every warning of the result as an error, `dom-6` included (`information` is unchanged; package load warnings, which go to the log, are not covered) |
+| `-strict` | -- | Report every warning of the result as an error, `dom-6` included (`information` is unchanged; warnings about missing dependencies and unreadable package files, which go to the log, are not covered) |
 
 ### Examples Side by Side
 

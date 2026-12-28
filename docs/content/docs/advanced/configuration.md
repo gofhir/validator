@@ -39,7 +39,7 @@ The validator uses a built-in logger that writes to stderr. You can control the 
 |-------|-------------|
 | `LevelDebug` | Verbose output including package loading details and registry internals |
 | `LevelInfo` | Startup progress, loaded packages, validation summaries (default) |
-| `LevelWarn` | Warnings about missing packages or profiles |
+| `LevelWarn` | Warnings about missing dependencies or profiles |
 | `LevelError` | Only critical errors |
 | `LevelNone` | Disable all logging |
 
@@ -206,7 +206,7 @@ For very large batches (thousands of resources), consider using a worker pool pa
 
 Strict mode reports every warning of the validation result as an error, best practices such as `dom-6` (a resource without narrative) included, so a resource with any warning is invalid. Nothing else of an issue changes, and `information` issues are left as they are.
 
-Warnings about packages or resources that could not be loaded are written to the log, not to the validation result, so strict mode does not cover them.
+Warnings about missing dependencies and unreadable files of a package are written to the log, not to the validation result, so strict mode does not cover them. A package you ask for that cannot be loaded is not a warning: `New` returns an error.
 
 **CLI:**
 

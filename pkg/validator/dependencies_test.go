@@ -50,10 +50,16 @@ func (p testPackage) install(t *testing.T, cache string) {
 // tgz is the package as a registry serves it.
 func (p testPackage) tgz(t *testing.T) []byte {
 	t.Helper()
+	return tarGz(t, p.files())
+}
+
+// tarGz is the .tgz of the files given.
+func tarGz(t *testing.T, files map[string][]byte) []byte {
+	t.Helper()
 	var buf bytes.Buffer
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
-	for name, data := range p.files() {
+	for name, data := range files {
 		if err := tw.WriteHeader(&tar.Header{Name: name, Mode: 0o600, Size: int64(len(data)), Typeflag: tar.TypeReg}); err != nil {
 			t.Fatal(err)
 		}
@@ -213,16 +219,14 @@ func TestDependenciesOnLoadedPackages(t *testing.T) {
 	}
 }
 
-// A core package of another FHIR version given directly is not loaded either.
+// A core package of another FHIR version given directly is an error: it was asked for.
 func TestOtherCoreGivenIsNotLoaded(t *testing.T) {
-	log := captureLog(t)
+	captureLog(t)
 	cache := dependencyCache(t)
-	v := newWithDependencies(t, cache, WithPackage("acme.core.r5", "5.0.0"))
-	if v.Registry().GetByURL(sdURL("acme.core.r5")) != nil {
-		t.Error("the core package of another FHIR version is loaded")
-	}
-	if !strings.Contains(log.String(), "Package acme.core.r5#5.0.0 is the core package of another FHIR version") {
-		t.Errorf("log:\n%s", log)
+	_, err := New(WithVersion("4.0.1"), WithPackagePath(cache),
+		WithBasePackages(PackageSpec{Name: "acme.core", Version: "4.0.1"}), WithPackage("acme.core.r5", "5.0.0"))
+	if err == nil || !strings.Contains(err.Error(), "acme.core.r5#5.0.0 is the core package of another FHIR version") {
+		t.Errorf("error %v", err)
 	}
 }
 

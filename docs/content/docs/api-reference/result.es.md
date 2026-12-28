@@ -201,7 +201,7 @@ const (
 | `SeverityInformation` | `"information"` | Mensaje informativo, no es un problema |
 
 {{< callout type="info" >}}
-Cuando se establece `WithStrictMode(true)`, toda advertencia del resultado se promueve a error, incluidas las buenas practicas como `dom-6`; los issues `information` no cambian. Los avisos sobre paquetes o recursos que no se pudieron cargar van al log y no estan incluidos. `HasErrors()` retorna `true` tanto para severidades `error` como `fatal` independientemente del modo estricto.
+Cuando se establece `WithStrictMode(true)`, toda advertencia del resultado se promueve a error, incluidas las buenas practicas como `dom-6`; los issues `information` no cambian. Los avisos sobre dependencias que faltan y archivos ilegibles de un paquete van al log y no estan incluidos. `HasErrors()` retorna `true` tanto para severidades `error` como `fatal` independientemente del modo estricto.
 {{< /callout >}}
 
 ---

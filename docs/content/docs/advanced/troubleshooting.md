@@ -11,13 +11,13 @@ This page covers the most common issues encountered when using the GoFHIR Valida
 
 ### 1. Package Not Found
 
-**Symptom:** The validator reports that a required FHIR package cannot be found.
+**Symptom:** The validator does not start because a package you asked for cannot be loaded. The CLI exits with code `2`.
 
 ```text
-failed to load FHIR packages: package hl7.fhir.us.core#6.1.0 not found
+failed to load the requested packages: package hl7.fhir.us.core#6.1.0: it is not in the package cache /home/user/.fhir/packages, and no package registry is set to download it from
 ```
 
-**Solution:** Install the package into your local FHIR cache before running the validator.
+**Solution:** Every package you ask for must load; the error names each one that failed and why. A missing package is downloaded from the package registry by the CLI (unless `-no-download`), and by the library when `WithPackageRegistry` is set. Otherwise, install it into your local FHIR cache before running the validator.
 
 ```bash
 fhir install hl7.fhir.us.core 6.1.0
@@ -26,7 +26,7 @@ fhir install hl7.fhir.us.core 6.1.0
 Alternatively, provide the package directly via a `.tgz` file or URL:
 
 ```bash
-gofhir-validator -ig /path/to/hl7.fhir.us.core-6.1.0.tgz patient.json
+gofhir-validator -package-file /path/to/hl7.fhir.us.core-6.1.0.tgz patient.json
 ```
 
 {{< callout type="tip" >}}
@@ -175,7 +175,7 @@ Unknown extension 'http://example.org/fhir/StructureDefinition/my-extension'
 
 ```bash
 # Load the IG that defines the extension
-gofhir-validator -ig my.org.extensions#1.0.0 resource.json
+gofhir-validator -package my.org.extensions#1.0.0 resource.json
 ```
 
 {{< callout type="info" >}}

@@ -19,6 +19,8 @@ func New(opts ...Option) (*Validator, error)
 
 Crea un nuevo `Validator`. Durante la construccion, el validador carga paquetes FHIR, construye el registro de StructureDefinitions, indexa recursos de terminologia y compila expresiones FHIRPath. Este es el paso costoso -- las llamadas subsecuentes a `Validate` son rapidas.
 
+`New` devuelve un error cuando un paquete que pides (`WithPackage`, `WithPackageTgz`, `WithPackageURL`, `WithPackageData`, `WithConformanceResources`, `WithConformancePackage`) no se puede cargar, o es el núcleo de otra versión de FHIR que la validada. El error nombra cada paquete que falló y conserva su causa para `errors.Is` y `errors.As`. Una dependencia que falta, y un archivo de un paquete que no se puede leer, solo van al log. Un paquete ya cargado en la versión pedida, como uno embebido, no se vuelve a buscar.
+
 La version FHIR por defecto es `4.0.1` (R4). Use `WithVersion` para cambiarla.
 
 ```go
@@ -140,7 +142,7 @@ v, _ := validator.New(
 func WithStrictMode(strict bool) Option
 ```
 
-Cuando se habilita, toda advertencia del resultado de la validacion se promueve a error, incluidas las buenas practicas como `dom-6`; los issues `information` no cambian. Los avisos sobre paquetes o recursos que no se pudieron cargar van al log y no estan incluidos.
+Cuando se habilita, toda advertencia del resultado de la validacion se promueve a error, incluidas las buenas practicas como `dom-6`; los issues `information` no cambian. Los avisos sobre dependencias que faltan y archivos ilegibles de un paquete van al log y no estan incluidos.
 
 ```go
 v, _ := validator.New(
@@ -230,7 +232,7 @@ v, _ := validator.New(
 func WithPackageURL(url string) Option
 ```
 
-Carga un paquete FHIR desde una URL remota de un archivo `.tgz`. El archivo se descarga durante la construccion. Se puede llamar multiples veces.
+Carga un paquete FHIR desde una URL remota de un archivo `.tgz`. El archivo se descarga durante la construccion. Los errores, el log y la ruta del paquete cargado muestran solo el esquema, el host y la ruta de la URL, nunca su usuario, contraseña ni query. Se puede llamar multiples veces.
 
 ```go
 v, _ := validator.New(

@@ -24,13 +24,13 @@ cat resource.json | gofhir-validator -
 | Opcion | Descripcion | Default |
 |--------|-------------|---------|
 | `-version` | Version de FHIR (`4.0.1`, `4.3.0`, `5.0.0`) | `4.0.1` |
-| `-ig` | URL(s) de perfil contra los cuales validar (separados por coma) | -- |
-| `-package` | Paquete(s) FHIR adicional(es) a cargar desde el cache (`name#version`), con los paquetes de los que depende | -- |
+| `-ig` | URL(s) de perfil contra los cuales validar (separados por coma, repetible) | -- |
+| `-package` | Paquete(s) FHIR adicional(es) a cargar desde el cache (`name#version`, separados por coma, repetible), con los paquetes de los que depende | -- |
 | `-package-registry` | Registro de paquetes desde el que se descargan los paquetes que faltan en el cache | `https://packages.fhir.org` |
 | `-no-download` | No descargar paquetes: una dependencia que falta en el cache se informa y no se carga | `false` |
-| `-base-package` | Paquete(s) base a cargar desde el cache en lugar de los embebidos para la versión (`name#version`, separados por coma) | el núcleo, la terminología y las extensiones embebidos |
-| `-package-file` | Archivo(s) de paquete `.tgz` local(es) (separados por coma) | -- |
-| `-package-url` | URL(s) remota(s) de paquete `.tgz` (separadas por coma) | -- |
+| `-base-package` | Paquete(s) base a cargar desde el cache en lugar de los embebidos para la versión (`name#version`, separados por coma, repetible) | el núcleo, la terminología y las extensiones embebidos |
+| `-package-file` | Archivo(s) de paquete `.tgz` local(es) (separados por coma, repetible) | -- |
+| `-package-url` | URL(s) remota(s) de paquete `.tgz` (separadas por coma, repetible) | -- |
 | `-output` | Formato de salida: `text` o `json` | `text` |
 | `-strict` | Informar como error toda advertencia del resultado de la validacion | `false` |
 | `-tx` | Servidor de terminologia, como en el HL7 validator: `n/a` para ninguno. Los codigos se validan contra las ValueSets y CodeSystems cargados, igual que sin `-tx`; no se admite la URL de un servidor | -- |
@@ -45,8 +45,8 @@ cat resource.json | gofhir-validator -
 | Codigo | Significado |
 |--------|-------------|
 | `0` | Valido -- no se encontraron errores |
-| `1` | Invalido -- se encontraron uno o mas errores --, una entrada que no se pudo leer, o el validador no pudo iniciar |
-| `2` | Opciones incorrectas |
+| `1` | Invalido -- se encontraron uno o mas errores --, o una entrada que no se pudo leer |
+| `2` | No se pudo validar: opciones incorrectas, o el validador no pudo iniciar (por ejemplo, un paquete que no se puede cargar) |
 
 ## Variables de Entorno
 
@@ -130,6 +130,10 @@ Los paquetes de los que depende un paquete (las `dependencies` de su `package.js
 
 Se pueden cargar varias versiones de un paquete, por ejemplo una guía que depende de un paquete de terminología más antiguo que el base. Un canónico que indica versión resuelve a esa versión; uno que no la indica resuelve a la mayor versión cargada entre las definiciones escritas para la versión de FHIR validada. Los paquetes núcleo de R4 y R4B traen copias de los CodeSystem y ValueSet de HL7 Terminology, versionadas como la versión de FHIR (`4.0.1`): si el paquete de HL7 Terminology está cargado, se usan sus definiciones, cualquiera sea su versión. Se carga un solo paquete núcleo, el de la versión de FHIR validada: una dependencia del núcleo de otra versión de FHIR se informa y no se carga.
 
+Todo paquete que pidas con `-package`, `-base-package`, `-package-file` o `-package-url` tiene que cargar. Si no, no se valida nada: el validador muestra cada paquete que falló y por qué, y sale con código `2`. El paquete núcleo de otra versión de FHIR que la validada falla igual. Un paquete embebido en el binario, pedido con `-package` en su versión, no necesita el cache ni la red. Una dependencia que falta, y un archivo de un paquete que no se puede leer, solo se informan en el log.
+
+`-package` y `-base-package` reciben `name#version`; un valor sin ambos es una opción incorrecta. Las opciones de lista se pueden repetir, y sus valores se acumulan. De la URL de un paquete, los mensajes muestran solo el esquema, el host y la ruta, para que las credenciales que traiga no lleguen al log.
+
 Cargar un paquete desde un archivo `.tgz` local:
 
 ```bash
@@ -181,7 +185,7 @@ Informar como error toda advertencia del resultado de la validacion, incluidas l
 gofhir-validator -strict patient.json
 ```
 
-Los avisos sobre paquetes que no se pudieron cargar van al log, no al resultado: `-strict` no los incluye y no cambian el codigo de salida.
+Los avisos sobre dependencias que faltan y archivos ilegibles de un paquete van al log, no al resultado: `-strict` no los incluye y no cambian el codigo de salida.
 
 ### Deshabilitar Validacion de Terminologia
 
@@ -194,7 +198,7 @@ gofhir-validator -no-terminology patient.json
 `-tx n/a` no hace esto. Como en el HL7 validator, solo indica que no hay servidor de terminologia, y los codigos se siguen validando contra las ValueSets y CodeSystems cargados.
 
 {{< callout type="tip" >}}
-**Integracion CI/CD** -- Usa `-output json` combinado con `jq` para analizar los resultados de validacion programaticamente. `-tx n/a` indica que no se usa servidor de terminologia, como en el HL7 validator; los codigos se siguen validando contra las definiciones cargadas. El codigo de salida (`0` para valido, `1` para invalido) se integra directamente con las condiciones de fallo de los pipelines CI.
+**Integracion CI/CD** -- Usa `-output json` combinado con `jq` para analizar los resultados de validacion programaticamente. `-tx n/a` indica que no se usa servidor de terminologia, como en el HL7 validator; los codigos se siguen validando contra las definiciones cargadas. El codigo de salida (`0` para valido, `1` para invalido, `2` cuando no se pudo validar) se integra directamente con las condiciones de fallo de los pipelines CI.
 
 ```bash
 gofhir-validator -output json -tx n/a patient.json | jq '.[0].valid'

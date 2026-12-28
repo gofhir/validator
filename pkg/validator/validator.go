@@ -128,8 +128,8 @@ func WithProfile(profileURL string) Option {
 
 // WithStrictMode enables strict mode: every warning of a validation result, best practices such
 // as dom-6 included, is reported as an error. Nothing else of the issue changes, and information
-// issues are left as they are. Warnings about packages or resources that could not be loaded go to
-// the log, not to the result, so strict mode does not cover them.
+// issues are left as they are. Warnings about missing dependencies and about unreadable files of a
+// package go to the log, not to the result, so strict mode does not cover them.
 func WithStrictMode(strict bool) Option {
 	return func(c *Config) {
 		c.StrictMode = strict
@@ -163,7 +163,8 @@ func WithPackagePath(path string) Option {
 	}
 }
 
-// WithPackage adds an additional FHIR package to load (e.g., US Core, IPS), from the package cache.
+// WithPackage adds an additional FHIR package to load (e.g., US Core, IPS), from the package cache;
+// New fails when it cannot be loaded.
 // The packages it depends on are loaded too, transitively, in the versions it declares; see
 // WithPackageRegistry for those missing from the cache.
 func WithPackage(name, version string) Option {
@@ -428,7 +429,10 @@ func buildTerminology(config *Config, base *terminology.Registry, packages []*lo
 	return termReg, nil
 }
 
-// New creates a new Validator with the given options.
+// New creates a new Validator with the given options. It fails when a package asked for (WithPackage,
+// WithPackageTgz, WithPackageURL, WithPackageData, WithConformanceResources or
+// WithConformancePackage) cannot be loaded, or is the core package of another FHIR version than the
+// one validated; a missing dependency of a package, or an unreadable file in one, is only logged.
 func New(opts ...Option) (*Validator, error) {
 	startTime := time.Now()
 	startMem := getMemUsage()
@@ -457,60 +461,11 @@ func New(opts ...Option) (*Validator, error) {
 
 	base := len(packages)
 
-	// Load additional packages (e.g., US Core, IPS)
-	for _, pkgSpec := range config.AdditionalPackages {
-		version, err := dependencyVersion(l, config, pkgSpec.Name, pkgSpec.Version)
-		if err != nil {
-			logger.Warn("Could not load additional package %s#%s: %v", pkgSpec.Name, pkgSpec.Version, err)
-			continue
-		}
-		pkg, err := l.OpenPackage(pkgSpec.Name, version)
-		if err != nil {
-			logger.Warn("Could not load additional package %s#%s: %v", pkgSpec.Name, pkgSpec.Version, err)
-			continue
-		}
-		packages = append(packages, pkg)
+	// Load the packages asked for (e.g., US Core, IPS), then those they depend on.
+	packages, err = loadRequested(l, config, packages)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load the requested packages: %w", err)
 	}
-
-	// Load packages from local .tgz files
-	for _, tgzPath := range config.PackageTgzPaths {
-		pkg, err := l.LoadFromTgz(tgzPath)
-		if err != nil {
-			logger.Warn("Could not load package from tgz %s: %v", tgzPath, err)
-			continue
-		}
-		logger.Info("  Loaded package from tgz: %s#%s", pkg.Name, pkg.Version)
-		packages = append(packages, pkg)
-	}
-
-	// Load packages from remote URLs
-	for _, url := range config.PackageURLs {
-		pkg, err := l.LoadFromURL(url)
-		if err != nil {
-			logger.Warn("Could not load package from URL %s: %v", url, err)
-			continue
-		}
-		logger.Info("  Loaded package from URL: %s#%s", pkg.Name, pkg.Version)
-		packages = append(packages, pkg)
-	}
-
-	// Load packages from in-memory .tgz data (e.g., //go:embed)
-	for i, data := range config.PackageData {
-		pkg, err := l.LoadFromTgzData(data)
-		if err != nil {
-			logger.Warn("Could not load package from memory data[%d]: %v", i, err)
-			continue
-		}
-		logger.Info("  Loaded package from memory: %s#%s", pkg.Name, pkg.Version)
-		packages = append(packages, pkg)
-	}
-
-	// Load conformance resources from memory (raw + IG-tagged).
-	packages = loadConformanceResources(l, config, packages)
-
-	// A package added once, and one core package, the version validated's; then the packages those
-	// added depend on.
-	packages = append(packages[:base], addedPackages(packages[:base], packages[base:], config.FHIRVersion)...)
 	packages = append(packages, loadDependencies(l, config, packages, packages[base:])...)
 
 	loadDuration := time.Since(loadStart)
@@ -1475,31 +1430,6 @@ func (v *Validator) collectProfilesToValidate(perCallProfiles, metaProfiles []st
 	// Not added here to allow detecting if all custom profiles failed
 
 	return profiles
-}
-
-// loadConformanceResources loads in-memory conformance resources into the
-// package list. Handles both the legacy untagged form (ConformanceResources)
-// and the IG-tagged form (ConformancePackages).
-func loadConformanceResources(l *loader.Loader, config *Config, packages []*loader.Package) []*loader.Package {
-	if len(config.ConformanceResources) > 0 {
-		pkg, err := l.LoadFromResources(config.ConformanceResources)
-		if err != nil {
-			logger.Warn("Could not load conformance resources: %v", err)
-		} else {
-			logger.Info("  Loaded %d conformance resources from memory", len(pkg.Resources))
-			packages = append(packages, pkg)
-		}
-	}
-	for _, cp := range config.ConformancePackages {
-		pkg, err := l.LoadFromResourcesWithMeta(cp.Name, cp.Version, cp.Resources)
-		if err != nil {
-			logger.Warn("Could not load conformance package %s#%s: %v", cp.Name, cp.Version, err)
-			continue
-		}
-		logger.Info("  Loaded %s#%s (%d conformance resources from memory)", pkg.Name, pkg.Version, len(pkg.Resources))
-		packages = append(packages, pkg)
-	}
-	return packages
 }
 
 // loadBase loads the base packages: those config gives, from the package cache; else the set

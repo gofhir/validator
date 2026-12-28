@@ -27,8 +27,8 @@ fhir install hl7.fhir.us.core 6.1.0
 
 # Validate against a US Core profile
 gofhir-validator \
-  -ig hl7.fhir.us.core#6.1.0 \
-  -profile http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient \
+  -package hl7.fhir.us.core#6.1.0 \
+  -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient \
   patient.json
 ```
 
@@ -54,8 +54,8 @@ If you have a package as a `.tgz` file on disk -- for example, a locally built I
 
 ```bash
 gofhir-validator \
-  -ig /path/to/my-ig-1.0.0.tgz \
-  -profile http://example.org/fhir/StructureDefinition/my-profile \
+  -package-file /path/to/my-ig-1.0.0.tgz \
+  -ig http://example.org/fhir/StructureDefinition/my-profile \
   resource.json
 ```
 
@@ -78,7 +78,7 @@ For packages hosted on a registry like Simplifier or a custom server, use `WithP
 
 ```bash
 gofhir-validator \
-  -ig https://packages.simplifier.net/hl7.fhir.us.core/6.1.0 \
+  -package-url https://packages.simplifier.net/hl7.fhir.us.core/6.1.0 \
   patient.json
 ```
 
@@ -184,7 +184,9 @@ A package declares the packages it was built with in the `dependencies` of its `
 - **Transitively, in the versions declared.** A wildcard (`3.3.x`) takes the highest matching release.
 - **Only what is missing.** A dependency satisfied by a package already loaded (a base package, or one you passed) is not looked for.
 - **From the package cache** (`WithPackagePath`). A dependency missing from it is reported and not loaded, unless you set `WithPackageRegistry` (for example `loader.DefaultRegistry`, `https://packages.fhir.org`): then it is downloaded into the cache. The library never downloads unless asked; the CLI does by default.
-- **One core package**, the one for the FHIR version validated. A dependency on the core package of another FHIR version is reported and not loaded.
+- **One core package**, the one for the FHIR version validated. A dependency on the core package of another FHIR version is reported and not loaded; asking for it directly is an error.
+
+**A package you ask for must load.** `New` returns an error when a package given with any of the options below cannot be loaded (it is not in the cache, the file or URL cannot be read, it is not a package) or is the core package of another FHIR version. The error names every package that failed, with its cause (`errors.Is` finds it). Only a missing dependency, and a file in a package that cannot be read, are logged instead.
 
 Which sources carry dependencies:
 

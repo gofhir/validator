@@ -27,8 +27,8 @@ fhir install hl7.fhir.us.core 6.1.0
 
 # Validar contra un perfil de US Core
 gofhir-validator \
-  -ig hl7.fhir.us.core#6.1.0 \
-  -profile http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient \
+  -package hl7.fhir.us.core#6.1.0 \
+  -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient \
   patient.json
 ```
 
@@ -54,8 +54,8 @@ Si tienes un paquete como archivo `.tgz` en disco -- por ejemplo, un IG construi
 
 ```bash
 gofhir-validator \
-  -ig /path/to/my-ig-1.0.0.tgz \
-  -profile http://example.org/fhir/StructureDefinition/my-profile \
+  -package-file /path/to/my-ig-1.0.0.tgz \
+  -ig http://example.org/fhir/StructureDefinition/my-profile \
   resource.json
 ```
 
@@ -78,7 +78,7 @@ Para paquetes alojados en un registro como Simplifier o un servidor personalizad
 
 ```bash
 gofhir-validator \
-  -ig https://packages.simplifier.net/hl7.fhir.us.core/6.1.0 \
+  -package-url https://packages.simplifier.net/hl7.fhir.us.core/6.1.0 \
   patient.json
 ```
 
@@ -184,7 +184,9 @@ Un paquete declara los paquetes con que fue construido en las `dependencies` de 
 - **De forma transitiva, en las versiones declaradas.** Un comodín (`3.3.x`) toma la mayor versión publicada que coincide.
 - **Solo lo que falta.** Una dependencia que ya cumple un paquete cargado (uno base, o uno que pasaste) no se busca.
 - **Desde el cache de paquetes** (`WithPackagePath`). Una dependencia que falta se informa y no se carga, salvo que configures `WithPackageRegistry` (por ejemplo `loader.DefaultRegistry`, `https://packages.fhir.org`): entonces se descarga al cache. La biblioteca nunca descarga si no se lo pides; la CLI sí, por defecto.
-- **Un solo paquete núcleo**, el de la versión de FHIR validada. Una dependencia del núcleo de otra versión de FHIR se informa y no se carga.
+- **Un solo paquete núcleo**, el de la versión de FHIR validada. Una dependencia del núcleo de otra versión de FHIR se informa y no se carga; pedirlo directamente es un error.
+
+**Un paquete que pides tiene que cargar.** `New` devuelve un error cuando un paquete dado con cualquiera de las opciones de abajo no se puede cargar (no está en el cache, el archivo o la URL no se pueden leer, no es un paquete) o es el núcleo de otra versión de FHIR. El error nombra cada paquete que falló, con su causa (`errors.Is` la encuentra). Solo una dependencia que falta, y un archivo de un paquete que no se puede leer, van al log.
 
 Qué fuentes traen dependencias:
 

@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"slices"
@@ -9,6 +11,8 @@ import (
 	"testing"
 
 	"github.com/gofhir/validator/v2/pkg/loader"
+	"github.com/gofhir/validator/v2/pkg/logger"
+	"github.com/gofhir/validator/v2/pkg/validator"
 )
 
 func TestParseArgs(t *testing.T) {
@@ -186,4 +190,115 @@ func TestStrictFlagOutputsAndExitCode(t *testing.T) {
 			}
 		}
 	})
+}
+
+// -package y -base-package sin «nombre#versión» son una opción incorrecta, y el error trae el valor.
+func TestMalformedPackageFlags(t *testing.T) {
+	for _, flagName := range []string{"-package", "-base-package"} {
+		for _, value := range []string{"a", "#1", "a#", "a#b#c", "ok#1.0.0,a"} {
+			t.Run(flagName+" "+value, func(t *testing.T) {
+				_, err := parseArgs([]string{flagName, value, "p.json"})
+				bad := value[strings.LastIndex(value, ",")+1:]
+				if err == nil || !strings.Contains(err.Error(), flagName) || !strings.Contains(err.Error(), `"`+bad+`"`) {
+					t.Errorf("error %v, want one naming %s and %q", err, flagName, bad)
+				}
+			})
+		}
+	}
+}
+
+// Repetir una opción de lista acumula, antes y después del archivo; los espacios y los elementos vacíos
+// se quitan.
+func TestRepeatedListFlags(t *testing.T) {
+	names := []string{"ig", "package", "base-package", "package-file", "package-url"}
+	args := make([]string, 0, 7*len(names))
+	for _, name := range names { // valores propios de cada opción: un destino cambiado se ve
+		args = append(args, "-"+name, " "+name+"-a#1 , "+name+"-b#2,", "p.json", "-"+name, name+"-c#3", "-"+name, "")
+	}
+	c, err := parseArgs(args)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got validator.Config
+	for _, opt := range buildOptions(c) {
+		opt(&got)
+	}
+	specs := func(packages []validator.PackageSpec) []string {
+		out := make([]string, len(packages))
+		for i, p := range packages {
+			out[i] = p.Name + "#" + p.Version
+		}
+		return out
+	}
+	for name, values := range map[string][]string{"ig": got.Profiles, "package": specs(got.AdditionalPackages),
+		"base-package": specs(got.BasePackages), "package-file": got.PackageTgzPaths, "package-url": got.PackageURLs} {
+		if want := []string{name + "-a#1", name + "-b#2", name + "-c#3"}; !slices.Equal(values, want) {
+			t.Errorf("-%s: %q, want %q", name, values, want)
+		}
+	}
+}
+
+// Si no se puede cargar un paquete pedido, la salida es 2, no hay nada en stdout y stderr lo nombra, sin
+// las credenciales de su URL.
+func TestUnloadablePackageExitCode(t *testing.T) {
+	server := httptest.NewServer(http.NotFoundHandler())
+	defer server.Close()
+	dir := t.TempDir()
+	file := filepath.Join(dir, "p.json")
+	if err := os.WriteFile(file, []byte(`{"resourceType":"Patient"}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	secretURL := strings.Replace(server.URL, "://", "://fake-user:fake-password@", 1) + "/a.tgz?token=fake-token"
+
+	for _, c := range []struct {
+		name string
+		args []string
+		want string
+	}{
+		{"package", []string{"-package", "acme.absent#1.0.0"}, "acme.absent#1.0.0"},
+		{"base package", []string{"-base-package", "acme.absent#1.0.0"}, "acme.absent#1.0.0"},
+		{"package file", []string{"-package-file", filepath.Join(dir, "absent.tgz")}, "absent.tgz"},
+		{"package URL, JSON output", []string{"-output", "json", "-package-url", secretURL}, server.URL + "/a.tgz"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			config, err := parseArgs(append(append([]string{"-quiet", "-no-download"}, c.args...), file))
+			if err != nil {
+				t.Fatal(err)
+			}
+			stdout, errPath := filepath.Join(dir, "stdout"), filepath.Join(dir, "stderr")
+			outFile, err := os.Create(stdout)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer outFile.Close()
+			errFile, err := os.Create(errPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer errFile.Close()
+			previousOut, previousErr, previousLog := os.Stdout, os.Stderr, logger.Default()
+			os.Stdout, os.Stderr = outFile, errFile
+			logger.SetDefault(logger.New(errFile, logger.LevelInfo))
+			code := run(config)
+			os.Stdout, os.Stderr = previousOut, previousErr
+			logger.SetDefault(previousLog)
+
+			out, err := os.ReadFile(stdout)
+			if err != nil {
+				t.Fatal(err)
+			}
+			errText, err := os.ReadFile(errPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if code != 2 || len(out) != 0 || !strings.Contains(string(errText), c.want) {
+				t.Errorf("exit code %d, stdout %q, stderr:\n%s\nwant 2, nothing and %q", code, out, errText, c.want)
+			}
+			for _, secret := range []string{"fake-user", "fake-password", "fake-token"} {
+				if strings.Contains(string(errText), secret) {
+					t.Errorf("stderr shows %q:\n%s", secret, errText)
+				}
+			}
+		})
+	}
 }

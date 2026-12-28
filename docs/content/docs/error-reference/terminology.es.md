@@ -85,7 +85,7 @@ Esto es un warning porque la imposibilidad de resolver un ValueSet es un problem
 **Corrección:** Asegúrate de que los recursos ValueSet requeridos estén cargados en el validador. Al usar el CLI, carga la Implementation Guide apropiada:
 
 ```bash
-gofhir-validator -ig hl7.fhir.us.core patient.json
+gofhir-validator -package hl7.fhir.us.core#6.1.0 patient.json
 ```
 
 O programáticamente:

@@ -24,13 +24,13 @@ cat resource.json | gofhir-validator -
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-version` | FHIR version (`4.0.1`, `4.3.0`, `5.0.0`) | `4.0.1` |
-| `-ig` | Profile URL(s) to validate against (comma-separated) | -- |
-| `-package` | Additional FHIR package(s) to load from cache (`name#version`), with the packages they depend on | -- |
+| `-ig` | Profile URL(s) to validate against (comma-separated, repeatable) | -- |
+| `-package` | Additional FHIR package(s) to load from cache (`name#version`, comma-separated, repeatable), with the packages they depend on | -- |
 | `-package-registry` | Package registry that packages missing from the cache are downloaded from | `https://packages.fhir.org` |
 | `-no-download` | Download no package: a dependency missing from the cache is reported and not loaded | `false` |
-| `-base-package` | Base package(s) to load from cache instead of the ones embedded for the version (`name#version`, comma-separated) | the embedded core, terminology and extensions |
-| `-package-file` | Local `.tgz` package file(s) (comma-separated) | -- |
-| `-package-url` | Remote `.tgz` package URL(s) (comma-separated) | -- |
+| `-base-package` | Base package(s) to load from cache instead of the ones embedded for the version (`name#version`, comma-separated, repeatable) | the embedded core, terminology and extensions |
+| `-package-file` | Local `.tgz` package file(s) (comma-separated, repeatable) | -- |
+| `-package-url` | Remote `.tgz` package URL(s) (comma-separated, repeatable) | -- |
 | `-output` | Output format: `text` or `json` | `text` |
 | `-strict` | Report every warning of the validation result as an error | `false` |
 | `-tx` | Terminology server, as in the HL7 validator: `n/a` for none. Codes are checked against the ValueSets and CodeSystems loaded, as without `-tx`; a server URL is not supported | -- |
@@ -45,8 +45,8 @@ cat resource.json | gofhir-validator -
 | Code | Meaning |
 |------|---------|
 | `0` | Valid -- no errors found |
-| `1` | Invalid -- one or more errors found -- or an input that could not be read, or the validator could not start |
-| `2` | Bad options |
+| `1` | Invalid -- one or more errors found -- or an input that could not be read |
+| `2` | Nothing could be validated: bad options, or the validator could not start (a package that cannot be loaded, for example) |
 
 ## Environment Variables
 
@@ -130,6 +130,10 @@ The packages a package depends on (its `package.json` `dependencies`) are loaded
 
 Several versions of a package may be loaded, for example a guide that depends on an older terminology package than the base one. A canonical that names a version resolves to that version; one that names none resolves to the highest version loaded among the definitions written for the FHIR version validated. The R4 and R4B core packages carry copies of the HL7 Terminology code systems and value sets, versioned as the FHIR version (`4.0.1`): when the HL7 Terminology package is loaded, its definitions are used instead, whatever their version. One core package is loaded, the FHIR version validated's: a dependency on the core package of another FHIR version is reported and not loaded.
 
+Every package you ask for with `-package`, `-base-package`, `-package-file` or `-package-url` must load. Otherwise nothing is validated: the validator prints each package that failed and why, and exits with code `2`. The core package of another FHIR version than the one validated fails in the same way. A package embedded in the binary, asked for with `-package` in its version, needs neither the cache nor the network. A missing dependency of a package, and a file in a package that cannot be read, are only reported in the log.
+
+`-package` and `-base-package` take `name#version`; a value without both is a bad option. The list options may be repeated, and their values add up. Of a package URL, messages show only the scheme, host and path, so that credentials in it do not reach the log.
+
 Load a package from a local `.tgz` file:
 
 ```bash
@@ -181,7 +185,7 @@ Report every warning of the validation result as an error, best practices such a
 gofhir-validator -strict patient.json
 ```
 
-Warnings about packages that could not be loaded go to the log, not to the result: `-strict` does not cover them, and they do not change the exit code.
+Warnings about missing dependencies and unreadable files of a package go to the log, not to the result: `-strict` does not cover them, and they do not change the exit code.
 
 ### Disabling Terminology Validation
 
@@ -194,7 +198,7 @@ gofhir-validator -no-terminology patient.json
 `-tx n/a` does not do this. As in the HL7 validator, it only says there is no terminology server, and codes are still checked against the ValueSets and CodeSystems loaded.
 
 {{< callout type="tip" >}}
-**CI/CD integration** -- Use `-output json` combined with `jq` to parse validation results programmatically. `-tx n/a` states that no terminology server is used, as in the HL7 validator; codes are still checked against the definitions loaded. The exit code (`0` for valid, `1` for invalid) integrates directly with CI pipeline failure conditions.
+**CI/CD integration** -- Use `-output json` combined with `jq` to parse validation results programmatically. `-tx n/a` states that no terminology server is used, as in the HL7 validator; codes are still checked against the definitions loaded. The exit code (`0` for valid, `1` for invalid, `2` when nothing could be validated) integrates directly with CI pipeline failure conditions.
 
 ```bash
 gofhir-validator -output json -tx n/a patient.json | jq '.[0].valid'
