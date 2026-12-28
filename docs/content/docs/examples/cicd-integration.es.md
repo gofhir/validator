@@ -8,7 +8,7 @@ weight: 3
 Esta pagina muestra como integrar el GoFHIR Validator en tus pipelines de integracion continua y entrega continua para detectar recursos FHIR invalidos antes de que lleguen a produccion.
 
 {{< callout type="info" >}}
-Los ejemplos de pipeline (GitHub Actions, el script de quality gate, GitLab CI y el test de Go) usan el modo estricto: toda advertencia del resultado de la validacion es un error, incluidas las buenas practicas como `dom-6` (un recurso sin narrativa), por lo que un recurso con cualquier advertencia hace fallar el pipeline. Los issues `information` no cambian. Los avisos sobre paquetes que no se pudieron cargar van al log, no al resultado: `-strict` no los incluye.
+Los ejemplos de pipeline (GitHub Actions, el script de quality gate, GitLab CI y el test de Go) usan el modo estricto: toda advertencia del resultado de la validacion es un error, incluidas las buenas practicas como `dom-6` (un recurso sin narrativa), por lo que un recurso con cualquier advertencia hace fallar el pipeline. Los issues `information` no cambian. Los avisos sobre dependencias que faltan y archivos ilegibles de un paquete van al log, no al resultado: `-strict` no los incluye. Un paquete que pides y no se puede cargar detiene la ejecucion con codigo de salida `2`.
 {{< /callout >}}
 
 ## GitHub Actions
@@ -76,7 +76,7 @@ Crea un script reutilizable que puede ser llamado desde cualquier sistema de CI.
 #!/bin/bash
 # validate-fhir.sh -- Quality gate de recursos FHIR
 # Uso: ./validate-fhir.sh resources/*.json
-# Codigo de salida: 0 si todos son validos, 1 si alguno es invalido
+# Codigo de salida: 0 si todos son validos, 1 si alguno es invalido, 2 si no se pudo validar
 
 set -euo pipefail
 
@@ -91,14 +91,22 @@ echo "Validando $# recurso(s) FHIR..."
 results=$(mktemp)
 trap 'rm -f "$results"' EXIT
 
-if gofhir-validator -output json -strict -- "$@" > "$results"; then
+status=0
+gofhir-validator -output json -strict -- "$@" > "$results" || status=$?
+
+case $status in
+0)
     echo "Todos los recursos pasaron la validacion"
-    exit 0
-else
+    ;;
+1)
     echo "Validacion fallida. Detalles:"
     jq '.[] | select(.valid == false) | {file: .resource, errors: [.issues[] | select(.severity == "error") | .diagnostics]}' "$results"
-    exit 1
-fi
+    ;;
+*)
+    echo "No se valido nada (ver el error de arriba)"
+    ;;
+esac
+exit "$status"
 ```
 
 Hazlo ejecutable:

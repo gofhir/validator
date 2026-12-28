@@ -8,7 +8,7 @@ weight: 3
 This page shows how to integrate the GoFHIR Validator into your continuous integration and delivery pipelines to catch invalid FHIR resources before they reach production.
 
 {{< callout type="info" >}}
-The pipeline examples (GitHub Actions, the quality gate script, GitLab CI and the Go test) use strict mode: every warning of the validation result is an error, best practices such as `dom-6` (a resource without narrative) included, so a resource with any warning fails the pipeline. `information` issues are unchanged. Warnings about packages that could not be loaded go to the log, not to the result: `-strict` does not cover them.
+The pipeline examples (GitHub Actions, the quality gate script, GitLab CI and the Go test) use strict mode: every warning of the validation result is an error, best practices such as `dom-6` (a resource without narrative) included, so a resource with any warning fails the pipeline. `information` issues are unchanged. Warnings about missing dependencies and unreadable files of a package go to the log, not to the result: `-strict` does not cover them. A package you ask for that cannot be loaded stops the run with exit code `2`.
 {{< /callout >}}
 
 ## GitHub Actions
@@ -76,7 +76,7 @@ Create a reusable script that can be called from any CI system. Save this as `sc
 #!/bin/bash
 # validate-fhir.sh -- FHIR resource quality gate
 # Usage: ./validate-fhir.sh resources/*.json
-# Exit code: 0 if all valid, 1 if any invalid
+# Exit code: 0 if all valid, 1 if any invalid, 2 if nothing could be validated
 
 set -euo pipefail
 
@@ -91,14 +91,22 @@ echo "Validating $# FHIR resource(s)..."
 results=$(mktemp)
 trap 'rm -f "$results"' EXIT
 
-if gofhir-validator -output json -strict -- "$@" > "$results"; then
+status=0
+gofhir-validator -output json -strict -- "$@" > "$results" || status=$?
+
+case $status in
+0)
     echo "All resources passed validation"
-    exit 0
-else
+    ;;
+1)
     echo "Validation failed. Details:"
     jq '.[] | select(.valid == false) | {file: .resource, errors: [.issues[] | select(.severity == "error") | .diagnostics]}' "$results"
-    exit 1
-fi
+    ;;
+*)
+    echo "Nothing was validated (see the error above)"
+    ;;
+esac
+exit "$status"
 ```
 
 Make it executable:

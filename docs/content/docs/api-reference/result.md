@@ -201,7 +201,7 @@ const (
 | `SeverityInformation` | `"information"` | Informational message, not a problem |
 
 {{< callout type="info" >}}
-When `WithStrictMode(true)` is set, every warning of the result is promoted to an error, best practices such as `dom-6` included; `information` issues are unchanged. Warnings about packages or resources that could not be loaded go to the log and are not covered. `HasErrors()` returns `true` for both `error` and `fatal` severities regardless of strict mode.
+When `WithStrictMode(true)` is set, every warning of the result is promoted to an error, best practices such as `dom-6` included; `information` issues are unchanged. Warnings about missing dependencies and unreadable files of a package go to the log and are not covered. `HasErrors()` returns `true` for both `error` and `fatal` severities regardless of strict mode.
 {{< /callout >}}
 
 ---

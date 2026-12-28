@@ -117,27 +117,37 @@ func dependencyVersion(l *loader.Loader, config *Config, name, version string) (
 }
 
 // addedPackages leaves out of the packages added those loaded already, at the same version, and
-// the core packages of another FHIR version than the one validated, reporting the latter: one core
-// package is loaded, the version validated's.
-func addedPackages(loaded, added []*loader.Package, fhirVersion string) []*loader.Package {
+// the core packages of another FHIR version than the one validated, with an error for each of the
+// latter: one core package is loaded, the version validated's.
+func addedPackages(loaded, added []*loader.Package, fhirVersion string) (kept []*loader.Package, otherCores []error) {
 	have := map[string]bool{}
 	for _, pkg := range loaded {
 		have[pkg.Name+"#"+pkg.Version] = true
 	}
-	kept := added[:0]
+	kept = added[:0]
 	for _, pkg := range added {
 		id := pkg.Name + "#" + pkg.Version
 		switch {
 		case have[id]:
 			continue
-		case pkg.IsCore() && !pkg.IsFor(fhirVersion) && pkg.Version != fhirVersion:
-			logger.Warn("Package %s is the core package of another FHIR version than the one validated, %s: not loaded", id, fhirVersion)
+		case pkg.IsCore() && !isCoreFor(pkg, fhirVersion):
+			otherCores = append(otherCores, fmt.Errorf("package %s is the core package of another FHIR version than the one validated, %s", id, fhirVersion))
+			have[id] = true
 			continue
 		}
 		have[id] = true
 		kept = append(kept, pkg)
 	}
-	return kept
+	return kept, otherCores
+}
+
+// isCoreFor reports whether a core package is for the FHIR version given: by the versions its
+// manifest declares or, when it declares none, by its own version.
+func isCoreFor(pkg *loader.Package, fhirVersion string) bool {
+	if pkg.FHIRVersion == "" && len(pkg.FHIRVersions) == 0 {
+		return pkg.Version == fhirVersion
+	}
+	return pkg.IsFor(fhirVersion)
 }
 
 // coreVersion is the FHIR version a core package is for.

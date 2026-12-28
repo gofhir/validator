@@ -118,6 +118,21 @@ func main() {
 	os.Exit(exitCode)
 }
 
+// listFlag is a comma-separated list option that may be repeated: each occurrence adds its items,
+// without surrounding spaces; empty ones are left out.
+type listFlag []string
+
+func (l *listFlag) String() string { return strings.Join(*l, ",") }
+
+func (l *listFlag) Set(value string) error {
+	for item := range strings.SplitSeq(value, ",") {
+		if item = strings.TrimSpace(item); item != "" {
+			*l = append(*l, item)
+		}
+	}
+	return nil
+}
+
 // printUsage prints the usage text and the flags; parseArgs sets it.
 var printUsage = func() {}
 
@@ -130,27 +145,27 @@ func parseArgs(args []string) (*Config, error) {
 	fs := flag.NewFlagSet("gofhir-validator", flag.ContinueOnError)
 
 	// Define flags compatible with HL7 validator
-	var profiles, packages, basePackages, packageFiles, packageURLs, tx string
-	var output string
+	var tx, output string
 
 	fs.StringVar(&config.Version, "version", "4.0.1", "FHIR version (4.0.1, 4.3.0, 5.0.0)")
-	fs.StringVar(&profiles, "ig", "", "Profile URL(s) to validate against (comma-separated)")
-	fs.StringVar(&packages, "package", "", "Additional FHIR package(s) to load, with the packages they depend on (e.g., hl7.fhir.us.core#6.1.0)")
-	fs.StringVar(&basePackages, "base-package", "", "Base package(s) to load from the package cache instead of the ones embedded for the\n"+
-		"version, comma-separated (e.g., hl7.fhir.r4.core#4.0.1,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.3.0)")
+	fs.Var((*listFlag)(&config.Profiles), "ig", "Profile URL(s) to validate against (comma-separated, repeatable)")
+	fs.Var((*listFlag)(&config.Packages), "package", "Additional FHIR package(s) to load, with the packages they depend on, as name#version\n"+
+		"(e.g., hl7.fhir.us.core#6.1.0; comma-separated, repeatable). Exit code 2 when one cannot be loaded")
+	fs.Var((*listFlag)(&config.BasePackages), "base-package", "Base package(s) to load from the package cache instead of the ones embedded for the\n"+
+		"version, comma-separated, repeatable (e.g., hl7.fhir.r4.core#4.0.1,hl7.terminology.r4#6.2.0,hl7.fhir.uv.extensions.r4#5.3.0)")
 	fs.StringVar(&config.Registry, "package-registry", loader.DefaultRegistry, "Package registry that packages missing from the package cache are downloaded from:\n"+
 		"the packages given with -package and the packages they depend on (not -base-package)")
 	fs.BoolVar(&config.NoDownload, "no-download", false, "Download no package: a dependency missing from the package cache is reported and not loaded")
-	fs.StringVar(&packageFiles, "package-file", "", "Local .tgz package file(s) to load (comma-separated)")
-	fs.StringVar(&packageURLs, "package-url", "", "Remote .tgz package URL(s) to load (comma-separated)")
+	fs.Var((*listFlag)(&config.PackageFiles), "package-file", "Local .tgz package file(s) to load (comma-separated, repeatable)")
+	fs.Var((*listFlag)(&config.PackageURLs), "package-url", "Remote .tgz package URL(s) to load (comma-separated, repeatable)")
 	fs.StringVar(&output, "output", "text", "Output format: text, json")
 	fs.StringVar(&tx, "tx", "", "Terminology server, as in the HL7 validator: 'n/a' for none. Codes are then\n"+
 		"checked against the ValueSets and CodeSystems loaded, which is what happens without -tx too.\n"+
 		"A server URL is not supported")
 	fs.BoolVar(&config.NoTerminology, "no-terminology", false, "Skip all terminology and binding validation")
 	fs.BoolVar(&config.Strict, "strict", false, "Report every warning of the validation result as an error, best practices such as dom-6 included.\n"+
-		"Information issues are unchanged; warnings about packages that could not be loaded go to the log\n"+
-		"and are not covered")
+		"Information issues are unchanged; warnings about missing dependencies and unreadable files go to\n"+
+		"the log and are not covered")
 	fs.BoolVar(&config.Quiet, "quiet", false, "Only show errors and warnings")
 	fs.BoolVar(&config.Verbose, "verbose", false, "Show detailed output")
 	fs.BoolVar(&config.ShowVersion, "v", false, "Show version")
@@ -193,29 +208,16 @@ func parseArgs(args []string) (*Config, error) {
 		return nil, fmt.Errorf("-tx %s: a terminology server is not supported; use -tx n/a, or leave -tx out", tx)
 	}
 
-	// Parse profiles
-	if profiles != "" {
-		config.Profiles = strings.Split(profiles, ",")
-	}
-
-	// Parse packages
-	if packages != "" {
-		config.Packages = strings.Split(packages, ",")
-	}
-
-	// Parse base packages
-	if basePackages != "" {
-		config.BasePackages = strings.Split(basePackages, ",")
-	}
-
-	// Parse package files (.tgz)
-	if packageFiles != "" {
-		config.PackageFiles = strings.Split(packageFiles, ",")
-	}
-
-	// Parse package URLs
-	if packageURLs != "" {
-		config.PackageURLs = strings.Split(packageURLs, ",")
+	for _, list := range []struct {
+		flag     string
+		packages []string
+	}{{"-package", config.Packages}, {"-base-package", config.BasePackages}} {
+		for _, spec := range list.packages {
+			name, version, _ := strings.Cut(spec, "#")
+			if name == "" || version == "" || strings.Contains(version, "#") {
+				return nil, fmt.Errorf("%s %q: want name#version", list.flag, spec)
+			}
+		}
 	}
 
 	// Parse output format
@@ -242,7 +244,7 @@ func run(config *Config) int {
 	v, err := validator.New(opts...)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error: Failed to initialize validator: %v\n", err)
-		return 1
+		return 2 // nothing was validated
 	}
 
 	if !config.Quiet {
@@ -270,21 +272,18 @@ func buildOptions(config *Config) []validator.Option {
 	}
 
 	for _, profile := range config.Profiles {
-		opts = append(opts, validator.WithProfile(strings.TrimSpace(profile)))
+		opts = append(opts, validator.WithProfile(profile))
 	}
 
 	for _, pkg := range config.Packages {
-		parts := strings.SplitN(pkg, "#", 2)
-		if len(parts) == 2 {
-			opts = append(opts, validator.WithPackage(parts[0], parts[1]))
-		}
+		name, version, _ := strings.Cut(pkg, "#")
+		opts = append(opts, validator.WithPackage(name, version))
 	}
 
-	var base []validator.PackageSpec
+	base := make([]validator.PackageSpec, 0, len(config.BasePackages))
 	for _, pkg := range config.BasePackages {
-		if name, version, ok := strings.Cut(strings.TrimSpace(pkg), "#"); ok {
-			base = append(base, validator.PackageSpec{Name: name, Version: version})
-		}
+		name, version, _ := strings.Cut(pkg, "#")
+		base = append(base, validator.PackageSpec{Name: name, Version: version})
 	}
 	if len(base) > 0 {
 		opts = append(opts, validator.WithBasePackages(base...))
@@ -295,11 +294,11 @@ func buildOptions(config *Config) []validator.Option {
 	}
 
 	for _, tgzPath := range config.PackageFiles {
-		opts = append(opts, validator.WithPackageTgz(strings.TrimSpace(tgzPath)))
+		opts = append(opts, validator.WithPackageTgz(tgzPath))
 	}
 
 	for _, url := range config.PackageURLs {
-		opts = append(opts, validator.WithPackageURL(strings.TrimSpace(url)))
+		opts = append(opts, validator.WithPackageURL(url))
 	}
 
 	if config.Strict {

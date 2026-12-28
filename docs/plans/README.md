@@ -6,7 +6,9 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 **Cerrado: #272, referencias con el esquema en mayúsculas,** mergeado como #273 (`e3e0c443`, 27-12-2026) y publicado en la **v2.4.1**, con las fechas de #270. HL7 las rechaza dentro de un Bundle; aquí se aceptan (RFC 3986 §3.1).
 
-**28-12-2026, #255, tercer PR: `-strict`,** [2026-12-28-strict-mode.md](2026-12-28-strict-mode.md). Rama `fix/strict-unknown-profile` (worktree `go-validator-wt-versions`, desde `10f80053`), con PR abierto. La opción nunca se leyó. Roberto decidió subir también las buenas prácticas (§2). Plan v2 aprobado, implementado y con mutaciones (§6). Code review de Codex convergido en 3 rondas. Falta el CI y la autorización para el merge. Quedan de #255: perfiles obligatorios y DELETE.
+**28-12-2026, #255, cuarto PR: paquetes que se piden y no cargan,** [2026-12-28-required-packages-and-profiles.md](2026-12-28-required-packages-and-profiles.md). Rama `fix/required-packages-and-profiles` (worktree `go-validator-wt-versions`, desde `161f6bcb`), con PR abierto. Plan v2 aprobado, implementado y con mutaciones (§6). Verificado y con el code review de Codex convergido en 3 rondas (§7, §8). Falta el CI y la autorización para el merge. Quedan de #255: perfiles pedidos (el PR siguiente) y DELETE.
+
+**Cerrado: #255, tercer PR, `-strict`** (#279, `161f6bcb`), [2026-12-28-strict-mode.md](2026-12-28-strict-mode.md). Sin publicar: las notas de la próxima versión deben decir que quien usa `-strict` verá errores nuevos.
 
 **Cerrado: v2.4.2,** publicada el 28-12-2026 (#275, `10f80053`) con #274, #277 (#276) y la división de `pkg/validator` en dos trabajos del CI (#278, `^Test[A-D]` y el resto).
 

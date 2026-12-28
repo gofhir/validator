@@ -19,6 +19,8 @@ func New(opts ...Option) (*Validator, error)
 
 Creates a new `Validator`. During construction the validator loads FHIR packages, builds the StructureDefinition registry, indexes terminology resources, and compiles FHIRPath expressions. This is the expensive step -- subsequent `Validate` calls are fast.
 
+`New` returns an error when a package you ask for (`WithPackage`, `WithPackageTgz`, `WithPackageURL`, `WithPackageData`, `WithConformanceResources`, `WithConformancePackage`) cannot be loaded, or is the core package of another FHIR version than the one validated. The error names every package that failed and keeps its cause for `errors.Is` and `errors.As`. A missing dependency of a package, and a file in a package that cannot be read, are only logged. A package already loaded in the version asked for, such as an embedded one, is not looked for again.
+
 The default FHIR version is `4.0.1` (R4). Pass `WithVersion` to change it.
 
 ```go
@@ -140,7 +142,7 @@ v, _ := validator.New(
 func WithStrictMode(strict bool) Option
 ```
 
-When enabled, every warning of the validation result is promoted to an error, best practices such as `dom-6` included; `information` issues are unchanged. Warnings about packages or resources that could not be loaded go to the log and are not covered.
+When enabled, every warning of the validation result is promoted to an error, best practices such as `dom-6` included; `information` issues are unchanged. Warnings about missing dependencies and unreadable files of a package go to the log and are not covered.
 
 ```go
 v, _ := validator.New(
@@ -230,7 +232,7 @@ v, _ := validator.New(
 func WithPackageURL(url string) Option
 ```
 
-Loads a FHIR package from a remote `.tgz` URL. The file is downloaded during construction. Can be called multiple times.
+Loads a FHIR package from a remote `.tgz` URL. The file is downloaded during construction. Errors, the log and the loaded package's path show only the URL's scheme, host and path, never its user, password or query. Can be called multiple times.
 
 ```go
 v, _ := validator.New(

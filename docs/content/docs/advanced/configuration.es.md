@@ -39,7 +39,7 @@ El validador usa un logger integrado que escribe en stderr. Puedes controlar el 
 |-------|-------------|
 | `LevelDebug` | Salida detallada incluyendo detalles de carga de paquetes e internos del registro |
 | `LevelInfo` | Progreso de inicio, paquetes cargados, resumenes de validacion (predeterminado) |
-| `LevelWarn` | Advertencias sobre paquetes o perfiles faltantes |
+| `LevelWarn` | Advertencias sobre dependencias o perfiles faltantes |
 | `LevelError` | Solo errores criticos |
 | `LevelNone` | Deshabilitar todo el logging |
 
@@ -206,7 +206,7 @@ Para lotes muy grandes (miles de recursos), considera usar un patron de pool de 
 
 El modo estricto informa como error toda advertencia del resultado de la validacion, incluidas las buenas practicas como `dom-6` (un recurso sin narrativa), por lo que un recurso con cualquier advertencia es invalido. Nada mas del issue cambia, y los issues `information` quedan como estan.
 
-Los avisos sobre paquetes o recursos que no se pudieron cargar van al log, no al resultado de la validacion, asi que el modo estricto no los incluye.
+Los avisos sobre dependencias que faltan y archivos ilegibles de un paquete van al log, no al resultado de la validacion, asi que el modo estricto no los incluye. Un paquete que pides y no se puede cargar no es un aviso: `New` devuelve un error.
 
 **CLI:**
 

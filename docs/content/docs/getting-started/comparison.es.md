@@ -35,7 +35,7 @@ Ambas herramientas siguen convenciones de linea de comandos similares. La tabla 
 | `-output json` | `-output` | Formato de salida |
 | `-tx n/a` | `-tx n/a` | Sin servidor de terminologia: los codigos se validan contra las definiciones cargadas |
 | `-no-terminology` | -- | Omitir toda la validacion de terminologia y bindings |
-| `-strict` | -- | Informar como error toda advertencia del resultado, `dom-6` incluida (`information` no cambia; los avisos de carga de paquetes, que van al log, no estan incluidos) |
+| `-strict` | -- | Informar como error toda advertencia del resultado, `dom-6` incluida (`information` no cambia; los avisos sobre dependencias que faltan y archivos ilegibles de un paquete, que van al log, no estan incluidos) |
 
 ### Ejemplos Lado a Lado
 

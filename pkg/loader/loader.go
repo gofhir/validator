@@ -7,11 +7,14 @@ import (
 	"bytes"
 	"compress/gzip"
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path"
 	"path/filepath"
@@ -282,17 +285,69 @@ func (l *Loader) LoadFromTgz(tgzPath string) (*Package, error) {
 }
 
 // LoadFromURL loads a FHIR package from a remote URL pointing to a .tgz file.
-// The package is downloaded to a temporary location and loaded.
-func (l *Loader) LoadFromURL(url string) (*Package, error) {
-	// Download the .tgz file
-	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, url, http.NoBody)
+// The package is downloaded to a temporary location and loaded. Its errors and the package's Path
+// show the URL's scheme, host and path only: the rest of it may carry credentials.
+func (l *Loader) LoadFromURL(rawURL string) (*Package, error) {
+	u, err := url.Parse(rawURL)
+	if err != nil || u.Host == "" {
+		// La URL no se puede separar de sus credenciales: no se muestra nada de ella.
+		return nil, &hiddenURLError{message: "invalid package URL", cause: withoutURL(err)}
+	}
+	shown := (&url.URL{Scheme: u.Scheme, Host: u.Host, Path: u.Path, RawPath: u.RawPath}).String()
+	pkg, err := l.download(rawURL, shown)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create request for %s: %w", url, err)
+		return nil, fmt.Errorf("failed to load package from %s: %w", shown, err)
+	}
+	return pkg, nil
+}
+
+// hiddenURLError es un error sobre una URL que no se muestra: su texto no la lleva, y Unwrap da la causa.
+type hiddenURLError struct {
+	message string
+	cause   error
+}
+
+func (e *hiddenURLError) Error() string { return e.message }
+
+func (e *hiddenURLError) Unwrap() error { return e.cause }
+
+// withoutURL es la causa de un *url.Error, cuyo texto repite la URL con su query; cualquier otro error
+// queda igual.
+func withoutURL(err error) error {
+	var urlErr *url.Error
+	if errors.As(err, &urlErr) {
+		return urlErr.Err
+	}
+	return err
+}
+
+// requestFailure es la causa de un error de http.Client que se puede mostrar. Solo se muestran las de la conexión, que
+// nombran el host: otras repiten la cabecera Location de una redirección, que puede ser una URL firmada.
+func requestFailure(err error) error {
+	cause := withoutURL(err)
+	var connection *net.OpError
+	var certificate *tls.CertificateVerificationError
+	message := "request failed"
+	switch { // el texto del error propio, no el de quien lo envuelva
+	case errors.As(cause, &connection):
+		message = connection.Error()
+	case errors.As(cause, &certificate):
+		message = certificate.Error()
+	}
+	return &hiddenURLError{message: message, cause: cause}
+}
+
+// download descarga y carga el paquete de rawURL; source es la URL que se puede mostrar.
+func (l *Loader) download(rawURL, source string) (*Package, error) {
+	// Download the .tgz file
+	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, rawURL, http.NoBody)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create request: %w", withoutURL(err))
 	}
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("failed to download package from %s: %w", url, err)
+		return nil, fmt.Errorf("failed to download package: %w", requestFailure(err))
 	}
 	defer func() {
 		_ = resp.Body.Close()
@@ -302,7 +357,7 @@ func (l *Loader) LoadFromURL(url string) (*Package, error) {
 		return nil, fmt.Errorf("failed to download package: HTTP %d", resp.StatusCode)
 	}
 
-	return l.loadFromTgzReader(resp.Body, url)
+	return l.loadFromTgzReader(resp.Body, source)
 }
 
 // loadFromTgzReader loads a package from a gzipped tar reader.
@@ -363,6 +418,12 @@ func (l *Loader) loadFromTgzReader(reader io.Reader, source string) (*Package, e
 			continue
 		}
 		pkg.addTgzFile(name, data)
+	}
+
+	// El fin del tar no es el del gzip: se lee hasta el final para comprobar su suma. Lo que siga al gzip y no sea otro
+	// se ignora, como hacen gzip y tar.
+	if _, err := io.Copy(io.Discard, gzReader); err != nil && !errors.Is(err, gzip.ErrHeader) { //nolint:gosec // G110: el paquete ya se leyó entero
+		return nil, fmt.Errorf("failed to read gzip data: %w", err)
 	}
 
 	// Parse manifest

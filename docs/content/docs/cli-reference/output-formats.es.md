@@ -121,7 +121,7 @@ gofhir-validator -output json patient.json | jq '[.[].issues[] | select(.severit
 
 ## Uso en Scripts de Shell
 
-El codigo de salida de `gofhir-validator` indica si la validacion paso o fallo, lo que facilita su uso en scripts de shell y pipelines CI.
+El codigo de salida de `gofhir-validator` indica si la validacion paso (`0`), fallo (`1`) o no se pudo hacer (`2`), lo que facilita su uso en scripts de shell y pipelines CI.
 
 ```bash
 #!/usr/bin/env bash
@@ -132,8 +132,9 @@ FILE="$1"
 if gofhir-validator -tx n/a -quiet "$FILE"; then
     echo "Validation passed for $FILE"
 else
-    echo "Validation failed for $FILE"
-    exit 1
+    STATUS=$?
+    echo "Validation failed for $FILE (exit code $STATUS)"
+    exit "$STATUS"
 fi
 ```
 
@@ -146,7 +147,12 @@ set -uo pipefail
 FAILED=0
 
 for file in resources/*.json; do
-    if ! gofhir-validator -tx n/a -quiet "$file"; then
+    STATUS=0
+    gofhir-validator -tx n/a -quiet "$file" || STATUS=$?
+    if [ "$STATUS" -gt 1 ]; then
+        echo "Could not validate $file (see the error above)"
+        exit "$STATUS"
+    elif [ "$STATUS" -eq 1 ]; then
         FAILED=$((FAILED + 1))
     fi
 done
@@ -166,10 +172,15 @@ Uso de salida JSON para reportes estructurados en CI:
 set -uo pipefail
 
 RESULT=$(gofhir-validator -output json -tx n/a resources/*.json)
+STATUS=$?
 
-ERROR_COUNT=$(echo "$RESULT" | jq '[.[].errors] | add')
+if [ "$STATUS" -gt 1 ]; then
+    echo "Nothing was validated (see the error above)"
+    exit "$STATUS"
+fi
 
-if [ "$ERROR_COUNT" -gt 0 ]; then
+if [ "$STATUS" -ne 0 ]; then
+    ERROR_COUNT=$(echo "$RESULT" | jq '[.[].errors] | add // 0')
     echo "Total errors across all resources: $ERROR_COUNT"
     echo "$RESULT" | jq '.[].issues[] | select(.severity == "error")'
     exit 1

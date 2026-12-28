@@ -48,7 +48,7 @@ WARNING: Profile 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-patien
 **Corrección:** Carga la Implementation Guide que contiene el perfil:
 
 ```bash
-gofhir-validator -ig hl7.fhir.us.core -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient patient.json
+gofhir-validator -package hl7.fhir.us.core#6.1.0 -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient patient.json
 ```
 
 O programáticamente, asegúrate de que el perfil esté registrado:
