@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.2](https://github.com/gofhir/validator/compare/v2.4.1...v2.4.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **primitive:** check the format of the elements beside a slice ([#277](https://github.com/gofhir/validator/issues/277)) ([b4fed44](https://github.com/gofhir/validator/commit/b4fed4458bd0f0b39a6c342721d0e22f7f30ec65)), closes [#276](https://github.com/gofhir/validator/issues/276)
+* **structural:** keep each definition's own index, and report the elements a resource's type lacks ([#274](https://github.com/gofhir/validator/issues/274)) ([061edf8](https://github.com/gofhir/validator/commit/061edf8cdd212d5ca776b2d29d5a5414d04b86cf)), closes [#255](https://github.com/gofhir/validator/issues/255)
+
 ## [2.4.1](https://github.com/gofhir/validator/compare/v2.4.0...v2.4.1) (2026-12-27)
 
 
