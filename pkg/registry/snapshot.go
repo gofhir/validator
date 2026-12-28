@@ -44,8 +44,7 @@ const fhirPathSystemTypes = systemtype.Prefix
 var errSnapshotCycle = errors.New("its snapshot is needed to generate itself")
 
 // permanentError is a snapshot generation failure that cannot change, so EnsureSnapshot keeps it:
-// a StructureDefinition without a differential or a base, or whose base cannot be had and no
-// resolver could provide later.
+// a StructureDefinition without a differential, or that names no base.
 type permanentError struct{ error }
 
 func (e permanentError) Unwrap() error { return e.error }
@@ -100,12 +99,18 @@ func (r *Registry) EnsureSnapshot(ctx context.Context, sd *StructureDefinition) 
 	return err
 }
 
-// storedSnapshot returns the snapshot sd holds, under its lock.
+// storedSnapshot returns the snapshot sd holds, under its lock; one with no elements counts as none.
 func (sd *StructureDefinition) storedSnapshot() *Snapshot {
 	sd.snapshotMu.Lock()
 	defer sd.snapshotMu.Unlock()
+	if !sd.Snapshot.hasElements() {
+		return nil
+	}
 	return sd.Snapshot
 }
+
+// HasSnapshot reports whether sd holds a snapshot with elements, published or generated.
+func (sd *StructureDefinition) HasSnapshot() bool { return sd.storedSnapshot() != nil }
 
 // SnapshotGenerated dice si el snapshot de sd se generó a partir de su diferencial, y no se publicó con él.
 func (sd *StructureDefinition) SnapshotGenerated() bool {
@@ -133,7 +138,7 @@ func (r *Registry) snapshotOf(ctx context.Context, g *generation, sd *StructureD
 	stored, failed, cyclic := sd.Snapshot, sd.snapshotErr, sd.snapshotCyclic
 	sd.snapshotMu.Unlock()
 	switch {
-	case stored != nil && (!cyclic || len(g.frames) == 0):
+	case stored.hasElements() && (!cyclic || len(g.frames) == 0):
 		return stored, nil
 	case failed != nil:
 		return nil, failed
@@ -150,7 +155,7 @@ func (r *Registry) snapshotOf(ctx context.Context, g *generation, sd *StructureD
 	g.frames = g.frames[:len(g.frames)-1]
 	if err != nil {
 		var permanent permanentError
-		if errors.As(err, &permanent) && ctx.Err() == nil {
+		if errors.As(err, &permanent) && !resolverFailed(err) && ctx.Err() == nil {
 			sd.snapshotMu.Lock()
 			sd.snapshotErr = err
 			sd.snapshotMu.Unlock()
@@ -161,7 +166,7 @@ func (r *Registry) snapshotOf(ctx context.Context, g *generation, sd *StructureD
 		return snapshot, nil // made for the one that needs it, not kept
 	}
 	sd.snapshotMu.Lock()
-	if sd.Snapshot == nil {
+	if !sd.Snapshot.hasElements() {
 		sd.Snapshot, sd.snapshotNotes, sd.snapshotCyclic = snapshot, notes, frame.cyclic
 		sd.snapshotGenerated = true
 		r.choiceGen.Add(1) // el árbol de sd cambia: las bases calculadas sin él ya no valen
@@ -194,16 +199,13 @@ func (r *Registry) generateSnapshot(ctx context.Context, sd *StructureDefinition
 		return nil, nil, permanentError{fmt.Errorf("cannot generate snapshot for %s: no baseDefinition", sd.URL)}
 	}
 	baseURL, baseVersion := ParseCanonical(sd.BaseDefinition)
-	baseSD := r.ResolveByCanonical(ctx, baseURL, baseVersion)
+	baseSD, err := r.FetchByCanonical(ctx, baseURL, baseVersion)
+	if err != nil {
+		return nil, nil, fmt.Errorf("cannot generate snapshot for %s: %w", sd.URL, err)
+	}
 	if baseSD == nil {
-		err := fmt.Errorf("cannot generate snapshot for %s: base %s not found", sd.URL, sd.BaseDefinition)
-		r.mu.RLock()
-		resolver := r.resolver
-		r.mu.RUnlock()
-		if resolver == nil {
-			err = permanentError{err} // nothing could provide it later
-		}
-		return nil, nil, err
+		// No es permanente: la base se puede cargar después, o entregarla un resolver que se configure después.
+		return nil, nil, fmt.Errorf("cannot generate snapshot for %s: base %s not found", sd.URL, sd.BaseDefinition)
 	}
 	baseSnapshot, err := r.profileSnapshot(ctx, baseSD)
 	if err != nil {
@@ -296,11 +298,9 @@ func (r *Registry) applyDifferential(ctx context.Context, base *Snapshot, diff *
 	pathIDs := differentialIDs(diff.Element, false)
 	for i := range diff.Element {
 		diffElem := diff.Element[i]
-		idx, id, err := b.place(ids[i])
-		if err != nil && pathIDs[i] != ids[i] {
-			// An id that does not follow the convention is placed by its path, as the HL7
-			// validator matches elements.
-			idx, id, err = b.place(pathIDs[i])
+		idx, id, err := b.placeElement(ids[i], pathIDs[i])
+		if resolverFailed(err) {
+			return nil, nil, err
 		}
 		if err != nil {
 			notes = append(notes, fmt.Sprintf("differential element %s is left out: %v", ids[i], err))
@@ -351,6 +351,17 @@ func (r *Registry) applyDifferential(ctx context.Context, base *Snapshot, diff *
 		return nil, nil, err
 	}
 	return &Snapshot{Element: b.elements}, notes, nil
+}
+
+// placeElement places a differential element by its id or else, when it does not follow the
+// convention, by the id built from its path, as the HL7 validator matches elements. A resolver
+// failure is not an element the base does not have: it is returned as it is.
+func (b *snapshotBuilder) placeElement(id, pathID string) (idx int, placed string, err error) {
+	idx, placed, err = b.place(id)
+	if err != nil && pathID != id && !resolverFailed(err) {
+		idx, placed, err = b.place(pathID)
+	}
+	return idx, placed, err
 }
 
 // place returns where the element with the id goes (ensure). When it cannot be placed, what
@@ -429,7 +440,10 @@ func (b *snapshotBuilder) profileCardinality(idx int, before []string) error {
 	if !profiles && slices.Equal(before, typeCodesOf(e)) {
 		return nil
 	}
-	roots := b.typeRoots(e)
+	roots, err := b.typeRoots(e)
+	if err != nil {
+		return err
+	}
 	if len(roots) == 0 {
 		return nil // without the definitions' snapshots, the element keeps its own
 	}
@@ -462,30 +476,39 @@ func (b *snapshotBuilder) profileCardinality(idx int, before []string) error {
 }
 
 // typeRoots returns the root elements of the definitions an element's types name: the profiles
-// each declares, or else the type's own definition. It returns none when one cannot be had.
-func (b *snapshotBuilder) typeRoots(e *ElementDefinition) []*ElementDefinition {
+// each declares, or else the type's own definition. It returns none when one cannot be had, and an
+// error only when the external resolver failed.
+func (b *snapshotBuilder) typeRoots(e *ElementDefinition) ([]*ElementDefinition, error) {
 	var roots []*ElementDefinition
 	for _, t := range e.Type {
 		var defs []*StructureDefinition
 		for _, p := range t.Profile {
 			url, version := ParseCanonical(p)
-			defs = append(defs, b.r.ResolveByCanonical(b.ctx, url, version))
+			sd, err := b.r.FetchByCanonical(b.ctx, url, version)
+			if err != nil {
+				return nil, err
+			}
+			defs = append(defs, sd)
 		}
 		if len(t.Profile) == 0 {
 			defs = append(defs, b.r.GetByType(t.Code))
 		}
 		for _, sd := range defs {
 			if sd == nil {
-				return nil
+				return nil, nil
 			}
 			snapshot, err := b.r.profileSnapshot(b.ctx, sd)
+			if resolverFailed(err) {
+				return nil, err
+			}
+			// Otra falla (un ciclo, sin diferencial) no impide generar: el elemento queda con lo suyo.
 			if err != nil || snapshot == nil || len(snapshot.Element) == 0 {
-				return nil
+				return nil, nil //nolint:nilerr // ver arriba
 			}
 			roots = append(roots, &snapshot.Element[0])
 		}
 	}
-	return roots
+	return roots, nil
 }
 
 // typeCodesOf returns the codes of an element's types.
@@ -933,8 +956,16 @@ func (b *snapshotBuilder) unrollFrom(idx int, ref string) error {
 	src := b.find(rootID)
 	if src < 0 && url != "" {
 		refURL, refVersion := ParseCanonical(url)
-		if sd := b.r.ResolveByCanonical(b.ctx, refURL, refVersion); sd != nil {
-			if snapshot, err := b.r.profileSnapshot(b.ctx, sd); err == nil && snapshot != nil {
+		sd, err := b.r.FetchByCanonical(b.ctx, refURL, refVersion)
+		if err != nil {
+			return err
+		}
+		if sd != nil {
+			snapshot, err := b.r.profileSnapshot(b.ctx, sd)
+			if resolverFailed(err) {
+				return err
+			}
+			if err == nil && snapshot != nil {
 				source = snapshot.Element
 				for i := range source {
 					if source[i].ID == rootID {
@@ -1034,7 +1065,11 @@ func (b *snapshotBuilder) typeSnapshots(e *ElementDefinition) ([]*Snapshot, erro
 	}
 	if len(e.Type) == 1 && len(e.Type[0].Profile) == 1 {
 		url, version := ParseCanonical(e.Type[0].Profile[0])
-		if sd := b.r.ResolveByCanonical(b.ctx, url, version); sd != nil {
+		sd, err := b.r.FetchByCanonical(b.ctx, url, version)
+		if err != nil {
+			return nil, err
+		}
+		if sd != nil {
 			snapshot, err := b.r.profileSnapshot(b.ctx, sd)
 			switch {
 			case err == nil && snapshot != nil && len(snapshot.Element) > 0:

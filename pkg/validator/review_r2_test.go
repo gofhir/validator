@@ -55,12 +55,15 @@ func reviewR2Validator(t *testing.T, dir string) *Validator {
 	return v
 }
 
-// reviewR2Constraints son las constraints falladas de la instancia name validada contra el perfil explícito profile,
-// sin las dom-6 (que no dependen del perfil).
+// reviewR2Constraints son las constraints falladas de la instancia name validada contra el perfil explícito profile
+// o, con profile vacío, contra los que declara, sin las dom-6 (que no dependen del perfil).
 func reviewR2Constraints(t *testing.T, dir, name, profile string) []string {
 	t.Helper()
-	res, err := reviewR2Validator(t, dir).Validate(checkedCtx(t), readInstance(t, reviewR2, dir, "inst", name+".json"),
-		ValidateWithProfile(reviewR2Base+profile))
+	var opts []ValidateOption
+	if profile != "" {
+		opts = append(opts, ValidateWithProfile(reviewR2Base+profile))
+	}
+	res, err := reviewR2Validator(t, dir).Validate(checkedCtx(t), readInstance(t, reviewR2, dir, "inst", name+".json"), opts...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -141,13 +144,13 @@ func TestReviewR2ErrataConstraintsKeepTheirBaseSourceWithAnExplicitProfile(t *te
 // Mutación 10 (decisión del usuario, 25-11-2026): los hijos de las capas (los perfiles de tipo elegidos a la vez) se caminan antes
 // que los propios. Una constraint con la misma clave y expresión en el hijo propio del perfil y en el de la capa (heredada
 // del perfil base de su perfil de tipo, tb-10b) se informa una vez, con el texto y el source de la capa, también cuando el
-// hijo propio dice otra cosa (m10c: «own text»). HL7 7.0.4: hl7-m10b.txt y hl7-m10c.txt de review-r2/m10b.
+// hijo propio dice otra cosa (m10c: «own text»). Las instancias declaran su perfil en meta.profile. HL7 7.0.4: hl7-m10b.txt y hl7-m10c.txt de review-r2/m10b.
 func TestReviewR2LayersChildrenAreWalkedBeforeTheOwnChildren(t *testing.T) {
 	const want = "error @ Patient.identifier[0].value: Constraint failed: gk: 'gk text' (defined in http://example.org/hm/tb-10b)"
 	t.Run("r4/m10b same text", func(t *testing.T) {
-		checkReviewR2(t, "r4", "m10b", "p10b", want)
+		checkReviewR2(t, "r4", "m10b", "", want)
 	})
 	t.Run("r4/m10c own text", func(t *testing.T) {
-		checkReviewR2(t, "r4", "m10c", "p10c", want)
+		checkReviewR2(t, "r4", "m10c", "", want)
 	})
 }

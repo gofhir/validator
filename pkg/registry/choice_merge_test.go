@@ -578,8 +578,8 @@ func TestMergeChoiceElementDefinitionResolution(t *testing.T) {
 		res := &countingResolver{defs: map[string]json.RawMessage{elementDefinitionURL: coreResource(t, "4.0.1", elementDefinitionURL)}, fail: 2}
 		r.SetResolver(res)
 		sd := r.GetByURL("http://example.org/StructureDefinition/b")
-		if err := r.EnsureSnapshot(context.Background(), sd); !errors.Is(err, errNoElementDefinition) {
-			t.Fatalf("EnsureSnapshot while the resolver failed: err = %v, want %v", err, errNoElementDefinition)
+		if err := r.EnsureSnapshot(context.Background(), sd); !errors.Is(err, errNoElementDefinition) || !resolverFailed(err) {
+			t.Fatalf("EnsureSnapshot while the resolver failed: err = %v, want %v and the resolver's failure", err, errNoElementDefinition)
 		}
 		if want := []string{elementDefinitionURL + "|4.0.1", elementDefinitionURL + "|"}; !slices.Equal(res.calls, want) {
 			t.Errorf("resolver calls = %v, want %v", res.calls, want)

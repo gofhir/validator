@@ -2,6 +2,7 @@ package validator
 
 import (
 	"context"
+	"errors"
 	"testing"
 )
 
@@ -10,20 +11,8 @@ func TestValidateWithIGUnknownPackage(t *testing.T) {
 
 	resource := []byte(`{"resourceType": "Patient", "active": true}`)
 	result, err := v.Validate(context.Background(), resource, ValidateWithIG("nonexistent.package#1.0.0"))
-	if err != nil {
-		t.Fatalf("Validate() returned error: %v", err)
-	}
-
-	// Should emit warning about missing IG
-	found := false
-	for _, iss := range result.Issues {
-		if iss.Diagnostics == "No profiles found for IG package 'nonexistent.package#1.0.0'" {
-			found = true
-			break
-		}
-	}
-	if !found {
-		t.Error("Expected warning about missing IG package not found")
+	if !errors.Is(err, ErrRequestedProfile) || result != nil {
+		t.Fatalf("Validate() = %v, %v; want ErrRequestedProfile and no result", result, err)
 	}
 }
 

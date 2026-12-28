@@ -375,7 +375,8 @@ func TestSnapshotCycleDoesNotDependOnOrder(t *testing.T) {
 	}
 }
 
-// A base a resolver cannot provide now may be provided later: that failure is not kept.
+// A base that is missing may be loaded or provided by a resolver later: that failure is not kept. One of the
+// definition itself, with no differential, is.
 func TestSnapshotKeepsOnlyPermanentFailures(t *testing.T) {
 	r := sharedVersionCopy(t)
 	r.SetResolver(&mockResolver{profiles: map[string][]byte{}})
@@ -387,9 +388,10 @@ func TestSnapshotKeepsOnlyPermanentFailures(t *testing.T) {
 		t.Errorf("a base a resolver may provide later is kept as a failure: %v", sd.snapshotErr)
 	}
 	r.SetResolver(nil)
-	sd2 := addDefinition(t, r, profileJSON("http://example.org/StructureDefinition/q2", "http://example.org/StructureDefinition/none"))
+	sd2 := addDefinition(t, r, `{"resourceType":"StructureDefinition","url":"http://example.org/StructureDefinition/q2","fhirVersion":"4.0.1",`+
+		`"kind":"resource","type":"Patient","derivation":"constraint","baseDefinition":"http://hl7.org/fhir/StructureDefinition/Patient"}`)
 	if err := r.EnsureSnapshot(context.Background(), sd2); err == nil || sd2.snapshotErr == nil {
-		t.Errorf("a base nothing could provide is not kept: %v", err)
+		t.Errorf("a definition with no differential is not kept as a failure: %v", err)
 	}
 }
 

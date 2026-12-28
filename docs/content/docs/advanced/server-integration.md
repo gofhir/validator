@@ -283,6 +283,10 @@ result, err := v.Validate(ctx, resource,
 )
 ```
 
+### Profiles That Cannot Be Used
+
+A per-call profile that cannot be used (not found, without a possible snapshot, or a resolver failure) is an error, not a result: check for it with `errors.Is(err, validator.ErrRequestedProfile)`. When the profile comes from the client's request, it is usually a client error rather than an internal one. A failure of your `ProfileResolver` is wrapped in the same error: check for your own errors first, and answer them as a server error. See [Profiles that cannot be used](../api-reference/validator#profiles-that-cannot-be-used).
+
 ## Complete HTTP Handler Example
 
 Here is a complete example of an HTTP handler that validates incoming FHIR resources and returns an OperationOutcome:
@@ -291,8 +295,8 @@ Here is a complete example of an HTTP handler that validates incoming FHIR resou
 package main
 
 import (
-    "context"
     "encoding/json"
+    "errors"
     "io"
     "log"
     "net/http"
@@ -334,6 +338,11 @@ func validateHandler(w http.ResponseWriter, r *http.Request) {
     }
 
     result, err := v.Validate(r.Context(), body, opts...)
+    if errors.Is(err, validator.ErrRequestedProfile) {
+        // The client named a profile that cannot be used
+        http.Error(w, err.Error(), http.StatusBadRequest)
+        return
+    }
     if err != nil {
         http.Error(w, err.Error(), http.StatusInternalServerError)
         return

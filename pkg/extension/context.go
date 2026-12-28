@@ -560,7 +560,9 @@ func (v *Validator) targetNames(t target) []string {
 // DomainResource, Resource.
 func (v *Validator) typeAndAncestors(code string) []string {
 	var out []string
-	for sd := v.registry.GetByType(code); sd != nil; {
+	seen := map[*registry.StructureDefinition]bool{} // una cadena de bases en ciclo termina
+	for sd := v.registry.GetByType(code); sd != nil && !seen[sd]; {
+		seen[sd] = true
 		if root := sd.Tree().Root(); root != nil {
 			out = append(out, root.Def.ID)
 		}
@@ -568,9 +570,6 @@ func (v *Validator) typeAndAncestors(code string) []string {
 			break
 		}
 		base, _ := v.registry.ResolveCanonical(sd.BaseDefinition)
-		if base == nil || base == sd {
-			break
-		}
 		sd = base
 	}
 	return out

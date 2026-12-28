@@ -606,6 +606,9 @@ func formatBytes(b uint64) string {
 // According to the FHIR specification, when a resource declares multiple profiles
 // in meta.profile, it MUST be valid against ALL of them.
 // Optional ValidateOption parameters allow per-call configuration (e.g., ValidateWithProfile).
+//
+// A profile asked for (WithProfile, ValidateWithProfile, ValidateWithCanonicalProfile,
+// ValidateWithIG) that cannot be used is an error, ErrRequestedProfile, with no Result.
 func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...ValidateOption) (*issue.Result, error) {
 	startTime := time.Now()
 
@@ -622,6 +625,12 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 
 	// Check for context cancellation
 	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+
+	// Los perfiles pedidos se resuelven antes de leer el recurso, en todos los modos: el resultado no depende de él.
+	requested, err := v.resolveRequested(ctx, &vc)
+	if err != nil {
 		return nil, err
 	}
 
@@ -663,6 +672,11 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	reportBadStrings(result, badStrings, resource)
 	nDuplicates := len(result.Issues) // los duplicados y los de codificación van con la ruta de la fuente
 
+	// Los perfiles de la IG para este tipo solo se conocen aquí; se comprueban en todos los modos.
+	if err := v.addIGProfiles(ctx, vc.ig, resourceType, &requested.perCall); err != nil {
+		return nil, err
+	}
+
 	// Mode-specific validation: delete returns early, update checks id.
 	if earlyReturn := v.validateMode(vc.mode, data, resourceType, result); earlyReturn {
 		result.Stats.Duration = time.Since(startTime).Nanoseconds()
@@ -690,27 +704,7 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	// Extract meta.profile if present
 	metaProfiles := extractMetaProfiles(data)
 
-	// If an IG is specified, add its profiles that match this resource type
-	if vc.ig != "" {
-		vc.profiles = v.resolveIGProfiles(vc.ig, resourceType, vc.profiles, result)
-	}
-
-	// Collect and resolve all profiles to validate against
-	customProfiles := v.collectProfilesToValidate(vc.profiles, metaProfiles)
-	resolvedProfiles, profileURLs, profilesNotFound, profilesUnusable := v.resolveProfiles(ctx, vc.canonicalProfiles, customProfiles)
-
-	v.reportProfilesNotFound(resourceType, data, profilesNotFound, result)
-	// A profile that is loaded but whose snapshot cannot be generated was not validated against, as
-	// the HL7 validator reports it (Validation_VAL_Profile_NoSnapshot); one whose differential names
-	// elements its base does not have is validated without them.
-	for _, u := range profilesUnusable {
-		result.AddErrorWithID(issue.DiagProfileSnapshotFailed, map[string]any{"url": u.url, "reason": u.reason}, resourceType)
-	}
-	for i, sd := range resolvedProfiles {
-		for _, note := range sd.SnapshotNotes() {
-			result.AddWarningWithID(issue.DiagProfileDifferentialIgnored, map[string]any{"url": profileURLs[i], "detail": note}, resourceType)
-		}
-	}
+	resolvedProfiles, profileURLs, explicit := v.gatherProfiles(ctx, vc.ig, resourceType, data, metaProfiles, requested, result)
 
 	// Determine which profiles to validate against
 	// If custom profiles found, validate against all of them
@@ -773,7 +767,7 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	ctx = withExtensionScope(ctx)
 	ctx = slicerecord.With(ctx)
 	ctx = walker.WithHeldDefinitions(withHolderGroups(ctx), v.heldDefinitions)
-	ctx = withExplicitProfiles(ctx, v.explicitProfiles(&vc))
+	ctx = withExplicitProfiles(ctx, explicit)
 	reported := map[string]int{}
 	var nested map[string]bool
 	if len(profilesToValidate) > 1 {
@@ -1072,7 +1066,7 @@ func (v *Validator) validateAgainstProfile(ctx context.Context, data map[string]
 	constraintOpts.Exact = exactIn(ctx)
 	constraintOpts.Resolver, constraintOpts.Containment = referenceResolver{ctx: ctx}, constraint.IsContainedIn
 	constraintOpts.ContentJudged = contentJudged(ctx, vs)
-	constraintOpts.ExplicitProfile = vs == nil && isExplicitProfile(ctx, sd.URL)
+	constraintOpts.ExplicitProfile = vs == nil && isExplicitProfile(ctx, sd)
 	v.constraintValidator.Validate(ctx, rawJSON, sd, constraintOpts, result)
 	result.Stats.PhasesRun++
 
@@ -1279,25 +1273,6 @@ func extractMetaProfiles(data map[string]any) []string {
 	return result
 }
 
-// resolveIGProfiles finds profiles from an IG package that match the resource type.
-func (v *Validator) resolveIGProfiles(ig, resourceType string, profiles []string, result *issue.Result) []string {
-	igProfiles := v.registry.GetProfilesByPackage(ig)
-	if len(igProfiles) == 0 {
-		result.AddIssue(issue.Issue{
-			Severity:    issue.SeverityWarning,
-			Code:        issue.CodeNotFound,
-			Diagnostics: fmt.Sprintf("No profiles found for IG package '%s'", ig),
-		})
-		return profiles
-	}
-	for _, sd := range igProfiles {
-		if sd.Type == resourceType {
-			profiles = append(profiles, sd.URL)
-		}
-	}
-	return profiles
-}
-
 // ValidateJSON validates a FHIR resource from a JSON string.
 func (v *Validator) ValidateJSON(ctx context.Context, jsonStr string, opts ...ValidateOption) (*issue.Result, error) {
 	return v.Validate(ctx, []byte(jsonStr), opts...)
@@ -1334,54 +1309,70 @@ func (v *Validator) Version() string {
 	return v.config.FHIRVersion
 }
 
-// resolveProfiles resolves canonical and plain URL profiles using version-aware lookup
-// with optional resolver fallback. Returns resolved SDs, their URLs, and unresolved profile strings.
-func (v *Validator) resolveProfiles(ctx context.Context, canonicals []canonicalRef, plainURLs []string) (resolved []*registry.StructureDefinition, urls, notFound []string, unusable []unusableProfile) {
-	// Canonical profiles (url|version) from per-call options
-	for _, cp := range canonicals {
-		sd := v.registry.ResolveByCanonical(ctx, cp.url, cp.version)
-		if sd != nil {
-			resolved = append(resolved, sd)
-			urls = append(urls, cp.url)
+// gatherProfiles returns the definitions to validate data against, with their urls and those asked
+// for expressly: the profiles asked for first (the call's, the IG's and WithProfile's), then those
+// meta.profile declares. It reports on result those declared that cannot be used, and an IG with no
+// profiles.
+func (v *Validator) gatherProfiles(ctx context.Context, ig, resourceType string, data map[string]any, metaProfiles []string,
+	requested requestedProfiles, result *issue.Result,
+) (profiles []*registry.StructureDefinition, urls []string, explicit map[*registry.StructureDefinition]bool) {
+	if ig != "" && len(v.registry.GetProfilesByPackage(ig)) == 0 {
+		result.AddIssue(issue.Issue{
+			Severity:    issue.SeverityWarning,
+			Code:        issue.CodeNotFound,
+			Diagnostics: fmt.Sprintf("No profiles found for IG package '%s'", ig),
+		})
+	}
+	declared, notFound, unusable := v.resolveProfiles(ctx, metaProfiles)
+	explicit = requested.explicit()
+	all := requested.perCall
+	all.add(requested.configured)
+	all.add(declared)
+
+	v.reportProfilesNotFound(resourceType, data, notFound, result)
+	// A profile that is loaded but whose snapshot cannot be generated was not validated against, as
+	// the HL7 validator reports it (Validation_VAL_Profile_NoSnapshot); one whose differential names
+	// elements its base does not have is validated without them.
+	for _, u := range unusable {
+		result.AddErrorWithID(issue.DiagProfileSnapshotFailed, map[string]any{"url": u.url, "reason": u.reason}, resourceType)
+	}
+	for i, sd := range all.defs {
+		for _, note := range sd.SnapshotNotes() {
+			result.AddWarningWithID(issue.DiagProfileDifferentialIgnored, map[string]any{"url": all.urls[i], "detail": note}, resourceType)
+		}
+	}
+	return all.defs, all.urls, explicit
+}
+
+// resolveProfiles resolves the profiles the resource declares (meta.profile), with the resolver
+// fallback. Returns those that can be validated against, the canonicals that do not resolve, and
+// those whose snapshot cannot be generated.
+func (v *Validator) resolveProfiles(ctx context.Context, declared []string) (usable profileList, notFound []string, unusable []unusableProfile) {
+	var resolved profileList
+	for _, canonical := range declared {
+		url, version := registry.ParseCanonical(canonical)
+		if sd := v.registry.ResolveByCanonical(ctx, url, version); sd != nil {
+			resolved.defs, resolved.urls = append(resolved.defs, sd), append(resolved.urls, url)
 		} else {
-			canonical := cp.url
-			if cp.version != "" {
-				canonical = cp.url + "|" + cp.version
-			}
 			notFound = append(notFound, canonical)
 		}
 	}
 
-	// Plain URL profiles (may contain url|version syntax in meta.profile)
-	for _, profileURL := range plainURLs {
-		url, version := registry.ParseCanonical(profileURL)
-		sd := v.registry.ResolveByCanonical(ctx, url, version)
-		if sd != nil {
-			resolved = append(resolved, sd)
-			urls = append(urls, url)
-		} else {
-			notFound = append(notFound, profileURL)
-		}
-	}
-
 	// Ensure base definition chains are resolved for all profiles
-	for _, sd := range resolved {
+	for _, sd := range resolved.defs {
 		v.registry.ResolveBaseChain(ctx, sd)
 	}
 
 	// Generate snapshots for profiles that only have differentials
-	withSnapshots := make([]*registry.StructureDefinition, 0, len(resolved))
-	withSnapshotURLs := make([]string, 0, len(resolved))
-	for i, sd := range resolved {
+	for i, sd := range resolved.defs {
 		if err := v.registry.EnsureSnapshot(ctx, sd); err != nil {
-			unusable = append(unusable, unusableProfile{url: urls[i], reason: err.Error()})
+			unusable = append(unusable, unusableProfile{url: resolved.urls[i], reason: err.Error()})
 			continue
 		}
-		withSnapshots = append(withSnapshots, sd)
-		withSnapshotURLs = append(withSnapshotURLs, urls[i])
+		usable.defs, usable.urls = append(usable.defs, sd), append(usable.urls, resolved.urls[i])
 	}
 
-	return withSnapshots, withSnapshotURLs, notFound, unusable
+	return usable, notFound, unusable
 }
 
 // reportProfilesNotFound reports each profile that does not resolve at the meta.profile entry of
@@ -1410,26 +1401,6 @@ func (v *Validator) reportProfilesNotFound(resourceType string, data map[string]
 // unusableProfile is a profile that resolves but whose snapshot cannot be generated, and why.
 type unusableProfile struct {
 	url, reason string
-}
-
-// collectProfilesToValidate returns the ordered list of profiles to validate against.
-// Priority: 1) Per-call profiles, 2) Config profiles, 3) meta.profile, 4) core resource SD.
-func (v *Validator) collectProfilesToValidate(perCallProfiles, metaProfiles []string) []string {
-	profiles := make([]string, 0, len(perCallProfiles)+len(v.config.Profiles)+len(metaProfiles))
-
-	// 1. Per-call profiles take highest priority
-	profiles = append(profiles, perCallProfiles...)
-
-	// 2. Configured profiles
-	profiles = append(profiles, v.config.Profiles...)
-
-	// 3. Profiles from meta.profile
-	profiles = append(profiles, metaProfiles...)
-
-	// 4. Core resource type as fallback (added at validation time if needed)
-	// Not added here to allow detecting if all custom profiles failed
-
-	return profiles
 }
 
 // loadBase loads the base packages: those config gives, from the package cache; else the set

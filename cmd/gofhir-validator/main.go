@@ -247,6 +247,12 @@ func run(config *Config) int {
 		return 2 // nothing was validated
 	}
 
+	// Antes de leer archivos: un perfil de -ig que no se puede usar no deja validar ninguno.
+	if err := v.CheckProfiles(context.Background()); err != nil {
+		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+		return 2 // nothing was validated
+	}
+
 	if !config.Quiet {
 		fmt.Fprintf(os.Stderr, "Validator ready. Processing %d file(s)...\n\n", len(config.Files))
 	}
