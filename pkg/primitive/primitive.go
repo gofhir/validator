@@ -10,6 +10,7 @@ import (
 	"sync"
 
 	"github.com/gofhir/validator/v2/internal/defcache"
+	"github.com/gofhir/validator/v2/internal/elementid"
 	"github.com/gofhir/validator/v2/internal/objectkeys"
 	"github.com/gofhir/validator/v2/internal/valueformat"
 	"github.com/gofhir/validator/v2/pkg/issue"
@@ -183,9 +184,13 @@ func buildElementIndex(sd *registry.StructureDefinition, snapshot *registry.Snap
 	tree := sd.Tree()
 	for i := range snapshot.Element {
 		elem := &snapshot.Element[i]
-		idx.byPath[elem.Path] = elem
-		if i := strings.LastIndexByte(elem.Path, '.'); i >= 0 {
-			idx.parents[elem.Path[:i]] = true
+		if dot := strings.LastIndexByte(elem.Path, '.'); dot >= 0 && !elementid.UnderSlice(elem.ID) {
+			idx.parents[elem.Path[:dot]] = true
+		}
+		// El elemento mismo, no el de un slice: el snapshot lista un elemento antes que sus slices, cuyos elementos
+		// comparten su ruta.
+		if _, seen := idx.byPath[elem.Path]; !seen {
+			idx.byPath[elem.Path] = elem
 		}
 
 		if strings.HasSuffix(elem.Path, "[x]") {
