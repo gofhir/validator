@@ -9,6 +9,7 @@ import (
 	"sync"
 
 	"github.com/gofhir/validator/v2/internal/defcache"
+	"github.com/gofhir/validator/v2/internal/elementid"
 	"github.com/gofhir/validator/v2/internal/elementvalues"
 	"github.com/gofhir/validator/v2/internal/objectkeys"
 	"github.com/gofhir/validator/v2/pkg/issue"
@@ -138,7 +139,7 @@ func buildElementIndex(sd *registry.StructureDefinition, snapshot *registry.Snap
 
 	for i := range snapshot.Element {
 		elem := &snapshot.Element[i]
-		if dot := strings.LastIndexByte(elem.Path, '.'); dot >= 0 && !inSlice(elem.ID) {
+		if dot := strings.LastIndexByte(elem.Path, '.'); dot >= 0 && !elementid.UnderSlice(elem.ID) {
 			idx.parents[elem.Path[:dot]] = true
 		}
 		// The element itself, not a slice's: a snapshot lists an element before its slices, whose
@@ -157,13 +158,6 @@ func buildElementIndex(sd *registry.StructureDefinition, snapshot *registry.Snap
 	}
 
 	return idx
-}
-
-// inSlice reports whether id, an element's, is under a slice (":name"): the element is a child of the slice, not of
-// the element the slice divides, which shares its path.
-func inSlice(id string) bool {
-	dot := strings.LastIndexByte(id, '.')
-	return dot >= 0 && strings.Contains(id[:dot], ":")
 }
 
 // getOrBuildIndex returns a cached element index or builds one (defcache).
