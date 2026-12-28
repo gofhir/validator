@@ -4,6 +4,7 @@ import (
 	"context"
 	"regexp"
 
+	"github.com/gofhir/validator/v2/internal/valueformat"
 	"github.com/gofhir/validator/v2/pkg/registry"
 )
 
@@ -41,26 +42,11 @@ func FHIRTypeOf(t *registry.Type) string {
 // FormatRegex es la expresión regular, anclada, del texto del valor del primitivo typeName, tomada de la extensión
 // `regex` de su definición, o nil si no tiene. Compila cada vez: quien la usa mucho la guarda.
 func FormatRegex(reg *registry.Registry, typeName string) *regexp.Regexp {
-	element := valueElement(reg.GetByType(typeName))
+	element := valueformat.Element(reg.GetByType(typeName))
 	if element == nil {
 		return nil
 	}
-	return compileFormat(element)
-}
-
-// compileFormat compila la regex que declara value, el elemento del valor de un primitivo, o da nil si no hay o no
-// compila.
-func compileFormat(value *registry.ElementDefinition) *regexp.Regexp {
-	pattern := extractRegex(value)
-	if pattern == "" {
-		return nil
-	}
-	// Un grupo sin captura: las alternancias (|) quedan completamente ancladas.
-	compiled, err := regexp.Compile("^(?:" + pattern + ")$")
-	if err != nil {
-		return nil
-	}
-	return compiled
+	return valueformat.Regex(element)
 }
 
 // Coercions dice qué posiciones de la instancia validada Normalize dejó coaccionadas al tipo JSON de su primitivo

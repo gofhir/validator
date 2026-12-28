@@ -1,0 +1,66 @@
+-- bundle
+    ['Bundle.entry[0].resource'] Unrecognized property 'ghost'
+-- choice-literal
+    ['Observation'] Unrecognized property 'value[x]'
+-- choice-omitted-two
+    ['Observation'] Unrecognized property 'value[x]'
+-- choice-omitted
+    ['Observation'] Unrecognized property 'value[x]'
+-- complex
+    ['Patient'] Unrecognized property 'box'
+-- contained
+    ['Observation.contained[0]'] Unrecognized property 'ghost'
+-- domain-contained-ok
+    ['Patient.link[0]'] This element is not allowed by the profile http://example.org/StructureDefinition/holder|1
+-- domain-contained
+    ['Patient.link[0]'] This element is not allowed by the profile http://example.org/StructureDefinition/holder|1
+    ['Patient.contained[0]/*Patient/p*/'] Patient.language: minimum required = 1, but only found 0 (from http://example.org/StructureDefinition/reqlang|1)
+-- domain-ghost
+    ['Patient'] Unrecognized property 'ghost'
+-- domain-id
+    ['Patient.id'] Invalid Resource id: Invalid Characters ('a b')
+-- domain-min
+    ['Patient'] DomainResource.language: minimum required = 1, but only found 0 (from http://example.org/StructureDefinition/domainmin|1)
+-- domain-nested
+    ['Patient.contact[0]'] Unrecognized property 'ghost'
+    ['Patient.contact[0]'] This element is not allowed by the profile http://example.org/StructureDefinition/domain|1
+-- domain-own
+    ['Patient.gender'] This element is not allowed by the profile http://example.org/StructureDefinition/domain|1
+    ['Patient.contact[0]'] This element is not allowed by the profile http://example.org/StructureDefinition/domain|1
+-- domain-two
+    ['Patient'] Unrecognized property 'ghost'
+-- domain
+-- dropped-shadow
+    ['Patient.birthDate'] This property must be an object, not an Array (birthDate at Patient.birthDate)
+-- nested
+    ['Patient.contact[0]'] Unrecognized property 'ghost'
+-- obs-ok
+-- recursive
+    ['Questionnaire.item[0].item[0]'] Unrecognized property 'ghost'
+-- retyped-shadow
+    ['Patient'] Unrecognized property '_maritalStatus'
+-- root
+    ['Patient'] Unrecognized property 'ghost'
+-- shadow-both
+    ['Patient'] Unrecognized property 'ghost'
+    ['Patient'] Unrecognized property '_ghost'
+-- shadow-nested
+    ['Patient.contact[0]'] Unrecognized property '_ghost'
+-- shadow-root
+    ['Patient'] Unrecognized property '_ghost'
+-- sliced-in
+-- sliced-other-ghost
+    ['Questionnaire.item[0].item[0]'] Unrecognized property 'ghost'
+-- sliced-other
+-- two-profiles-back
+    ['Patient'] Unrecognized property 'ghost'
+-- two-profiles
+    ['Patient'] Unrecognized property 'ghost'
+-- unfold-choice
+    ['Questionnaire.item[0].item[0].enableWhen[0]'] Unrecognized property 'answer[x]'
+    ['Questionnaire.item[0].item[0].enableWhen[0]'] Questionnaire.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Questionnaire|4.3.0)
+    ['Questionnaire.item[0].item[0]'] Target for this question enableWhen can't reference itself
+    ['Questionnaire.item[0].item[0].enableWhen[0]'] Questionnaire.item.item.enableWhen.answer[x]: minimum required = 1, but only found 0 (from http://example.org/StructureDefinition/unfold|1)
+-- unfold-ghost
+    ['Questionnaire.item[0].item[0]'] Unrecognized property 'ghost'
+-- unfold-ok

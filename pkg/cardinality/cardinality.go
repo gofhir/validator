@@ -84,18 +84,19 @@ func (v *Validator) ValidateData(data map[string]any, sd *registry.StructureDefi
 func (v *Validator) ValidateDataContext(ctx context.Context, data map[string]any, sd *registry.StructureDefinition) *issue.Result {
 	result := issue.GetPooledResult()
 
-	rootType := sd.Type
-	if rootType == "" || sd.Snapshot == nil {
+	if sd.Type == "" || sd.Snapshot == nil {
 		return result
 	}
-	v.validateRoot(ctx, data, sd, rootType, result)
+	rootPath := v.registry.InstanceType(data, sd)
+	v.validateRoot(ctx, data, sd, rootPath, result)
 
 	// Walk every resource it holds (contained resources, Bundle entries, the resources other
-	// elements hold), each against each profile its meta.profile declares and its type.
+	// elements hold), each against each profile its meta.profile declares and its type. The walk starts from sd's type,
+	// so that it also checks them against what sd's holders name.
 	goCtx := ctx
-	v.walker.WalkAllWithProfilesContext(ctx, data, rootType, rootType, func(ctx *walker.ResourceContext) bool {
+	v.walker.WalkAllWithProfilesContext(ctx, data, sd.Type, rootPath, func(ctx *walker.ResourceContext) bool {
 		// Skip root resource (already validated above)
-		if ctx.FHIRPath == rootType {
+		if ctx.FHIRPath == rootPath {
 			return true
 		}
 		if ctx.SD != nil && ctx.SD.Snapshot != nil {

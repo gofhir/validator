@@ -105,7 +105,8 @@ type ExtensionContext struct {
 	Expression string `json:"expression"` // The context expression
 }
 
-// Snapshot contains the complete set of ElementDefinitions.
+// Snapshot contains the complete set of ElementDefinitions. It is not to be modified once its
+// StructureDefinition is loaded: what the validator builds from it is kept for the definition.
 type Snapshot struct {
 	Element []ElementDefinition `json:"element"`
 }
@@ -773,8 +774,17 @@ func (r *Registry) choiceBase(node *ElementNode) *ElementNode {
 		}
 	}
 	b := r.baseElement(node)
-	r.choiceBases.Store(node, choiceBaseEntry{node: b, gen: gen})
+	// Solo se guarda lo de una definición que el registro devuelve: con las que trae quien llama, la caché
+	// crecería sin tope.
+	if r.returns(node.sd) {
+		r.choiceBases.Store(node, choiceBaseEntry{node: b, gen: gen})
+	}
 	return b
+}
+
+// returns dice si el registro devuelve sd, por su canonical o por su tipo.
+func (r *Registry) returns(sd *StructureDefinition) bool {
+	return r.GetByCanonical(sd.URL, sd.Version) == sd || r.GetByURL(sd.URL) == sd || r.GetByType(sd.Type) == sd
 }
 
 // baseElement busca el elemento base de node siguiendo la cadena de baseDefinition, en la primera
@@ -981,6 +991,15 @@ func extractRootType(path string) string {
 // GetSDForResource returns the StructureDefinition URL for a resource type.
 func GetSDForResource(resourceType string) string {
 	return fmt.Sprintf("http://hl7.org/fhir/StructureDefinition/%s", resourceType)
+}
+
+// InstanceType returns the type of data, an instance checked against sd: a resource's is its resourceType, which roots
+// its paths even when sd is a profile of a base type (DomainResource); any other value's is sd's.
+func (r *Registry) InstanceType(data map[string]any, sd *StructureDefinition) string {
+	if rt, _ := data["resourceType"].(string); sd.Kind == KindResource && r.IsResourceType(rt) {
+		return rt
+	}
+	return sd.Type
 }
 
 // IsResourceType checks if the given type name is a valid FHIR resource type.

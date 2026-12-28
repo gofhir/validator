@@ -4,7 +4,11 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 ## Incremento activo
 
-**27-12-2026, #255, primer PR: fechas que no existen,** [2026-12-27-calendar-dates.md](2026-12-27-calendar-dates.md). Rama `fix/calendar-dates` (worktree `go-validator-wt-versions`, desde `82c78a51`, v2.4.0 publicada). Pasos 1 a 3 hechos (ronda 1 de Codex y ajustes en §5). Paso 4: aprobado por Roberto (27-12). Pasos 5 a 7 hechos (§6), mutaciones 39 de 39. El code review no convergió en la ronda 3; Roberto decidió corregir los dos hallazgos sin cuarta ronda, y está hecho (§7). `make check` y corpus pasan (§8). Commit, push y PR autorizados por Roberto (27-12); falta su decisión sobre el merge.
+**Cerrado: #272, referencias con el esquema en mayúsculas,** mergeado como #273 (`e3e0c443`, 27-12-2026) y publicado en la **v2.4.1**, con las fechas de #270. HL7 las rechaza dentro de un Bundle; aquí se aceptan (RFC 3986 §3.1).
+
+**27-12-2026, #255, segundo PR: cachés por definición, y elementos que el tipo del recurso no tiene,** [2026-12-27-caches-by-definition.md](2026-12-27-caches-by-definition.md). Rama `fix/caches-by-definition` (worktree `go-validator-wt-versions`, desde `bd136338`), PR abierto. Pasos 1 y 2 hechos, medidos contra HL7 7.0.10. Paso 3: rondas 1 y 2 de Codex no convergen, plan v3 con prototipo; la ronda 3, la última, tampoco converge (§8). Paso 4: Roberto decidió corregir e implementar, plan v4. Pasos 5 a 7 hechos (§9), mutaciones 37 de 38 (la otra es equivalente). Code review: 3 rondas sin converger; Roberto decidió corregir 1 y 2 sin una cuarta (§10). `make check` pasa; corpus con una diferencia, declarada (§11). Commit, push y PR autorizados por Roberto (27-12); falta su decisión sobre el merge. Por redactar: los dos issues de §10. Quedan de #255: `-strict`, perfiles obligatorios y DELETE.
+
+**Cerrado: #255, primer PR, fechas que no existen,** mergeado como #270 (`97ad8379`, 27-12-2026); plan [2026-12-27-calendar-dates.md](2026-12-27-calendar-dates.md). Las notas de la próxima versión tienen que declarar: fechas y zonas que ahora se rechazan, `1000-02-29` y el valor que devuelve `ValidateSinglePrimitive`.
 
 **Cerrado: #247, un `Unresolved` de un código no marca el value set entero,** mergeado como #252 (`e8d49664`, 27-12-2026); plan [2026-12-27-unresolved-cache-per-query.md](2026-12-27-unresolved-cache-per-query.md). Borrador de issue sin publicar en su §9 (respaldo del binding base que depende del TTL, carreras de `Clone` y del cambio de Authority).
 

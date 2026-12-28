@@ -9,7 +9,9 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/gofhir/validator/v2/internal/defcache"
 	"github.com/gofhir/validator/v2/internal/objectkeys"
+	"github.com/gofhir/validator/v2/internal/valueformat"
 	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/registry"
 	"github.com/gofhir/validator/v2/pkg/walker"
@@ -30,8 +32,8 @@ type Validator struct {
 	// formatCache holds what each primitive type's definition asks of its text, by type name
 	formatCache   map[string]typeFormat
 	formatCacheMu sync.RWMutex
-	// idxCache caches element indexes by SD URL
-	idxCache sync.Map // map[string]*elementIndex
+	// idxCache caches element indexes by StructureDefinition
+	idxCache defcache.Cache[elementIndex]
 }
 
 // New creates a new primitive type Validator.
@@ -77,12 +79,16 @@ type elementIndex struct {
 	// parents son las rutas que tienen hijos en el snapshot (los hijos propios van antes que la
 	// contentReference, como en Registry.ChildrenOf).
 	parents map[string]bool
-	// targets guarda, por elemento con contentReference, adonde apunta (*contentTarget): se resuelve
-	// una vez, no por objeto. Los índices se comparten entre goroutines.
+	// targets guarda, por elemento con contentReference, adonde apunta (*contentTarget): un destino de
+	// la misma definición se resuelve una vez, no por objeto; uno de otra depende de lo que el registro
+	// tenga cargado y se resuelve en cada uso. Los índices se comparten entre goroutines.
 	targets sync.Map // map[*registry.ElementDefinition]*contentTarget
 	// choiceTypes son los elementos de elección, por su ruta sin "[x]", como nodos del árbol del
 	// snapshot: Registry.ChoiceType los toma para llegar a su elemento base.
 	choiceTypes map[string]*registry.ElementNode
+	// inline dice que el tipo es un contenedor en línea (isInlineContainer). Se guarda con el índice
+	// porque leer el snapshot pide el candado de la definición.
+	inline bool
 }
 
 // contentTarget es el elemento al que apunta una contentReference y el índice de su definición; def es
@@ -121,10 +127,10 @@ func (v *Validator) ValidateData(data map[string]any, sd *registry.StructureDefi
 func (v *Validator) ValidateDataContext(ctx context.Context, data map[string]any, sd *registry.StructureDefinition) *issue.Result {
 	result := issue.GetPooledResult()
 
-	rootType := sd.Type
-	if rootType == "" {
+	if sd.Type == "" {
 		return result
 	}
+	rootType := v.registry.InstanceType(data, sd)
 
 	idx := v.getOrBuildIndex(sd)
 	coercions := coercionsIn(ctx)
@@ -134,7 +140,7 @@ func (v *Validator) ValidateDataContext(ctx context.Context, data map[string]any
 		coercions: coercions,
 	}
 
-	v.validateElement(data, rootType, rootType, idx, vctx, result)
+	v.validateElement(data, sd.Type, rootType, idx, vctx, result)
 
 	// Walk every resource it holds, at any depth (contained resources, Bundle entries, the
 	// resources other elements hold): the descent stops at the elements that hold them.
@@ -161,7 +167,7 @@ func (v *Validator) ValidateDataContext(ctx context.Context, data map[string]any
 }
 
 // buildElementIndex creates an index for fast element lookup from a StructureDefinition.
-func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
+func buildElementIndex(sd *registry.StructureDefinition, snapshot *registry.Snapshot) *elementIndex {
 	idx := &elementIndex{
 		sd:          sd,
 		byPath:      make(map[string]*registry.ElementDefinition),
@@ -169,13 +175,14 @@ func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
 		choiceTypes: make(map[string]*registry.ElementNode),
 	}
 
-	if sd.Snapshot == nil {
+	if snapshot == nil {
 		return idx
 	}
 
+	idx.inline = isInlineContainer(sd.Type, snapshot)
 	tree := sd.Tree()
-	for i := range sd.Snapshot.Element {
-		elem := &sd.Snapshot.Element[i]
+	for i := range snapshot.Element {
+		elem := &snapshot.Element[i]
 		idx.byPath[elem.Path] = elem
 		if i := strings.LastIndexByte(elem.Path, '.'); i >= 0 {
 			idx.parents[elem.Path[:i]] = true
@@ -195,27 +202,9 @@ func buildElementIndex(sd *registry.StructureDefinition) *elementIndex {
 	return idx
 }
 
-// getOrBuildIndex returns a cached element index or builds and caches a new one.
+// getOrBuildIndex returns a cached element index or builds one (defcache).
 func (v *Validator) getOrBuildIndex(sd *registry.StructureDefinition) *elementIndex {
-	if sd == nil || sd.URL == "" {
-		return buildElementIndex(sd)
-	}
-
-	// Check cache
-	if cached, ok := v.idxCache.Load(sd.URL); ok {
-		if idx, ok := cached.(*elementIndex); ok {
-			return idx
-		}
-	}
-
-	// Construir y guardar en el cache: con LoadOrStore, dos goroutines que construyen a la vez comparten un solo índice
-	built := buildElementIndex(sd)
-	if stored, loaded := v.idxCache.LoadOrStore(sd.URL, built); loaded {
-		if idx, ok := stored.(*elementIndex); ok {
-			return idx
-		}
-	}
-	return built
+	return v.idxCache.Get(v.registry, sd, buildElementIndex)
 }
 
 // validateElement recursively validates primitive types in an element and its children.
@@ -385,12 +374,12 @@ func (v *Validator) validateComplexElement(
 	// defined in the parent SD. Continue with the current SD path and index.
 	// This covers BackboneElement, Element, and any similar infrastructure type
 	// without hardcoding type names — derived from the SD's own snapshot.
-	if v.isInlineContainerType(typeSD) {
+	typeIdx := v.getOrBuildIndex(typeSD)
+	if typeIdx.inline {
 		v.validateElement(data, sdPath, fhirPath, currentIdx, ctx, result)
 		return
 	}
 
-	typeIdx := v.getOrBuildIndex(typeSD)
 	v.validateElement(data, typeName, fhirPath, typeIdx, ctx, result)
 }
 
@@ -427,26 +416,30 @@ func (v *Validator) validateContentReference(
 	}
 }
 
-// resolveContentTarget resuelve la contentReference de elemDef, un elemento de idx, una vez por elemento.
-func (v *Validator) resolveContentTarget(idx *elementIndex, elemDef *registry.ElementDefinition) *contentTarget {
+// resolveContentTarget resuelve la contentReference de elemDef, un elemento de idx. Guarda el destino
+// solo si es de la misma definición.
+func (v *Validator) resolveContentTarget(idx *elementIndex, elemDef *registry.ElementDefinition) contentTarget {
 	if cached, ok := idx.targets.Load(elemDef); ok {
 		if t, ok := cached.(*contentTarget); ok {
-			return t
+			return *t
 		}
 	}
-	target := &contentTarget{}
-	if idx.sd != nil {
-		if node := idx.sd.Tree().ByID(elemDef.ID); node != nil {
-			if tsd, tnode, _ := v.registry.ContentReferenceTarget(idx.sd, node); tnode != nil {
-				target.def, target.idx = tnode.Def, v.getOrBuildIndex(tsd)
-			}
-		}
+	if idx.sd == nil {
+		return contentTarget{}
 	}
-	if actual, loaded := idx.targets.LoadOrStore(elemDef, target); loaded {
-		if t, ok := actual.(*contentTarget); ok {
-			return t
-		}
+	node := idx.sd.Tree().ByID(elemDef.ID)
+	if node == nil {
+		return contentTarget{}
 	}
+	tsd, tnode, _ := v.registry.ContentReferenceTarget(idx.sd, node)
+	if tnode == nil {
+		return contentTarget{}
+	}
+	if tsd != idx.sd {
+		return contentTarget{def: tnode.Def, idx: v.getOrBuildIndex(tsd)}
+	}
+	target := contentTarget{def: tnode.Def, idx: idx}
+	idx.targets.Store(elemDef, &target)
 	return target
 }
 
@@ -652,11 +645,11 @@ func (v *Validator) formatOfType(typeName string) typeFormat {
 		return cached
 	}
 
-	element := valueElement(sd)
+	element := valueformat.Element(sd)
 	if element == nil {
 		return typeFormat{}
 	}
-	format := typeFormat{sd: sd, regex: compileFormat(element), temporal: temporalKindOf(element)}
+	format := typeFormat{sd: sd, regex: valueformat.Regex(element), temporal: temporalKindOf(element)}
 
 	v.formatCacheMu.Lock()
 	v.formatCache[typeName] = format
@@ -665,60 +658,22 @@ func (v *Validator) formatOfType(typeName string) typeFormat {
 	return format
 }
 
-// valueElement returns the value element of the primitive type sd, `<type>.value`, or nil when sd
-// is no primitive type or its snapshot is not available yet. It never generates the snapshot, which
-// another goroutine may be doing: Tree looks for it under its lock, and an empty tree with no
-// issues is one with no snapshot. Once there, a snapshot is not replaced, so it can be read. The
-// element is looked for by path, as a definition may lack the ids the tree is built from.
-func valueElement(sd *registry.StructureDefinition) *registry.ElementDefinition {
-	if sd == nil || sd.Kind != registry.KindPrimitiveType {
-		return nil
-	}
-	if tree := sd.Tree(); tree.Root() == nil && len(tree.Issues()) == 0 {
-		return nil
-	}
-	elements := sd.Snapshot.Element
-	valuePath := elements[0].Path + ".value"
-	for i := range elements {
-		if elements[i].Path == valuePath {
-			return &elements[i]
-		}
-	}
-	return nil
-}
-
-// extractRegex extracts the regex pattern from the value element of a primitive type.
-func extractRegex(value *registry.ElementDefinition) string {
-	for _, t := range value.Type {
-		for _, ext := range t.Extension {
-			if ext.URL == "http://hl7.org/fhir/StructureDefinition/regex" {
-				return ext.ValueString
-			}
-		}
-	}
-	return ""
-}
-
 // infrastructureChildren are the only children that inline container types
 // (Element, BackboneElement) define in their own StructureDefinition.
 var infrastructureChildren = map[string]bool{
 	"id": true, "extension": true, "modifierExtension": true,
 }
 
-// isInlineContainerType checks if a type SD is an inline container whose real
-// children are defined in the parent SD, not in its own. Derived from the SD
-// snapshot: if ALL non-root children are infrastructure-only (id, extension,
-// modifierExtension), the type is an inline container.
-func (v *Validator) isInlineContainerType(sd *registry.StructureDefinition) bool {
-	if sd.Snapshot == nil {
-		return false
-	}
-	for _, elem := range sd.Snapshot.Element {
-		if elem.Path == sd.Type {
+// isInlineContainer checks if the type typ, of that snapshot, is an inline container whose real
+// children are defined in the parent SD, not in its own: ALL non-root children are
+// infrastructure-only (id, extension, modifierExtension).
+func isInlineContainer(typ string, snapshot *registry.Snapshot) bool {
+	for _, elem := range snapshot.Element {
+		if elem.Path == typ {
 			continue // Skip root element.
 		}
 		// Extract the child name (last segment after the type prefix).
-		child := strings.TrimPrefix(elem.Path, sd.Type+".")
+		child := strings.TrimPrefix(elem.Path, typ+".")
 		if strings.Contains(child, ".") {
 			continue // Skip deeper nested paths.
 		}
