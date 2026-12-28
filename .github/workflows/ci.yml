@@ -37,13 +37,15 @@ jobs:
     runs-on: ubuntu-latest
     # Los paquetes más pesados corren en trabajos propios: con -race y cobertura, en un solo `go test ./...` competían por la CPU
     # del runner con el resto y se acercaban al timeout de 10 minutos por paquete. "rest" es todo lo demás, por exclusión, para que
-    # un paquete nuevo quede siempre probado.
+    # un paquete nuevo quede siempre probado. pkg/validator va en dos trabajos: validator-1 corre los tests que cumplen
+    # VALIDATOR_FIRST y validator-2, los que no, así que ninguno queda fuera; el patrón reparte el tiempo por mitades.
     strategy:
       fail-fast: false
       matrix:
-        group: [registry, validator, structural, rest]
+        group: [registry, validator-1, validator-2, structural, rest]
     env:
       HEAVY_PACKAGES: ./pkg/registry ./pkg/validator ./pkg/structural
+      VALIDATOR_FIRST: "^Test[A-D]"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -89,15 +91,19 @@ jobs:
           rest=$(comm -23 <(echo "$all") <(echo "$heavy"))
           test "$(printf '%s\n%s\n' "$heavy" "$rest" | sort)" = "$all"
           test -z "$(printf '%s\n%s\n' "$heavy" "$rest" | sort | uniq -d)"
+          tests=
           case "${{ matrix.group }}" in
             rest) pkgs=$rest ;;
+            validator-1) pkgs=$(go list ./pkg/validator) tests="-run=$VALIDATOR_FIRST" ;;
+            validator-2) pkgs=$(go list ./pkg/validator) tests="-skip=$VALIDATOR_FIRST" ;;
             *) pkgs=$(go list ./pkg/${{ matrix.group }}) ;;
           esac
           echo "PACKAGES=$(echo $pkgs)" >> "$GITHUB_ENV"
-          echo "$pkgs"
+          echo "TESTS=$tests" >> "$GITHUB_ENV"
+          echo "$pkgs $tests"
 
       - name: Run tests
-        run: go test -v -race -short -coverprofile=coverage.txt -covermode=atomic $PACKAGES
+        run: go test -v -race -short -coverprofile=coverage.txt -covermode=atomic $TESTS $PACKAGES
 
       - name: Run allocation tests without the race detector
         if: matrix.group == 'rest'

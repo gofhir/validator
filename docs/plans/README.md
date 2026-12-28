@@ -6,7 +6,9 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 **Cerrado: #272, referencias con el esquema en mayúsculas,** mergeado como #273 (`e3e0c443`, 27-12-2026) y publicado en la **v2.4.1**, con las fechas de #270. HL7 las rechaza dentro de un Bundle; aquí se aceptan (RFC 3986 §3.1).
 
-**28-12-2026, #276: los hijos de un slice ocultan errores de formato de los demás,** [2026-12-28-primitive-slice-children.md](2026-12-28-primitive-slice-children.md). Rama `fix/primitive-slice-children` (worktree `go-validator-wt-versions`, desde `061edf8c`), PR abierto. Medido contra HL7 7.0.10; `make check` pasa, corpus idéntico y code review de Codex en una ronda. Falta la decisión de Roberto sobre el merge; luego la versión 2.4.2 (PR #275), cuyas notas deben avisar de los recursos que pasan a dar error y no decir que cierra #255; luego #255: `-strict` con un perfil desconocido, perfiles obligatorios y DELETE.
+**28-12-2026, CI: `pkg/validator` en dos trabajos.** Rama `ci/split-validator-tests` (worktree `go-validator-wt-versions`, desde `b4fed445`), PR abierto. El paquete tardó entre 335 y 537 s de los 600 permitidos con casi el mismo código, según el runner. `^Test[A-D]` va en un trabajo y el resto en otro. Después: la versión 2.4.2 (PR #275), cuyas notas deben avisar de los recursos que pasan a dar error y no decir que cierra #255; luego #255: `-strict` con un perfil desconocido, perfiles obligatorios y DELETE.
+
+**Cerrado: #276, los hijos de un slice ocultan errores de formato de los demás,** mergeado como #277 (`b4fed445`, 28-12-2026); plan [2026-12-28-primitive-slice-children.md](2026-12-28-primitive-slice-children.md).
 
 **27-12-2026, #255, segundo PR: cachés por definición, y elementos que el tipo del recurso no tiene,** [2026-12-27-caches-by-definition.md](2026-12-27-caches-by-definition.md). Cerrado: PR #274, mergeado en `061edf8c`. Code review en 3 rondas sin converger; Roberto decidió corregir los hallazgos 1 y 2 sin una cuarta (§10).
 
