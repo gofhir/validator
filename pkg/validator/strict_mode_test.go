@@ -107,7 +107,9 @@ func strictValidator(t *testing.T, version string, strict bool) *Validator {
 		return v
 	}
 	v, err := New(WithVersion(version), WithTerminologyAuthority(strictAuthority{}),
-		WithConformancePackage("test.strict", "1.0.0", strictDefinitions(version)), WithStrictMode(strict))
+		WithConformancePackage("test.strict", "1.0.0", strictDefinitions(version)), WithStrictMode(strict),
+		WithConformancePackage("test.terms", "1.0.0", [][]byte{[]byte(`{"resourceType":"ValueSet",` +
+			`"url":"http://example.org/ValueSet/terms","status":"active"}`)}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -186,7 +188,7 @@ func TestStrictModePromotesEveryWarning(t *testing.T) {
 	const (
 		missing = cdBase + "strict-missing"
 		dom6    = "dom-6:"
-		igText  = "No profiles found for IG package 'no.such.ig#1.0.0'"
+		igText  = "No profiles found for IG package 'test.terms#1.0.0'"
 	)
 	a, b := cdBase+"strict-a", cdBase+"strict-b"
 	cases := []struct {
@@ -197,13 +199,9 @@ func TestStrictModePromotesEveryWarning(t *testing.T) {
 		{name: "unknown profile in meta.profile",
 			resource: `{"resourceType":"Patient",` + strictNarrative + `,"meta":{"profile":["` + missing + `"]}}`,
 			want:     []warning{{id: issue.DiagProfileNotFound, path: "Patient.meta.profile[0]", text: missing}}},
-		{name: "unknown profile asked for the call",
-			resource: `{"resourceType":"Patient",` + strictNarrative + `}`,
-			opts:     []ValidateOption{ValidateWithProfile(missing)},
-			want:     []warning{{id: issue.DiagProfileNotFound, path: "Patient", text: missing}}},
 		{name: "IG with no profiles",
 			resource: `{"resourceType":"Patient",` + strictNarrative + `}`,
-			opts:     []ValidateOption{ValidateWithIG("no.such.ig#1.0.0")},
+			opts:     []ValidateOption{ValidateWithIG("test.terms#1.0.0")},
 			// Este aviso no tiene messageId ni ruta.
 			want: []warning{{text: igText}}},
 		{name: "best practice dom-6",

@@ -46,7 +46,7 @@ cat resource.json | gofhir-validator -
 |--------|-------------|
 | `0` | Valido -- no se encontraron errores |
 | `1` | Invalido -- se encontraron uno o mas errores --, o una entrada que no se pudo leer |
-| `2` | No se pudo validar: opciones incorrectas, o el validador no pudo iniciar (por ejemplo, un paquete que no se puede cargar) |
+| `2` | No se pudo validar: opciones incorrectas, o el validador no pudo iniciar (por ejemplo, un paquete que no se puede cargar), o un perfil dado con `-ig` no se puede usar (no se encuentra, no en la versión que fija, o sin snapshot posible). La comprobación se hace antes de leer archivos, y stdout queda vacío |
 
 ## Variables de Entorno
 

@@ -6,7 +6,9 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 **Cerrado: #272, referencias con el esquema en mayúsculas,** mergeado como #273 (`e3e0c443`, 27-12-2026) y publicado en la **v2.4.1**, con las fechas de #270. HL7 las rechaza dentro de un Bundle; aquí se aceptan (RFC 3986 §3.1).
 
-**28-12-2026, #255, cuarto PR: paquetes que se piden y no cargan,** [2026-12-28-required-packages-and-profiles.md](2026-12-28-required-packages-and-profiles.md). Rama `fix/required-packages-and-profiles` (worktree `go-validator-wt-versions`, desde `161f6bcb`), con PR abierto. Plan v2 aprobado, implementado y con mutaciones (§6). Verificado y con el code review de Codex convergido en 3 rondas (§7, §8). Falta el CI y la autorización para el merge. Quedan de #255: perfiles pedidos (el PR siguiente) y DELETE.
+**28-12-2026, #255, quinto PR: perfiles que se piden y no se pueden usar,** [2026-12-28-required-profiles.md](2026-12-28-required-profiles.md). Rama `fix/required-profiles` (worktree `go-validator-wt-versions`, desde `44e2c412`). Plan v2 después de la ronda adversarial (§4); aprobado e implementado. El code review de Codex no convergió en 3 rondas; la corrección que aprobó Roberto está aplicada (§7). Commit y PR autorizados por Roberto; falta el merge. Después: perfiles de otro tipo que el recurso (§5, grave) y DELETE con id inválido.
+
+**28-12-2026, #255, cuarto PR: paquetes que se piden y no cargan,** [2026-12-28-required-packages-and-profiles.md](2026-12-28-required-packages-and-profiles.md). Rama `fix/required-packages-and-profiles` (worktree `go-validator-wt-versions`, desde `161f6bcb`), mergeado (#281, `44e2c412`). Plan v2 aprobado, implementado y con mutaciones (§6). Verificado y con el code review de Codex convergido en 3 rondas (§7, §8). Quedan de #255: perfiles pedidos (el PR siguiente) y DELETE.
 
 **Cerrado: #255, tercer PR, `-strict`** (#279, `161f6bcb`), [2026-12-28-strict-mode.md](2026-12-28-strict-mode.md). Sin publicar: las notas de la próxima versión deben decir que quien usa `-strict` verá errores nuevos.
 

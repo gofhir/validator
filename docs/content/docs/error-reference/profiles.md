@@ -19,9 +19,11 @@ Profile errors occur when the validator cannot load, parse, or apply a Structure
 
 ## PROFILE_NOT_FOUND
 
-A profile the resource declares (`meta.profile`), or that it was asked to be validated against, does not resolve: no loaded StructureDefinition has its url, or none has the version it pins (`url|version`). A pinned version is used exactly, never another version of the same url (references.html#canonical). The resource is not checked against that profile; when none of the profiles it declares resolves, it is checked against its type's definition, as the HL7 validator checks it.
+A profile the resource declares (`meta.profile`) does not resolve: no loaded StructureDefinition has its url, or none has the version it pins (`url|version`). A pinned version is used exactly, never another version of the same url (references.html#canonical). The resource is not checked against that profile; when none of the profiles it declares resolves, it is checked against its type's definition, as the HL7 validator checks it.
 
-It is a warning at the `meta.profile` entry that declares the profile (`Patient.meta.profile[0]`, `Bundle.entry[0].resource.meta.profile[0]`), or at the resource when the profile was asked for by option, as HL7's `VALIDATION_VAL_PROFILE_UNKNOWN_ERROR`. It applies to the resource validated and to the resources it holds (Bundle entries, `contained`).
+It is a warning at the `meta.profile` entry that declares the profile (`Patient.meta.profile[0]`, `Bundle.entry[0].resource.meta.profile[0]`), as HL7's `VALIDATION_VAL_PROFILE_UNKNOWN_ERROR`. It applies to the resource validated and to the resources it holds (Bundle entries, `contained`).
+
+A profile **you** ask for (`-ig`, `WithProfile`, `ValidateWithProfile`, `ValidateWithCanonicalProfile`, `ValidateWithIG`) that does not resolve is not this warning: it is an error, `ErrRequestedProfile`, with no result, and the CLI exits with code `2` (see [Profiles that cannot be used](../api-reference/validator#profiles-that-cannot-be-used)).
 
 **Common causes:**
 
@@ -30,10 +32,13 @@ It is a warning at the `meta.profile` entry that declares the profile (`Patient.
 - The profile URL includes a version fragment that does not match the loaded version
 - The profile has not been published or is not available in the configured registries
 
-**Example -- CLI:**
+**Example:**
 
-```bash
-gofhir-validator -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient patient.json
+```json
+{
+  "resourceType": "Patient",
+  "meta": { "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"] }
+}
 ```
 
 If the US Core Implementation Guide is not loaded, the validator cannot find the profile.
@@ -48,14 +53,14 @@ WARNING: Profile 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-patien
 **Fix:** Load the Implementation Guide that contains the profile:
 
 ```bash
-gofhir-validator -package hl7.fhir.us.core#6.1.0 -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient patient.json
+gofhir-validator -package hl7.fhir.us.core#6.1.0 patient.json
 ```
 
-Or programmatically, ensure the profile is registered:
+Or programmatically:
 
 ```go
 v, err := validator.New(
-    validator.WithProfiles(usCorePatientProfile),
+    validator.WithPackage("hl7.fhir.us.core", "6.1.0"),
 )
 ```
 

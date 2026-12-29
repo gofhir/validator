@@ -1,6 +1,7 @@
 package registry
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -9,6 +10,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"unicode"
 	"unicode/utf8"
@@ -400,15 +402,24 @@ func TestMergeChoiceKeyOrder(t *testing.T) {
 	}
 }
 
+// coreResources guarda lo que coreResource ya leyó, por "versión url": cargar los packages cuesta más que el test que
+// pide la definición, sobre todo con -race. Guarda copias, que no retienen el package.
+var coreResources sync.Map
+
 // coreResource devuelve un recurso del package core embebido de la versión, por su URL.
 func coreResource(t *testing.T, version, url string) json.RawMessage {
 	t.Helper()
+	key := version + " " + url
+	if raw, ok := coreResources.Load(key); ok {
+		return bytes.Clone(raw.(json.RawMessage))
+	}
 	packages, err := loader.NewLoader("").LoadFromEmbeddedData(specs.GetPackages(version))
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, p := range packages {
 		if raw, ok := p.Resources[url]; ok {
+			coreResources.Store(key, json.RawMessage(bytes.Clone(raw)))
 			return raw
 		}
 	}
@@ -578,8 +589,8 @@ func TestMergeChoiceElementDefinitionResolution(t *testing.T) {
 		res := &countingResolver{defs: map[string]json.RawMessage{elementDefinitionURL: coreResource(t, "4.0.1", elementDefinitionURL)}, fail: 2}
 		r.SetResolver(res)
 		sd := r.GetByURL("http://example.org/StructureDefinition/b")
-		if err := r.EnsureSnapshot(context.Background(), sd); !errors.Is(err, errNoElementDefinition) {
-			t.Fatalf("EnsureSnapshot while the resolver failed: err = %v, want %v", err, errNoElementDefinition)
+		if err := r.EnsureSnapshot(context.Background(), sd); !errors.Is(err, errNoElementDefinition) || !resolverFailed(err) {
+			t.Fatalf("EnsureSnapshot while the resolver failed: err = %v, want %v and the resolver's failure", err, errNoElementDefinition)
 		}
 		if want := []string{elementDefinitionURL + "|4.0.1", elementDefinitionURL + "|"}; !slices.Equal(res.calls, want) {
 			t.Errorf("resolver calls = %v, want %v", res.calls, want)

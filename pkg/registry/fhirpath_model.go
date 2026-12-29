@@ -78,12 +78,13 @@ func (m *FHIRPathModel) build() {
 // addElements indexes sd's elements by path. Slices are left out: they constrain an element of
 // the same path, and a type defines none.
 func (m *FHIRPathModel) addElements(sd *StructureDefinition) {
-	if sd.Snapshot == nil {
+	snapshot := sd.storedSnapshot() // otra llamada puede estar generándolo
+	if snapshot == nil {
 		return
 	}
 	tree := sd.Tree()
-	for i := range sd.Snapshot.Element {
-		e := &sd.Snapshot.Element[i]
+	for i := range snapshot.Element {
+		e := &snapshot.Element[i]
 		if e.SliceName != nil || strings.Contains(e.ID, ":") || !strings.Contains(e.Path, ".") {
 			continue
 		}

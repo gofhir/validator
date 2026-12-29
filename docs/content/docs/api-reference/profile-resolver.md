@@ -38,7 +38,14 @@ Fetches a StructureDefinition by its canonical URL and optional version. The met
 When `version` is empty, the resolver should return the latest available version. Per the FHIR specification: *"If no version is specified, the server SHOULD return the latest version it has."*
 
 {{< callout type="warning" >}}
-Returning `(nil, nil)` means "not found" and the validator will continue without that profile, potentially emitting a warning. Returning a non-nil error signals a resolver failure and may surface as a validation error.
+Returning `(nil, nil)` means "not found". A non-nil error signals a resolver failure:
+
+- for a profile asked for (`WithProfile`, `ValidateWithProfile`, `ValidateWithCanonicalProfile`), `Validate` returns an error that matches `ErrRequestedProfile` and wraps yours, and no result; a profile you return `(nil, nil)` for is the same error, without a cause;
+- for a profile the resource declares in `meta.profile`, the result reports that it was not checked;
+- a snapshot that needed the failed lookup (its base, or the profile of an element's type) is not generated nor stored, so the next call asks again;
+- the bases of a base that ships its snapshot are looked up too. If that fails, a profile asked for with no snapshot of its own is an error; one declared in `meta.profile` is used, and a rule on an element of a type that only the missing base defines is left out with a warning. That snapshot is kept.
+
+The validator may call your resolver while it generates a snapshot. Do not call the same validator from it.
 {{< /callout >}}
 
 ---

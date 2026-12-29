@@ -128,7 +128,7 @@ v, _ := validator.New(
 func WithProfile(profileURL string) Option
 ```
 
-Adds a profile URL that every resource will be validated against. Can be called multiple times to add several profiles.
+Adds a profile URL that every resource will be validated against. Can be called multiple times to add several profiles. A profile that [cannot be used](#profiles-that-cannot-be-used) makes `Validate` return an error.
 
 ```go
 v, _ := validator.New(
@@ -330,7 +330,7 @@ type ValidateOption func(*validateConfig)
 func ValidateWithProfile(profileURL string) ValidateOption
 ```
 
-Adds a profile URL to validate against for this call only. Can be passed multiple times.
+Adds a profile URL to validate against for this call only. Can be passed multiple times. A profile that [cannot be used](#profiles-that-cannot-be-used) makes `Validate` return an error.
 
 ```go
 result, _ := v.Validate(ctx, resource,
@@ -350,6 +350,36 @@ Adds a canonical reference (`url|version`) as a profile to validate against for 
 result, _ := v.Validate(ctx, resource,
     validator.ValidateWithCanonicalProfile("http://example.org/StructureDefinition/my-patient|1.0.0"),
 )
+```
+
+---
+
+## Profiles That Cannot Be Used
+
+A profile you ask for, with `WithProfile`, `ValidateWithProfile`, `ValidateWithCanonicalProfile` or `ValidateWithIG`, is an error when it cannot be used: `Validate` returns no `Result` and an error that matches `ErrRequestedProfile`. This is what the `$validate` operation asks of a nominated profile ("If a profile is nominated, and the server cannot validate against the nominated profile, it SHALL return an error"). A profile cannot be used when:
+
+- it is not found, or not in the version its canonical names (`url|version`);
+- it has no snapshot and none can be generated from its differential (a snapshot with no elements counts as none);
+- the `ProfileResolver` failed: the error wraps the resolver's;
+- for `ValidateWithIG`, no package with that `name#version` is loaded, or one of its profiles for the resource's type has no possible snapshot. A loaded package with no profiles only adds a warning.
+
+The error names every profile that fails, with its reason. Except for the profiles of an IG for the resource's type, the check runs before the resource is read, in every mode. `New` does not check the profiles of `WithProfile`, since a `ProfileResolver` may have them later.
+
+A profile the resource declares in `meta.profile` is not one you asked for: it is reported in the `Result`.
+
+```go
+var ErrRequestedProfile = errors.New("requested profile cannot be used")
+
+func (v *Validator) CheckProfiles(ctx context.Context, opts ...ValidateOption) error
+```
+
+`CheckProfiles` runs the same check without a resource, for the profiles of `WithProfile` and those of `opts`; a server can call it at startup. It cannot check the profiles of an IG for a resource type, which only `Validate` knows.
+
+```go
+result, err := v.Validate(ctx, resource, validator.ValidateWithProfile(url))
+if errors.Is(err, validator.ErrRequestedProfile) {
+    // the request names a profile that cannot be used
+}
 ```
 
 ---

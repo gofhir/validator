@@ -46,7 +46,7 @@ cat resource.json | gofhir-validator -
 |------|---------|
 | `0` | Valid -- no errors found |
 | `1` | Invalid -- one or more errors found -- or an input that could not be read |
-| `2` | Nothing could be validated: bad options, or the validator could not start (a package that cannot be loaded, for example) |
+| `2` | Nothing could be validated: bad options, or the validator could not start (a package that cannot be loaded, for example), or a profile given with `-ig` cannot be used (not found, not in the version it pins, or with no possible snapshot). The check runs before any file is read, and stdout is empty |
 
 ## Environment Variables
 

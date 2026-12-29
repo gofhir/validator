@@ -19,9 +19,11 @@ Los errores de perfiles ocurren cuando el validador no puede cargar, parsear o a
 
 ## PROFILE_NOT_FOUND
 
-Un perfil que el recurso declara (`meta.profile`) o con el que se pidió validarlo no se pudo resolver: ningún StructureDefinition cargado tiene su URL, o ninguno tiene la versión que fija (`url|version`). Una versión fijada se usa exacta, nunca otra versión de la misma URL (references.html#canonical). El recurso no se verifica contra ese perfil; si no se resuelve ninguno de los perfiles que declara, se verifica contra la definición de su tipo, como lo hace el validador de HL7.
+Un perfil que el recurso declara (`meta.profile`) no se pudo resolver: ningún StructureDefinition cargado tiene su URL, o ninguno tiene la versión que fija (`url|version`). Una versión fijada se usa exacta, nunca otra versión de la misma URL (references.html#canonical). El recurso no se verifica contra ese perfil; si no se resuelve ninguno de los perfiles que declara, se verifica contra la definición de su tipo, como lo hace el validador de HL7.
 
-Se reporta como warning en la entrada de `meta.profile` que lo declara (`Patient.meta.profile[0]`, `Bundle.entry[0].resource.meta.profile[0]`), o en el recurso cuando se pidió por opción, como el `VALIDATION_VAL_PROFILE_UNKNOWN_ERROR` de HL7. Vale para el recurso validado y para los recursos que contiene (entradas de Bundle, `contained`).
+Se reporta como warning en la entrada de `meta.profile` que lo declara (`Patient.meta.profile[0]`, `Bundle.entry[0].resource.meta.profile[0]`), como el `VALIDATION_VAL_PROFILE_UNKNOWN_ERROR` de HL7. Vale para el recurso validado y para los recursos que contiene (entradas de Bundle, `contained`).
+
+Un perfil que **tú** pides (`-ig`, `WithProfile`, `ValidateWithProfile`, `ValidateWithCanonicalProfile`, `ValidateWithIG`) y que no se resuelve no es este warning: es un error, `ErrRequestedProfile`, sin resultado, y el CLI sale con código `2` (ver [Perfiles que no se pueden usar](../api-reference/validator#perfiles-que-no-se-pueden-usar)).
 
 **Causas comunes:**
 
@@ -30,10 +32,13 @@ Se reporta como warning en la entrada de `meta.profile` que lo declara (`Patient
 - La URL del perfil incluye un fragmento de versión que no coincide con la versión cargada
 - El perfil no ha sido publicado o no está disponible en los registros configurados
 
-**Ejemplo -- CLI:**
+**Ejemplo:**
 
-```bash
-gofhir-validator -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient patient.json
+```json
+{
+  "resourceType": "Patient",
+  "meta": { "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"] }
+}
 ```
 
 Si la Implementation Guide de US Core no está cargada, el validador no puede encontrar el perfil.
@@ -48,14 +53,14 @@ WARNING: Profile 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-patien
 **Corrección:** Carga la Implementation Guide que contiene el perfil:
 
 ```bash
-gofhir-validator -package hl7.fhir.us.core#6.1.0 -ig http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient patient.json
+gofhir-validator -package hl7.fhir.us.core#6.1.0 patient.json
 ```
 
-O programáticamente, asegúrate de que el perfil esté registrado:
+O programáticamente:
 
 ```go
 v, err := validator.New(
-    validator.WithProfiles(usCorePatientProfile),
+    validator.WithPackage("hl7.fhir.us.core", "6.1.0"),
 )
 ```
 

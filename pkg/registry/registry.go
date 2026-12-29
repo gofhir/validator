@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"maps"
 	"strings"
@@ -337,6 +338,8 @@ type Registry struct {
 	// fhirVersion is the FHIR version validated ("4.0.1"): a definition written for it is preferred
 	// over another version of the same URL written for another. Empty prefers none.
 	fhirVersion string
+	// packages are the "name#version" of the packages loaded, also of one with no StructureDefinition.
+	packages map[string]bool
 	// publishers tells which definitions are copies of another package's (loader.Publishers).
 	publishers loader.Publishers
 
@@ -390,6 +393,7 @@ func New() *Registry {
 		byType:          make(map[string]*StructureDefinition),
 		elementDefCache: make(map[string]*ElementDefinition),
 		domainResources: make(map[string]bool),
+		packages:        map[string]bool{},
 
 		interfaces: map[*StructureDefinition][]string{},
 	}
@@ -431,6 +435,7 @@ func (r *Registry) LoadFromPackages(packages []*loader.Package) error {
 
 	for _, pkg := range packages {
 		packageID := pkg.Name + "#" + pkg.Version
+		r.packages[packageID] = true
 		pkg.EachResource(func(data json.RawMessage, example bool) { r.loadResourceUnlocked(data, packageID, example) })
 	}
 
@@ -473,7 +478,7 @@ func (r *Registry) loadResourceUnlocked(data json.RawMessage, packageID string, 
 	}
 
 	var sd StructureDefinition
-	if err := json.Unmarshal(data, &sd); err != nil {
+	if err := sd.read(data); err != nil {
 		return
 	}
 	sd.raw = data
@@ -625,6 +630,29 @@ func (r *Registry) GetProfilesByPackage(packageID string) []*StructureDefinition
 	return profiles
 }
 
+// HasPackage reports whether a package ("name#version") was loaded, also one with no
+// StructureDefinition.
+func (r *Registry) HasPackage(packageID string) bool {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return r.packages[packageID]
+}
+
+// hasElements dice si s es un snapshot utilizable: StructureDefinition.snapshot.element es 1..*, y uno sin elementos
+// cuenta como ausente.
+func (s *Snapshot) hasElements() bool { return s != nil && len(s.Element) > 0 }
+
+// read lee en sd, recién creada, la definición de data; un snapshot sin elementos se quita, y se genera del diferencial.
+func (sd *StructureDefinition) read(data []byte) error {
+	if err := json.Unmarshal(data, sd); err != nil {
+		return err
+	}
+	if !sd.Snapshot.hasElements() {
+		sd.Snapshot = nil
+	}
+	return nil
+}
+
 // GetByCanonical returns a StructureDefinition by canonical URL and optional version.
 // When version is empty, it is the version an unversioned canonical resolves to.
 // When version is specified, it is that version, or nil when it is not loaded: a canonical that
@@ -643,11 +671,32 @@ func (r *Registry) GetByCanonical(url, version string) *StructureDefinition {
 // ResolveByCanonical resolves a StructureDefinition by canonical URL and optional version.
 // It first checks the in-memory registry, then falls back to the external resolver if configured.
 // Resolved profiles are cached in the registry for subsequent lookups.
-// Returns nil if the profile cannot be found or resolved.
+// Returns nil if the profile cannot be found or resolved; [Registry.FetchByCanonical] also tells
+// why the external resolver failed.
 func (r *Registry) ResolveByCanonical(ctx context.Context, url, version string) *StructureDefinition {
+	sd, _ := r.FetchByCanonical(ctx, url, version)
+	return sd
+}
+
+// resolverError es la falla del ProfileResolver al consultarlo: no dice que la definición no exista, así que lo que
+// dependía de ella no se completa sin ella.
+type resolverError struct{ error }
+
+func (e resolverError) Unwrap() error { return e.error }
+
+// resolverFailed dice si err viene de una falla del ProfileResolver.
+func resolverFailed(err error) bool {
+	var failure resolverError
+	return errors.As(err, &failure)
+}
+
+// FetchByCanonical is [Registry.ResolveByCanonical] with the failure of the external resolver: the
+// error it returned, which is wrapped, or that what it returned is not the definition asked for. A
+// definition that is not found, or not in that version, is (nil, nil).
+func (r *Registry) FetchByCanonical(ctx context.Context, url, version string) (*StructureDefinition, error) {
 	// 1. Check in-memory registry first
 	if sd := r.GetByCanonical(url, version); sd != nil {
-		return sd
+		return sd, nil
 	}
 
 	// 2. No resolver configured — cannot fetch externally
@@ -656,24 +705,30 @@ func (r *Registry) ResolveByCanonical(ctx context.Context, url, version string) 
 	r.mu.RUnlock()
 
 	if resolver == nil {
-		return nil
+		return nil, nil
 	}
 
 	// 3. Fetch from external resolver
 	data, err := resolver.ResolveProfile(ctx, url, version)
-	if err != nil || data == nil {
-		return nil
+	if err != nil {
+		return nil, resolverError{fmt.Errorf("the profile resolver failed for %s: %w", url, err)}
+	}
+	if data == nil {
+		return nil, nil
 	}
 
 	// 4. Parse the resolved SD, which must be the one asked for
 	// Un BOM de UTF-8 al inicio se ignora (RFC 8259 §8.1).
 	data = jsonsource.TrimBOM(data)
 	var sd StructureDefinition
-	if err := json.Unmarshal(data, &sd); err != nil {
-		return nil
+	if err := sd.read(data); err != nil {
+		return nil, resolverError{fmt.Errorf("the profile resolver returned no readable definition for %s: %w", url, err)}
 	}
-	if (sd.URL != "" && sd.URL != url) || (version != "" && sd.Version != version) {
-		return nil
+	if sd.ResourceType != "StructureDefinition" || sd.URL == "" || sd.URL != url {
+		return nil, resolverError{fmt.Errorf("the profile resolver returned another resource for %s: %s %q", url, sd.ResourceType, sd.URL)}
+	}
+	if version != "" && sd.Version != version {
+		return nil, nil // tiene la definición, pero no en esa versión
 	}
 	sd.raw = data
 	applyErrata(&sd, fhirVersion)
@@ -685,10 +740,10 @@ func (r *Registry) ResolveByCanonical(ctx context.Context, url, version string) 
 	if sd.URL != "" {
 		// Resolved meanwhile, by another call: the one indexed is kept.
 		if sd.Version != "" && r.byURLVersion[sd.URL+"|"+sd.Version] != nil {
-			return r.byURLVersion[sd.URL+"|"+sd.Version]
+			return r.byURLVersion[sd.URL+"|"+sd.Version], nil
 		}
 		if sd.Version == "" && r.byURL[sd.URL] != nil {
-			return r.byURL[sd.URL]
+			return r.byURL[sd.URL], nil
 		}
 		typeDef := r.byType[sd.Type]
 		r.indexUnlocked(&sd)
@@ -698,28 +753,33 @@ func (r *Registry) ResolveByCanonical(ctx context.Context, url, version string) 
 		}
 	}
 
-	return &sd
+	return &sd, nil
 }
 
 // ResolveBaseChain ensures the entire baseDefinition chain for an SD is loaded.
 // This is important for profile validation where constraint profiles reference
-// base definitions that may not be pre-loaded in the registry.
+// base definitions that may not be pre-loaded in the registry. [Registry.FetchBaseChain] also tells
+// why the external resolver failed.
 func (r *Registry) ResolveBaseChain(ctx context.Context, sd *StructureDefinition) {
-	current := sd
-	visited := make(map[string]bool)
+	_ = r.FetchBaseChain(ctx, sd)
+}
 
-	for current != nil && current.BaseDefinition != "" {
-		if visited[current.BaseDefinition] {
-			break // cycle protection
-		}
+// FetchBaseChain loads the baseDefinition chain of sd, each base in the version its canonical names,
+// up to the first one nobody has. The error is the external resolver's failure. It is called before
+// EnsureSnapshot, which asks the resolver under a lock and only for what it finds missing: not for
+// the bases of a published snapshot, one of which may define a type the generation needs.
+func (r *Registry) FetchBaseChain(ctx context.Context, sd *StructureDefinition) error {
+	visited := map[string]bool{}
+	for current := sd; current != nil && current.BaseDefinition != "" && !visited[current.BaseDefinition]; {
 		visited[current.BaseDefinition] = true
-
-		base := r.ResolveByCanonical(ctx, current.BaseDefinition, "")
-		if base == nil {
-			break
+		url, version := ParseCanonical(current.BaseDefinition)
+		base, err := r.FetchByCanonical(ctx, url, version)
+		if err != nil {
+			return err
 		}
 		current = base
 	}
+	return nil
 }
 
 // GetByType returns a StructureDefinition for a type name (e.g., "Patient", "HumanName").
@@ -919,13 +979,14 @@ func (r *Registry) GetElementDefinition(path string) *ElementDefinition {
 		return nil
 	}
 
-	if sd.Snapshot == nil {
+	snapshot := sd.storedSnapshot() // otra llamada puede estar generándolo
+	if snapshot == nil {
 		return nil
 	}
 
 	// Find the ElementDefinition with matching path
-	for i := range sd.Snapshot.Element {
-		elem := &sd.Snapshot.Element[i]
+	for i := range snapshot.Element {
+		elem := &snapshot.Element[i]
 		if elem.Path == path {
 			// Cached only if the type is still defined by sd: a load meanwhile may have changed it.
 			r.mu.Lock()
@@ -1105,20 +1166,14 @@ func (r *Registry) implements(typeName, iface string) bool {
 // Unlocked versions for use inside buildTypeClassificationCaches (called while lock is held).
 
 // inheritsFromUnlocked checks inheritance without acquiring locks.
-// Used during cache building when the lock is already held.
+// Used during cache building when the lock is already held. A cycle of bases ends the search.
 func (r *Registry) inheritsFromUnlocked(sd *StructureDefinition, baseURL string) bool {
-	if sd == nil {
-		return false
+	var seen visited[*StructureDefinition]
+	for sd != nil && !seen.add(sd) {
+		if sd.URL == baseURL || sd.BaseDefinition == baseURL {
+			return true
+		}
+		sd = r.byURL[sd.BaseDefinition]
 	}
-	if sd.URL == baseURL {
-		return true
-	}
-	if sd.BaseDefinition == "" {
-		return false
-	}
-	if sd.BaseDefinition == baseURL {
-		return true
-	}
-	baseSd := r.byURL[sd.BaseDefinition]
-	return r.inheritsFromUnlocked(baseSd, baseURL)
+	return false
 }

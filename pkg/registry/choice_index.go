@@ -2,6 +2,7 @@ package registry
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"unicode"
@@ -54,11 +55,9 @@ func (r *Registry) choiceIndexFor(ctx context.Context, version string) (*choiceI
 		resolver := r.resolver
 		r.mu.RUnlock()
 		if resolver != nil {
-			sd = r.ResolveByCanonical(ctx, elementDefinitionURL, version)
-			if sd == nil && version != "" {
-				if resolved := r.ResolveByCanonical(ctx, elementDefinitionURL, ""); resolved != nil && sameRelease(resolved, version) {
-					sd = resolved
-				}
+			var err error
+			if sd, err = r.fetchElementDefinition(ctx, version); err != nil {
+				return nil, fmt.Errorf("%w: %w", errNoElementDefinition, err)
 			}
 		} else {
 			sd = r.GetByCanonical(elementDefinitionURL, "")
@@ -68,6 +67,9 @@ func (r *Registry) choiceIndexFor(ctx context.Context, version string) (*choiceI
 		return nil, errNoElementDefinition
 	}
 	snapshot, err := r.profileSnapshot(ctx, sd)
+	if resolverFailed(err) {
+		return nil, fmt.Errorf("%s: %w", elementDefinitionURL, err)
+	}
 	if err != nil {
 		// %v y no %w: un permanentError de la definición no es permanente para el perfil.
 		return nil, fmt.Errorf("%s: %v", elementDefinitionURL, err) //nolint:errorlint // ver arriba
@@ -93,6 +95,20 @@ func (r *Registry) choiceIndexFor(ctx context.Context, version string) (*choiceI
 		}
 	}
 	return idx, nil
+}
+
+// fetchElementDefinition le pide al ProfileResolver la definición de ElementDefinition de version o, si no la
+// entrega, la última de la misma release; nil si ninguna sirve, con las fallas del resolver si las hubo.
+func (r *Registry) fetchElementDefinition(ctx context.Context, version string) (*StructureDefinition, error) {
+	sd, err := r.FetchByCanonical(ctx, elementDefinitionURL, version)
+	if sd != nil || version == "" {
+		return sd, err
+	}
+	latest, errLatest := r.FetchByCanonical(ctx, elementDefinitionURL, "")
+	if latest != nil && sameRelease(latest, version) {
+		return latest, nil
+	}
+	return nil, errors.Join(err, errLatest)
 }
 
 // choiceProperty es el nombre JSON del elemento de elección name con el tipo code.

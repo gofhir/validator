@@ -38,7 +38,14 @@ Obtiene un StructureDefinition por su URL canonica y version opcional. El metodo
 Cuando `version` esta vacio, el resolvedor debe retornar la ultima version disponible. Segun la especificacion FHIR: *"Si no se especifica una version, el servidor DEBERIA retornar la ultima version que tiene."*
 
 {{< callout type="warning" >}}
-Retornar `(nil, nil)` significa "no encontrado" y el validador continuara sin ese perfil, potencialmente emitiendo una advertencia. Retornar un error no nulo senala una falla del resolvedor y puede aparecer como un error de validacion.
+Retornar `(nil, nil)` significa "no encontrado". Un error no nulo senala una falla del resolvedor:
+
+- con un perfil pedido (`WithProfile`, `ValidateWithProfile`, `ValidateWithCanonicalProfile`), `Validate` devuelve un error que coincide con `ErrRequestedProfile` y envuelve el tuyo, sin resultado; un perfil para el que devuelves `(nil, nil)` es el mismo error, sin causa;
+- con un perfil que el recurso declara en `meta.profile`, el resultado informa que no se verifico;
+- un snapshot que necesitaba la consulta que fallo (su base, o el perfil del tipo de un elemento) no se genera ni se guarda, y la llamada siguiente vuelve a consultar;
+- tambien se consultan las bases de una base que trae su snapshot. Si eso falla, un perfil pedido sin snapshot propio es un error; uno declarado en `meta.profile` se usa, y una regla sobre un elemento de un tipo que solo define la base ausente queda fuera con una advertencia. Ese snapshot se guarda.
+
+El validador puede llamar a su resolvedor mientras genera un snapshot. No llame al mismo validador desde el.
 {{< /callout >}}
 
 ---

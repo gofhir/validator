@@ -128,6 +128,8 @@ v, _ := validator.New(
 func WithProfile(profileURL string) Option
 ```
 
+Si el perfil [no se puede usar](#perfiles-que-no-se-pueden-usar), `Validate` devuelve un error.
+
 Agrega una URL de perfil contra la cual se validara cada recurso. Se puede llamar multiples veces para agregar varios perfiles.
 
 ```go
@@ -330,6 +332,8 @@ type ValidateOption func(*validateConfig)
 func ValidateWithProfile(profileURL string) ValidateOption
 ```
 
+Si el perfil [no se puede usar](#perfiles-que-no-se-pueden-usar), `Validate` devuelve un error.
+
 Agrega una URL de perfil para validar solo en esta llamada. Se puede pasar multiples veces.
 
 ```go
@@ -350,6 +354,36 @@ Agrega una referencia canonica (`url|version`) como perfil para validar solo en 
 result, _ := v.Validate(ctx, resource,
     validator.ValidateWithCanonicalProfile("http://example.org/StructureDefinition/my-patient|1.0.0"),
 )
+```
+
+---
+
+## Perfiles que no se pueden usar
+
+Un perfil que pides, con `WithProfile`, `ValidateWithProfile`, `ValidateWithCanonicalProfile` o `ValidateWithIG`, es un error cuando no se puede usar: `Validate` no devuelve `Result`, y el error coincide con `ErrRequestedProfile`. Es lo que la operación `$validate` pide de un perfil nominado («If a profile is nominated, and the server cannot validate against the nominated profile, it SHALL return an error»). Un perfil no se puede usar cuando:
+
+- no se encuentra, o no en la versión que nombra su canónico (`url|version`);
+- no tiene snapshot y no se puede generar uno de su diferencial (un snapshot sin elementos cuenta como ausente);
+- el `ProfileResolver` falló: el error envuelve el del resolvedor;
+- con `ValidateWithIG`, no hay ningún paquete cargado con ese `nombre#versión`, o uno de sus perfiles del tipo del recurso no tiene snapshot posible. Un paquete cargado sin perfiles solo agrega un warning.
+
+El error nombra todos los perfiles que fallan, con su motivo. Salvo para los perfiles de una IG del tipo del recurso, la comprobación se hace antes de leer el recurso, en todos los modos. `New` no comprueba los perfiles de `WithProfile`, porque un `ProfileResolver` puede tenerlos después.
+
+Un perfil que el recurso declara en `meta.profile` no es uno que hayas pedido: se informa en el `Result`.
+
+```go
+var ErrRequestedProfile = errors.New("requested profile cannot be used")
+
+func (v *Validator) CheckProfiles(ctx context.Context, opts ...ValidateOption) error
+```
+
+`CheckProfiles` hace la misma comprobación sin un recurso, para los perfiles de `WithProfile` y los de `opts`; un servidor puede llamarla al arrancar. No puede comprobar los perfiles de una IG para un tipo de recurso, que solo `Validate` conoce.
+
+```go
+result, err := v.Validate(ctx, resource, validator.ValidateWithProfile(url))
+if errors.Is(err, validator.ErrRequestedProfile) {
+    // la solicitud nombra un perfil que no se puede usar
+}
 ```
 
 ---

@@ -1,7 +1,6 @@
 package registry
 
 import (
-	"encoding/json"
 	"maps"
 )
 
@@ -45,6 +44,7 @@ func (r *Registry) Clone() *Registry {
 		elementDefCache: make(map[string]*ElementDefinition),
 		fhirVersion:     r.fhirVersion,
 		publishers:      r.publishers.Clone(),
+		packages:        maps.Clone(r.packages),
 		resolver:        r.resolver,
 		domainResources: maps.Clone(r.domainResources),
 		interfaces:      map[*StructureDefinition][]string{}, // worked out again for the clone's
@@ -64,7 +64,7 @@ func (sd *StructureDefinition) unpublishedCopy() *StructureDefinition {
 		return nil
 	}
 	var c StructureDefinition
-	if err := json.Unmarshal(sd.raw, &c); err != nil {
+	if err := c.read(sd.raw); err != nil {
 		return nil
 	}
 	c.raw = sd.raw
