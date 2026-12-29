@@ -352,6 +352,37 @@ result, _ := v.Validate(ctx, resource,
 )
 ```
 
+### ValidateWithMode
+
+```go
+func ValidateWithMode(mode ValidateMode) ValidateOption
+```
+
+Sets the mode of the [`$validate`](https://hl7.org/fhir/R4/resource-operation-validate.html) operation for this call. Without a mode, or with `ValidateModeNone`, the usual rules apply. An unknown mode makes `Validate` return an error.
+
+| Mode | What is checked |
+|------|-----------------|
+| `ValidateModeCreate` | The usual rules. The id is not required. |
+| `ValidateModeUpdate` | The usual rules, and the id is required (`MODE_UPDATE_REQUIRES_ID`). |
+| `ValidateModeDelete` | Only `resourceType` and `id`. The rest of the content is ignored. |
+
+In `delete` mode:
+
+- A missing id is `MODE_DELETE_REQUIRES_ID`.
+- An id with an invalid JSON type or format gives the same errors as in the other modes.
+- An unknown `resourceType` is an error.
+- Repeated property names and JSON encoding problems are still reported.
+- A requested profile is checked to be usable, but it is not applied.
+
+`Validate` is not given the URL that names the resource to delete (`DELETE [base]/[type]/[id]`), so it uses the `resourceType` and `id` of the body. Whether the resource exists and may be deleted is for the server to check.
+
+```go
+result, err := v.Validate(ctx, []byte(`{"resourceType":"Patient","id":"a_b"}`),
+    validator.ValidateWithMode(validator.ValidateModeDelete),
+)
+// result has an error: "a_b" is not a valid id
+```
+
 ---
 
 ## Profiles That Cannot Be Used

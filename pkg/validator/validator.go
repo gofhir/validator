@@ -327,7 +327,7 @@ const (
 	ValidateModeUpdate ValidateMode = "update"
 
 	// ValidateModeDelete validates as if the resource is being deleted.
-	// Only minimal validation is performed (resourceType and id must be present).
+	// Only the resource type and the id are checked; the rest of the content is ignored.
 	ValidateModeDelete ValidateMode = "delete"
 )
 
@@ -376,7 +376,10 @@ func ValidateWithIG(ig string) ValidateOption {
 // Per FHIR R4, mode affects which rules apply:
 //   - "create": server-assigned fields (id, meta.versionId, meta.lastUpdated) are not required
 //   - "update": id must be present
-//   - "delete": only minimal validation is performed
+//   - "delete": only resourceType and id are checked, and the rest of the content is ignored. The
+//     id must be present and valid for the type, and the type known. Validate is not given the URL
+//     that names the resource to delete, so the body's resourceType and id stand for it. Whether the
+//     resource exists and may be deleted is for the server to check.
 //
 // See https://hl7.org/fhir/R4/resource-operation-validate.html
 func ValidateWithMode(mode ValidateMode) ValidateOption {
@@ -677,18 +680,17 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 		return nil, err
 	}
 
-	// Mode-specific validation: delete returns early, update checks id.
-	if earlyReturn := v.validateMode(vc.mode, data, resourceType, result); earlyReturn {
+	// Mode-specific validation: update and delete require the id.
+	v.validateMode(vc.mode, data, resourceType, result)
+	if vc.mode == ValidateModeDelete {
+		v.validateDelete(ctx, data, resource, resourceType, result)
 		result.Stats.Duration = time.Since(startTime).Nanoseconds()
 		return result, nil
 	}
 
 	// Get core resource StructureDefinition (always validate against this)
-	coreURL := registry.GetSDForResource(resourceType)
-	coreSD := v.registry.GetByURL(coreURL)
-
+	coreURL, coreSD := v.coreDefinition(resourceType, result)
 	if coreSD == nil {
-		result.AddError(issue.CodeStructure, fmt.Sprintf("Unknown resourceType '%s'", resourceType))
 		result.Stats.Duration = time.Since(startTime).Nanoseconds()
 		return result, nil
 	}
@@ -1229,29 +1231,67 @@ func enrichLocations(resource []byte, result *issue.Result, written func(i int, 
 	}
 }
 
-// validateMode applies mode-specific validation rules.
-// Returns true if validation should return early (delete mode).
-func (v *Validator) validateMode(mode ValidateMode, data map[string]any, resourceType string, result *issue.Result) bool {
+// validateMode applies mode-specific validation rules: update and delete require the id.
+func (v *Validator) validateMode(mode ValidateMode, data map[string]any, resourceType string, result *issue.Result) {
+	var required issue.DiagnosticID
 	switch mode {
 	case ValidateModeDelete:
-		if _, hasID := data["id"]; !hasID {
-			result.AddErrorWithID(
-				issue.DiagModeDeleteRequiresID,
-				map[string]any{"resourceType": resourceType},
-				resourceType+".id",
-			)
-		}
-		return true
+		required = issue.DiagModeDeleteRequiresID
 	case ValidateModeUpdate:
-		if _, hasID := data["id"]; !hasID {
-			result.AddErrorWithID(
-				issue.DiagModeUpdateRequiresID,
-				map[string]any{"resourceType": resourceType},
-				resourceType+".id",
-			)
-		}
+		required = issue.DiagModeUpdateRequiresID
+	default:
+		return
 	}
-	return false
+	if _, hasID := data["id"]; !hasID {
+		result.AddErrorWithID(required, map[string]any{"resourceType": resourceType}, resourceType+".id")
+	}
+}
+
+// coreDefinition devuelve la definición core del tipo y su URL. Si el tipo no se conoce, lo informa y devuelve nil.
+func (v *Validator) coreDefinition(resourceType string, result *issue.Result) (string, *registry.StructureDefinition) {
+	url := registry.GetSDForResource(resourceType)
+	sd := v.registry.GetByURL(url)
+	if sd == nil {
+		result.AddError(issue.CodeStructure, fmt.Sprintf("Unknown resourceType '%s'", resourceType))
+	}
+	return url, sd
+}
+
+// validateDelete comprueba el id del recurso a borrar con las reglas de los demás modos, sobre un recurso privado
+// de la llamada que tiene solo resourceType e id. El resto del contenido se ignora ($validate, modo delete).
+func (v *Validator) validateDelete(ctx context.Context, data map[string]any, resource []byte, resourceType string, result *issue.Result) {
+	_, sd := v.coreDefinition(resourceType, result)
+	if sd == nil {
+		return
+	}
+	// Un id ausente se ubica por su ruta tal cual (con solo `_id`, apunta a `_id`).
+	locate := func(_ int, path string) string { return path }
+	if _, hasID := data["id"]; hasID {
+		small, raw, err := idOnly(data, resource, resourceType)
+		if err != nil {
+			result.AddError(issue.CodeStructure, fmt.Sprintf("Invalid JSON: %v", err))
+			return
+		}
+		ctx, _, locate, _ = v.normalize(ctx, small, raw, sd, result, nil)
+		v.primitivePhase(ctx, small, sd, result, false)
+	}
+	enrichLocations(resource, result, locate)
+}
+
+// idOnly arma un recurso con solo resourceType y el id de data, decodificado y en bytes. Un número va con su texto en
+// resource, que float64 no conserva (`1e+2` pasaría a ser `100`); solo entonces se vuelve a leer el recurso.
+func idOnly(data map[string]any, resource []byte, resourceType string) (small map[string]any, raw []byte, err error) {
+	id := data["id"]
+	small = map[string]any{resourceTypeKey: resourceType, "id": id}
+	if _, isNumber := id.(float64); isNumber {
+		var members map[string]json.RawMessage // por la clave exacta: un struct aceptaría también `ID`
+		if err := json.Unmarshal(resource, &members); err != nil {
+			return nil, nil, err
+		}
+		id = members["id"]
+	}
+	raw, err = json.Marshal(map[string]any{resourceTypeKey: resourceType, "id": id})
+	return small, raw, err
 }
 
 // extractMetaProfiles extracts profile URLs from resource meta.profile.
