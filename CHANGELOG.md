@@ -1,14 +1,48 @@
 # Changelog
 
-## [2.4.3](https://github.com/gofhir/validator/compare/v2.4.2...v2.4.3) (2026-12-29)
+## [2.5.0](https://github.com/gofhir/validator/compare/v2.4.2...v2.5.0) (2026-12-29)
+
+
+### Requested packages and profiles
+
+What you ask for and cannot be used is now an error. Until now it was only logged or reported as a warning, and the resource could pass without being checked against it. Check your configuration before upgrading: a name or version that was silently ignored now stops the validation.
+
+| Requested | 2.4.2 | 2.5.0, library | 2.5.0, CLI |
+|---|---|---|---|
+| A package that cannot be loaded, or the core package of another FHIR version | logged | `New` returns an error | exit code 2 |
+| `-package` or `-base-package` without `#version` | ignored | does not apply | exit code 2 |
+| A profile that is not found, is not in the version it pins, or has no usable snapshot | reported in the result | `Validate` returns `ErrRequestedProfile` and no result | exit code 2 |
+
+* **If you use a `ProfileResolver`,** a failure while looking up a requested profile, or the bases it needs, is also an `ErrRequestedProfile` that wraps the resolver's error. It was treated as a profile that does not exist.
+* **What a resource declares in `meta.profile`** is still reported in the result, not as a Go error.
+* **Still only logged:** a missing dependency of a package, and an unreadable file inside a package that loads.
+
+### Validation results
+
+Validating the same resource can now give errors that 2.4.2 did not report, or stop reporting some. Review any code or tests that depend on exact validation results before upgrading.
+
+* **Strict mode** (`WithStrictMode`, `-strict`) had no effect. It now reports every warning as an error, best practices such as `dom-6` included. Without strict mode, warnings do not change.
+* **A profile of another type than the resource,** requested or declared, is reported as `PROFILE_WRONG_TYPE` and not applied. The resource is still validated against its own type, which was skipped at the root: an Observation without `status` that declared a Patient profile did not report it. The HL7 validator applies a declared profile without checking its type.
+* **A profile's base** is looked up in the version its canonical pins (`Base|1`).
+
+### CLI
+
+* `-ig`, `-package`, `-base-package`, `-package-file` and `-package-url` add up when repeated. Only the last one was kept.
+* The user, password and query of a package URL are no longer shown in errors or in the log.
+
+### API additions
+
+* `Validator.CheckProfiles` checks the requested profiles without a resource; `ErrRequestedProfile` identifies their errors with `errors.Is`.
+* `issue.DiagProfileWrongType`.
+* `registry.TypeRelation`, `StructureDefinition.HasSnapshot`, and the `Registry` methods `RelateToType`, `HasPackage`, `FetchByCanonical` and `FetchBaseChain`.
 
 
 ### Bug Fixes
 
-* **validator:** fail when a requested package cannot be loaded ([#281](https://github.com/gofhir/validator/issues/281)) ([44e2c41](https://github.com/gofhir/validator/commit/44e2c412c2c2db5f7186300a33a0a09340bbdc08)), closes [#255](https://github.com/gofhir/validator/issues/255)
-* **validator:** fail when a requested profile cannot be used ([#282](https://github.com/gofhir/validator/issues/282)) ([8b98fff](https://github.com/gofhir/validator/commit/8b98fff00d27ab762d2ed9ba42c81f18b817a469)), closes [#255](https://github.com/gofhir/validator/issues/255)
-* **validator:** make strict mode report warnings as errors ([#279](https://github.com/gofhir/validator/issues/279)) ([161f6bc](https://github.com/gofhir/validator/commit/161f6bcbe266a0504a47505c557a5895b3ce8a04)), closes [#255](https://github.com/gofhir/validator/issues/255)
-* **validator:** report a profile of another type than the resource ([#283](https://github.com/gofhir/validator/issues/283)) ([294eabb](https://github.com/gofhir/validator/commit/294eabb97db716bd2c71f50e6380c4aa712542d0)), closes [#255](https://github.com/gofhir/validator/issues/255)
+* **validator:** fail when a requested package cannot be loaded ([#281](https://github.com/gofhir/validator/issues/281)) ([44e2c41](https://github.com/gofhir/validator/commit/44e2c412c2c2db5f7186300a33a0a09340bbdc08)), refs [#255](https://github.com/gofhir/validator/issues/255)
+* **validator:** fail when a requested profile cannot be used ([#282](https://github.com/gofhir/validator/issues/282)) ([8b98fff](https://github.com/gofhir/validator/commit/8b98fff00d27ab762d2ed9ba42c81f18b817a469)), refs [#255](https://github.com/gofhir/validator/issues/255)
+* **validator:** make strict mode report warnings as errors ([#279](https://github.com/gofhir/validator/issues/279)) ([161f6bc](https://github.com/gofhir/validator/commit/161f6bcbe266a0504a47505c557a5895b3ce8a04)), refs [#255](https://github.com/gofhir/validator/issues/255)
+* **validator:** report a profile of another type than the resource ([#283](https://github.com/gofhir/validator/issues/283)) ([294eabb](https://github.com/gofhir/validator/commit/294eabb97db716bd2c71f50e6380c4aa712542d0)), refs [#255](https://github.com/gofhir/validator/issues/255)
 
 ## [2.4.2](https://github.com/gofhir/validator/compare/v2.4.1...v2.4.2) (2026-12-28)
 
