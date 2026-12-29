@@ -1478,5 +1478,45 @@
     "file": "fhir-cache:/hl7.fhir.us.davinci-deqm#5.0.0/package/example/MeasureReport-summ-contained-supplemental.json",
     "location": "MeasureReport.extension[2]",
     "messageId": "TYPE_PROFILE_NOT_FOUND"
+  },
+  {
+    "decision": "B-D42",
+    "reason": "StructureDefinition.type: a profile \"is a constraint on the stated type\", so one of another type cannot be applied to the resource, which is reported against its declaration. HL7 7.0.10 applies a declared profile without checking its type, and reports its elements as missing; it reports the type (Validation_VAL_Profile_WrongType) only when the profile is requested.",
+    "side": "gofhir",
+    "file": "testdata/m12-slice-scoping/probes/cn_11_entry_profile_of_other_type.json",
+    "location": "Bundle.entry[0].resource.meta.profile[0]",
+    "messageId": "PROFILE_WRONG_TYPE"
+  },
+  {
+    "decision": "B-D42",
+    "reason": "StructureDefinition.type: a profile \"is a constraint on the stated type\", so one of another type cannot be applied to the resource, which is reported against its declaration. HL7 7.0.10 applies a declared profile without checking its type, and reports its elements as missing; it reports the type (Validation_VAL_Profile_WrongType) only when the profile is requested.",
+    "side": "hl7",
+    "file": "testdata/m12-slice-scoping/probes/cn_11_entry_profile_of_other_type.json",
+    "location": "Bundle.entry[0].resource",
+    "messageId": "Validation_VAL_Profile_Minimum"
+  },
+  {
+    "decision": "B-D42",
+    "reason": "StructureDefinition.type: a profile \"is a constraint on the stated type\", so one of another type cannot be applied to the resource, which is reported against its declaration. HL7 7.0.10 applies a declared profile without checking its type, and reports its elements as missing; it reports the type (Validation_VAL_Profile_WrongType) only when the profile is requested.",
+    "side": "gofhir",
+    "file": "testdata/m12-slice-scoping/probes/hr_h3_outcome.json",
+    "location": "Bundle.entry[0].response.outcome.meta.profile[0]",
+    "messageId": "PROFILE_WRONG_TYPE"
+  },
+  {
+    "decision": "B-D42",
+    "reason": "StructureDefinition.type: a profile \"is a constraint on the stated type\", so one of another type cannot be applied to the resource, which is reported against its declaration. HL7 7.0.10 applies a declared profile without checking its type, and reports its elements as missing; it reports the type (Validation_VAL_Profile_WrongType) only when the profile is requested.",
+    "side": "hl7",
+    "file": "testdata/m12-slice-scoping/probes/hr_h3_outcome.json",
+    "location": "Bundle.entry[0].response.outcome",
+    "messageId": "Validation_VAL_Profile_Minimum"
+  },
+  {
+    "decision": "B-D42",
+    "reason": "StructureDefinition.type: a profile \"is a constraint on the stated type\", so one of another type cannot be applied to the resource, which is reported against its declaration. HL7 7.0.10 applies a declared profile without checking its type, and reports nothing here: Patient requires no element the Observation lacks.",
+    "side": "gofhir",
+    "file": "testdata/m12-slice-scoping/probes/re_04_profile_of_other_type.json",
+    "location": "Observation.meta.profile[0]",
+    "messageId": "PROFILE_WRONG_TYPE"
   }
 ]

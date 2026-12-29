@@ -30,14 +30,24 @@ func (v *Validator) CheckProfiles(ctx context.Context, opts ...ValidateOption) e
 	return err
 }
 
-// profileList son definiciones contra las que se valida, cada una con la url con que se la informa.
+// profileList son definiciones contra las que se valida, cada una con la url con que se la informa. Las pedidas llevan
+// además el canónico tal como se escribió, con su versión.
 type profileList struct {
-	defs []*registry.StructureDefinition
-	urls []string
+	defs             []*registry.StructureDefinition
+	urls, canonicals []string
 }
 
 func (l *profileList) add(more profileList) {
 	l.defs, l.urls = slices.Concat(l.defs, more.defs), slices.Concat(l.urls, more.urls)
+}
+
+func (l *profileList) append(sd *registry.StructureDefinition, url string) {
+	l.defs, l.urls = append(l.defs, sd), append(l.urls, url)
+}
+
+func (l *profileList) appendRequested(sd *registry.StructureDefinition, url, canonical string) {
+	l.append(sd, url)
+	l.canonicals = append(l.canonicals, canonical)
 }
 
 // requestedProfiles son los perfiles pedidos, resueltos: los de la llamada y los de WithProfile.
@@ -73,7 +83,7 @@ func (v *Validator) resolveRequested(ctx context.Context, vc *validateConfig) (r
 			failures = append(failures, err)
 			return
 		}
-		list.defs, list.urls = append(list.defs, sd), append(list.urls, url)
+		list.appendRequested(sd, url, canonical)
 	}
 	for _, c := range vc.canonicalProfiles {
 		add(&requested.perCall, c.url, c.version)
@@ -143,7 +153,7 @@ func (v *Validator) addIGProfiles(ctx context.Context, ig, resourceType string, 
 			failures = append(failures, fmt.Errorf("profile %s of IG package %s: %w", sd.URL, ig, err))
 			continue
 		}
-		list.defs, list.urls = append(list.defs, sd), append(list.urls, sd.URL)
+		list.appendRequested(sd, sd.URL, sd.URL)
 	}
 	return requestedError(failures)
 }

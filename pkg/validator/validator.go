@@ -1311,8 +1311,8 @@ func (v *Validator) Version() string {
 
 // gatherProfiles returns the definitions to validate data against, with their urls and those asked
 // for expressly: the profiles asked for first (the call's, the IG's and WithProfile's), then those
-// meta.profile declares. It reports on result those declared that cannot be used, and an IG with no
-// profiles.
+// meta.profile declares. Only those of resourceType are returned (registry.RelateToType). It reports
+// on result those of another type, those declared that cannot be used, and an IG with no profiles.
 func (v *Validator) gatherProfiles(ctx context.Context, ig, resourceType string, data map[string]any, metaProfiles []string,
 	requested requestedProfiles, result *issue.Result,
 ) (profiles []*registry.StructureDefinition, urls []string, explicit map[*registry.StructureDefinition]bool) {
@@ -1323,13 +1323,13 @@ func (v *Validator) gatherProfiles(ctx context.Context, ig, resourceType string,
 			Diagnostics: fmt.Sprintf("No profiles found for IG package '%s'", ig),
 		})
 	}
-	declared, notFound, unusable := v.resolveProfiles(ctx, metaProfiles)
+	declared, notFound, unusable, foreign := v.resolveProfiles(ctx, resourceType, metaProfiles)
 	explicit = requested.explicit()
-	all := requested.perCall
-	all.add(requested.configured)
+	all := v.requestedOfType(resourceType, requested, result)
 	all.add(declared)
 
 	v.reportProfilesNotFound(resourceType, data, notFound, result)
+	reportDeclaredOfAnotherType(resourceType, data, foreign, result)
 	// A profile that is loaded but whose snapshot cannot be generated was not validated against, as
 	// the HL7 validator reports it (Validation_VAL_Profile_NoSnapshot); one whose differential names
 	// elements its base does not have is validated without them.
@@ -1344,17 +1344,46 @@ func (v *Validator) gatherProfiles(ctx context.Context, ig, resourceType string,
 	return all.defs, all.urls, explicit
 }
 
+// requestedOfType are the profiles asked for that are of resourceType. One of another type is
+// reported at the resource, once however many times it is asked for.
+func (v *Validator) requestedOfType(resourceType string, requested requestedProfiles, result *issue.Result) profileList {
+	var ofType profileList
+	var reported []*registry.StructureDefinition
+	for _, list := range [...]profileList{requested.perCall, requested.configured} {
+		for i, sd := range list.defs {
+			switch v.registry.RelateToType(sd, resourceType) {
+			case registry.TypeApplies:
+				ofType.append(sd, list.urls[i])
+			case registry.TypeOther:
+				if !slices.Contains(reported, sd) {
+					reported = append(reported, sd)
+					result.AddErrorWithID(issue.DiagProfileWrongType,
+						map[string]any{"type": resourceType, "expected": sd.Type, "url": list.canonicals[i]}, resourceType)
+				}
+			}
+		}
+	}
+	return ofType
+}
+
 // resolveProfiles resolves the profiles the resource declares (meta.profile), with the resolver
-// fallback. Returns those that can be validated against, the canonicals that do not resolve, and
-// those whose snapshot cannot be generated.
-func (v *Validator) resolveProfiles(ctx context.Context, declared []string) (usable profileList, notFound []string, unusable []unusableProfile) {
+// fallback. Returns those of resourceType that can be validated against, the canonicals that do not
+// resolve, those whose snapshot cannot be generated, and those of another type, whose snapshot is
+// not generated.
+func (v *Validator) resolveProfiles(ctx context.Context, resourceType string, declared []string) (usable profileList, notFound []declaredProfile, unusable []unusableProfile, foreign []declaredProfile) {
 	var resolved profileList
-	for _, canonical := range declared {
+	for i, canonical := range declared {
 		url, version := registry.ParseCanonical(canonical)
-		if sd := v.registry.ResolveByCanonical(ctx, url, version); sd != nil {
-			resolved.defs, resolved.urls = append(resolved.defs, sd), append(resolved.urls, url)
-		} else {
-			notFound = append(notFound, canonical)
+		sd := v.registry.ResolveByCanonical(ctx, url, version)
+		if sd == nil {
+			notFound = append(notFound, declaredProfile{canonical: canonical, index: i})
+			continue
+		}
+		switch v.registry.RelateToType(sd, resourceType) {
+		case registry.TypeApplies:
+			resolved.append(sd, url)
+		case registry.TypeOther:
+			foreign = append(foreign, declaredProfile{canonical: canonical, index: i, typ: sd.Type})
 		}
 	}
 
@@ -1369,33 +1398,55 @@ func (v *Validator) resolveProfiles(ctx context.Context, declared []string) (usa
 			unusable = append(unusable, unusableProfile{url: resolved.urls[i], reason: err.Error()})
 			continue
 		}
-		usable.defs, usable.urls = append(usable.defs, sd), append(usable.urls, resolved.urls[i])
+		usable.append(sd, resolved.urls[i])
 	}
 
-	return usable, notFound, unusable
+	return usable, notFound, unusable, foreign
 }
 
-// reportProfilesNotFound reports each profile that does not resolve at the meta.profile entry of
-// data that declares it, each entry once, or at the resource when the caller asked for it, as the
-// HL7 validator reports it.
-func (v *Validator) reportProfilesNotFound(resourceType string, data map[string]any, notFound []string, result *issue.Result) {
-	var entries []any
-	if meta, ok := data["meta"].(map[string]any); ok {
-		entries, _ = meta["profile"].([]any)
+// reportProfilesNotFound reports each declared profile that does not resolve at the meta.profile
+// entry of data that declares it, as the HL7 validator reports it.
+func (v *Validator) reportProfilesNotFound(resourceType string, data map[string]any, notFound []declaredProfile, result *issue.Result) {
+	for _, p := range notFound {
+		_, resolution := v.registry.ResolveCanonical(p.canonical)
+		result.AddWarningWithID(issue.DiagProfileNotFound,
+			map[string]any{"url": p.canonical, "reason": resolution.Reason()}, p.at(resourceType, data))
 	}
-	used := make([]bool, len(entries))
-	for _, canonical := range notFound {
-		at := resourceType
-		for i, e := range entries {
-			if s, ok := e.(string); ok && s == canonical && !used[i] {
-				used[i] = true
-				at = fmt.Sprintf("%s.meta.profile[%d]", resourceType, i)
-				break
-			}
+}
+
+// reportDeclaredOfAnotherType reports each declared profile of another type than the resource's at
+// the meta.profile entry of data that declares it.
+func reportDeclaredOfAnotherType(resourceType string, data map[string]any, foreign []declaredProfile, result *issue.Result) {
+	for _, p := range foreign {
+		result.AddErrorWithID(issue.DiagProfileWrongType,
+			map[string]any{"type": resourceType, "expected": p.typ, "url": p.canonical}, p.at(resourceType, data))
+	}
+}
+
+// declaredProfile is a profile a resource declares: its canonical as written, its index among those
+// extractMetaProfiles returns, and the type it constrains, if it resolves.
+type declaredProfile struct {
+	canonical string
+	index     int
+	typ       string
+}
+
+// at is the path of the meta.profile entry of data that declares p: extractMetaProfiles skips the
+// entries that are not strings.
+func (p declaredProfile) at(resourceType string, data map[string]any) string {
+	meta, _ := data["meta"].(map[string]any)
+	entries, _ := meta["profile"].([]any)
+	n := 0
+	for i, e := range entries {
+		if _, ok := e.(string); !ok {
+			continue
 		}
-		_, resolution := v.registry.ResolveCanonical(canonical)
-		result.AddWarningWithID(issue.DiagProfileNotFound, map[string]any{"url": canonical, "reason": resolution.Reason()}, at)
+		if n == p.index {
+			return fmt.Sprintf("%s.meta.profile[%d]", resourceType, i)
+		}
+		n++
 	}
+	return resourceType
 }
 
 // unusableProfile is a profile that resolves but whose snapshot cannot be generated, and why.

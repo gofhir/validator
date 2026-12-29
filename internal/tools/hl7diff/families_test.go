@@ -7,6 +7,7 @@ import (
 	"go/token"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -125,6 +126,31 @@ func TestFamiliesHL7PatternsExist(t *testing.T) {
 		}
 		if len(f.HL7) == 0 && len(f.HL7NoID) == 0 {
 			t.Errorf("family %s has no HL7 side", f.Name)
+		}
+	}
+}
+
+// HL7 says "wrong type" both of a requested profile and of a held resource whose holder asks for
+// another type; "no match" only of the second.
+func TestWrongTypePairs(t *testing.T) {
+	fam, err := LoadFamilies()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tt := range []struct {
+		gofhir, hl7 string
+		want        bool
+	}{
+		{"PROFILE_WRONG_TYPE", "Validation_VAL_Profile_WrongType", true},
+		{"PROFILE_WRONG_TYPE", "Validation_VAL_Profile_NoMatch", false},
+		{"PROFILE_NO_MATCH", "Validation_VAL_Profile_WrongType", true},
+		{"PROFILE_NO_MATCH", "Validation_VAL_Profile_NoMatch", true},
+		{"HOLDER_PROFILE_NO_MATCH", "Validation_VAL_Profile_WrongType", true},
+	} {
+		class := fam.HL7Class(HL7Issue{HasID: true, Key: tt.hl7})
+		got := slices.ContainsFunc(fam.GoClasses(GoIssue{MessageID: tt.gofhir}), func(c Class) bool { return c.Name == class })
+		if got != tt.want {
+			t.Errorf("%s and %s pair: %v, want %v", tt.gofhir, tt.hl7, got, tt.want)
 		}
 	}
 }

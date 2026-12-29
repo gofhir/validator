@@ -237,6 +237,9 @@ const (
 	// against, does not resolve: no definition has its url, or none has the version it pins
 	// (references.html#canonical). The resource is not checked against it.
 	DiagProfileNotFound DiagnosticID = "PROFILE_NOT_FOUND"
+	// DiagProfileWrongType: a profile the resource declares, or is asked to be validated against,
+	// constrains another type than the resource's (StructureDefinition.type), so it is not applied.
+	DiagProfileWrongType DiagnosticID = "PROFILE_WRONG_TYPE"
 	// DiagProfileSnapshotFailed: a profile the resource is validated against resolves, but its
 	// snapshot cannot be generated from its differential, so the resource is not validated against it.
 	DiagProfileSnapshotFailed DiagnosticID = "PROFILE_SNAPSHOT_FAILED"
@@ -692,6 +695,11 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityWarning,
 		Code:     CodeNotFound,
 		Template: "Profile '{url}' was not checked: {reason}",
+	},
+	DiagProfileWrongType: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "Resource type '{type}' does not match profile type '{expected}' (profile '{url}')",
 	},
 	DiagProfileSnapshotFailed: {
 		Severity: SeverityError,

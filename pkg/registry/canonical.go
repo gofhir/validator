@@ -51,6 +51,34 @@ func (r Resolution) String() string {
 	}
 }
 
+// TypeRelation says how a definition relates to a resource type (see [Registry.RelateToType]).
+type TypeRelation int
+
+const (
+	// TypeApplies means the definition is of the resource's type: it applies to it.
+	TypeApplies TypeRelation = iota
+	// TypeCovered means the definition of the resource's type derives from this one, the base
+	// definition of an ancestor type: it already includes its rules.
+	TypeCovered
+	// TypeOther means the definition is of another type: it cannot be applied to the resource.
+	TypeOther
+)
+
+// RelateToType says how sd relates to resourceType. A constraint on an ancestor type is of another
+// type: a profile cannot constrain an abstract type (StructureDefinition.type). So is another
+// version of an ancestor's definition, whose rules those of the type need not include. With no
+// resourceType there is nothing to compare, and sd applies.
+func (r *Registry) RelateToType(sd *StructureDefinition, resourceType string) TypeRelation {
+	switch {
+	case resourceType == "" || sd.Type == resourceType:
+		return TypeApplies
+	case r.derives(resourceType, func(d *StructureDefinition) bool { return d == sd }):
+		return TypeCovered
+	default:
+		return TypeOther
+	}
+}
+
 // ResolveProfile resolves a profile a resource declares (meta.profile) to a definition it can be
 // validated against, as the resource validated's are: [Registry.ResolveCanonical], and, when no
 // definition loaded has the url and version, the external resolver ([Registry.ResolveByCanonical],

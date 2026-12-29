@@ -241,19 +241,19 @@ func resourceContext(n *Nested, sd *registry.StructureDefinition, rootPath strin
 }
 
 // definitions are the definitions a resource of resourceType declaring profiles is checked
-// against: each profile that resolves (profile), once however many canonicals name it (url and
+// against: each profile that resolves (profile) and is of its type ([registry.Registry.RelateToType];
+// the constraint phase reports the others), once however many canonicals name it (url and
 // url|version); and its type's definition unless a profile of its type stands for it, as the HL7
 // validator checks a resource against its type's definition besides its profiles.
 func (w *Walker) definitions(ctx context.Context, profiles []string, resourceType string) []*registry.StructureDefinition {
 	out := make([]*registry.StructureDefinition, 0, len(profiles)+1)
-	ofType := false
 	for _, p := range profiles {
-		if sd := w.profile(ctx, p); sd != nil && !slices.Contains(out, sd) {
+		sd := w.profile(ctx, p)
+		if sd != nil && w.registry.RelateToType(sd, resourceType) == registry.TypeApplies && !slices.Contains(out, sd) {
 			out = append(out, sd)
-			ofType = ofType || sd.Type == resourceType
 		}
 	}
-	if !ofType {
+	if len(out) == 0 {
 		if sd := w.registry.GetByType(resourceType); sd != nil && sd.Snapshot != nil {
 			out = append(out, sd)
 		}

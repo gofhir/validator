@@ -146,9 +146,20 @@
       "hl7": [
         "BUNDLE_BUNDLE_ENTRY_MULTIPLE_PROFILES_NO_MATCH",
         "Validation_VAL_Profile_NoMatch",
-        "Validation_VAL_Profile_WrongType",
         "Bundle_BUNDLE_Entry_Type3",
         "Bundle_BUNDLE_Entry_Type2"
+      ]
+    },
+    {
+      "name": "profile-wrong-type",
+      "rule": "equal",
+      "gofhir": [
+        "PROFILE_WRONG_TYPE",
+        "HOLDER_PROFILE_NO_MATCH",
+        "PROFILE_NO_MATCH"
+      ],
+      "hl7": [
+        "Validation_VAL_Profile_WrongType"
       ]
     },
     {
