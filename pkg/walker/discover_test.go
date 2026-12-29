@@ -188,12 +188,14 @@ func TestWalkVisits(t *testing.T) {
 }
 
 // WalkWithProfiles visits each nested resource once per definition it declares or has, after its
-// parent's visits, and stops when the visitor says so.
+// parent's visits, and stops when the visitor says so. A profile of another type (bmi, of
+// Observation, on a Patient; actualgroup, of Group, on an Observation) is not one of them.
 func TestWalkWithProfilesVisits(t *testing.T) {
 	reg := r4Registry(t)
 	data := parse(t, `{"resourceType":"Bundle","type":"collection","entry":[
 {"fullUrl":"urn:uuid:1","resource":{"resourceType":"Patient","meta":{"profile":["http://hl7.org/fhir/StructureDefinition/bmi","http://example.org/unknown"]}}},
-{"fullUrl":"urn:uuid:2","resource":{"resourceType":"Parameters","parameter":[{"name":"a","resource":{"resourceType":"Patient"}}]}}]}`)
+{"fullUrl":"urn:uuid:2","resource":{"resourceType":"Parameters","parameter":[{"name":"a","resource":{"resourceType":"Patient"}}]}},
+{"fullUrl":"urn:uuid:3","resource":{"resourceType":"Observation","meta":{"profile":["http://hl7.org/fhir/StructureDefinition/bmi","http://hl7.org/fhir/StructureDefinition/actualgroup","http://hl7.org/fhir/StructureDefinition/bp"]}}}]}`)
 	var got []string
 	New(reg).WalkWithProfilesContext(context.Background(), data, "Bundle", "Bundle", func(rc *ResourceContext) bool {
 		got = append(got, rc.FHIRPath+" "+rc.SD.URL)
@@ -201,9 +203,10 @@ func TestWalkWithProfilesVisits(t *testing.T) {
 	})
 	want := []string{
 		"Bundle http://hl7.org/fhir/StructureDefinition/Bundle",
-		"Bundle.entry[0].resource http://hl7.org/fhir/StructureDefinition/bmi",
 		"Bundle.entry[0].resource http://hl7.org/fhir/StructureDefinition/Patient",
 		"Bundle.entry[1].resource http://hl7.org/fhir/StructureDefinition/Parameters",
+		"Bundle.entry[2].resource http://hl7.org/fhir/StructureDefinition/bmi",
+		"Bundle.entry[2].resource http://hl7.org/fhir/StructureDefinition/bp",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("got\n%q\nwant\n%q", got, want)

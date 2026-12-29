@@ -252,3 +252,33 @@ func TestChoiceTypeOf(t *testing.T) {
 		t.Errorf("ChoiceTypeOf with no types = %q", got)
 	}
 }
+
+// A baseDefinition may pin its version (references.html#canonical): the chain goes through the
+// version it names, and stops at one that is not loaded.
+func TestIsSubtypeThroughAPinnedBase(t *testing.T) {
+	r := New()
+	r.SetFHIRVersion("4.0.1")
+	const base = "http://example.org/StructureDefinition/"
+	sd := func(typ, version, parent string) json.RawMessage {
+		return json.RawMessage(`{"resourceType":"StructureDefinition","kind":"resource","derivation":"specialization","url":"` + base + typ +
+			`","version":"` + version + `","type":"` + typ + `","baseDefinition":"` + parent + `"}`)
+	}
+	pkg := &loader.Package{Name: "example.types", Version: "1", Resources: map[string]json.RawMessage{
+		"root":    sd("Root", "1", ""),
+		"middle1": sd("Middle", "1", base+"Root|1"),
+		"middle2": sd("Middle", "2", ""),
+		"leaf":    sd("Leaf", "1", base+"Middle|1"),
+		"lost":    sd("Lost", "1", base+"Root|9"),
+	}}
+	if err := r.LoadFromPackages([]*loader.Package{pkg}); err != nil {
+		t.Fatal(err)
+	}
+	for _, tt := range []struct {
+		child, ancestor string
+		want            bool
+	}{{"Leaf", "Middle", true}, {"Leaf", "Root", true}, {"Middle", "Root", false}, {"Lost", "Root", false}} {
+		if got := r.IsSubtype(tt.child, tt.ancestor); got != tt.want {
+			t.Errorf("IsSubtype(%s, %s) = %v, want %v", tt.child, tt.ancestor, got, tt.want)
+		}
+	}
+}

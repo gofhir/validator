@@ -13,7 +13,7 @@ Profile errors occur when the validator cannot load, parse, or apply a Structure
 |----|----------|---------|
 | `PROFILE_NOT_FOUND` | warning | Profile '{url}' was not checked: {reason} |
 | `PROFILE_INVALID` | error | Profile '{profile}' is not a valid StructureDefinition |
-| `PROFILE_WRONG_TYPE` | error | Resource type '{type}' does not match profile type '{expected}' |
+| `PROFILE_WRONG_TYPE` | error | Resource type '{type}' does not match profile type '{expected}' (profile '{url}') |
 
 ---
 
@@ -95,15 +95,17 @@ Ensure the profile has either a `snapshot` element or a `differential` element w
 
 ## PROFILE_WRONG_TYPE
 
-The resource's `resourceType` does not match the type declared in the profile's `StructureDefinition.type` field. For example, attempting to validate a Patient resource against an Observation profile.
+The resource's `resourceType` is not the type the profile constrains (`StructureDefinition.type`), for example a Patient validated against an Observation profile. The profile is not applied; the resource is still validated against the other profiles of its type, or else against its type's definition. A constraint on an ancestor type (`DomainResource`, `Resource`) is also of another type, since a profile cannot constrain an abstract type. The base definition of an ancestor type itself (`http://hl7.org/fhir/StructureDefinition/DomainResource`) is accepted and reports nothing: the definition of the resource's type already includes its rules. Another version of it, which the resource's type does not derive from, is of another type.
+
+It is an error. A profile you ask for is reported once at the resource (`Patient`), however many times you ask for it; a declared one at each `meta.profile` entry that declares it (`Patient.meta.profile[0]`, `Bundle.entry[0].resource.meta.profile[0]`). The message names the profile as written, with its version.
 
 **Example -- invalid usage:**
 
 ```bash
-gofhir-validator -ig http://hl7.org/fhir/StructureDefinition/bp observation.json
+gofhir-validator -ig http://hl7.org/fhir/StructureDefinition/bp patient.json
 ```
 
-Where `observation.json` contains:
+Where `patient.json` contains:
 
 ```json
 {
@@ -117,7 +119,7 @@ And the blood pressure profile declares `"type": "Observation"`.
 Validation output:
 
 ```text
-ERROR: Resource type 'Patient' does not match profile type 'Observation'
+ERROR: Resource type 'Patient' does not match profile type 'Observation' (profile 'http://hl7.org/fhir/StructureDefinition/bp')
   Path: Patient
   MessageID: PROFILE_WRONG_TYPE
 ```

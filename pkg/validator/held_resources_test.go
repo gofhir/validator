@@ -20,13 +20,11 @@ func TestHeldResources(t *testing.T) {
 	}
 	for _, tt := range []struct {
 		probe string
-		want  []string // "<diagnostic> @ <location>", for cardinality, slicing and references
+		want  []string // "<diagnostic> @ <location>", for cardinality, slicing, references and profiles of another type
 	}{
 		{"h1_params_slice", []string{"SLICING_CARDINALITY_MIN @ Parameters.parameter[0].resource.identifier:s"}},
-		{"h3_outcome", []string{ // against the profile its meta.profile declares
-			"CARDINALITY_MIN @ Bundle.entry[0].response.outcome.code",
-			"CARDINALITY_MIN @ Bundle.entry[0].response.outcome.status",
-		}},
+		// The outcome's meta.profile is looked at too: it declares an Observation profile, which is not applied (HL7 applies it).
+		{"h3_outcome", []string{"PROFILE_WRONG_TYPE @ Bundle.entry[0].response.outcome.meta.profile[0]"}},
 		{"h4_entry_params_refs", []string{ // "#c" resolves among the held resource's own contained
 			"REFERENCE_CONTAINED_NOT_FOUND @ Bundle.entry[1].resource.parameter[0].resource.derivedFrom[0].reference",
 			"REFERENCE_INVALID_TARGET @ Bundle.entry[1].resource.parameter[0].resource.derivedFrom[1]", // B-D13
@@ -71,7 +69,7 @@ func TestHeldResources(t *testing.T) {
 			var got []string
 			for _, is := range res.Issues {
 				if strings.HasPrefix(is.MessageID, "CARDINALITY_") || strings.HasPrefix(is.MessageID, "SLICING_") ||
-					strings.HasPrefix(is.MessageID, "REFERENCE_") {
+					strings.HasPrefix(is.MessageID, "REFERENCE_") || is.MessageID == "PROFILE_WRONG_TYPE" {
 					got = append(got, is.MessageID+" @ "+strings.Join(is.Expression, ","))
 				}
 			}

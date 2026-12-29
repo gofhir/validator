@@ -128,7 +128,7 @@ v, _ := validator.New(
 func WithProfile(profileURL string) Option
 ```
 
-Adds a profile URL that every resource will be validated against. Can be called multiple times to add several profiles. A profile that [cannot be used](#profiles-that-cannot-be-used) makes `Validate` return an error.
+Adds a profile URL that every resource will be validated against. Can be called multiple times to add several profiles. A profile that [cannot be used](#profiles-that-cannot-be-used) makes `Validate` return an error. A resource of another type than the profile's gets a [`PROFILE_WRONG_TYPE`](../error-reference/profiles#profile_wrong_type) error instead: the profile is not applied to it.
 
 ```go
 v, _ := validator.New(

@@ -135,14 +135,18 @@ func cdGenerated(version string) []map[string]any {
 		}
 	}
 
-	// Un perfil de DomainResource cuyos contained deben cumplir otro, y uno que divide un elemento recursivo: su slice
+	// Dos perfiles, de DomainResource y de Patient, cuyos contained deben cumplir otro, y uno que divide un elemento recursivo: su slice
 	// despliega los hijos del item menos prefix.
 	reqLang, holder := cdElements(cdCoreDefinition(version, "Patient")), cdElements(cdCoreDefinition(version, "DomainResource"))
-	for _, e := range append(append([]any{}, reqLang...), holder...) {
-		switch m := e.(map[string]any); m["path"] {
-		case "Patient.language":
+	patHolder := cdElements(cdCoreDefinition(version, "Patient"))
+	for _, e := range reqLang {
+		if m := e.(map[string]any); m["path"] == "Patient.language" {
 			m["min"] = 1
-		case "DomainResource.contained":
+		}
+	}
+	for _, e := range slices.Concat(holder, patHolder) {
+		switch m := e.(map[string]any); m["path"] {
+		case "DomainResource.contained", "Patient.contained":
 			m["type"] = []any{map[string]any{"code": "Resource", "profile": []any{cdBase + "reqlang"}}}
 		}
 	}
@@ -173,6 +177,7 @@ func cdGenerated(version string) []map[string]any {
 	return []map[string]any{
 		cdProfile("reqlang", version, patient, reqLang),
 		cdProfile("holder", version, domain, holder),
+		cdProfile("patholder", version, patient, patHolder),
 		cdProfile("sliced", version, quest, sliced),
 		cdProfile("domainmin", version, domain, append(domainMin, cdElement("DomainResource.active", "boolean"))),
 		cdProfile("novalue", version, obs, cdWithout(cdElements(obs), "Observation.value[x]")),
@@ -394,16 +399,16 @@ func TestCachesByDefinitionTypeVersions(t *testing.T) {
 }
 
 // T9: los casos de gen.py, con lo que HL7 responde en cada versión (hl7-r4.txt, hl7-r4b.txt, hl7-r5.txt).
-// Pedido explícitamente, un perfil de un tipo base también dice a qué perfil se ajusta lo que contiene el recurso.
-func TestCachesByDefinitionHeldUnderAnExplicitBaseProfile(t *testing.T) {
+// Pedido explícitamente, un perfil también dice a qué perfil se ajusta lo que contiene el recurso.
+func TestCachesByDefinitionHeldUnderAnExplicitProfile(t *testing.T) {
 	for _, version := range []string{"4.0.1", "4.3.0", "5.0.0"} {
 		v := cdValidator(t, version)
 		for contained, want := range map[string][]string{
-			`"active":true`:   {"Patient.contained[0].language ?", "Patient.link link"},
-			`"language":"en"`: {"Patient.link link"},
+			`"active":true`:   {"Patient.contained[0].language ?"},
+			`"language":"en"`: nil,
 		} {
 			data := `{"resourceType":"Patient","contained":[{"resourceType":"Patient","id":"p",` + contained + `}],"link":[{"other":{"reference":"#p"},"type":"seealso"}]}`
-			t.Run(version+"/"+contained, func(t *testing.T) { cdWant(t, cdErrors(t, v, data, cdBase+"holder"), want...) })
+			t.Run(version+"/"+contained, func(t *testing.T) { cdWant(t, cdErrors(t, v, data, cdBase+"patholder"), want...) })
 		}
 	}
 }
@@ -448,22 +453,25 @@ func TestCachesByDefinitionElementsTheTypeLacks(t *testing.T) {
 		{"unfold-ok", quest(item("1", item("2", item("3", `{`+leaf+`}`)))), nil},
 		{"unfold-ghost", quest(item("1", `{`+leaf+`,"ghost":"x"}`)), []string{"Questionnaire.item[0].item[0].ghost ghost"}},
 		{"unfold-ghost-deep", quest(item("1", item("2", `{`+leaf+`,"ghost":"x"}`))), []string{"Questionnaire.item[0].item[0].item[0].ghost ghost"}},
-		{"domain", res("Patient", "domain", `"active":true`), nil},
+		// Un perfil de DomainResource es de otro tipo: no se aplica (StructureDefinition.type; perfiles de otro tipo, §2).
+		// HL7 sí lo aplica, y marca como desconocidos los elementos propios de Patient.
+		{"domain", res("Patient", "domain", `"active":true`), []string{"Patient.meta.profile[0] ?"}},
 		{"domain-own", res("Patient", "domain", `"active":true,"gender":"male","contact":[{"name":{"text":"x"}}]`),
-			[]string{"Patient.contact contact", "Patient.gender gender"}},
-		{"domain-ghost", res("Patient", "domain", `"ghost":"x"`), []string{"Patient.ghost ghost"}},
-		{"domain-id", res("Patient", `domain","`+cdBase+`ghost`, `"id":"a b"`), []string{"Patient.id ?"}},
-		{"domain-min", res("Patient", "domainmin", `"active":true`), []string{"Patient.language ?"}},
+			[]string{"Patient.meta.profile[0] ?"}},
+		{"domain-ghost", res("Patient", "domain", `"ghost":"x"`), []string{"Patient.ghost ghost", "Patient.meta.profile[0] ?"}},
+		{"domain-id", res("Patient", `domain","`+cdBase+`ghost`, `"id":"a b"`), []string{"Patient.id ?", "Patient.meta.profile[0] ?"}},
+		{"domain-min", res("Patient", "domainmin", `"active":true`), []string{"Patient.meta.profile[0] ?"}},
 		{"domain-contained", res("Patient", "holder", `"contained":[{"resourceType":"Patient","id":"p","active":true}],`+linked),
-			[]string{"Patient.contained[0].language ?", "Patient.link link"}},
-		{"domain-contained-ok", res("Patient", "holder", `"contained":[{"resourceType":"Patient","id":"p","language":"en"}],`+linked),
-			[]string{"Patient.link link"}},
+			[]string{"Patient.meta.profile[0] ?"}},
+		{"contained-by-profile", res("Patient", "patholder", `"contained":[{"resourceType":"Patient","id":"p","active":true}],`+linked),
+			[]string{"Patient.contained[0].language ?"}},
+		{"contained-by-profile-ok", res("Patient", "patholder", `"contained":[{"resourceType":"Patient","id":"p","language":"en"}],`+linked), nil},
 		{"sliced-other", res("Questionnaire", "sliced", `"status":"draft","item":[`+item("1", `{`+leaf+`,"prefix":"a"}`)+`]`), nil},
 		{"sliced-other-ghost", res("Questionnaire", "sliced", `"status":"draft","item":[`+item("1", `{`+leaf+`,"ghost":"x"}`)+`]`),
 			[]string{"Questionnaire.item[0].item[0].ghost ghost"}},
 		{"sliced-in", res("Questionnaire", "sliced", `"status":"draft","item":[`+item("1", `{"linkId":"S","text":"x","type":"string"}`)+`]`), nil},
-		{"domain-two", two("domain", "ghost"), []string{"Patient.ghost ghost"}},
-		{"domain-two-back", two("ghost", "domain"), []string{"Patient.ghost ghost"}},
+		{"domain-two", two("domain", "ghost"), []string{"Patient.ghost ghost", "Patient.meta.profile[0] ?"}},
+		{"domain-two-back", two("ghost", "domain"), []string{"Patient.ghost ghost", "Patient.meta.profile[1] ?"}},
 		{"choice-literal", res("Observation", "obs", obs+`,"value[x]":"x"`), []string{"Observation value[x]"}},
 		{"choice-omitted", res("Observation", "novalue", obs+`,"value[x]":"x"`), []string{"Observation value[x]"}},
 		{"choice-omitted-two", res("Observation", `novalue","`+cdBase+`obs`, obs+`,"value[x]":"x"`), []string{"Observation value[x]"}},

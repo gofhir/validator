@@ -947,19 +947,22 @@ func (r *Registry) definedIn(sd *StructureDefinition, path string) *ElementNode 
 
 // IsSubtype reports whether typeName is ancestor or derives from it, through the baseDefinition
 // chain of the type's definition ("Patient" is a "DomainResource" and a "Resource"): the FHIRPath
-// "is" test on FHIR types.
+// "is" test on FHIR types. A baseDefinition is a canonical, which may pin a version.
 func (r *Registry) IsSubtype(typeName, ancestor string) bool {
+	return typeName == ancestor || r.derives(typeName, func(sd *StructureDefinition) bool { return sd.Type == ancestor })
+}
+
+// derives reports whether is holds for the definition of typeName or one it derives from, through
+// baseDefinition. A cycle of bases ends the search.
+func (r *Registry) derives(typeName string, is func(*StructureDefinition) bool) bool {
 	seen := map[*StructureDefinition]bool{}
-	for sd := r.GetByType(typeName); sd != nil && !seen[sd]; sd = r.GetByURL(sd.BaseDefinition) {
-		seen[sd] = true
-		if sd.Type == ancestor {
+	for sd := r.GetByType(typeName); sd != nil && !seen[sd]; sd, _ = r.ResolveCanonical(sd.BaseDefinition) {
+		if is(sd) {
 			return true
 		}
-		if sd.BaseDefinition == "" {
-			break
-		}
+		seen[sd] = true
 	}
-	return typeName == ancestor
+	return false
 }
 
 // GetElementDefinition returns the ElementDefinition for a given path.

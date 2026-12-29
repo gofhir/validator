@@ -46,8 +46,8 @@ func TestVersionedCanonicals(t *testing.T) {
 		{"09_target_versioned_wrong_type", []string{"REFERENCE_INVALID_TARGET @ Bundle.entry[0].resource.subject"}},
 		{"10_entry_two_canonicals_one_profile", []string{"REFERENCE_INVALID_TARGET @ Bundle.entry[0].resource.subject"}},
 		{"11_entry_profile_of_other_type", []string{
-			"CARDINALITY_MIN @ Bundle.entry[0].resource.identifier",
-			"REFERENCE_INVALID_TARGET @ Bundle.entry[0].resource.subject", // its type's definition still applies
+			"PROFILE_WRONG_TYPE @ Bundle.entry[0].resource.meta.profile[0]", // the profile is not applied; HL7 applies it
+			"REFERENCE_INVALID_TARGET @ Bundle.entry[0].resource.subject",   // its type's definition still applies
 		}},
 		{"12_root_same_missing_twice", []string{"PROFILE_NOT_FOUND @ Patient.meta.profile[0]", "PROFILE_NOT_FOUND @ Patient.meta.profile[1]"}},
 		// The target a reference resolves to conforms to one of the profiles of its type (B5b).

@@ -130,7 +130,7 @@ func WithProfile(profileURL string) Option
 
 Si el perfil [no se puede usar](#perfiles-que-no-se-pueden-usar), `Validate` devuelve un error.
 
-Agrega una URL de perfil contra la cual se validara cada recurso. Se puede llamar multiples veces para agregar varios perfiles.
+Agrega una URL de perfil contra la cual se validara cada recurso. Se puede llamar multiples veces para agregar varios perfiles. Un recurso de otro tipo que el del perfil recibe en cambio el error [`PROFILE_WRONG_TYPE`](../error-reference/profiles#profile_wrong_type): el perfil no se le aplica.
 
 ```go
 v, _ := validator.New(
