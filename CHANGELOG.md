@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.4.3](https://github.com/gofhir/validator/compare/v2.4.2...v2.4.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **validator:** fail when a requested package cannot be loaded ([#281](https://github.com/gofhir/validator/issues/281)) ([44e2c41](https://github.com/gofhir/validator/commit/44e2c412c2c2db5f7186300a33a0a09340bbdc08)), closes [#255](https://github.com/gofhir/validator/issues/255)
+* **validator:** fail when a requested profile cannot be used ([#282](https://github.com/gofhir/validator/issues/282)) ([8b98fff](https://github.com/gofhir/validator/commit/8b98fff00d27ab762d2ed9ba42c81f18b817a469)), closes [#255](https://github.com/gofhir/validator/issues/255)
+* **validator:** make strict mode report warnings as errors ([#279](https://github.com/gofhir/validator/issues/279)) ([161f6bc](https://github.com/gofhir/validator/commit/161f6bcbe266a0504a47505c557a5895b3ce8a04)), closes [#255](https://github.com/gofhir/validator/issues/255)
+* **validator:** report a profile of another type than the resource ([#283](https://github.com/gofhir/validator/issues/283)) ([294eabb](https://github.com/gofhir/validator/commit/294eabb97db716bd2c71f50e6380c4aa712542d0)), closes [#255](https://github.com/gofhir/validator/issues/255)
+
 ## [2.4.2](https://github.com/gofhir/validator/compare/v2.4.1...v2.4.2) (2026-12-28)
 
 
