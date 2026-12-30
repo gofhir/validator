@@ -356,6 +356,37 @@ result, _ := v.Validate(ctx, resource,
 )
 ```
 
+### ValidateWithMode
+
+```go
+func ValidateWithMode(mode ValidateMode) ValidateOption
+```
+
+Define el modo de la operación [`$validate`](https://hl7.org/fhir/R4/resource-operation-validate.html) para esta llamada. Sin modo, o con `ValidateModeNone`, se aplican las reglas de siempre. Con un modo desconocido, `Validate` devuelve un error.
+
+| Modo | Qué se comprueba |
+|------|------------------|
+| `ValidateModeCreate` | Las reglas de siempre. No se exige el id. |
+| `ValidateModeUpdate` | Las reglas de siempre, y además se exige el id (`MODE_UPDATE_REQUIRES_ID`). |
+| `ValidateModeDelete` | Solo `resourceType` e `id`. El resto del contenido se ignora. |
+
+En el modo `delete`:
+
+- Si falta el id, el error es `MODE_DELETE_REQUIRES_ID`.
+- Un id con un tipo JSON o un formato inválido produce los mismos errores que en los demás modos.
+- Un `resourceType` desconocido es un error.
+- Los nombres repetidos y los problemas de codificación del JSON se siguen informando.
+- Si pides un perfil, se comprueba que se pueda usar, pero no se aplica.
+
+`Validate` no recibe la URL que nombra el recurso a borrar (`DELETE [base]/[type]/[id]`), así que usa el `resourceType` y el `id` del cuerpo. Que el recurso exista y que se pueda borrar lo comprueba el servidor.
+
+```go
+result, err := v.Validate(ctx, []byte(`{"resourceType":"Patient","id":"a_b"}`),
+    validator.ValidateWithMode(validator.ValidateModeDelete),
+)
+// result trae un error: "a_b" no es un id válido
+```
+
 ---
 
 ## Perfiles que no se pueden usar
