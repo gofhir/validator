@@ -226,3 +226,34 @@ equivalente: a un slice siempre lo precede, con su misma ruta, el elemento que d
   `Observation.status`, como HL7 7.0.10. Cambia igual el valor esperado de `TestResourceElementsByDefinition`.
 - **Costo de los tests:** `cdCoreDefinition` toma las definiciones de los paquetes que comparten los tests, y ya no los carga
   otra vez. Con `-race`, los tests nuevos de `pkg/validator` agregan unos 4 s a los que cargan la base, en vez de unos 45 s.
+
+## 12. Recarga y retención (29-12-2026)
+
+#255 pide medir la retención «tras dos recargas y GC» y probar la recarga con validaciones en curso; T6 y T8 no lo cubrían.
+`pkg/validator/reload_test.go` lo comprueba con un perfil y un CodeSystem de igual URL y versión, y reglas y códigos
+distintos en cada generación.
+
+- **Recargar es crear otro `Validator`.** Tras dos recargas y GC no quedan el validador, los registros, el perfil ni su
+  snapshot de los anteriores (R4, R4B y R5), y cada uno aplica sus reglas. En R4, con validadores que cargan todo, el heap
+  de cada generación no supera al de la primera en más de 2 MiB (test que `-short` salta).
+- **`Registry().LoadFromPackages` en un validador en uso agrega y no reemplaza:** solo StructureDefinitions, y ninguna se quita.
+  Entre dos con la misma URL y versión, escritas para la misma versión de FHIR, se usa la primera; sin versión en el
+  canonical, antes la de quien la publica que una copia. Se documenta en `Registry` y en la guía de configuración; no se
+  cambia.
+- **Memoria,** una sola medición con validadores que cargan todo (sin la base compartida de los tests), después de GC: 101,6
+  MiB en R4, 118,7 en R4B y 131,3 en R5, iguales en las tres generaciones; cerca de 1 MiB al soltar la última.
+- **Mutaciones:** 12 de 12 detectadas (validador, registro, registro terminológico o snapshot retenidos, caché global por
+  definición, gana la última cargada, con versión y sin ella, se guarda la primera en vez de la nueva, carga sin candado con
+  `-race`, perfiles globales por URL, y el registro terminológico de la primera generación reutilizado, con la carga de lo
+  nuevo y sin ella), con un control sin mutar.
+- **Code review (Codex), ronda 1:** 5 medios y 3 bajos. Aceptados: los textos decían de más (la primera no gana siempre, la
+  terminología no se carga, la memoria se puede liberar, no se libera); faltaban el registro terminológico, el canonical sin
+  versión, crear el validador con validaciones en curso, los errores `fatal` y terminar las goroutines si falla una carga.
+  Rechazados: exigir que una carga coincida con una validación (`-race` detecta la falta de candado sin eso: mutación) y el
+  idioma del comentario de `Registry` (es documentación pública, en inglés como su bloque).
+- **Ronda 2:** 2 medios y 2 bajos, aceptados: un registro o un snapshot retenidos no se detectaban, la cuenta de definiciones
+  no decía cuáles, y dos generaciones tenían la misma regla.
+- **Ronda 3, la última:** no convergió, con 1 medio y 2 bajos, todos del test y de este texto. Corregidos con autorización de
+  Roberto y sin otra ronda: no se detectaba un validador nuevo que reutilizara el registro terminológico anterior (ahora cada
+  generación tiene su CodeSystem), el plan decía que el heap no crece y el test tolera 2 MiB, y el test suponía un orden que
+  `GetProfilesByPackage` no promete.

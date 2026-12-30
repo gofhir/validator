@@ -104,6 +104,8 @@ for _, resource := range resources {
 **No** crees un nuevo `Validator` para cada recurso. Este es el error de rendimiento mas comun. Cada llamada al constructor recarga y re-indexa todos los paquetes.
 {{< /callout >}}
 
+Para usar versiones nuevas de tus perfiles o paquetes, crea un `Validator` nuevo, haz que tu codigo lo use y suelta el anterior: su memoria se puede liberar cuando ya nada lo usa, incluidas las validaciones en curso. Mientras existen los dos, ambos ocupan memoria. No cargues paquetes en `v.Registry()` para esto: agrega sus StructureDefinitions (no sus ValueSets ni CodeSystems) y no quita ninguna, y una con la misma URL y version que otra ya cargada puede no usarse.
+
 ### 2. Validacion por Lotes
 
 Al validar muchos recursos, procesalos en lotes usando goroutines (ver [Seguridad de Hilos](#seguridad-de-hilos) mas abajo). Esto aprovecha el modelo de concurrencia de Go para validar recursos en paralelo.
