@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.1](https://github.com/gofhir/validator/compare/v2.5.0...v2.5.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **validator:** check the id and the resource type in delete mode ([#284](https://github.com/gofhir/validator/issues/284)) ([b44fb98](https://github.com/gofhir/validator/commit/b44fb981faf433808577ee8ee500c5a485380c1d)), closes [#255](https://github.com/gofhir/validator/issues/255)
+
 ## [2.5.0](https://github.com/gofhir/validator/compare/v2.4.2...v2.5.0) (2026-12-29)
 
 
