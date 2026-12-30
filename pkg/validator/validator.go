@@ -1319,6 +1319,10 @@ func (v *Validator) ValidateJSON(ctx context.Context, jsonStr string, opts ...Va
 }
 
 // Registry returns the underlying registry for advanced use cases.
+//
+// It is not a way to replace definitions. Loading packages into it adds their StructureDefinitions
+// (not their ValueSets nor CodeSystems) and removes none, and one with the URL and version of
+// another already loaded may not be used. To replace definitions, build a new Validator.
 func (v *Validator) Registry() *registry.Registry {
 	return v.registry
 }

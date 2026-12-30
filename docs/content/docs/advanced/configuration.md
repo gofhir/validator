@@ -104,6 +104,8 @@ for _, resource := range resources {
 **Do not** create a new `Validator` for each resource. This is the most common performance mistake. Each constructor call reloads and re-indexes all packages.
 {{< /callout >}}
 
+To use new versions of your profiles or packages, build a new `Validator`, make your code use it, and drop the old one: its memory can be freed once nothing refers to it, including the validations still running. While both exist, both are in memory. Do not load packages into `v.Registry()` for this: it adds their StructureDefinitions (not their ValueSets or CodeSystems) and removes none, and one with the URL and version of another already loaded may not be used.
+
 ### 2. Batch Validation
 
 When validating many resources, process them in batches using goroutines (see [Thread Safety](#thread-safety) below). This takes advantage of Go's concurrency model to validate resources in parallel.
