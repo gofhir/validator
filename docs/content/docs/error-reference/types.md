@@ -41,6 +41,9 @@ These errors occur when the type of an element does not match what the Structure
 | `TYPE_WRONG_TYPE` | error | Element '{path}' has wrong type. Expected {expected}, got {type} |
 | `TYPE_NOT_ALLOWED` | error | Type '{type}' is not allowed for element '{path}' |
 | `TYPE_CHOICE_INVALID` | error | Cannot determine type for choice element '{path}' |
+| `TYPE_ATTACHMENT_SIZE_MISMATCH` | error | Attachment.size is {stated}, but its data has {actual} bytes |
+| `TYPE_ATTACHMENT_HASH_MISMATCH` | error | Attachment.hash is '{stated}', but the SHA-1 of its data is {actual} |
+| `TYPE_ATTACHMENT_HASH_NOT_CHECKED` | warning | Attachment.hash cannot be checked: {reason} |
 
 ---
 
@@ -198,6 +201,8 @@ FHIR code values must match the regex `[^\s]+(\s[^\s]+)*`. They cannot have lead
 
 The value is not valid base64-encoded content. FHIR base64Binary values must contain only valid base64 characters (A-Z, a-z, 0-9, +, /) with optional padding (`=`).
 
+Padding only completes the last group of four characters, with one or two `=` (RFC 4648), so `aGVsbG8=d29ybGQ=` is not valid. A badly padded value is reported as `TYPE_INVALID_FORMAT`.
+
 ### TYPE_INVALID_POSITIVE_INT
 
 FHIR positiveInt values must be integers greater than zero (> 0). The valid range is 1..2,147,483,647. This is enforced via the regex pattern `[1-9][0-9]*` derived from the positiveInt StructureDefinition.
@@ -328,3 +333,73 @@ A choice element (e.g., `value[x]`) was provided but the validator cannot determ
 {{< callout type="info" >}}
 Choice elements in FHIR use the pattern `elementName[x]`, where `[x]` is replaced with the type name in PascalCase. For example, `valueString`, `valueQuantity`, `valueCodeableConcept`. The allowed types are listed in `ElementDefinition.type` for that element.
 {{< /callout >}}
+
+### TYPE_ATTACHMENT_SIZE_MISMATCH
+
+Attachment.size is not the number of bytes of the inline `data`, before base64 encoding. Only `data` is checked: the validator does not fetch `url`.
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "size": 16
+    }
+  ]
+}
+```
+
+`data` holds `hello world`, which is 11 bytes. In R5 `size` is a string (`"11"`).
+
+**Fix:**
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "size": 11
+    }
+  ]
+}
+```
+
+### TYPE_ATTACHMENT_HASH_MISMATCH
+
+Attachment.hash is not the SHA-1 of the bytes of the inline `data`, written in base64. A hash in hexadecimal is a mismatch too.
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "hash": "t8j/uPvGfBcTKODo9kNpTo5hszU="
+    }
+  ]
+}
+```
+
+**Fix:**
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "hash": "Kq5sNclPz7QV2+lfQIuc6R7oRu0="
+    }
+  ]
+}
+```
+
+### TYPE_ATTACHMENT_HASH_NOT_CHECKED
+
+The platform does not allow SHA-1, the algorithm that FHIR defines for `Attachment.hash`, so a hash of 20 bytes, the length of a SHA-1, was not compared with the data. One of another length is still a `TYPE_ATTACHMENT_HASH_MISMATCH`. It happens when the program runs in Go's FIPS 140-only mode (`GODEBUG=fips140=only`). The resource is not wrong for it; validate it without that mode to have the hash checked.
