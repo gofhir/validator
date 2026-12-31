@@ -439,6 +439,27 @@
       ]
     },
     {
+      "name": "attachment-size",
+      "rule": "equal",
+      "gofhir": [
+        "TYPE_ATTACHMENT_SIZE_MISMATCH"
+      ],
+      "hl7": [
+        "TYPE_SPECIFIC_CHECKS_DT_ATT_SIZE_CORRECT",
+        "TYPE_SPECIFIC_CHECKS_DT_ATT_SIZE_INVALID"
+      ]
+    },
+    {
+      "name": "attachment-hash",
+      "rule": "equal",
+      "gofhir": [
+        "TYPE_ATTACHMENT_HASH_MISMATCH"
+      ],
+      "hl7": [
+        "TYPE_SPECIFIC_CHECKS_DT_ATT_HASH_MISMATCH"
+      ]
+    },
+    {
       "name": "bundle-fullurl",
       "rule": "equal",
       "gofhir": [
@@ -610,6 +631,7 @@
     "STRUCTURE_UNKNOWN_RESOURCE": "input failure",
     "UCUM_INVALID_CODE": "HL7 reports it only with a terminology server (Unknown code ... in the CodeSystem http://unitsofmeasure.org); under -tx n/a it warns it cannot validate the code (B-D22)",
     "CODING_NO_CODE": "deprecated, no longer reported (Coding.code 0..1)",
-    "CODESYSTEM_EXAMPLE_CONTENT": "processing notice, a warning: the code cannot be checked (HL7: Unable to validate code without using server, no message id)"
+    "CODESYSTEM_EXAMPLE_CONTENT": "processing notice, a warning: the code cannot be checked (HL7: Unable to validate code without using server, no message id)",
+    "TYPE_ATTACHMENT_HASH_NOT_CHECKED": "a warning, only where the platform refuses SHA-1 (FIPS 140-only mode)"
   }
 }

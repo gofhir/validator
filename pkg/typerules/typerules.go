@@ -219,21 +219,25 @@ func (v *Validator) bareElement(child *registry.ElementNode, inst map[string]any
 	return !hasSibling
 }
 
-// check aplica la regla del tipo de cv a cv, una vez por valor en este recorrido; child es su elemento.
+// check applies the rules of cv's type to cv, once per value in this walk; child is its element.
 func (r *run) check(cv elementvalues.Value, child *registry.ElementNode) {
 	m, ok := cv.Value.(map[string]any)
 	if !ok {
 		return
 	}
 	rule := ruleOf(cv.TypeCode)
-	if rule == nil {
+	if rule == nil && cv.TypeCode != attachmentType {
 		return
 	}
 	if !r.seen.add(reflect.ValueOf(m).Pointer()) {
 		return
 	}
 	if r.v.observe != nil {
-		r.v.observe(rule.Type, m)
+		r.v.observe(cv.TypeCode, m)
+	}
+	if rule == nil {
+		r.attachment(m, cv, child)
+		return
 	}
 	// Una propiedad que no es string (null, arreglo, objeto) es de la comprobación de forma, no de esta regla.
 	if text, ok := m[rule.Property].(string); ok && rule.Violated(text) {

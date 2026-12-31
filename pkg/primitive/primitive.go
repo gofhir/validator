@@ -611,13 +611,13 @@ func jsonTypeName(t jsonType) string {
 }
 
 // validateStringFormat validates a value's text against what the SD of its type asks: the regex
-// pattern and, for dates and times, what a regex cannot check. A value gets one format error. It
+// pattern and, for dates, times and base64, what the regex does not check. A value gets one format error. It
 // reports whether the text is valid.
 func (v *Validator) validateStringFormat(value, typeName, fhirPath string, result *issue.Result) bool {
 	format := v.formatOfType(typeName)
 
 	// The regex must match the entire string
-	if (format.regex == nil || format.regex.MatchString(value)) && format.temporal.accepts(value) {
+	if (format.regex == nil || format.regex.MatchString(value)) && format.temporal.accepts(value) && format.padding.accepts(value) {
 		return true
 	}
 	result.AddErrorWithID(
@@ -633,6 +633,7 @@ type typeFormat struct {
 	sd       *registry.StructureDefinition // the definition it was read from
 	regex    *regexp.Regexp                // nil if the definition has none
 	temporal temporalKind
+	padding  paddingKind
 }
 
 // formatOfType returns the format of a primitive type, cached for its definition: another one
@@ -654,7 +655,7 @@ func (v *Validator) formatOfType(typeName string) typeFormat {
 	if element == nil {
 		return typeFormat{}
 	}
-	format := typeFormat{sd: sd, regex: valueformat.Regex(element), temporal: temporalKindOf(element)}
+	format := typeFormat{sd: sd, regex: valueformat.Regex(element), temporal: temporalKindOf(element), padding: paddingKindOf(element)}
 
 	v.formatCacheMu.Lock()
 	v.formatCache[typeName] = format

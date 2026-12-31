@@ -41,6 +41,9 @@ Estos errores ocurren cuando el tipo de un elemento no coincide con lo que permi
 | `TYPE_WRONG_TYPE` | error | Element '{path}' has wrong type. Expected {expected}, got {type} |
 | `TYPE_NOT_ALLOWED` | error | Type '{type}' is not allowed for element '{path}' |
 | `TYPE_CHOICE_INVALID` | error | Cannot determine type for choice element '{path}' |
+| `TYPE_ATTACHMENT_SIZE_MISMATCH` | error | Attachment.size is {stated}, but its data has {actual} bytes |
+| `TYPE_ATTACHMENT_HASH_MISMATCH` | error | Attachment.hash is '{stated}', but the SHA-1 of its data is {actual} |
+| `TYPE_ATTACHMENT_HASH_NOT_CHECKED` | warning | Attachment.hash cannot be checked: {reason} |
 
 ---
 
@@ -198,6 +201,8 @@ Los valores code de FHIR deben coincidir con la regex `[^\s]+(\s[^\s]+)*`. No pu
 
 El valor no es contenido codificado en base64 válido. Los valores base64Binary de FHIR deben contener solo caracteres base64 válidos (A-Z, a-z, 0-9, +, /) con relleno opcional (`=`).
 
+El relleno solo completa el último grupo de cuatro caracteres, con uno o dos `=` (RFC 4648), así que `aGVsbG8=d29ybGQ=` no es válido. Un valor con relleno incorrecto se informa como `TYPE_INVALID_FORMAT`.
+
 ### TYPE_INVALID_POSITIVE_INT
 
 Los valores positiveInt de FHIR deben ser enteros mayores que cero (> 0). El rango válido es 1..2,147,483,647. Esto se aplica mediante el patrón regex `[1-9][0-9]*` derivado del StructureDefinition de positiveInt.
@@ -328,3 +333,73 @@ Se proporcionó un elemento choice (ej., `value[x]`) pero el validador no puede 
 {{< callout type="info" >}}
 Los elementos choice en FHIR usan el patrón `elementName[x]`, donde `[x]` se reemplaza con el nombre del tipo en PascalCase. Por ejemplo, `valueString`, `valueQuantity`, `valueCodeableConcept`. Los tipos permitidos se listan en `ElementDefinition.type` para ese elemento.
 {{< /callout >}}
+
+### TYPE_ATTACHMENT_SIZE_MISMATCH
+
+Attachment.size no es la cantidad de bytes del `data` incluido, antes de codificarlo en base64. Solo se revisa `data`: el validador no descarga `url`.
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "size": 16
+    }
+  ]
+}
+```
+
+`data` contiene `hello world`, que son 11 bytes. En R5 `size` es una cadena (`"11"`).
+
+**Corrección:**
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "size": 11
+    }
+  ]
+}
+```
+
+### TYPE_ATTACHMENT_HASH_MISMATCH
+
+Attachment.hash no es el SHA-1 de los bytes del `data` incluido, escrito en base64. Un hash en hexadecimal tampoco coincide.
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "hash": "t8j/uPvGfBcTKODo9kNpTo5hszU="
+    }
+  ]
+}
+```
+
+**Corrección:**
+
+```json
+{
+  "resourceType": "Patient",
+  "photo": [
+    {
+      "contentType": "text/plain",
+      "data": "aGVsbG8gd29ybGQ=",
+      "hash": "Kq5sNclPz7QV2+lfQIuc6R7oRu0="
+    }
+  ]
+}
+```
+
+### TYPE_ATTACHMENT_HASH_NOT_CHECKED
+
+La plataforma no permite SHA-1, el algoritmo que FHIR define para `Attachment.hash`, así que un hash de 20 bytes, el largo de un SHA-1, no se comparó con los datos. Uno de otro largo sigue siendo un `TYPE_ATTACHMENT_HASH_MISMATCH`. Ocurre cuando el programa corre en el modo FIPS 140 exclusivo de Go (`GODEBUG=fips140=only`). El recurso no está mal por eso; para comprobar el hash, valídalo sin ese modo.

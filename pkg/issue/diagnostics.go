@@ -207,6 +207,9 @@ const (
 // IDs de diagnóstico de las reglas de un tipo de dato que salen del texto de la especificación (ADR-007).
 const (
 	DiagTypeIdentifierSystemNotAbsolute DiagnosticID = "TYPE_IDENTIFIER_SYSTEM_NOT_ABSOLUTE"
+	DiagTypeAttachmentSizeMismatch      DiagnosticID = "TYPE_ATTACHMENT_SIZE_MISMATCH"
+	DiagTypeAttachmentHashMismatch      DiagnosticID = "TYPE_ATTACHMENT_HASH_MISMATCH"
+	DiagTypeAttachmentHashNotChecked    DiagnosticID = "TYPE_ATTACHMENT_HASH_NOT_CHECKED"
 )
 
 // Diagnostic IDs for primitive type validation (M3).
@@ -813,6 +816,24 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeCodeInvalid,
 		Template: "Identifier.system must be an absolute reference, not a local reference",
+	},
+	// The size and hash of an Attachment against its inline data (ADR-009), reported at the Attachment with
+	// the code HL7 uses: structure.
+	DiagTypeAttachmentSizeMismatch: {
+		Severity: SeverityError,
+		Code:     CodeStructure,
+		Template: "Attachment.size is {stated}, but its data has {actual} bytes",
+	},
+	DiagTypeAttachmentHashMismatch: {
+		Severity: SeverityError,
+		Code:     CodeStructure,
+		Template: "Attachment.hash is '{stated}', but the SHA-1 of its data is {actual}",
+	},
+	// Only where the platform refuses SHA-1 (FIPS 140-only mode) and the hash is as long as one.
+	DiagTypeAttachmentHashNotChecked: {
+		Severity: SeverityWarning,
+		Code:     CodeNotSupported,
+		Template: "Attachment.hash cannot be checked: {reason}",
 	},
 }
 

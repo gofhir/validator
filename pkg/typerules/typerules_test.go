@@ -1,6 +1,7 @@
 package typerules_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"os"
@@ -71,6 +72,12 @@ func envOf(t testing.TB, version string) *env {
 			defs = append(defs, b)
 		}
 	}
+	// The definitions of the Attachment cases (docs/plans/2026-12-31-attachment-base64.md).
+	profiles, err := os.ReadFile("../validator/testdata/attachment_base64/profiles.jsonl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defs = append(defs, bytes.Split(bytes.TrimSpace(profiles), []byte("\n"))...)
 	p, err := l.LoadFromResources(defs)
 	if err != nil {
 		t.Fatal(err)
@@ -114,8 +121,15 @@ func TestTypeRulesAppliedOncePerValue(t *testing.T) {
 			`"identifier":[{"system":"local","value":"v"}]}],"identifier":[{"system":"http://example.org/ids","value":"p"}]}`,
 		// Dos capas (dos perfiles de Reference) alcanzan el mismo Reference.identifier.
 		"reference-layers": mustRead(t, "reference-layers"),
+		// An Attachment is one application, though two rules judge it.
+		"attachment": `{"resourceType":"Patient","photo":[{"data":"QQ==","size":7,"hash":"QUJD"},{"data":"QQ=="}]}`,
+		"attachment-layers": `{"resourceType":"Patient","extension":[{"url":"https://review.gofhir.test/StructureDefinition/attachment-layers",` +
+			`"valueAttachment":{"data":"QQ==","size":7}}]}`,
+		// Two layers (two profiles of RelatedArtifact) reach the same Attachment.
+		"attachment-below-layers": `{"resourceType":"Patient","extension":[{"url":"https://review.gofhir.test/StructureDefinition/artifact-layers",` +
+			`"valueRelatedArtifact":{"type":"documentation","document":{"data":"QQ==","size":7}}}]}`,
 	}
-	want := map[string]int{"entry": 2, "contained": 2, "reference-layers": 1}
+	want := map[string]int{"attachment": 2, "attachment-layers": 1, "attachment-below-layers": 1, "entry": 2, "contained": 2, "reference-layers": 1}
 	for _, version := range versions {
 		for name, body := range cases {
 			t.Run(version+"/"+name, func(t *testing.T) {
