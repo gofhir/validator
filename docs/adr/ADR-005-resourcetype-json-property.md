@@ -67,8 +67,16 @@ Un objeto en una posición de tipo `Resource` (`contained`, `Bundle.entry.resour
 `Bundle.entry.response.outcome`) cuyo `resourceType` falta, no es un string, es `""` o no nombra un tipo que el
 registro conozca, se informa una vez, en su ruta escrita, y **se quita** (`structural.Normalize`): ninguna fase lo lee,
 no cuenta para FHIRPath, no calza en un slice y no se validan sus hijos (json.html#resources dice que no es un recurso;
-que ninguna fase lo lea es la lectura de HL7 7.0.4, medida en R4, R4B y R5). `HumanName`, `Resource` y `DomainResource`
-sí son nombres conocidos y no se quitan.
+que ninguna fase lo lea es la lectura de HL7 7.0.4, medida en R4, R4B y R5).
+
+Desde el 30-12-2026 ([plan](../plans/2026-12-30-resource-type-lookup.md)), «nombra un tipo» quiere decir «nombra un
+tipo que un recurso puede tener» (`Registry.ResourceDefinition`): `kind: resource` y no abstracto. `HumanName`,
+`Resource` y `DomainResource` ya no son nombres que no se quitan. Las dos frases que lo rigen (R4, R4B y R5):
+json.html, «A resource is a JSON object with a property resourceType which informs the parser which resource type this
+is»; `StructureDefinition.abstract`, «For Resources and Data types, abstract types will never be exchanged between
+systems». Un nombre que no es de un tipo de recurso (el de un perfil o un tipo de dato incluidos) da
+`STRUCTURE_UNKNOWN_RESOURCE`; uno abstracto, `STRUCTURE_ABSTRACT_RESOURCE`. HL7 acepta los abstractos y los tipos de
+dato: es una diferencia deliberada.
 
 HL7 deja un nodo vacío en su lugar, así que los ítems que siguen **conservan el índice escrito** en las rutas de salida
 (`org-1` en `contained[1]`), a diferencia de un valor mal escrito, que se quita y renumera. La edición es distinta

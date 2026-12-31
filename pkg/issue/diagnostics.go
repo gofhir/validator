@@ -20,6 +20,7 @@ const (
 	// DiagStructureResourceTypeWrongJSONType: resourceType is present but is not a string (json.html#resources).
 	DiagStructureResourceTypeWrongJSONType DiagnosticID = "STRUCTURE_RESOURCE_TYPE_WRONG_JSON_TYPE"
 	DiagStructureUnknownResource           DiagnosticID = "STRUCTURE_UNKNOWN_RESOURCE"
+	DiagStructureAbstractResource          DiagnosticID = "STRUCTURE_ABSTRACT_RESOURCE"
 	DiagStructureInvalidChoiceType         DiagnosticID = "STRUCTURE_INVALID_CHOICE_TYPE"
 	DiagStructureChoiceMutualExclusion     DiagnosticID = "STRUCTURE_CHOICE_MUTUAL_EXCLUSION"
 	DiagStructureNoType                    DiagnosticID = "STRUCTURE_NO_TYPE"
@@ -307,6 +308,11 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeStructure,
 		Template: "Unknown resourceType '{type}'",
+	},
+	DiagStructureAbstractResource: {
+		Severity: SeverityError,
+		Code:     CodeStructure,
+		Template: "Resource type '{type}' is abstract, so no instance can have it",
 	},
 	DiagStructureInvalidChoiceType: {
 		Severity: SeverityError,

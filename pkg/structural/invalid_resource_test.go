@@ -35,11 +35,11 @@ func TestNormalizeDropsNonResources(t *testing.T) {
 	data, n := normalize(t, src)
 	contained := data["contained"].([]any)
 	if len(contained) != 7 {
-		t.Fatalf("contained has %d items, want 7 (4 empty nodes in place of the broken ones)", len(contained))
+		t.Fatalf("contained has %d items, want 7 (5 empty nodes in place of the broken ones)", len(contained))
 	}
 	for i, item := range contained {
 		m := item.(map[string]any)
-		broken := i >= 1 && i <= 4
+		broken := i >= 1 && i <= 5
 		if n.Placeholder(m) != broken {
 			t.Errorf("contained[%d] placeholder = %v, want %v", i, !broken, broken)
 		}
@@ -54,7 +54,7 @@ func TestNormalizeDropsNonResources(t *testing.T) {
 	if got := len(raw["contained"].([]any)); got != 7 {
 		t.Errorf("Raw holds %d contained, want 7: %s", got, n.Raw)
 	}
-	for _, bad := range []string{`"id":"x"`, `"resourceType":7`, `"resourceType":""`, `"Foo"`} {
+	for _, bad := range []string{`"id":"x"`, `"resourceType":7`, `"resourceType":""`, `"Foo"`, `"HumanName"`} {
 		if strings.Contains(string(n.Raw), bad) {
 			t.Errorf("Raw still holds %s", bad)
 		}
@@ -64,15 +64,12 @@ func TestNormalizeDropsNonResources(t *testing.T) {
 		"Patient.contained[2]": issue.DiagStructureResourceTypeWrongJSONType,
 		"Patient.contained[3]": issue.DiagStructureNoResourceType, // "" no es un nombre
 		"Patient.contained[4]": issue.DiagStructureUnknownResource,
+		"Patient.contained[5]": issue.DiagStructureUnknownResource, // un tipo de dato no es un tipo de recurso
 	} {
 		if c := countOf(n, id, path); c != 1 {
 			t.Errorf("%s at %s reported %d times, want 1 (issues %v)", id, path, c, n.Issues.Issues)
 		}
 	}
-	if countOf(n, issue.DiagStructureUnknownResource, "Patient.contained[5]") != 0 {
-		t.Error("HumanName is a known name: it is not dropped")
-	}
-
 	// un reemplazo no desplaza a los ítems que siguen; un valor mal escrito quitado sí, y se renumera
 	for path, want := range map[string]string{
 		"Patient.contained[0]":     "Patient.contained[0]",

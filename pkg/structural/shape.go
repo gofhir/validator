@@ -216,9 +216,9 @@ func numberFormatOf(sd *registry.StructureDefinition) (numberFormat, bool) {
 	return numberFormat{sd, valueformat.Regex(value)}, true
 }
 
-// isResource dice si m, un objeto en posición de recurso, es un recurso como lo lee el validador de HL7
-// (json.html#resources): su resourceType es un string que nombra un tipo que el registro conoce. Cualquier
-// otro objeto se informa y lo reemplaza un nodo vacío, que ninguna fase lee como recurso (ADR-005).
+// isResource dice si m, un objeto en posición de recurso, es un recurso: su resourceType es un string que nombra un
+// tipo que un recurso puede tener (json.html#resources). Cualquier otro objeto se informa y lo reemplaza un nodo
+// vacío, que ninguna fase lee como recurso (ADR-005).
 func (v *Validator) isResource(m map[string]any) bool {
 	return v.registry.IsResource(m)
 }

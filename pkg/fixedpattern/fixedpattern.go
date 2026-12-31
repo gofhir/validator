@@ -103,7 +103,7 @@ func (v *Validator) validateContained(resource map[string]any, baseFhirPath stri
 		}
 
 		// Get the StructureDefinition for this contained resource type
-		containedSD := v.registry.GetByType(resourceType)
+		containedSD, _ := v.registry.ResourceDefinition(resourceType)
 		if containedSD == nil || containedSD.Snapshot == nil {
 			continue
 		}

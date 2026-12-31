@@ -17,6 +17,7 @@ Structural errors are detected during the earliest validation phase. They indica
 | `STRUCTURE_NO_RESOURCE_TYPE` | error | Missing 'resourceType' property |
 | `STRUCTURE_RESOURCE_TYPE_WRONG_JSON_TYPE` | error | The JSON element 'resourceType' has the wrong JSON type: {type} |
 | `STRUCTURE_UNKNOWN_RESOURCE` | error | Unknown resourceType '{type}' |
+| `STRUCTURE_ABSTRACT_RESOURCE` | error | Resource type '{type}' is abstract, so no instance can have it |
 | `STRUCTURE_CHOICE_MUTUAL_EXCLUSION` | error | Only one variant of choice type '{basePath}[x]' is allowed, but found: {variants} |
 
 ---
@@ -194,6 +195,24 @@ The value `Pateint` is not a valid FHIR resource type (note the typo).
 {{< callout type="warning" >}}
 The set of known resource types is determined by the StructureDefinitions loaded into the validator. If you are using a custom resource type defined in an Implementation Guide, make sure the corresponding StructureDefinition is loaded.
 {{< /callout >}}
+
+The name of a profile (`vitalsigns`) or of a data type (`HumanName`) is not a resource type either, and is reported the same way. A custom resource type has to be loaded when the validator is created: a `ProfileResolver` answers canonical URLs, not type names.
+
+---
+
+## STRUCTURE_ABSTRACT_RESOURCE
+
+The `resourceType` names an abstract resource type, such as `Resource` or `DomainResource`. Abstract types are never exchanged between systems (`StructureDefinition.abstract`), so no instance can have one.
+
+**Example -- invalid resource:**
+
+```json
+{
+  "resourceType": "DomainResource"
+}
+```
+
+**Fix:** Use the concrete resource type of the instance.
 
 ---
 

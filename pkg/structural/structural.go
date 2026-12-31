@@ -37,6 +37,17 @@ func ReportNoResourceType(result *issue.Result, res map[string]any, expression .
 	result.AddErrorWithID(issue.DiagStructureResourceTypeWrongJSONType, map[string]any{typeParam: jsonTypeName(v)}, expression...)
 }
 
+// ReportResourceRejection informa por qué resourceType, el de un recurso, no puede serlo; nada si puede (ResourceOK).
+func ReportResourceRejection(result *issue.Result, why registry.ResourceRejection, resourceType string, expression ...string) {
+	params := map[string]any{typeParam: resourceType}
+	switch why {
+	case registry.ResourceUnknown:
+		result.AddErrorWithID(issue.DiagStructureUnknownResource, params, expression...)
+	case registry.ResourceAbstract:
+		result.AddErrorWithID(issue.DiagStructureAbstractResource, params, expression...)
+	}
+}
+
 // jsonTypeName es el nombre que HL7 da al tipo JSON de v, un valor decodificado de JSON.
 func jsonTypeName(v any) string {
 	switch v.(type) {
@@ -757,8 +768,10 @@ func (v *Validator) validateChildren(
 		v.validateComplexElement(val, resolved, sdPath, fhirPath, idx, at, ctx, result)
 
 	case []any:
-		// Check if this is a contained resources array
-		if strings.HasSuffix(sdPath, ".contained") {
+		// Check if this is a contained resources array: an element of another type may have that name. A
+		// contentReference carries no type of its own, so it says nothing against it
+		if strings.HasSuffix(sdPath, ".contained") &&
+			(resolved.elemDef.ContentReference != nil || v.registry.HoldsResource(resolved.elemDef)) {
 			v.validateContainedResources(val, fhirPath, ctx, result)
 			return
 		}
@@ -812,13 +825,9 @@ func (v *Validator) validateContainedResources(contained []any, baseFhirPath str
 		}
 
 		// Get the StructureDefinition for this contained resource type
-		containedSD := v.registry.GetByType(resourceType)
-		if containedSD == nil {
-			result.AddErrorWithID(
-				issue.DiagStructureUnknownResource,
-				map[string]any{typeParam: resourceType},
-				fmt.Sprintf("%s[%d]", baseFhirPath, i),
-			)
+		containedSD, why := v.registry.ResourceDefinition(resourceType)
+		if why != registry.ResourceOK {
+			ReportResourceRejection(result, why, resourceType, fmt.Sprintf("%s[%d]", baseFhirPath, i))
 			continue
 		}
 
@@ -852,13 +861,9 @@ func (v *Validator) validateResourceElement(data map[string]any, fhirPath string
 	}
 
 	// Get the StructureDefinition for this resource type
-	resourceSD := v.registry.GetByType(resourceType)
-	if resourceSD == nil {
-		result.AddErrorWithID(
-			issue.DiagStructureUnknownResource,
-			map[string]any{typeParam: resourceType},
-			fhirPath,
-		)
+	resourceSD, why := v.registry.ResourceDefinition(resourceType)
+	if why != registry.ResourceOK {
+		ReportResourceRejection(result, why, resourceType, fhirPath)
 		return
 	}
 

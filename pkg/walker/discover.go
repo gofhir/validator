@@ -64,8 +64,8 @@ type Discovery struct {
 // Discover finds the resources data, a resource of definition sd validated at path, holds: in the
 // elements the definitions say hold resources (registry.HoldsResource), whatever their names,
 // following contentReferences and choices, and going only where a resource may be
-// (registry.MayHoldResources). A resource of a type the registry does not define is not walked,
-// nor what it holds. A profile cannot add elements that hold resources, so a resource's type's
+// (registry.MayHoldResources). A resource of a type no resource can have (registry.ResourceDefinition)
+// is not walked, nor what it holds. A profile cannot add elements that hold resources, so a resource's type's
 // definition is walked.
 // Type profiles are resolved with ctx (an external profile resolver honors its cancellation).
 func Discover(ctx context.Context, reg *registry.Registry, sd *registry.StructureDefinition, data map[string]any, path string) *Discovery {
@@ -151,7 +151,7 @@ func (d *Discovery) found(ctx context.Context, reg *registry.Registry, in *Neste
 		return
 	}
 	rt, _ := res["resourceType"].(string)
-	rsd := reg.GetByType(rt)
+	rsd, _ := reg.ResourceDefinition(rt)
 	if rsd == nil || rsd.Tree().Root() == nil {
 		return
 	}

@@ -122,11 +122,9 @@ type place struct {
 	exact     func(map[string]any) map[string]any
 }
 
-// checkContexts checks the context of use of every extension in resource, an instance of its
-// type's definition, and in the resources it holds, resource being where in says.
-func (v *Validator) checkContexts(ctx context.Context, resource map[string]any, location string, in place, result *issue.Result) {
-	rt, _ := resource[resourceTypeKey].(string)
-	sd := v.registry.GetByType(rt)
+// checkContexts checks the context of use of every extension in resource, an instance of sd, its
+// type's definition (nil checks none), and in the resources it holds, resource being where in says.
+func (v *Validator) checkContexts(ctx context.Context, sd *registry.StructureDefinition, resource map[string]any, location string, in place, result *issue.Result) {
 	if sd == nil || sd.Snapshot == nil {
 		return
 	}
@@ -318,12 +316,14 @@ func (v *Validator) walkLayer(ctx context.Context, t target, layer registry.Laye
 // a contained resource with its container as %rootResource, any other with itself.
 func (v *Validator) checkHeld(ctx context.Context, t target, child *registry.ElementNode, cv elementvalues.Value, res map[string]any, result *issue.Result) {
 	location := elementvalues.ItemPath(child, cv, t.location)
+	rt, _ := res[resourceTypeKey].(string)
+	sd, _ := v.registry.ResourceDefinition(rt)
 	if t.scope == nil {
-		v.checkContexts(ctx, res, location, place{exact: t.exact}, result)
+		v.checkContexts(ctx, sd, res, location, place{exact: t.exact}, result)
 		return
 	}
 	contained := child.Def.Base != nil && child.Def.Base.Path == containedBase
-	v.checkContexts(ctx, res, location, place{local: cv.Path(t.local), parent: t.scope, contained: contained, exact: t.exact}, result)
+	v.checkContexts(ctx, sd, res, location, place{local: cv.Path(t.local), parent: t.scope, contained: contained, exact: t.exact}, result)
 }
 
 // extensionsOf checks the context of m, a value of typeCode t holds, when m is an extension whose

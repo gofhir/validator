@@ -240,7 +240,8 @@ func (v *Validator) normalize(data map[string]any, raw []byte, sd *registry.Stru
 		case issue.DiagStructureEmptyObject, issue.DiagStructureArrayEmpty:
 			n.Issues.AddIssue(is)
 		case issue.DiagStructureArrayExpected, issue.DiagStructureObjectExpected, issue.DiagStructureValueExpected,
-			issue.DiagStructureNoResourceType, issue.DiagStructureResourceTypeWrongJSONType, issue.DiagStructureUnknownResource:
+			issue.DiagStructureNoResourceType, issue.DiagStructureResourceTypeWrongJSONType, issue.DiagStructureUnknownResource,
+			issue.DiagStructureAbstractResource:
 			if applied { // else data is as written, and the structural phase reports them on it
 				n.Issues.AddIssue(is)
 			}
