@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.2](https://github.com/gofhir/validator/compare/v2.5.1...v2.5.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **validator:** look up a resource's type by its name ([#294](https://github.com/gofhir/validator/issues/294)) ([60747a8](https://github.com/gofhir/validator/commit/60747a87a04c2336016de86d346d2e7977f63d20)), closes [#288](https://github.com/gofhir/validator/issues/288)
+
 ## [2.5.1](https://github.com/gofhir/validator/compare/v2.5.0...v2.5.1) (2026-12-30)
 
 
