@@ -3,6 +3,21 @@
 ## [2.5.2](https://github.com/gofhir/validator/compare/v2.5.1...v2.5.2) (2026-12-31)
 
 
+### Validation results
+
+Validating the same resource can now give errors that 2.5.1 did not report, or stop reporting some. Review any code or tests that depend on exact validation results before upgrading.
+
+* **An abstract type** as `resourceType` (`Resource`, `DomainResource`) is now an error, `STRUCTURE_ABSTRACT_RESOURCE`, at the root and inside another resource. It was accepted, and the HL7 validator accepts it, but the specification says that abstract types are never exchanged between systems.
+* **A profile's name** as the `resourceType` of the root (`vitalsigns`) is now an unknown type. The resource was validated against the profile, as the HL7 validator does.
+* **A data type's name** (`HumanName`) is reported as `STRUCTURE_UNKNOWN_RESOURCE`, not as an unknown element `resourceType`.
+* **A resource type with its own URL** (`http://example.org/StructureDefinition/Visit`) is now recognized at the root, and validated against its definition. If the definition has no snapshot, that is reported as `PROFILE_SNAPSHOT_FAILED`.
+* **Delete mode** follows the same rules. It accepted the names of abstract types, profiles and data types.
+* **An unknown type at the root** now carries the message id `STRUCTURE_UNKNOWN_RESOURCE`, which was empty.
+* **An element named `contained`** that does not hold resources, in a custom definition, is no longer read as contained resources.
+
+New in the API: `Registry.ResourceDefinition`, `Registry.RootResourceDefinition`, `registry.ResourceRejection`, `structural.ReportResourceRejection` and `issue.DiagStructureAbstractResource`.
+
+
 ### Bug Fixes
 
 * **validator:** look up a resource's type by its name ([#294](https://github.com/gofhir/validator/issues/294)) ([60747a8](https://github.com/gofhir/validator/commit/60747a87a04c2336016de86d346d2e7977f63d20)), closes [#288](https://github.com/gofhir/validator/issues/288)
