@@ -47,12 +47,16 @@ func irCompared(kind string) bool {
 // irKnown son los errores de HL7 que gofhir no da por divergencias previas, que este incremento no cambia y que van a
 // la cola (plan §10). Se quitan del esperado en R4, R4B y R5, uno por entrada.
 var irKnown = map[string][]string{
-	// HL7 lee el objeto como el tipo de dato HumanName (no lo quita: el registro conoce el nombre) y da ele-1;
-	// gofhir da «Unknown element 'resourceType'». Es previo y no depende del recurso roto.
-	"c-ref-HumanName": {"constraint:ele-1 @ Patient.contained[0]"},
-	"b-ref-HumanName": {"constraint:ele-1 @ Bundle.entry[0].resource"},
 	// Con dos perfiles cerrados, HL7 da un NotSlice por perfil; gofhir los junta porque su texto no nombra el perfil.
 	"two-profiles": {"not-slice @ Bundle.entry[0]"},
+}
+
+// irAsUnknown son los casos con un tipo de dato o un tipo abstract, que HL7 lee como recurso y gofhir trata como un nombre
+// desconocido (json.html#resources; StructureDefinition.abstract; plan 2026-12-30-resource-type-lookup, D4 y D5):
+// se espera lo que HL7 da con el nombre desconocido.
+var irAsUnknown = map[string]string{
+	"c-ref-HumanName": "c-ref-unknown", "c-ref-Resource": "c-ref-unknown", "c-ref-DomainResource": "c-ref-unknown",
+	"b-ref-HumanName": "b-ref-unknown", "b-ref-Resource": "b-ref-unknown", "b-ref-DomainResource": "b-ref-unknown",
 }
 
 var irConstraintKey = regexp.MustCompile(`^Constraint failed: ([^:]+):`)
@@ -66,7 +70,8 @@ func irKind(is issue.Issue) string {
 		}
 	case issue.DiagSlicingNoMatch:
 		return "not-slice"
-	case issue.DiagStructureNoResourceType, issue.DiagStructureResourceTypeWrongJSONType, issue.DiagStructureUnknownResource:
+	case issue.DiagStructureNoResourceType, issue.DiagStructureResourceTypeWrongJSONType, issue.DiagStructureUnknownResource,
+		"STRUCTURE_ABSTRACT_RESOURCE":
 		return "resource-type"
 	}
 	return "other:" + is.MessageID
@@ -121,6 +126,9 @@ func TestInvalidResourceMatchesHL7(t *testing.T) {
 		for _, f := range files {
 			name := strings.TrimSuffix(filepath.Base(f), ".json")
 			want, ok := expected[name][version]
+			if unknown := irAsUnknown[name]; unknown != "" {
+				want = expected[unknown][version]
+			}
 			if !ok {
 				t.Fatalf("%s: no expected value for %s", name, version)
 			}

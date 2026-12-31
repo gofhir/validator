@@ -25,7 +25,7 @@ const (
 	mdKind      = "error value TYPE_WRONG_JSON_TYPE @Basic.id"
 	mdFormat    = "error value TYPE_INVALID_FORMAT @Basic.id"
 	mdSurrogate = "error invalid STRUCTURE_LONE_SURROGATE @Basic.id"
-	mdUnknown   = "error structure  @ -: Unknown resourceType 'NoSuchType'"
+	mdUnknown   = "error structure STRUCTURE_UNKNOWN_RESOURCE @ -"
 
 	mdProfile = "http://example.org/StructureDefinition/md-fixed-id"
 	mdIG      = "md.profiles#1.0.0"

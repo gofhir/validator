@@ -17,6 +17,7 @@ Los errores estructurales se detectan durante la fase de validación más tempra
 | `STRUCTURE_NO_RESOURCE_TYPE` | error | Missing 'resourceType' property |
 | `STRUCTURE_RESOURCE_TYPE_WRONG_JSON_TYPE` | error | The JSON element 'resourceType' has the wrong JSON type: {type} |
 | `STRUCTURE_UNKNOWN_RESOURCE` | error | Unknown resourceType '{type}' |
+| `STRUCTURE_ABSTRACT_RESOURCE` | error | Resource type '{type}' is abstract, so no instance can have it |
 | `STRUCTURE_CHOICE_MUTUAL_EXCLUSION` | error | Only one variant of choice type '{basePath}[x]' is allowed, but found: {variants} |
 
 ---
@@ -194,6 +195,24 @@ El valor `Pateint` no es un tipo de recurso FHIR válido (nota el error tipográ
 {{< callout type="warning" >}}
 El conjunto de tipos de recurso conocidos está determinado por los StructureDefinitions cargados en el validador. Si estás usando un tipo de recurso personalizado definido en una Implementation Guide, asegúrate de que el StructureDefinition correspondiente esté cargado.
 {{< /callout >}}
+
+El nombre de un perfil (`vitalsigns`) o de un tipo de dato (`HumanName`) tampoco es un tipo de recurso, y se informa igual. Un tipo de recurso propio se debe cargar al crear el validador: un `ProfileResolver` responde por URL canónicas, no por nombres de tipo.
+
+---
+
+## STRUCTURE_ABSTRACT_RESOURCE
+
+El `resourceType` nombra un tipo de recurso abstracto, como `Resource` o `DomainResource`. Los tipos abstractos nunca se intercambian entre sistemas (`StructureDefinition.abstract`), así que ninguna instancia puede tenerlos.
+
+**Ejemplo -- recurso inválido:**
+
+```json
+{
+  "resourceType": "DomainResource"
+}
+```
+
+**Corrección:** Usa el tipo de recurso concreto de la instancia.
 
 ---
 

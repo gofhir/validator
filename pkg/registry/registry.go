@@ -1076,13 +1076,61 @@ func (r *Registry) IsResourceType(typeName string) bool {
 	return sd.Kind == KindResource
 }
 
-// IsResource dice si m, un objeto en posición de recurso, es un recurso como lo lee el validador de HL7
-// (json.html#resources): su resourceType es un string que nombra un tipo que el registro conoce. Cualquier otro
-// objeto no es un recurso (ADR-005). Es el único predicado de «es un recurso» que usa el registro de tipos:
-// Normalize, el clasificador de las entries de un Bundle y quien lo pregunta con un registro a mano lo comparten.
+// ResourceRejection es por qué un nombre no puede ser el tipo de un recurso.
+type ResourceRejection int
+
+const (
+	// ResourceOK dice que el nombre es el de un tipo que un recurso puede tener.
+	ResourceOK ResourceRejection = iota
+	// ResourceUnknown dice que no es el nombre de un tipo de recurso (tampoco el de un perfil ni el de un tipo de dato).
+	ResourceUnknown
+	// ResourceAbstract dice que es un tipo de recurso abstract, que ninguna instancia tiene
+	// (StructureDefinition.abstract: «abstract types will never be exchanged between systems»).
+	ResourceAbstract
+)
+
+// resourceRejection es la única regla de qué definición puede ser la del tipo de un recurso. El kind se mira antes
+// que abstract: solo un tipo de recurso es «abstract» aquí (Element es desconocido).
+func resourceRejection(sd *StructureDefinition) ResourceRejection {
+	switch {
+	case sd == nil || sd.Kind != KindResource:
+		return ResourceUnknown
+	case sd.Abstract:
+		return ResourceAbstract
+	}
+	return ResourceOK
+}
+
+// ResourceDefinition devuelve la definición del tipo de recurso name, o nil y por qué un recurso no puede tenerlo.
+func (r *Registry) ResourceDefinition(name string) (*StructureDefinition, ResourceRejection) {
+	sd := r.GetByType(name)
+	if why := resourceRejection(sd); why != ResourceOK {
+		return nil, why
+	}
+	return sd, ResourceOK
+}
+
+// RootResourceDefinition es ResourceDefinition para el recurso validado: vale primero la definición de la URL de HL7,
+// si es la del tipo name (la de un perfil del core no lo es), y si no la hay se busca por name, lo que dice byName.
+func (r *Registry) RootResourceDefinition(name string) (sd *StructureDefinition, byName bool, why ResourceRejection) {
+	sd = r.GetByURL(GetSDForResource(name))
+	if sd == nil || sd.Type != name {
+		sd, byName = r.GetByType(name), true
+	}
+	if why = resourceRejection(sd); why != ResourceOK {
+		return nil, byName, why
+	}
+	return sd, byName, ResourceOK
+}
+
+// IsResource dice si m, un objeto en posición de recurso, es un recurso: su resourceType es un string que nombra un
+// tipo que un recurso puede tener (json.html#resources; ResourceDefinition). Cualquier otro objeto no lo es
+// (ADR-005). Es el único predicado de «es un recurso» que usa el registro de tipos: Normalize, el clasificador de las
+// entries de un Bundle y quien lo pregunta con un registro a mano lo comparten.
 func (r *Registry) IsResource(m map[string]any) bool {
 	name, _ := m["resourceType"].(string)
-	return name != "" && r.GetByType(name) != nil
+	_, why := r.ResourceDefinition(name)
+	return why == ResourceOK
 }
 
 // HoldsResource reports whether an element of definition def holds a resource: it has types, and

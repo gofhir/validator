@@ -97,7 +97,8 @@ func (v *Validator) checkResourceContexts(ctx context.Context, d Data, resourceT
 		container := v.fhirpath.Scope(ctx, ScopeRoot{Resource: d.Container, Bundle: d.Bundle, Outer: d.Outer, Exact: d.Exact})
 		in = place{local: d.At, parent: container, contained: true, exact: d.Exact}
 	}
-	v.checkContexts(ctx, d.Resource, resourceType, in, result)
+	rt, _ := d.Resource[resourceTypeKey].(string)
+	v.checkContexts(ctx, v.registry.GetByType(rt), d.Resource, resourceType, in, result)
 }
 
 // ValidateData validates all extensions in a pre-parsed FHIR resource.

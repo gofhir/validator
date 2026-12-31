@@ -32,7 +32,7 @@ const (
 	pssSystem   = "http://hl7.org/fhirpath/System."
 )
 
-// pssEl es un elemento de un modelo lógico: code es el código del tipo, fhirType el valor de
+// pssEl es un elemento de un tipo propio: code es el código del tipo, fhirType el valor de
 // structuredefinition-fhir-type («» si no lo declara) y xmlAttr su representation.
 type pssEl struct {
 	name, code, fhirType string
@@ -72,7 +72,7 @@ func pssElement(path string, el pssEl) map[string]any {
 	return e
 }
 
-// pssModel es un modelo lógico de tipo name, con url dada, cuyo snapshot tiene els. Con la url de HL7
+// pssModel es un tipo de recurso propio, name, con url dada, cuyo snapshot tiene els. Con la url de HL7
 // (pssSD+name) la validación lo toma como el tipo de «resourceType».
 func pssModel(version, url, name, base, derivation string, els ...pssEl) []byte {
 	snap := make([]any, 1, 1+len(els))
@@ -81,18 +81,11 @@ func pssModel(version, url, name, base, derivation string, els ...pssEl) []byte 
 		snap = append(snap, pssElement(name+"."+el.name, el))
 	}
 	return pssJSON(map[string]any{"resourceType": "StructureDefinition", "url": url, "name": name, "status": "active", "fhirVersion": version,
-		"kind": "logical", "abstract": false, "type": name, "baseDefinition": base, "derivation": derivation,
+		"kind": "resource", "abstract": false, "type": name, "baseDefinition": base, "derivation": derivation,
 		"snapshot": map[string]any{"element": snap}})
 }
 
 func pssSys(code string) string { return pssSystem + code }
-
-// pssRunModel es pssRun sin el «Unknown element 'resourceType'» de un modelo lógico, que no es un recurso.
-func pssRunModel(t testing.TB, v *Validator, raw string, opts ...ValidateOption) []string {
-	t.Helper()
-	got := pssRun(t, v, raw, opts...)
-	return slices.DeleteFunc(got, func(s string) bool { return strings.HasSuffix(s, ".resourceType") })
-}
 
 // Una sombra se admite, y la regla del atributo XML se aplica, por lo que dice la definición del elemento, no por su
 // nombre (M4): «rep» es xmlAttr y se llama como cualquier otro; «id» no lo es y se llama como el de Element.
@@ -141,7 +134,7 @@ func TestPrimitiveShadowFromTheDefinitionOfTheElement(t *testing.T) {
 		} {
 			t.Run(version+"/"+tt.name, func(t *testing.T) {
 				raw := `{"resourceType":"ShadowModel",` + tt.body + `}`
-				pssCheck(t, pssRunModel(t, v, raw), tt.want, raw)
+				pssCheck(t, pssRun(t, v, raw), tt.want, raw)
 			})
 		}
 	}
@@ -163,10 +156,10 @@ func TestPrimitiveShadowRepresentationFollowsTheBaseDefinitionChain(t *testing.T
 		v := crValidator(t, version, core, withAttr, without, profA, profB)
 		const raw = `{"resourceType":"M","code":"a","_code":{"extension":[` + pssDAR + `]}}`
 		t.Run(version+"/a profile of the model that is an XML attribute", func(t *testing.T) {
-			pssCheck(t, pssRunModel(t, v, raw, ValidateWithProfile(pssEx+"m-attr-profile")), pssWant(e+pssXMLAttr+"|M.code"), raw)
+			pssCheck(t, pssRun(t, v, raw, ValidateWithProfile(pssEx+"m-attr-profile")), pssWant(e+pssXMLAttr+"|M.code"), raw)
 		})
 		t.Run(version+"/a profile of the model that is not", func(t *testing.T) {
-			pssCheck(t, pssRunModel(t, v, raw, ValidateWithProfile(pssEx+"m-plain-profile")), nil, raw)
+			pssCheck(t, pssRun(t, v, raw, ValidateWithProfile(pssEx+"m-plain-profile")), nil, raw)
 		})
 	}
 }
@@ -409,7 +402,7 @@ func TestPrimitiveShadowOfARepeatingXMLAttribute(t *testing.T) {
 		} {
 			t.Run(version+"/"+tt.name, func(t *testing.T) {
 				raw := `{"resourceType":"ShadowRepeating",` + tt.body + `}`
-				pssCheck(t, pssRunModel(t, v, raw), tt.want, raw)
+				pssCheck(t, pssRun(t, v, raw), tt.want, raw)
 			})
 		}
 	}
@@ -429,16 +422,16 @@ func TestPrimitiveShadowRepresentationFollowsTheBasePath(t *testing.T) {
 		const ext = `"_code":{"extension":[` + pssDAR + `]}`
 		t.Run(version+"/a base that is an XML attribute", func(t *testing.T) {
 			raw := `{"resourceType":"B","code":"a",` + ext + `}`
-			pssCheck(t, pssRunModel(t, v, raw), pssWant("error|"+pssXMLAttr+"|B.code"), raw)
+			pssCheck(t, pssRun(t, v, raw), pssWant("error|"+pssXMLAttr+"|B.code"), raw)
 		})
 		t.Run(version+"/a base that is not", func(t *testing.T) {
 			raw := `{"resourceType":"PlainB","code":"a",` + ext + `}`
-			pssCheck(t, pssRunModel(t, v, raw), nil, raw)
+			pssCheck(t, pssRun(t, v, raw), nil, raw)
 		})
 	}
 }
 
-// §8.1.4 y §8.2.2: el «id» de un elemento hijo de un backbone de un modelo lógico, escrito con solo el código System.String
+// §8.1.4 y §8.2.2: el «id» de un elemento hijo de un backbone de un tipo propio, escrito con solo el código System.String
 // (sin base, sin representation y sin structuredefinition-fhir-type), toma ambos del hijo del mismo nombre en la
 // definición del tipo de su padre (BackboneElement.id: string, xmlAttr) (M16 y M17). Ninguna definición de la que el
 // modelo se deriva (Base, que no existe) tiene el elemento, ni por id ni por base.path: solo el tipo del padre lo dice.
@@ -454,7 +447,7 @@ func TestPrimitiveShadowOfAnElementWithNothingButItsParentType(t *testing.T) {
 		// El valor «val» evita ele-1 (un elemento con solo su id no tiene contenido).
 		raw := `{"resourceType":"ShadowHop","sub":{"id":"n1","val":"x","_id":` + pssShadow() + `}}`
 		t.Run(version, func(t *testing.T) {
-			pssCheck(t, pssRunModel(t, v, raw), pssWant("error|"+pssXMLAttr+"|ShadowHop.sub.id"), raw)
+			pssCheck(t, pssRun(t, v, raw), pssWant("error|"+pssXMLAttr+"|ShadowHop.sub.id"), raw)
 		})
 	}
 }

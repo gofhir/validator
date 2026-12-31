@@ -6,7 +6,9 @@ Se lee primero al empezar, al reanudar y después de cada compactación (carta, 
 
 **Cerrado: #272, referencias con el esquema en mayúsculas,** mergeado como #273 (`e3e0c443`, 27-12-2026) y publicado en la **v2.4.1**, con las fechas de #270. HL7 las rechaza dentro de un Bundle; aquí se aceptan (RFC 3986 §3.1).
 
-**29-12-2026, #255, cierre: la recarga del validador,** [2026-12-27-caches-by-definition.md](2026-12-27-caches-by-definition.md) §12. Rama `test/validator-reload` (worktree `go-validator-wt-versions`, desde `b44fb981`): test de recarga y su documentación, lo único que faltaba comprobar de los criterios de #255. El commit, el push, el PR, el merge, el comentario de cierre de #255 y la 2.5.1 (#285) los decide Roberto.
+**30-12-2026, #288: el tipo de un recurso se busca por su nombre,** [2026-12-30-resource-type-lookup.md](2026-12-30-resource-type-lookup.md). Rama `fix/resource-type-lookup` (worktree `go-validator-wt-versions`, desde `3aed6e3c`). El plan agotó las tres rondas adversariales sin converger; Roberto aprobó las resoluciones de la última (D8), sin una cuarta (30-12-2026). Implementado y verificado (§6). El code review agotó las tres rondas sin converger; Roberto aprobó corregir el alto y el bajo de la última sin una cuarta (31-12-2026), y está hecho y verificado. Commit, push y PR autorizados (31-12-2026); el merge lo decide Roberto. Quedan por proponer los issues de §7. También quedó publicado #287 (tipos sin snapshot), sin fecha.
+
+**Cerrado: #255** (30-12-2026), con el test de recarga (#286, `e0c23b0c`), [2026-12-27-caches-by-definition.md](2026-12-27-caches-by-definition.md) §12. **Publicada la v2.5.1** (#285, `3aed6e3c`), con DELETE.
 
 **Cerrado: #255, séptimo PR, DELETE con id inválido** (#284, `b44fb981`), [2026-12-29-delete-invalid-id.md](2026-12-29-delete-invalid-id.md).
 

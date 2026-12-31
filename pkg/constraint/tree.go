@@ -682,9 +682,14 @@ func (v *Validator) holderDefinitions(holder *registry.ElementNode, res map[stri
 // nestedDefinitions are the definitions a nested resource at fhirPath is checked against: the
 // profiles of its type its meta.profile declares that resolve (declaredProfile), each once, and its type's
 // definition unless a profile of its type stands for it, as the HL7 validator checks a resource
-// against its type's definition besides its profiles.
+// against its type's definition besides its profiles. None if its resourceType names no type a
+// resource can have (registry.ResourceDefinition): it is not a resource, whatever it declares.
 func (v *Validator) nestedDefinitions(ctx context.Context, res map[string]any, fhirPath string, result *issue.Result) []*registry.StructureDefinition {
 	rt, _ := res[resourceTypeKey].(string)
+	core, why := v.registry.ResourceDefinition(rt)
+	if why != registry.ResourceOK {
+		return nil
+	}
 	var out []*registry.StructureDefinition
 	if meta, ok := res["meta"].(map[string]any); ok {
 		profiles, _ := meta["profile"].([]any)
@@ -699,10 +704,8 @@ func (v *Validator) nestedDefinitions(ctx context.Context, res map[string]any, f
 			}
 		}
 	}
-	if len(out) == 0 && rt != "" {
-		if sd := v.registry.GetByType(rt); sd != nil && sd.Snapshot != nil {
-			out = append(out, sd)
-		}
+	if len(out) == 0 && core.Snapshot != nil {
+		out = append(out, core)
 	}
 	return out
 }

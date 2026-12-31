@@ -1247,14 +1247,21 @@ func (v *Validator) validateMode(mode ValidateMode, data map[string]any, resourc
 	}
 }
 
-// coreDefinition devuelve la definición core del tipo y su URL. Si el tipo no se conoce, lo informa y devuelve nil.
+// coreDefinition devuelve la definición del tipo del recurso y su URL (Registry.RootResourceDefinition). Si el tipo
+// no sirve, lo informa y devuelve nil. Uno encontrado por nombre se valida solo si publica su snapshot, para que el
+// resultado no dependa de lo validado antes.
 func (v *Validator) coreDefinition(resourceType string, result *issue.Result) (string, *registry.StructureDefinition) {
-	url := registry.GetSDForResource(resourceType)
-	sd := v.registry.GetByURL(url)
-	if sd == nil {
-		result.AddError(issue.CodeStructure, fmt.Sprintf("Unknown resourceType '%s'", resourceType))
+	sd, byName, why := v.registry.RootResourceDefinition(resourceType)
+	if why != registry.ResourceOK {
+		structural.ReportResourceRejection(result, why, resourceType)
+		return "", nil
 	}
-	return url, sd
+	if byName && (!sd.HasSnapshot() || sd.SnapshotGenerated()) {
+		result.AddErrorWithID(issue.DiagProfileSnapshotFailed,
+			map[string]any{"url": sd.URL, "reason": "its definition does not include one"}, resourceType)
+		return "", nil
+	}
+	return sd.URL, sd
 }
 
 // validateDelete comprueba el id del recurso a borrar con las reglas de los demás modos, sobre un recurso privado

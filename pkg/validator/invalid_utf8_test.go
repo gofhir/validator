@@ -71,8 +71,7 @@ func iuLoad(t *testing.T) map[string]map[string]iuExpected {
 func iuCompared(kind string) bool { return dkCompared(kind) || kind == "resource-type" }
 
 // iuErrors son los errores de gofhir que no son de codificación, en los términos de expected.json. La expresión
-// de resource-type no se compara: HL7 da el nombre y gofhir no da ninguna. «Unknown resourceType» no tiene ID de
-// issue todavía: se reconoce por su texto.
+// de resource-type no se compara: HL7 da el nombre y gofhir no da ninguna.
 func iuErrors(res *issue.Result) []irIssue {
 	var out []irIssue
 	for _, is := range res.Issues {
@@ -80,7 +79,7 @@ func iuErrors(res *issue.Result) []irIssue {
 			continue
 		}
 		k := dkIssue(is)
-		if strings.HasPrefix(is.Diagnostics, "Unknown resourceType") {
+		if is.MessageID == string(issue.DiagStructureUnknownResource) {
 			k = irIssue{Kind: "resource-type"}
 		}
 		if k.Kind == "resource-type" {
