@@ -4,8 +4,6 @@ import (
 	"slices"
 	"strings"
 	"testing"
-
-	"github.com/gofhir/validator/v2/pkg/loader"
 )
 
 // D1 y D8 (plan 2026-12-30-resource-type-lookup) sobre todos los tipos de cada versión: son de recurso los de
@@ -19,14 +17,7 @@ func TestResourceDefinitionOfEveryType(t *testing.T) {
 		"5.0.0": {"CanonicalResource", "DomainResource", "MetadataResource", "Resource"},
 	} {
 		t.Run(version, func(t *testing.T) {
-			packages, err := loader.NewLoader("").LoadVersion(version)
-			if err != nil {
-				t.Fatal(err)
-			}
-			reg := New()
-			if err := reg.LoadFromPackages(packages); err != nil {
-				t.Fatal(err)
-			}
+			reg := sharedVersion(t, version)
 			var recognized int
 			var rejected []string
 			for _, name := range reg.AllTypes() {
