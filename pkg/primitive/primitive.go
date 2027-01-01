@@ -260,7 +260,7 @@ func (v *Validator) resolveElementDefinition(
 	if elemDef := idx.byPath[elementPath]; registry.MatchesExactly(elementName, elemDef) {
 		typeName := ""
 		if len(elemDef.Type) == 1 {
-			typeName = registry.FHIRTypeOf(&elemDef.Type[0])
+			typeName = v.typeOf(elemDef, idx)
 		}
 		return &resolvedElement{
 			elemDef:      elemDef,
@@ -291,6 +291,20 @@ func (v *Validator) resolveElementDefinition(
 	}
 
 	return nil
+}
+
+// typeOf is the FHIR type of elemDef, an element of idx with one type. A profile may repeat an element typed with a
+// FHIRPath type (Resource.id) and leave out its structuredefinition-fhir-type: the type is then the one its base
+// declares. It is not kept in idx, because the base can be loaded again.
+func (v *Validator) typeOf(elemDef *registry.ElementDefinition, idx *elementIndex) string {
+	t := &elemDef.Type[0]
+	name := registry.FHIRTypeOf(t)
+	if name != t.Code && registry.DeclaredFHIRType(t) == "" && idx.sd != nil {
+		if node := idx.sd.Tree().ByID(elemDef.ID); node != nil {
+			return v.registry.ResolveTypeCode(node, "")
+		}
+	}
+	return name
 }
 
 // valuePosition es dónde está un valor en la instancia: el objeto que lo tiene, su clave y su índice en el arreglo

@@ -8,6 +8,7 @@ import (
 	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/loader"
 	"github.com/gofhir/validator/v2/pkg/registry"
+	"github.com/gofhir/validator/v2/pkg/specs"
 )
 
 // Plan docs/plans/2026-12-07-primitive-wrong-json-type.md (v4), §8.1 y §8.3: ValidateSinglePrimitive valida un valor
@@ -27,9 +28,9 @@ func wrongTypeRegistry(t *testing.T, version string) *registry.Registry {
 	if reg := wrongTypeReg[version]; reg != nil {
 		return reg
 	}
-	packages, err := loader.NewLoader("").LoadVersion(version)
+	packages, err := loader.NewLoader("").LoadFromEmbeddedData(specs.GetPackages(version))
 	if err != nil {
-		t.Skipf("cannot load FHIR packages for %s: %v", version, err)
+		t.Fatalf("cannot load the embedded FHIR packages of %s: %v", version, err)
 	}
 	reg := registry.New()
 	if err := reg.LoadFromPackages(packages); err != nil {
