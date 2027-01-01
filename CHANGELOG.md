@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.5.3](https://github.com/gofhir/validator/compare/v2.5.2...v2.5.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **primitive:** check the padding of base64, and an Attachment's size and hash ([#317](https://github.com/gofhir/validator/issues/317)) ([563b71b](https://github.com/gofhir/validator/commit/563b71b39343e6eccffdb8073913a24f327e5072)), closes [#295](https://github.com/gofhir/validator/issues/295) [#298](https://github.com/gofhir/validator/issues/298)
+* **reference:** check every Bundle.entry.fullUrl against its resource ([#319](https://github.com/gofhir/validator/issues/319)) ([d6e64de](https://github.com/gofhir/validator/commit/d6e64dee904e93aa093f238a27c28ffe3341f923)), closes [#297](https://github.com/gofhir/validator/issues/297)
+
 ## [2.5.2](https://github.com/gofhir/validator/compare/v2.5.1...v2.5.2) (2026-12-31)
 
 
