@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.6.0](https://github.com/gofhir/validator/compare/v2.5.3...v2.6.0) (2027-01-01)
+
+
+### Features
+
+* **primitive:** report a string longer than its type allows ([#321](https://github.com/gofhir/validator/issues/321)) ([6f74e49](https://github.com/gofhir/validator/commit/6f74e4934c55f45f1d0d1bf0798b60c6a6c84619)), closes [#304](https://github.com/gofhir/validator/issues/304)
+
+
+### Bug Fixes
+
+* **primitive:** take the type a profile leaves out from its base ([6f74e49](https://github.com/gofhir/validator/commit/6f74e4934c55f45f1d0d1bf0798b60c6a6c84619))
+
 ## [2.5.3](https://github.com/gofhir/validator/compare/v2.5.2...v2.5.3) (2027-01-01)
 
 
