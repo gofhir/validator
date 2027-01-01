@@ -31,6 +31,8 @@ These errors occur when a value does not match the format rules for its declared
 | `TYPE_INVALID_POSITIVE_INT` | error | Value '{value}' must be a positive integer (>0) |
 | `TYPE_INVALID_UNSIGNED_INT` | error | Value '{value}' must be a non-negative integer (>=0) |
 | `TYPE_STRING_TOO_LONG` | error | String length {count} exceeds maximum {max} |
+| `TYPE_STRING_CONTROL_CHARACTER` | warning | String contains control characters, which it should not: {characters} |
+| `TYPE_MARKDOWN_CONTROL_CHARACTER` | error | Markdown contains control characters, which it SHALL NOT: {characters} |
 
 ## Complex Type Errors
 
@@ -284,6 +286,18 @@ A text has more characters than its primitive type allows. Strings SHALL NOT exc
 The unit is characters, counted as Unicode code points, not bytes or UTF-16 units: an emoji is one character. The HL7 validator (7.0.11) counts UTF-16 units and checks only `string`.
 
 Only a value written as a JSON string is judged, and only after its format: a value of the wrong format gets that error alone. An `id` over 64 characters is such a case. The `maxLength` that a profile declares on an element is not checked.
+
+---
+
+### TYPE_STRING_CONTROL_CHARACTER
+
+A text has a character below U+0020 other than tab (U+0009), line feed (U+000A) and carriage return (U+000D). Strings SHOULD not contain them ([datatypes, string](https://hl7.org/fhir/R4/datatypes.html#string)). `string` and the types that derive from it (`markdown`, `code`, `id`) are judged; `uri`, `base64Binary` and `xhtml` do not derive from it. The message names each different character, in order: `U+0001, U+000C`. With strict mode it is an error.
+
+### TYPE_MARKDOWN_CONTROL_CHARACTER
+
+The same in a `markdown` of R4 or R4B, whose content SHALL NOT have them ([datatypes, markdown](https://hl7.org/fhir/R4/datatypes.html#markdown)). In R5 markdown follows the rules of `string` and gets the warning. What counts is the version the definition of `markdown` that the type derives from was written for.
+
+Only a value written as a JSON string is judged, and only if its format is right.
 
 ---
 

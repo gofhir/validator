@@ -239,6 +239,11 @@ const (
 	DiagTypeInvalidFormat      DiagnosticID = "TYPE_INVALID_FORMAT"
 	// DiagTypeStringTooLong: a text has more characters than the maxLength of its primitive type.
 	DiagTypeStringTooLong DiagnosticID = "TYPE_STRING_TOO_LONG"
+	// DiagTypeStringControlCharacter: a string, or a type that derives from it, has a character below U+0020 other
+	// than tab, LF and CR, which it should not (ADR-012).
+	DiagTypeStringControlCharacter DiagnosticID = "TYPE_STRING_CONTROL_CHARACTER"
+	// DiagTypeMarkdownControlCharacter: the same in a markdown of R4 or R4B, which shall not have one.
+	DiagTypeMarkdownControlCharacter DiagnosticID = "TYPE_MARKDOWN_CONTROL_CHARACTER"
 	// DiagTypeProfileNotFound: the one profile an element's type declares (type.profile) is not
 	// loaded, not in the version it pins, or has no snapshot, so the value cannot be checked
 	// against it.
@@ -412,6 +417,16 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeInvalid,
 		Template: "String length {count} exceeds maximum {max}",
+	},
+	DiagTypeStringControlCharacter: {
+		Severity: SeverityWarning,
+		Code:     CodeInvalid,
+		Template: "String contains control characters, which it should not: {characters}",
+	},
+	DiagTypeMarkdownControlCharacter: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "Markdown contains control characters, which it SHALL NOT: {characters}",
 	},
 	DiagTypeInvalidDate: {
 		Severity: SeverityError,

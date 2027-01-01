@@ -76,7 +76,31 @@ var regexErrata = []regexErratum{{
 	published: `-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9}})?`,
 	corrected: `-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9})?`,
 	source:    "hl7.fhir.r6.core#6.0.0-snapshot1 StructureDefinition/decimal, decimal.value type: extension regex",
+}, {
+	// R4's and R4B's regex for string and markdown rejects a form feed, which datatypes.html gives no ground to reject
+	// in a string and rejects in a markdown by the same rule as the other control characters, checked apart (ADR-012).
+	// R5 publishes the regex below for both. The snapshot of markdown has base.path string.value; its differential has
+	// no base, so it has its own erratum.
+	fhirVersion: fhirR4, path: "string.value", published: stringRegexPublished, corrected: stringRegexCorrected,
+	source: stringRegexSource,
+}, {
+	fhirVersion: fhirR4B, path: "string.value", published: stringRegexPublished, corrected: stringRegexCorrected,
+	source: stringRegexSource,
+}, {
+	fhirVersion: fhirR4, path: "markdown.value", published: stringRegexPublished, corrected: stringRegexCorrected,
+	source: markdownRegexSource,
+}, {
+	fhirVersion: fhirR4B, path: "markdown.value", published: stringRegexPublished, corrected: stringRegexCorrected,
+	source: markdownRegexSource,
 }}
+
+// The regex of string and markdown as R4 and R4B publish it, and as R5 does.
+const (
+	stringRegexPublished = `[ \r\n\t\S]+`
+	stringRegexCorrected = `^[\s\S]+$`
+	stringRegexSource    = "hl7.fhir.r5.core#5.0.0 StructureDefinition/string, string.value type: extension regex"
+	markdownRegexSource  = "hl7.fhir.r5.core#5.0.0 StructureDefinition/markdown, markdown.value type: extension regex"
+)
 
 // constraintErratum corrects a constraint expression that is wrong as published. The constraint is
 // named by its Constraint.source (from) or, where the version does not publish sources, by the

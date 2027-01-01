@@ -626,6 +626,8 @@
     "comment": "The key is read from gofhir's diagnostics ('Constraint failed: <key>:') and from HL7's message ID ('<canonical>#<key>')."
   },
   "unmapped": {
+    "TYPE_STRING_CONTROL_CHARACTER": "a warning in both validators (HL7: UNICODE_XML_BAD_CHARS)",
+    "TYPE_MARKDOWN_CONTROL_CHARACTER": "an error here and a warning in HL7 (UNICODE_XML_BAD_CHARS): the markdown of R4 and R4B SHALL NOT have the character (ADR-012)",
     "BINDING_CANNOT_VALIDATE": "processing notice, not a finding HL7 reports as an error",
     "BINDING_EXTENSIBLE": "a warning in both validators",
     "BINDING_EXTENSIBLE_NO_CODING": "a warning in both validators",

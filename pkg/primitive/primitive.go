@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"iter"
 	"regexp"
 	"slices"
 	"strings"
@@ -15,6 +16,7 @@ import (
 	"github.com/gofhir/validator/v2/internal/elementid"
 	"github.com/gofhir/validator/v2/internal/objectkeys"
 	"github.com/gofhir/validator/v2/internal/valueformat"
+	"github.com/gofhir/validator/v2/internal/versionorder"
 	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/registry"
 	"github.com/gofhir/validator/v2/pkg/walker"
@@ -26,6 +28,8 @@ const (
 	typePositiveInt = "positiveInt"
 	typeUnsignedInt = "unsignedInt"
 	typeDecimal     = "decimal"
+	typeString      = "string"
+	typeMarkdown    = "markdown"
 )
 
 // Validator performs primitive type validation of FHIR resources.
@@ -501,8 +505,9 @@ func (v *Validator) validatePrimitiveValue(
 	// For string-based types, validate regex pattern
 	if actualType == jsonTypeString {
 		strVal, ok := value.(string)
-		// A coerced value was not written as a string: its text has no length to judge.
+		// A coerced value was not written as a string: its text has no characters or length to judge.
 		if ok && v.validateStringFormat(strVal, typeName, fhirPath, result) && !coerced {
+			v.validateCharacters(strVal, typeName, fhirPath, result)
 			v.validateLength(strVal, typeName, fhirPath, result)
 		}
 	}
@@ -645,6 +650,54 @@ func (v *Validator) validateStringFormat(value, typeName, fhirPath string, resul
 	return false
 }
 
+// validateCharacters reports the characters below U+0020, other than tab, LF and CR, of a value of string or of a
+// type that derives from it (datatypes.html, ADR-012): a warning, or an error for a markdown of R4 or R4B. It returns
+// false only if it added an error. A text with none costs one pass over its bytes.
+func (v *Validator) validateCharacters(value, typeName, fhirPath string, result *issue.Result) bool {
+	var found uint32 // a bit for each character below U+0020; in UTF-8 each is one byte, and no other has it
+	for i := 0; i < len(value); i++ {
+		if c := value[i]; c < ' ' && c != '\t' && c != '\n' && c != '\r' {
+			found |= 1 << c
+		}
+	}
+	if found == 0 {
+		return true
+	}
+	isString, markdown := false, (*registry.StructureDefinition)(nil)
+	for sd := range v.ancestry(typeName) {
+		isString = isString || sd.Type == typeString
+		if markdown == nil && sd.Type == typeMarkdown {
+			markdown = sd
+		}
+	}
+	if !isString {
+		return true
+	}
+	var named strings.Builder
+	for c := range ' ' {
+		if found&(1<<c) == 0 {
+			continue
+		}
+		if named.Len() > 0 {
+			named.WriteString(", ")
+		}
+		fmt.Fprintf(&named, "%U", c)
+	}
+	params := map[string]any{"characters": named.String()}
+	if markdown != nil && prohibitsInMarkdown(v.registry.CorrectedFHIRVersion(markdown)) {
+		result.AddErrorWithID(issue.DiagTypeMarkdownControlCharacter, params, fhirPath)
+		return false
+	}
+	result.AddWarningWithID(issue.DiagTypeStringControlCharacter, params, fhirPath)
+	return true
+}
+
+// prohibitsInMarkdown reports whether the release of fhirVersion says that markdown SHALL NOT have control characters:
+// R4 and R4B do; R5 gives markdown the rules of string.
+func prohibitsInMarkdown(fhirVersion string) bool {
+	return versionorder.SameRelease(fhirVersion, "4.0.1") || versionorder.SameRelease(fhirVersion, "4.3.0")
+}
+
 // validateLength reports whether value has no more characters than its type allows, adding the issue if it does.
 // A character is a code point (ADR-011).
 func (v *Validator) validateLength(value, typeName, fhirPath string, result *issue.Result) bool {
@@ -661,18 +714,29 @@ func (v *Validator) validateLength(value, typeName, fhirPath string, result *iss
 	return false
 }
 
+// ancestry is the definition of the type and those it derives from, the nearest first. Nothing inherited is kept,
+// because a base can be loaded, or loaded again, at any time. A cycle, or a base that is not loaded, ends it.
+func (v *Validator) ancestry(typeName string) iter.Seq[*registry.StructureDefinition] {
+	return func(yield func(*registry.StructureDefinition) bool) {
+		var walked [8]*registry.StructureDefinition // on the stack: published chains are this short
+		seen := walked[:0]
+		for sd := v.registry.GetByType(typeName); sd != nil && !slices.Contains(seen, sd); sd, _ = v.registry.ResolveCanonical(sd.BaseDefinition) {
+			if !yield(sd) {
+				return
+			}
+			seen = append(seen, sd)
+		}
+	}
+}
+
 // maxLengthOf is the most characters a value of the type may have, 0 if no definition limits it: the smallest
-// maxLength of <type>.value in the type's definition and in those it derives from. Nothing inherited is kept,
-// because a base can be loaded, or loaded again, at any time. A cycle, or a base that is not loaded, ends the walk.
+// maxLength of <type>.value in the type's definition and in those it derives from (ancestry).
 func (v *Validator) maxLengthOf(typeName string) int {
-	var walked [8]*registry.StructureDefinition // on the stack: published chains are this short
-	seen := walked[:0]
 	limit := 0
-	for sd := v.registry.GetByType(typeName); sd != nil && !slices.Contains(seen, sd); sd, _ = v.registry.ResolveCanonical(sd.BaseDefinition) {
+	for sd := range v.ancestry(typeName) {
 		if own := declaredMaxLength(sd); own > 0 && (limit == 0 || own < limit) {
 			limit = own
 		}
-		seen = append(seen, sd)
 	}
 	return limit
 }
@@ -768,11 +832,10 @@ func truncateValue(value string) string {
 }
 
 // ValidateSinglePrimitive validates a single primitive value against its expected FHIR type.
-// This is used by the extension validator to validate value[x] elements.
 // It does not coerce: a value whose JSON type is not the one json.html asks for (JSONKind) is reported as
 // TYPE_WRONG_JSON_TYPE and nothing of its text is validated. Only structural.Normalize coerces, on the resource.
 // TypeName is the FHIR primitive type (e.g., "string", "boolean", "integer").
-// Returns true if valid, false if invalid (and issues are added to result).
+// It returns false if it added an error to result: not for a warning, nor for an error that result already had.
 func (v *Validator) ValidateSinglePrimitive(value any, typeName, fhirPath string, result *issue.Result) bool {
 	// Get actual JSON type
 	actualType := getJSONType(value)
@@ -795,8 +858,12 @@ func (v *Validator) ValidateSinglePrimitive(value any, typeName, fhirPath string
 
 	// For string-based types, validate regex pattern from SD
 	if strVal, ok := value.(string); ok {
-		return v.validateStringFormat(strVal, typeName, fhirPath, result) &&
-			v.validateLength(strVal, typeName, fhirPath, result)
+		if !v.validateStringFormat(strVal, typeName, fhirPath, result) {
+			return false
+		}
+		// Both are evaluated: a text can have control characters and be too long.
+		characters := v.validateCharacters(strVal, typeName, fhirPath, result)
+		return v.validateLength(strVal, typeName, fhirPath, result) && characters
 	}
 
 	// For numeric types, validate regex

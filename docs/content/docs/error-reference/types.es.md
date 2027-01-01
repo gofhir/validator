@@ -31,6 +31,8 @@ Estos errores ocurren cuando un valor no coincide con las reglas de formato de s
 | `TYPE_INVALID_POSITIVE_INT` | error | Value '{value}' must be a positive integer (>0) |
 | `TYPE_INVALID_UNSIGNED_INT` | error | Value '{value}' must be a non-negative integer (>=0) |
 | `TYPE_STRING_TOO_LONG` | error | String length {count} exceeds maximum {max} |
+| `TYPE_STRING_CONTROL_CHARACTER` | warning | String contains control characters, which it should not: {characters} |
+| `TYPE_MARKDOWN_CONTROL_CHARACTER` | error | Markdown contains control characters, which it SHALL NOT: {characters} |
 
 ## Errores de Tipos Complejos
 
@@ -284,6 +286,18 @@ Un texto tiene más caracteres de los que admite su tipo primitivo. Una cadena N
 La unidad es el carácter, contado como punto de código Unicode, no bytes ni unidades UTF-16: un emoji es un carácter. El validador de HL7 (7.0.11) cuenta unidades UTF-16 y solo revisa `string`.
 
 Solo se juzga un valor escrito como cadena JSON, y solo después de su formato: un valor con formato incorrecto recibe únicamente ese error. Es el caso de un `id` de más de 64 caracteres. El `maxLength` que un perfil declara en un elemento no se revisa.
+
+---
+
+### TYPE_STRING_CONTROL_CHARACTER
+
+Un texto tiene un carácter por debajo de U+0020 que no es tabulación (U+0009), salto de línea (U+000A) ni retorno de carro (U+000D). Las cadenas NO DEBERÍAN contenerlos ([datatypes, string](https://hl7.org/fhir/R4/datatypes.html#string)). Se juzgan `string` y los tipos que derivan de él (`markdown`, `code`, `id`); `uri`, `base64Binary` y `xhtml` no derivan de él. El mensaje nombra cada carácter distinto, en orden: `U+0001, U+000C`. Con el modo estricto es un error.
+
+### TYPE_MARKDOWN_CONTROL_CHARACTER
+
+Lo mismo en un `markdown` de R4 o R4B, cuyo contenido NO DEBE tenerlos ([datatypes, markdown](https://hl7.org/fhir/R4/datatypes.html#markdown)). En R5 el markdown sigue las reglas de `string` y recibe la advertencia. Cuenta la versión para la que se escribió la definición de `markdown` de la que deriva el tipo.
+
+Solo se juzga un valor escrito como cadena JSON, y solo si su formato es correcto.
 
 ---
 
