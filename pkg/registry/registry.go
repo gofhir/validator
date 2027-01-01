@@ -795,6 +795,12 @@ func (r *Registry) GetByType(typeName string) *StructureDefinition {
 	return r.types.Load().byType[typeName]
 }
 
+// CorrectedFHIRVersion is the FHIR version sd was written for, as the errata took it when sd was loaded: the one it
+// declares or, if it declares none, the one validated then. It is "" when there was neither.
+func (r *Registry) CorrectedFHIRVersion(sd *StructureDefinition) string {
+	return sd.errataVersion
+}
+
 // ChoiceType devuelve el tipo que nombra una propiedad JSON del elemento de elección node: para
 // "value[x]" y la propiedad "valueQuantity", "Quantity" (formats.html#choice: el nombre del elemento
 // seguido del código del tipo con la primera letra en mayúscula). Los tipos son los del elemento del
