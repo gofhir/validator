@@ -156,6 +156,7 @@ func (d *Differential) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		d.Element[i].raw = elemRaw
+		d.Element[i].keepPrefixedValues()
 	}
 	return nil
 }
@@ -184,7 +185,7 @@ type ElementDefinition struct {
 	// Raw JSON for dynamic access to fixed[x] and pattern[x] without hardcoding types.
 	// This allows support for all 45+ FHIR types without explicit fields.
 	raw json.RawMessage
-	// prefixed guarda fixed[x], pattern[x] y sus "_" extraídos una vez (snapshots) de prefixedSrc;
+	// prefixed guarda fixed[x], pattern[x], sus "_" y maxLength extraídos una vez de prefixedSrc;
 	// solo vale mientras raw sea ese mismo slice (ver cachedPrefixed).
 	prefixed    *prefixedValues
 	prefixedSrc json.RawMessage
@@ -271,6 +272,13 @@ func (ed *ElementDefinition) GetFixedElement() (json.RawMessage, bool) {
 func (ed *ElementDefinition) GetPatternElement() (json.RawMessage, bool) {
 	value, _, ok := ed.prefixedValuesOf().patternElement.answer()
 	return value, ok
+}
+
+// GetMaxLength returns ElementDefinition.maxLength and whether the element declares a usable one: a positive
+// integer. Anything else is no limit, rather than a definition that does not load; HL7 takes 0 as none too.
+func (ed *ElementDefinition) GetMaxLength() (int, bool) {
+	n := ed.prefixedValuesOf().maxLength
+	return n, n > 0
 }
 
 // Type represents an allowed type for an element.

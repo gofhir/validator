@@ -20,6 +20,8 @@ type prefixedValue struct {
 type prefixedValues struct {
 	fixed, pattern               prefixedValue
 	fixedElement, patternElement prefixedValue
+	// maxLength is kept here because it is read for every text; 0 is none.
+	maxLength int
 }
 
 // noPrefixedValues es la respuesta compartida de un raw sin fixed[x], pattern[x] ni sus "_": así,
@@ -27,7 +29,7 @@ type prefixedValues struct {
 var noPrefixedValues = &prefixedValues{}
 
 func (p *prefixedValues) empty() bool {
-	return !p.fixed.ok && !p.pattern.ok && !p.fixedElement.ok && !p.patternElement.ok
+	return !p.fixed.ok && !p.pattern.ok && !p.fixedElement.ok && !p.patternElement.ok && p.maxLength == 0
 }
 
 // extractPrefixedValues decodifica raw una vez y resuelve fixed[x], pattern[x] y sus hermanos "_".
@@ -47,6 +49,7 @@ func extractPrefixedValues(raw json.RawMessage) *prefixedValues {
 	p.pattern = smallestWithPrefix(obj, "pattern")
 	p.fixedElement = siblingOf(obj, "fixed", p.fixed)
 	p.patternElement = siblingOf(obj, "pattern", p.pattern)
+	p.maxLength = positiveInt(obj["maxLength"])
 	if p.empty() {
 		return noPrefixedValues
 	}
@@ -58,7 +61,16 @@ func extractPrefixedValues(raw json.RawMessage) *prefixedValues {
 // decodifican antes de comparar. Evita decodificar el 92 % de los elementos (R4), que no tienen.
 func mayHavePrefixed(raw []byte) bool {
 	return bytes.Contains(raw, []byte("fixed")) || bytes.Contains(raw, []byte("pattern")) ||
-		bytes.Contains(raw, []byte(`\u`))
+		bytes.Contains(raw, []byte("maxLength")) || bytes.Contains(raw, []byte(`\u`))
+}
+
+// positiveInt is the integer value holds if it is a positive one, else 0.
+func positiveInt(value json.RawMessage) int {
+	var n int
+	if json.Unmarshal(value, &n) != nil || n < 0 {
+		return 0
+	}
+	return n
 }
 
 // smallestWithPrefix devuelve la propiedad de obj de menor nombre entre las que empiezan con prefix.

@@ -6,8 +6,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
+	"unicode/utf8"
 
 	"github.com/gofhir/validator/v2/internal/defcache"
 	"github.com/gofhir/validator/v2/internal/elementid"
@@ -260,7 +262,7 @@ func (v *Validator) resolveElementDefinition(
 	if elemDef := idx.byPath[elementPath]; registry.MatchesExactly(elementName, elemDef) {
 		typeName := ""
 		if len(elemDef.Type) == 1 {
-			typeName = registry.FHIRTypeOf(&elemDef.Type[0])
+			typeName = v.typeOf(elemDef, idx)
 		}
 		return &resolvedElement{
 			elemDef:      elemDef,
@@ -291,6 +293,20 @@ func (v *Validator) resolveElementDefinition(
 	}
 
 	return nil
+}
+
+// typeOf is the FHIR type of elemDef, an element of idx with one type. A profile may repeat an element typed with a
+// FHIRPath type (Resource.id) and leave out its structuredefinition-fhir-type: the type is then the one its base
+// declares. It is not kept in idx, because the base can be loaded again.
+func (v *Validator) typeOf(elemDef *registry.ElementDefinition, idx *elementIndex) string {
+	t := &elemDef.Type[0]
+	name := registry.FHIRTypeOf(t)
+	if name != t.Code && registry.DeclaredFHIRType(t) == "" && idx.sd != nil {
+		if node := idx.sd.Tree().ByID(elemDef.ID); node != nil {
+			return v.registry.ResolveTypeCode(node, "")
+		}
+	}
+	return name
 }
 
 // valuePosition es dónde está un valor en la instancia: el objeto que lo tiene, su clave y su índice en el arreglo
@@ -485,8 +501,9 @@ func (v *Validator) validatePrimitiveValue(
 	// For string-based types, validate regex pattern
 	if actualType == jsonTypeString {
 		strVal, ok := value.(string)
-		if ok {
-			v.validateStringFormat(strVal, typeName, fhirPath, result)
+		// A coerced value was not written as a string: its text has no length to judge.
+		if ok && v.validateStringFormat(strVal, typeName, fhirPath, result) && !coerced {
+			v.validateLength(strVal, typeName, fhirPath, result)
 		}
 	}
 
@@ -628,6 +645,58 @@ func (v *Validator) validateStringFormat(value, typeName, fhirPath string, resul
 	return false
 }
 
+// validateLength reports whether value has no more characters than its type allows, adding the issue if it does.
+// A character is a code point (ADR-011).
+func (v *Validator) validateLength(value, typeName, fhirPath string, result *issue.Result) bool {
+	limit := v.maxLengthOf(typeName)
+	// A text never has more characters than bytes, so most need no counting.
+	if limit == 0 || len(value) <= limit {
+		return true
+	}
+	count := utf8.RuneCountInString(value)
+	if count <= limit {
+		return true
+	}
+	result.AddErrorWithID(issue.DiagTypeStringTooLong, map[string]any{"count": count, "max": limit}, fhirPath)
+	return false
+}
+
+// maxLengthOf is the most characters a value of the type may have, 0 if no definition limits it: the smallest
+// maxLength of <type>.value in the type's definition and in those it derives from. Nothing inherited is kept,
+// because a base can be loaded, or loaded again, at any time. A cycle, or a base that is not loaded, ends the walk.
+func (v *Validator) maxLengthOf(typeName string) int {
+	var walked [8]*registry.StructureDefinition // on the stack: published chains are this short
+	seen := walked[:0]
+	limit := 0
+	for sd := v.registry.GetByType(typeName); sd != nil && !slices.Contains(seen, sd); sd, _ = v.registry.ResolveCanonical(sd.BaseDefinition) {
+		if own := declaredMaxLength(sd); own > 0 && (limit == 0 || own < limit) {
+			limit = own
+		}
+		seen = append(seen, sd)
+	}
+	return limit
+}
+
+// declaredMaxLength is the maxLength sd itself declares for its value, 0 if none. It is in the differential: a
+// generated snapshot copies the limit its base had then. A definition with no differential says it in its snapshot,
+// which nothing generates, so it can be read without the definition's lock.
+func declaredMaxLength(sd *registry.StructureDefinition) int {
+	var elements []registry.ElementDefinition
+	switch {
+	case sd.Differential != nil && len(sd.Differential.Element) > 0:
+		elements = sd.Differential.Element
+	case sd.Snapshot != nil:
+		elements = sd.Snapshot.Element
+	}
+	for i := range elements {
+		if typ, ok := strings.CutSuffix(elements[i].Path, ".value"); ok && typ == sd.Type {
+			n, _ := elements[i].GetMaxLength()
+			return n
+		}
+	}
+	return 0
+}
+
 // typeFormat is what a primitive type's definition asks of its text.
 type typeFormat struct {
 	sd       *registry.StructureDefinition // the definition it was read from
@@ -726,7 +795,8 @@ func (v *Validator) ValidateSinglePrimitive(value any, typeName, fhirPath string
 
 	// For string-based types, validate regex pattern from SD
 	if strVal, ok := value.(string); ok {
-		return v.validateStringFormat(strVal, typeName, fhirPath, result)
+		return v.validateStringFormat(strVal, typeName, fhirPath, result) &&
+			v.validateLength(strVal, typeName, fhirPath, result)
 	}
 
 	// For numeric types, validate regex
