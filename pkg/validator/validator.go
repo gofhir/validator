@@ -1082,10 +1082,6 @@ func (v *Validator) validateAgainstProfile(ctx context.Context, data map[string]
 
 	// Reference validation. A Bundle's references resolve among its entries. After slicing, which
 	// records the slice each value matched: a reference is checked by the definition that governs it.
-	if resourceType, _ := data["resourceType"].(string); resourceType == "Bundle" {
-		// Validate Bundle-specific rules: fullUrl must be consistent with resource.id
-		reference.ValidateBundleFullUrls(data, result)
-	}
 	refCtx := ctx
 	if vs != nil {
 		// A value inside another resource resolves references in the Bundle that holds it, not in

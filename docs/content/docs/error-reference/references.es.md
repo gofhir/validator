@@ -21,6 +21,9 @@ Los errores de referencias ocurren cuando las referencias a recursos FHIR están
 | `REFERENCE_CONTAINER_NOT_FOUND` | error | The reference '#' names the resource that contains this one, but this resource is not contained |
 | `REFERENCE_AGGREGATION_MODE` | error | Reference '{reference}' is not aggregated as the element allows: its target is not found where the aggregation modes {allowed} allow it |
 | `REFERENCE_RELATIVE_NO_FULLURL` | error | Relative reference '{reference}' is made in a Bundle entry with no fullUrl, which it resolves from |
+| `BUNDLE_FULLURL_NOT_ABSOLUTE` | error | fullUrl '{fullUrl}' is not an absolute URL |
+| `BUNDLE_FULLURL_ID_MISMATCH` | error | fullUrl '{fullUrl}' is not consistent with the entry's resource, of type {type} with id '{id}' |
+| `BUNDLE_FULLURL_NO_ID` | error | fullUrl '{fullUrl}' is the URL of a {type} with an id, and the entry's resource has none |
 
 ---
 
@@ -237,3 +240,51 @@ ERROR: Relative reference 'Patient/1' is made in a Bundle entry with no fullUrl,
 ```
 
 **Corrección:** darle a la entrada su fullUrl (uno RESTful, para que las referencias relativas se resuelvan desde él).
+
+---
+
+## BUNDLE_FULLURL_NOT_ABSOLUTE
+
+`Bundle.entry.fullUrl` es "The Absolute URL for the resource": empieza con un esquema (RFC 3986 §3.1, en mayúsculas o minúsculas), `:` y algo más. Se aplica a toda entrada, con o sin recurso, en todos los Bundle de un recurso, también los anidados.
+
+**Ejemplo:** una entrada con `"fullUrl": "Patient/1"`:
+
+```text
+ERROR: fullUrl 'Patient/1' is not an absolute URL
+  Path: Bundle.entry[0]
+  MessageID: BUNDLE_FULLURL_NOT_ABSOLUTE
+```
+
+**Corrección:** usar la URL absoluta del recurso (`http://example.org/fhir/Patient/1`), o un `urn:uuid:`.
+
+---
+
+## BUNDLE_FULLURL_ID_MISMATCH
+
+Un fullUrl con forma de dirección de un recurso en un servidor RESTful (`http` o `https`, cualquier base y luego `[type]/[id]`; sin contar su query ni `/_history/[vid]`) debe ser el del recurso de la entrada: el mismo tipo, y el mismo id si tiene uno ("the 'id' portion of the fullUrl SHALL end with the Resource.id"). Las demás URL, y las que tienen fragmento, no se comparan. En una transaction o un batch no se compara una entrada `PATCH`, cuyo recurso es el parche.
+
+**Ejemplo:** un Patient `1` con `"fullUrl": "http://example.org/fhir/Observation/1"`:
+
+```text
+ERROR: fullUrl 'http://example.org/fhir/Observation/1' is not consistent with the entry's resource, of type Patient with id '1'
+  Path: Bundle.entry[0]
+  MessageID: BUNDLE_FULLURL_ID_MISMATCH
+```
+
+**Corrección:** hacer coincidir la URL con el recurso, o usar una URL que no sea RESTful, como un `urn:uuid:`.
+
+---
+
+## BUNDLE_FULLURL_NO_ID
+
+Un fullUrl RESTful nombra un id y el recurso de la entrada no tiene ninguno. No se informa en una transaction o un batch para un `POST` o un update condicional (`PUT [type]?[parámetros de búsqueda]`), que envían un recurso sin id, ni para un `PATCH`, cuyo recurso es el parche.
+
+**Ejemplo:** una entrada de una collection con `"fullUrl": "http://example.org/fhir/Patient/1"` y un Patient sin `id`:
+
+```text
+ERROR: fullUrl 'http://example.org/fhir/Patient/1' is the URL of a Patient with an id, and the entry's resource has none
+  Path: Bundle.entry[0]
+  MessageID: BUNDLE_FULLURL_NO_ID
+```
+
+**Corrección:** darle al recurso su `id`, o usar un `urn:uuid:` como fullUrl.

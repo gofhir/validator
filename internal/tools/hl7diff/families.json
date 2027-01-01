@@ -468,7 +468,26 @@
       "hl7": [
         "Bundle_BUNDLE_Entry_IdUrlMismatch",
         "Bundle_BUNDLE_Entry_MismatchIdUrl",
-        "BUNDLE_ENTRY_URL_MATCHES_TYPE_ID",
+        "BUNDLE_ENTRY_URL_MATCHES_TYPE_ID"
+      ]
+    },
+    {
+      "name": "bundle-fullurl-absolute",
+      "rule": "equal",
+      "gofhir": [
+        "BUNDLE_FULLURL_NOT_ABSOLUTE"
+      ],
+      "hl7": [
+        "BUNDLE_ENTRY_URL_ABSOLUTE"
+      ]
+    },
+    {
+      "name": "bundle-fullurl-noid",
+      "rule": "equal",
+      "gofhir": [
+        "BUNDLE_FULLURL_NO_ID"
+      ],
+      "hl7": [
         "BUNDLE_ENTRY_URL_MATCHES_NO_ID"
       ]
     },

@@ -9,8 +9,10 @@ import (
 	"context"
 	"reflect"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
+	"unicode"
 
 	"github.com/gofhir/validator/v2/pkg/registry"
 )
@@ -21,6 +23,98 @@ var restfulURL = regexp.MustCompile(`^(.+/)[A-Z][A-Za-z]+/[A-Za-z0-9\-.]{1,64}$`
 
 // historySegment separates a literal reference from the version it names (references.html#literal).
 const historySegment = "/_history/"
+
+// maxIDLength is the longest id: the [id] of the literal reference pattern (references.html#literal).
+const maxIDLength = 64
+
+// RESTful returns the type and id that fullURL names as the address of a resource on a RESTful server,
+// [base]/[type]/[id]: http or https, a host, then any base. The query is ignored when URLs are compared
+// (http.html, resource identity) and a version is not part of the identity, so both are removed. A URL with
+// a fragment names a contained resource (references.html#contained), not this one, and one with whitespace is
+// no URL (the format of uri): neither is judged.
+// Any escape that DecodeUnreserved leaves is part of no type or id. The typeName is only well formed: whether a resource can have it
+// is the registry's to say.
+func RESTful(fullURL string) (typeName, id string, ok bool) {
+	scheme, rest, found := strings.Cut(fullURL, "://")
+	if !found || !isHTTP(scheme) || strings.IndexByte(rest, '#') >= 0 || strings.ContainsFunc(rest, unicode.IsSpace) {
+		return "", "", false
+	}
+	rest, _, _ = strings.Cut(DecodeUnreserved(rest), "?")
+	authority, path, _ := strings.Cut(rest, "/")
+	if i := strings.LastIndexByte(authority, '@'); i >= 0 {
+		authority = authority[i+1:]
+	}
+	if authority == "" || authority[0] == ':' {
+		return "", "", false
+	}
+	if i := strings.LastIndex(path, historySegment); i >= 0 && isID(path[i+len(historySegment):]) {
+		path = path[:i]
+	}
+	i := strings.LastIndexByte(path, '/')
+	if i < 0 {
+		return "", "", false
+	}
+	typeName, id = path[:i], path[i+1:]
+	typeName = typeName[strings.LastIndexByte(typeName, '/')+1:]
+	if !isTypeName(typeName) || !isID(id) {
+		return "", "", false
+	}
+	return typeName, id, true
+}
+
+// isHTTP compares the length too: EqualFold alone takes U+017F (long s) for an "s".
+func isHTTP(scheme string) bool {
+	return len(scheme) == 4 && strings.EqualFold(scheme, "http") || len(scheme) == 5 && strings.EqualFold(scheme, "https")
+}
+
+// DecodeUnreserved replaces the escapes of unreserved characters of s, a URL, with the characters, which makes an
+// equivalent URL (RFC 3986 §2.3 and §6.2.2.2). It leaves any other escape, and a malformed one, as it is.
+func DecodeUnreserved(s string) string {
+	if strings.IndexByte(s, '%') < 0 {
+		return s
+	}
+	out := make([]byte, 0, len(s))
+	for i := 0; i < len(s); i++ {
+		if s[i] == '%' && i+2 < len(s) {
+			n, err := strconv.ParseUint(s[i+1:i+3], 16, 8)
+			if c := byte(n); err == nil && (isIDByte(c) || c == '_' || c == '~') {
+				out = append(out, c)
+				i += 2
+				continue
+			}
+		}
+		out = append(out, s[i])
+	}
+	return string(out)
+}
+
+func isLetter(c byte) bool { return 'a' <= c && c <= 'z' || 'A' <= c && c <= 'Z' }
+
+func isIDByte(c byte) bool { return isLetter(c) || '0' <= c && c <= '9' || c == '-' || c == '.' }
+
+func isTypeName(s string) bool {
+	if len(s) < 2 || s[0] < 'A' || s[0] > 'Z' {
+		return false
+	}
+	for i := 1; i < len(s); i++ {
+		if !isLetter(s[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+func isID(s string) bool {
+	if s == "" || len(s) > maxIDLength {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		if !isIDByte(s[i]) {
+			return false
+		}
+	}
+	return true
+}
 
 const (
 	resourceTypeKey = "resourceType"

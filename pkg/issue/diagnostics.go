@@ -161,6 +161,10 @@ const (
 // Diagnostic IDs for Bundle validation.
 const (
 	DiagBundleFullURLMismatch DiagnosticID = "BUNDLE_FULLURL_ID_MISMATCH"
+	// DiagBundleFullURLNotAbsolute: Bundle.entry.fullUrl is not an absolute URL.
+	DiagBundleFullURLNotAbsolute DiagnosticID = "BUNDLE_FULLURL_NOT_ABSOLUTE"
+	// DiagBundleFullURLNoID: a RESTful fullUrl names an id, and the entry's resource has none.
+	DiagBundleFullURLNoID DiagnosticID = "BUNDLE_FULLURL_NO_ID"
 )
 
 // Diagnostic IDs for constraint validation (M10).
@@ -676,7 +680,17 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 	DiagBundleFullURLMismatch: {
 		Severity: SeverityError,
 		Code:     CodeValue,
-		Template: "fullUrl '{fullUrl}' is not consistent with resource id '{id}'",
+		Template: "fullUrl '{fullUrl}' is not consistent with the entry's resource, of type {type} with id '{id}'",
+	},
+	DiagBundleFullURLNotAbsolute: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "fullUrl '{fullUrl}' is not an absolute URL",
+	},
+	DiagBundleFullURLNoID: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "fullUrl '{fullUrl}' is the URL of a {type} with an id, and the entry's resource has none",
 	},
 
 	// Slicing

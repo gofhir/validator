@@ -114,6 +114,10 @@ func NewContainedContext(resource map[string]any) *ContainedContext {
 // ValidateBundleFullUrls validates that fullUrl is consistent with resource.id for all entries.
 // Per FHIR spec: "fullUrl SHALL NOT disagree with the id in the resource"
 // This applies when fullUrl is a URL (not urn:uuid or urn:oid).
+//
+// Deprecated: it has no registry, so it cannot tell a resource type from another name, and it compares only
+// the last segment. The methods of Validator that validate a resource check the fullUrl of every Bundle in it: calling this one
+// too reports an error twice.
 func ValidateBundleFullUrls(bundle map[string]any, result *issue.Result) {
 	entries, ok := bundle["entry"].([]any)
 	if !ok {
@@ -154,10 +158,12 @@ func ValidateBundleFullUrls(bundle map[string]any, result *issue.Result) {
 		}
 
 		if resourceID != expectedID {
+			resourceType, _ := resourceMap[resourceTypeKey].(string)
 			result.AddErrorWithID(
 				issue.DiagBundleFullURLMismatch,
 				map[string]any{
 					"fullUrl": fullURL,
+					typeParam: resourceType,
 					"id":      resourceID,
 				},
 				fmt.Sprintf("Bundle.entry[%d]", i),
@@ -494,6 +500,9 @@ func (v *Validator) ValidateDataWithBundle(resource map[string]any, sd *registry
 // ValidateDataWithBundleContext is ValidateDataWithBundle, resolving the profiles nested resources
 // declare with ctx.
 func (v *Validator) ValidateDataWithBundleContext(ctx context.Context, resource map[string]any, sd *registry.StructureDefinition, bundleCtx *BundleContext, result *issue.Result) {
+	if resource[resourceTypeKey] == bundleType {
+		v.checkFullURLs(resource, bundleType, result) // whatever sd is: it does not depend on a definition
+	}
 	if sd == nil || sd.Snapshot == nil {
 		return
 	}
@@ -525,12 +534,10 @@ func (v *Validator) ValidateDataWithBundleContext(ctx context.Context, resource 
 	ctx = scopeindex.Ensure(ctx, resource, external, holder)
 	rc := rootContext(ctx, resource, bundleCtx)
 
-	// The root resource, over the definitions (walk).
-	root := sd.Tree().Root()
-	if root == nil {
-		return
+	// The root resource, over the definitions (walk). Those it holds do not depend on them.
+	if root := sd.Tree().Root(); root != nil {
+		v.walk(ctx, registry.ResourceOwner(resource), sd, root, "", registry.PrimitiveValue{}, resource, resourceType, rc, nil, result)
 	}
-	v.walk(ctx, registry.ResourceOwner(resource), sd, root, "", registry.PrimitiveValue{}, resource, resourceType, rc, nil, result)
 
 	// Walk every resource it holds (contained resources, Bundle entries, the resources other
 	// elements hold), each against the profiles its meta.profile declares and its type's
@@ -552,6 +559,9 @@ func (v *Validator) ValidateDataWithBundleContext(ctx context.Context, resource 
 		if !seen {
 			here = parent.nested(w)
 			contexts[w.FHIRPath] = here
+			if w.ResourceType == bundleType {
+				v.checkFullURLs(w.Data, w.FHIRPath, nested)
+			}
 		}
 		if r := w.SD.Tree().Root(); r != nil {
 			v.walk(ctx, w.Data, w.SD, r, "", registry.PrimitiveValue{}, w.Data, w.FHIRPath, here, nil, nested)
