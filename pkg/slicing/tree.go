@@ -246,14 +246,12 @@ func (v *Validator) checkMember(ctx context.Context, owner, parent map[string]an
 	m, ok := cv.Value.(map[string]any)
 	inst := registry.Instance{Value: m, Self: v.definitions, Owner: owner}
 	if !ok {
-		// Un primitivo: sus hijos (id y extension) están en su "_key", que puede no existir.
+		// A primitive, whose children are in its "_key" sibling, if it has one, and in its own property.
 		prim := cv.Primitive(parent)
-		if !prim.Valid() || !v.registry.DeclaresTypeProfile(slice, cv.TypeCode) {
+		if !prim.Valid() || len(slice.Children) == 0 && !v.registry.DeclaresTypeProfile(slice, cv.TypeCode) {
 			return
 		}
-		if m = cv.Ext; m == nil {
-			m = map[string]any{}
-		}
+		m = v.registry.PrimitiveObject(prim)
 		inst = registry.Instance{Primitive: prim, Owner: owner}
 	}
 	if v.registry.HoldsResource(node.Def) && len(slice.Children) == 0 && walker.ChecksHolderProfiles(ctx) {

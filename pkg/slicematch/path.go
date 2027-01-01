@@ -168,6 +168,15 @@ type state struct {
 	in       *Scope   // the scope of the resource resolve() reached, which the value is in
 }
 
+// object is where the children of the value are: the value itself, or for a primitive, which also has an id and
+// extensions, its "_x" sibling (json.html#primitive).
+func (st state) object() map[string]any {
+	if obj, ok := st.value.(map[string]any); ok {
+		return obj
+	}
+	return st.prim.Ext
+}
+
 // walk follows steps from start, for each of the start values; valueless reports a start value
 // that is a primitive with only an id or extensions, there with no value.
 func (w walker) walk(start cursor, values []any, valueless bool, prim registry.PrimitiveValue, steps []step) ([]end, error) {
@@ -304,7 +313,7 @@ func (w walker) nameIn(st state, sd *registry.StructureDefinition, children []*r
 	}
 	frames = append(frames, frame{node: st.cur.node, after: []string{name}})
 
-	obj, _ := st.value.(map[string]any)
+	obj := st.object()
 	var out []state
 	emit := func(key string, types []registry.Type) {
 		// A primitive is there with a value, or with only an id or extensions in its "_key"
@@ -392,7 +401,7 @@ func (w walker) extension(st state, url string) ([]state, error) {
 		defCur = cursor{sd: esd, node: tree.Root()}
 	}
 
-	obj, _ := st.value.(map[string]any)
+	obj := st.object()
 	var out []state
 	for _, v := range items(obj, extensionElement) {
 		if m, ok := v.(map[string]any); ok && m[extensionURL] == url {

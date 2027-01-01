@@ -506,7 +506,8 @@ func (m *Matcher) valueScope(req Request, e end) Scope {
 func (m *Matcher) profileConforms(ctx context.Context, req Request, slice *registry.ElementNode, ends []end) (bool, *Note) {
 	seen := false
 	for _, e := range ends {
-		if e.value == nil {
+		// A primitive with only an id or extensions is there, without a value (json.html#primitive).
+		if e.value == nil && !e.prim.Valid() {
 			continue
 		}
 		seen = true
