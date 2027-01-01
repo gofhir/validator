@@ -30,7 +30,7 @@ These errors occur when a value does not match the format rules for its declared
 | `TYPE_INVALID_BASE64` | error | Not valid base64 content |
 | `TYPE_INVALID_POSITIVE_INT` | error | Value '{value}' must be a positive integer (>0) |
 | `TYPE_INVALID_UNSIGNED_INT` | error | Value '{value}' must be a non-negative integer (>=0) |
-| `TYPE_STRING_TOO_LONG` | warning | String length {count} exceeds maximum {max} |
+| `TYPE_STRING_TOO_LONG` | error | String length {count} exceeds maximum {max} |
 
 ## Complex Type Errors
 
@@ -279,7 +279,11 @@ FHIR unsignedInt values must be non-negative integers (>= 0). The valid range is
 
 ### TYPE_STRING_TOO_LONG
 
-The string value exceeds the maximum length for the data type. The FHIR `string` type has a maximum length of 1,048,576 characters (1 MB). This is a warning rather than an error.
+A text has more characters than its primitive type allows. Strings SHALL NOT exceed 1,048,576 (1024*1024) characters ([datatypes, string](https://hl7.org/fhir/R4/datatypes.html#string)); the limit is the `maxLength` that the definition of `string` declares, so `string` and the types that derive from it have it: `markdown`, `code` and `id`. `uri`, `url`, `canonical`, `oid`, `uuid`, `base64Binary` and `xhtml` have none.
+
+The unit is characters, counted as Unicode code points, not bytes or UTF-16 units: an emoji is one character. The HL7 validator (7.0.11) counts UTF-16 units and checks only `string`.
+
+Only a value written as a JSON string is judged, and only after its format: a value of the wrong format gets that error alone. An `id` over 64 characters is such a case. The `maxLength` that a profile declares on an element is not checked.
 
 ---
 

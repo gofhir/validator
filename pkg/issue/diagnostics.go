@@ -237,6 +237,8 @@ const (
 	DiagTypeInvalidUnsignedInt DiagnosticID = "TYPE_INVALID_UNSIGNED_INT"
 	DiagTypeWrongJSONType      DiagnosticID = "TYPE_WRONG_JSON_TYPE"
 	DiagTypeInvalidFormat      DiagnosticID = "TYPE_INVALID_FORMAT"
+	// DiagTypeStringTooLong: a text has more characters than the maxLength of its primitive type.
+	DiagTypeStringTooLong DiagnosticID = "TYPE_STRING_TOO_LONG"
 	// DiagTypeProfileNotFound: the one profile an element's type declares (type.profile) is not
 	// loaded, not in the version it pins, or has no snapshot, so the value cannot be checked
 	// against it.
@@ -405,6 +407,11 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeValue,
 		Template: "Value '{value}' does not match expected format for type {type}",
+	},
+	DiagTypeStringTooLong: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "String length {count} exceeds maximum {max}",
 	},
 	DiagTypeInvalidDate: {
 		Severity: SeverityError,
