@@ -186,13 +186,9 @@ func (v *Validator) checkChildren(ctx context.Context, owner map[string]any, sd 
 				v.checkChildValue(ctx, owner, sd, child, baseChild, baseSD, cv, registry.PrimitiveValue{}, m, instPath, childDef, result)
 				continue
 			}
-			// Un primitivo con un perfil de tipo: sus hijos (id y extension) están en su "_key", que puede no existir.
-			if v.registry.DeclaresTypeProfile(child, cv.TypeCode) {
-				m := cv.Ext
-				if m == nil {
-					m = map[string]any{}
-				}
-				v.checkChildValue(ctx, owner, sd, child, baseChild, baseSD, cv, cv.Primitive(inst), m, instPath, childDef, result)
+			// A primitive with rules for its children, as in checkMember.
+			if prim := cv.Primitive(inst); prim.Valid() && (len(child.Children) > 0 || v.registry.DeclaresTypeProfile(child, cv.TypeCode)) {
+				v.checkChildValue(ctx, owner, sd, child, baseChild, baseSD, cv, prim, v.registry.PrimitiveObject(prim), instPath, childDef, result)
 			}
 		}
 	}

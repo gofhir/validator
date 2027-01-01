@@ -315,7 +315,7 @@ func (v *Validator) primitiveShape(typeSD *registry.StructureDefinition) primiti
 	shape := primitiveShape{holdsAnyValue: true}
 	if root := typeSD.Tree().Root(); root != nil {
 		for _, child := range root.Children {
-			if v.definedByPrimitive(child) {
+			if v.registry.DefinedByPrimitive(child) {
 				shape.valueNames = append(shape.valueNames, child.Name())
 				if child.Def.Max == "0" {
 					shape.holdsAnyValue = false
@@ -327,17 +327,6 @@ func (v *Validator) primitiveShape(typeSD *registry.StructureDefinition) primiti
 	}
 	v.shapes.Store(typeSD, shape)
 	return shape
-}
-
-// definedByPrimitive reports whether an element is first defined by a primitive type: its base
-// is an element of a StructureDefinition whose kind is primitive-type.
-func (v *Validator) definedByPrimitive(n *registry.ElementNode) bool {
-	if n.Def.Base == nil {
-		return false
-	}
-	typeName, _, _ := strings.Cut(n.Def.Base.Path, ".")
-	base := v.registry.GetByType(typeName)
-	return base != nil && base.Kind == kindPrimitive
 }
 
 // instance es la instancia inst, de dueño owner, con la definición que declara para sí (la url de una

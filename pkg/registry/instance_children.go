@@ -4,6 +4,7 @@ import (
 	"context"
 	"reflect"
 	"slices"
+	"strings"
 )
 
 // Instance es el valor cuyos hijos se piden: el objeto, la definición que declara para sí y el
@@ -351,4 +352,35 @@ func (r *Registry) MemberLayers(ctx context.Context, sd *StructureDefinition, no
 	}
 	msd, member := r.MemberTree(ctx, sd, node)
 	return InstanceChildren{SD: msd, Nodes: member.Children}
+}
+
+// DefinedByPrimitive reports whether an element is first defined by a primitive type: its base
+// is an element of a StructureDefinition whose kind is primitive-type.
+func (r *Registry) DefinedByPrimitive(n *ElementNode) bool {
+	if n.Def.Base == nil {
+		return false
+	}
+	typeName, _, _ := strings.Cut(n.Def.Base.Path, ".")
+	base := r.GetByType(typeName)
+	return base != nil && base.Kind == KindPrimitiveType
+}
+
+// PrimitiveObject returns the children of p as one object: its id and extensions, from its "_key" sibling, and its
+// value under the name its type defines for it (string.value), which in JSON is the property itself
+// (json.html#primitive). It is not nil.
+func (r *Registry) PrimitiveObject(p PrimitiveValue) map[string]any {
+	obj := make(map[string]any, len(p.Ext)+1)
+	for k, v := range p.Ext {
+		obj[k] = v
+	}
+	sd := r.GetByType(p.TypeCode)
+	if p.Value == nil || sd == nil || sd.Tree().Root() == nil {
+		return obj
+	}
+	for _, child := range sd.Tree().Root().Children {
+		if r.DefinedByPrimitive(child) {
+			obj[child.Name()] = p.Value
+		}
+	}
+	return obj
 }
