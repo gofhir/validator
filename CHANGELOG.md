@@ -3,6 +3,21 @@
 ## [2.5.3](https://github.com/gofhir/validator/compare/v2.5.2...v2.5.3) (2027-01-01)
 
 
+### Validation results
+
+Validating the same resource can now give errors that 2.5.2 did not report, or stop reporting some. Review any code or tests that depend on exact validation results before upgrading.
+
+* **Base64 padding:** a `base64Binary` with wrong padding (`QQ==QQ==`, `Q===`) is now an error, in any element.
+* **`Attachment.size` and `Attachment.hash`** are now compared with `data`, when the attachment has it: `TYPE_ATTACHMENT_SIZE_MISMATCH` and `TYPE_ATTACHMENT_HASH_MISMATCH`. The content of `url` is never fetched. Where Go refuses SHA-1 (FIPS 140-only mode), the hash gets the warning `TYPE_ATTACHMENT_HASH_NOT_CHECKED`.
+* **A `Bundle.entry.fullUrl` that is not absolute** (`Patient/1`) is now an error, `BUNDLE_FULLURL_NOT_ABSOLUTE`.
+* **A RESTful `fullUrl`** (`http://example.org/fhir/Patient/1`) is now an error if it names another type than its resource, `BUNDLE_FULLURL_ID_MISMATCH`, or if the resource has no id, `BUNDLE_FULLURL_NO_ID`. In a transaction or a batch, `PATCH` entries are not checked, and a `POST` or a conditional update may send a resource without id.
+* **An absolute `fullUrl` that is not RESTful** is no longer compared with the id, which gave false errors.
+* **Bundles inside another resource** now get the same checks of `fullUrl`.
+* **The message of `BUNDLE_FULLURL_ID_MISMATCH`** changed: it now names the resource type.
+
+Deprecated in the API: `reference.ValidateBundleFullUrls`. Calling it besides the validator reports a mismatch twice.
+
+
 ### Bug Fixes
 
 * **primitive:** check the padding of base64, and an Attachment's size and hash ([#317](https://github.com/gofhir/validator/issues/317)) ([563b71b](https://github.com/gofhir/validator/commit/563b71b39343e6eccffdb8073913a24f327e5072)), closes [#295](https://github.com/gofhir/validator/issues/295) [#298](https://github.com/gofhir/validator/issues/298)
