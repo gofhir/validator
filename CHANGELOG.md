@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.6.1](https://github.com/gofhir/validator/compare/v2.6.0...v2.6.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **extension:** let the context Element name the root of a DomainResource ([#334](https://github.com/gofhir/validator/issues/334)) ([2ec4bd6](https://github.com/gofhir/validator/commit/2ec4bd6900d8db8f11149ad33880fecbe851226e))
+* **primitive:** judge control characters by the rules of string and markdown ([#327](https://github.com/gofhir/validator/issues/327)) ([fa53059](https://github.com/gofhir/validator/commit/fa5305927e171dd3ac585421d579bccad441b9d9)), closes [#323](https://github.com/gofhir/validator/issues/323)
+* **primitive:** reject white space in a code other than single spaces ([#332](https://github.com/gofhir/validator/issues/332)) ([b6a4015](https://github.com/gofhir/validator/commit/b6a401590279787eb856e4bfcae58cf3a05637e2)), closes [#325](https://github.com/gofhir/validator/issues/325)
+* **slicing:** see the id, the extensions and the value of a primitive ([#324](https://github.com/gofhir/validator/issues/324)) ([dc5ef0b](https://github.com/gofhir/validator/commit/dc5ef0b192bd840888b0af2e8b64c18c9df11e7a)), closes [#320](https://github.com/gofhir/validator/issues/320)
+* **typerules:** require absolute URIs in ValueSet systems and canonical urls ([#335](https://github.com/gofhir/validator/issues/335)) ([28afca6](https://github.com/gofhir/validator/commit/28afca6c3a3ccf4316f7e772131b263c931329d1))
+
 ## [2.6.0](https://github.com/gofhir/validator/compare/v2.5.3...v2.6.0) (2027-01-01)
 
 
