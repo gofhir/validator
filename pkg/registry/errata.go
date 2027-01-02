@@ -3,6 +3,7 @@ package registry
 import (
 	"encoding/json"
 	"slices"
+	"sync"
 
 	"github.com/gofhir/validator/v2/internal/versionorder"
 )
@@ -25,6 +26,13 @@ const (
 	fhirR4  = "4.0.1"
 	fhirR4B = "4.3.0"
 	fhirR5  = "5.0.0"
+)
+
+// The contexts of use the corrections name more than once.
+const (
+	elementContext        = "element" // StructureDefinition.context.type
+	elementDefinitionType = "ElementDefinition"
+	elementTypes          = "ElementDefinition.type"
 )
 
 // The FHIR primitive types the corrections name.
@@ -296,18 +304,18 @@ var expressionErrata = []expressionErratum{{
 }}
 
 // contextErratum adds a context of use to an extension whose published contexts leave out a target
-// the specification itself uses it on.
+// the specification itself uses it on. One is only ever added: none published is replaced.
 type contextErratum struct {
 	fhirVersion string           // StructureDefinition.fhirVersion the defect is published in
 	url         string           // the extension's canonical url
-	published   []string         // its element contexts as published, corrected only if exactly these
+	published   []string         // its element contexts as published, corrected only if exactly these, none qualified
 	add         ExtensionContext // the context the specification uses it in
 	source      string           // the definitions of that version that use it there
 }
 
 // regexPublished are the element contexts regex is published with: Questionnaire.item and
 // ElementDefinition, which leave out ElementDefinition.type.
-var regexPublished = []string{"Questionnaire.item", "ElementDefinition"}
+var regexPublished = []string{"Questionnaire.item", elementDefinitionType}
 
 var contextErrata = []contextErratum{{
 	// R4 puts regex on ElementDefinition.type of each primitive type's value element (19 elements:
@@ -324,12 +332,61 @@ var contextErrata = []contextErratum{{
 	fhirVersion: fhirR5, url: regexExtension, published: regexPublished,
 	add:    regexOnType,
 	source: "hl7.fhir.r5.core#5.0.0 StructureDefinition/string, string.value type: extension regex",
+}, {
+	// The extensions below are used by the resources of R4 and R4B on targets their definitions
+	// leave out; hl7.fhir.uv.extensions.r4#5.2.0 publishes each added context.
+	//
+	// fhir-type is on ElementDefinition.type, as in Element.id's, and not on its code, in each
+	// release's own StructureDefinitions.
+	fhirVersion: fhirR4, url: fhirTypeExtension, published: fhirTypePublished,
+	add:    ExtensionContext{Type: elementContext, Expression: elementTypes},
+	source: "hl7.fhir.r4.core#4.0.1 StructureDefinition/Element, Element.id type: extension structuredefinition-fhir-type",
+}, {
+	fhirVersion: fhirR4B, url: fhirTypeExtension, published: fhirTypePublished,
+	add:    ExtensionContext{Type: elementContext, Expression: elementTypes},
+	source: "hl7.fhir.r4b.core#4.3.0 StructureDefinition/Element, Element.id type: extension structuredefinition-fhir-type",
+}, {
+	// normative-version is on the root of CodeSystems and ValueSets, among other canonical
+	// resources, and on elements of StructureDefinitions.
+	fhirVersion: fhirR4, url: normativeVersionExtension, published: normativeVersionPublished,
+	add:    ExtensionContext{Type: elementContext, Expression: canonicalResourceInterface},
+	source: "hl7.fhir.r4.core#4.0.1 ValueSet/administrative-gender, ValueSet: extension structuredefinition-normative-version",
+}, {
+	fhirVersion: fhirR4, url: normativeVersionExtension, published: normativeVersionPublished,
+	add:    ExtensionContext{Type: elementContext, Expression: elementDefinitionType},
+	source: "hl7.fhir.r4.core#4.0.1 StructureDefinition/Address, Address: extension structuredefinition-normative-version",
+}, {
+	fhirVersion: fhirR4B, url: normativeVersionExtension, published: normativeVersionPublished,
+	add:    ExtensionContext{Type: elementContext, Expression: canonicalResourceInterface},
+	source: "hl7.fhir.r4b.core#4.3.0 ValueSet/administrative-gender, ValueSet: extension structuredefinition-normative-version",
+}, {
+	fhirVersion: fhirR4B, url: normativeVersionExtension, published: normativeVersionPublished,
+	add:    ExtensionContext{Type: elementContext, Expression: elementDefinitionType},
+	source: "hl7.fhir.r4b.core#4.3.0 StructureDefinition/Address, Address: extension structuredefinition-normative-version",
+}, {
+	// R4B's operation definitions put bindingName on a parameter's binding; R4's do not.
+	fhirVersion: fhirR4B, url: bindingNameExtension, published: []string{"ElementDefinition.binding"},
+	add: ExtensionContext{Type: elementContext, Expression: "OperationDefinition.parameter.binding"},
+	source: "hl7.fhir.r4b.core#4.3.0 OperationDefinition/Resource-validate, " +
+		"OperationDefinition.parameter.binding: extension elementdefinition-bindingName",
 }}
+
+// The extensions, besides fhirTypeExtension and regexExtension, whose contexts of use are corrected.
+const (
+	normativeVersionExtension = "http://hl7.org/fhir/StructureDefinition/structuredefinition-normative-version"
+	bindingNameExtension      = "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName"
+)
+
+// The element contexts of fhirTypeExtension and normativeVersionExtension as R4 and R4B publish them.
+var (
+	fhirTypePublished         = []string{"ElementDefinition.type.code"}
+	normativeVersionPublished = []string{structureDefinitionType}
+)
 
 const regexExtension = "http://hl7.org/fhir/StructureDefinition/regex"
 
 // regexOnType is the context the specification uses regex in that its definition leaves out.
-var regexOnType = ExtensionContext{Type: "element", Expression: "ElementDefinition.type"}
+var regexOnType = ExtensionContext{Type: elementContext, Expression: elementTypes}
 
 // applyErrata corrects sd: its elements, in its snapshot and its differential, and the contexts of
 // use it publishes. A definition that declares no FHIR version is corrected for fallback, the
@@ -511,23 +568,39 @@ func isAddedConstraint(c Constraint) bool {
 	})
 }
 
-// correctContexts adds the context of use an erratum names, where sd publishes exactly the
-// defective contexts.
+// correctContexts adds the contexts of use the errata name, where sd publishes exactly the
+// defective ones, each with a type and an expression alone: a qualified context, such as one limited
+// to some releases, makes it another definition. The contexts are compared as published, so a
+// definition may have more than one erratum.
 func correctContexts(fhirVersion string, sd *StructureDefinition) {
+	published := sd.Context
+	unqualified := sync.OnceValue(func() bool { return unqualifiedContexts(sd.raw) })
 	for _, er := range contextErrata {
-		if !inRelease(er.fhirVersion, fhirVersion) || er.url != sd.URL || len(sd.Context) != len(er.published) {
+		if !inRelease(er.fhirVersion, fhirVersion) || er.url != sd.URL || len(published) != len(er.published) {
 			continue
 		}
 		match := true
-		for i, c := range sd.Context {
-			if c.Type != "element" || c.Expression != er.published[i] {
+		for i, c := range published {
+			if c.Type != elementContext || c.Expression != er.published[i] {
 				match = false
 			}
 		}
-		if match {
+		if match && unqualified() {
 			sd.Context = append(sd.Context, er.add)
 		}
 	}
+}
+
+// unqualifiedContexts reports whether every context of use the definition in raw declares is a type
+// and an expression alone.
+func unqualifiedContexts(raw []byte) bool {
+	var sd struct {
+		Context []map[string]json.RawMessage `json:"context"`
+	}
+	if json.Unmarshal(raw, &sd) != nil {
+		return false
+	}
+	return !slices.ContainsFunc(sd.Context, func(c map[string]json.RawMessage) bool { return len(c) != 2 })
 }
 
 // correctElements corrige los elementos de una definición escrita para fhirVersion, en sus campos y en su JSON raw.

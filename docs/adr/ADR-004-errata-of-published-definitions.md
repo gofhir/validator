@@ -78,6 +78,33 @@ no, porque corrige `vs-1` en R4, R4B y R5 con la corrección ya publicada (PR #1
 constraints.md`, fila `vs-1`; fuente: US Core 9.0.0, que republica la constraint corregida). La declara `DIVERGENCES` en
 `gen_expected.py` (evidencia de la matriz).
 
+## Contexts of use added (ADR-018, 2027-01-01)
+
+`contextErrata` only adds a context of use: what a definition publishes stays allowed. An entry applies to its release,
+its url and exactly the contexts published, each with a type and an expression alone; a qualified context (such as
+`version-specific-use`) makes the definition another one, which is not touched. The contexts are compared as published,
+so a definition may have more than one entry. Besides `regex`:
+
+| Extension | FHIR versions | Published | Added | The release's own use |
+|---|---|---|---|---|
+| `structuredefinition-fhir-type` | R4, R4B | `ElementDefinition.type.code` | `ElementDefinition.type` | `Element.id` and the other types of the core's StructureDefinitions |
+| `structuredefinition-normative-version` | R4, R4B | `StructureDefinition` | `CanonicalResource` | CodeSystems and ValueSets |
+| the same | R4, R4B | the same | `ElementDefinition` | elements of StructureDefinitions, such as `Address`'s |
+| `elementdefinition-bindingName` | R4B | `ElementDefinition.binding` | `OperationDefinition.parameter.binding` | four OperationDefinitions |
+
+`hl7.fhir.uv.extensions.r4#5.2.0` publishes each added context. `TestErrataCrossVersionAgainstSource` checks against the
+embedded packages what the core publishes, that the extensions package lists the added context, and the core's use of it.
+The core's OperationDefinitions are not embedded. The use of `bindingName` was checked by hand in the extracted
+`hl7.fhir.r4b.core#4.3.0` (tree SHA-256 `169ee64df81d8f8418a0ae955e5fccb54280fc7cd273683bf8436f43a8cef5c6`, from
+`find . -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256`):
+
+| File | SHA-256 |
+|---|---|
+| `OperationDefinition-CodeSystem-subsumes.json` | `e64da3527d3559ad8159dfd150f97b7b6f1e6c62269c1852906192fef5545eff` |
+| `OperationDefinition-NamingSystem-preferred-id.json` | `df6955839b3ca68f821ffa1e4ca27217da5cbb267b7025c549141a7479d66214` |
+| `OperationDefinition-Observation-stats.json` | `a13b3ef068afc5625d3c546b2d00518380a0facf0444ce788895f6e5f168e2ad` |
+| `OperationDefinition-Resource-validate.json` | `51a17c0e2371c2ffa3bec7671fe68353d1aa477af7d88e7744d824f31b3943aa` |
+
 ## Consecuencias
 
 - Una erratum nueva es una fila con su `source` y pasa por el test contra la fuente (si está embebida) o por este ADR (si no).

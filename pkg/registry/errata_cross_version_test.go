@@ -1322,6 +1322,12 @@ func TestErrataCrossVersionAgainstSource(t *testing.T) {
 		})
 	}
 	for _, er := range contextErrata {
+		if er.url != regexExtension {
+			t.Run("context "+er.fhirVersion+" "+er.url+" "+er.add.Expression, func(t *testing.T) {
+				ecvContextErratum(t, er)
+			})
+			continue
+		}
 		t.Run("context "+er.fhirVersion+" "+er.url, func(t *testing.T) {
 			version, sd, _, ok := ecvEmbeddedSource(er.source)
 			if !ok {
@@ -1341,6 +1347,105 @@ func TestErrataCrossVersionAgainstSource(t *testing.T) {
 			}
 		})
 	}
+}
+
+// ecvContextErratum checks an added context of use against the embedded packages: the core of the
+// erratum's release publishes exactly the contexts the erratum names; the extensions package HL7
+// publishes for R4 lists the added one; and the core's own resources use the extension there.
+// OperationDefinitions are not embedded: ADR-004 names the ones that hold that use.
+func ecvContextErratum(t *testing.T, er contextErratum) {
+	t.Helper()
+	contexts := func(raw json.RawMessage) []string {
+		var sd struct {
+			Context []ExtensionContext `json:"context"`
+		}
+		if err := json.Unmarshal(raw, &sd); err != nil {
+			t.Fatal(err)
+		}
+		out := make([]string, len(sd.Context))
+		for i, c := range sd.Context {
+			out[i] = c.Expression
+		}
+		return out
+	}
+	raw, ok := ecvOfficialSDs(t, er.fhirVersion)[er.url]
+	if !ok {
+		t.Fatalf("core %s does not define %s", er.fhirVersion, er.url)
+	}
+	if got := contexts(raw); !slices.Equal(got, er.published) {
+		t.Errorf("core %s publishes %q, the erratum names %q", er.fhirVersion, got, er.published)
+	}
+
+	packages, err := loader.NewLoader("").LoadFromEmbeddedData(specs.GetPackages("4.0.1"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var later []string
+	for _, p := range packages {
+		if p.Name != "hl7.fhir.uv.extensions.r4" {
+			continue
+		}
+		p.EachResource(func(data json.RawMessage, example bool) {
+			var peek struct {
+				URL string `json:"url"`
+			}
+			if !example && json.Unmarshal(data, &peek) == nil && peek.URL == er.url {
+				later = contexts(data)
+			}
+		})
+	}
+	if !slices.Contains(later, er.add.Expression) {
+		t.Errorf("the extensions package publishes %q, without %q", later, er.add.Expression)
+	}
+
+	if strings.HasPrefix(er.add.Expression, "OperationDefinition.") {
+		return
+	}
+	if !ecvCoreUses(t, er.fhirVersion, er.url, er.add.Expression) {
+		t.Errorf("no resource of core %s uses %s on %s", er.fhirVersion, er.url, er.add.Expression)
+	}
+}
+
+// ecvCoreUses reports whether a resource of the embedded core holds the extension url where the
+// context names: on an element of a StructureDefinition, on an element's type, or on the root of a
+// canonical resource other than a StructureDefinition.
+func ecvCoreUses(t *testing.T, version, url, expression string) bool {
+	t.Helper()
+	packages, err := loader.NewLoader("").LoadFromEmbeddedData(specs.GetPackages(version)[:1])
+	if err != nil {
+		t.Fatal(err)
+	}
+	holds := func(v any) bool {
+		m, _ := v.(map[string]any)
+		list, _ := m["extension"].([]any)
+		return slices.ContainsFunc(list, func(x any) bool {
+			e, _ := x.(map[string]any)
+			return e["url"] == url
+		})
+	}
+	used := false
+	packages[0].EachResource(func(data json.RawMessage, example bool) {
+		var res map[string]any
+		if used || example || json.Unmarshal(data, &res) != nil {
+			return
+		}
+		rt, _ := res["resourceType"].(string)
+		if expression == canonicalResourceInterface {
+			used = rt != structureDefinitionType && slices.Contains(canonicalResourceTypes[version], rt) && holds(res)
+			return
+		}
+		snapshot, _ := res["snapshot"].(map[string]any)
+		elements, _ := snapshot["element"].([]any)
+		for _, e := range elements {
+			if expression == "ElementDefinition" {
+				used = used || holds(e)
+				continue
+			}
+			types, _ := e.(map[string]any)["type"].([]any)
+			used = used || expression == "ElementDefinition.type" && slices.ContainsFunc(types, holds)
+		}
+	})
+	return used
 }
 
 // La expresión de una constraint es opcional en R4: corregir ref-1 no agrega «expression» a una constraint ajena que

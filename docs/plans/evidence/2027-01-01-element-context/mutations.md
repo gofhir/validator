@@ -22,3 +22,17 @@ that should kill each one.
 | no cycle guard | `TestAncestorsOfABaseCycle` |
 | context invariants skipped at a root | `TestElementContextOnResources` (invariant that does not hold) |
 | the snapshot read without its lock, at a root and for a datatype value | `TestElementContextWhileTheSnapshotIsGenerated` with `-race` |
+
+## Increment B
+
+Run with `-run 'ContextErrata|ErrataCrossVersionAgainstSource|EveryErratum'` on `pkg/registry` and `pkg/validator`.
+
+| Mutation | Killed by |
+|---|---|
+| each of the seven added entries removed, one at a time | `TestContextErrataOfTheReleaseUse` or `TestContextErrataOnlyOnThePublishedDefinition` |
+| the contexts compared with the extended list | `TestContextErrataOfTheReleaseUse` (normative-version on an element) |
+| no check of qualified contexts | `TestContextErrataOnlyOnThePublishedDefinition` |
+| the release ignored | `TestContextErrataOfTheReleaseUse` (bindingName, R4) |
+| only the number of contexts compared | `TestContextErrataOnlyOnThePublishedDefinition` |
+| the context's type not compared | `TestContextErrataOnlyOnThePublishedDefinition` |
+| the url not compared | `TestContextErrataOnlyOnThePublishedDefinition` |

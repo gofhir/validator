@@ -7,6 +7,8 @@ Accepted (2027-01-01), with the plan
 by which `Element` named no resource. Verified by:
 - `TestElementContextOnResources`, `TestElementContextInSliceConformance`, `TestElementContextWithRivalDefinitions`,
   `TestElementContextWithTheDefinitionSelected` (`pkg/validator/element_context_test.go`);
+- `TestContextErrataOfTheReleaseUse` (`pkg/validator/context_errata_test.go`),
+  `TestContextErrataOnlyOnThePublishedDefinition` and `TestErrataCrossVersionAgainstSource` (`pkg/registry/`);
 - `TestElementContextsWithWhateverLoadsFirst`, `TestElementNamesResourcesOnly`, `TestElementContextWithTheDefinitionGiven`,
   `TestElementContextWhileTheSnapshotIsGenerated` (with `-race`)
   (`pkg/extension/element_context_test.go`);
@@ -37,6 +39,11 @@ the three releases says `Element` leaves out a resource, and the HL7 validator a
    (contained, a Bundle entry) or checked for a slice's conformance has only its type's name.
 3. At a resource's root the ancestors and the interfaces come from that definition too, not from the first definition
    loaded of the type's name.
+
+4. R4 and R4B use three extensions of theirs on targets their definitions leave out: `structuredefinition-fhir-type`
+   on `ElementDefinition.type`, `structuredefinition-normative-version` on canonical resources and on elements, and,
+   in R4B, `elementdefinition-bindingName` on `OperationDefinition.parameter.binding`. Those contexts are added to the
+   published ones (ADR-004), never in place of them.
 
 ## Consequences
 

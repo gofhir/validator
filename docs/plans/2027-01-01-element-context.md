@@ -1,6 +1,6 @@
 # Extension context `Element` on a resource (#315), and three core contexts that leave out a target
 
-Status: **approved with its recommended answers; increment A implemented** ([ADR-018](../adr/ADR-018-element-context-on-resources.md)). The three adversarial rounds ended **without convergence**; the findings of the third are accepted and in this text, which nobody reviewed again (§8). Written against `8388dc5d`; HL7 validator 7.0.11, `-tx n/a`. The probes compared with HL7 are in [evidence/2027-01-01-element-context/](evidence/2027-01-01-element-context/).
+Status: **approved with its recommended answers; increments A and B implemented** ([ADR-018](../adr/ADR-018-element-context-on-resources.md)). The three adversarial rounds ended **without convergence**; the findings of the third are accepted and in this text, which nobody reviewed again (§8). Written against `8388dc5d`; HL7 validator 7.0.11, `-tx n/a`. The probes compared with HL7 are in [evidence/2027-01-01-element-context/](evidence/2027-01-01-element-context/).
 
 **Increment A (#315):** context `element: Element` also allows the root of a DomainResource. **Increment B:** three R4 and R4B definitions get the contexts that the release itself uses and they leave out. **Second commit of the same PR:** in this version it only adds contexts, with the mechanism of ADR-004, and shares A's measurement. Both were prototyped with `go build -overlay` before the implementation. "Run" below means those prototypes.
 
@@ -110,16 +110,18 @@ ADR (next free number): the meaning of `Element`, E3, by release; it replaces B-
 
 `make compare-baseline BASE=origin/main` differs in the same way, for each increment. [`same.py`](evidence/2027-01-01-element-context/same.py) checks its outputs against that prediction, line by line:
 
-    make compare-baseline BASE=origin/main; python3 -I docs/plans/evidence/2027-01-01-element-context/same.py [--increment A] <work directory>
+    work=$(mktemp -d)   # a new one each time
+    go run ./internal/tools/hl7diff same -baseline origin/main -heavy -work "$work"
+    python3 -I docs/plans/evidence/2027-01-01-element-context/same.py [--increment A] "$work"
 
 | Examples, packages | Error rows | Context rows (files): now | A | A and B |
 |---|---|---|---|---|
 | R4B, default | 15,207 | 14,747 (1,931) | 4,080 (777) | 28 (2) |
-| R4, only the R4 core | 26,352 | 26,223 (4,384) | 7,888 (789) | 3,167 (3) |
-| R4, default; with `uv.tools.r4#1.3.1` | 3,335; 3,317 | 3,190 (11); 3,188 (10) | = | = |
+| R4, only the R4 core | 26,360 | 26,223 (4,384) | 7,888 (789) | 3,167 (3) |
+| R4, default; with `uv.tools.r4#1.3.1` | 3,343; 3,325 | 3,190 (11); 3,188 (10) | = | = |
 | R5, default | 9,281 | 25 (10) | = | = |
 
-**Not measured whole:** with the prototypes, only R4B had ended, equal to the prediction. The table is the prediction; the script measures the implementation.
+**Measured whole on 2027-01-02**, with the implementation, on main after #325: the five configurations are equal to the prediction. The R4 rows are 8 more than in the approved plan, before and after this change: the errors #325 adds.
 
 - "Only the R4 core" is `-base-package hl7.fhir.r4.core#4.0.1,hl7.terminology.r4#7.0.1`. The others use the default packages: `uv.extensions.r4#5.2.0` or `.r5#5.2.0`, and `hl7.terminology` 7.0.1; Tools adds its own dependencies.
 - In R4B, files with any error go from 1,960 to 972 with A and to 205 with B. The 28 rows left are `valueset-concept-comments`, which no edition allows on `CodeSystem.concept`.
