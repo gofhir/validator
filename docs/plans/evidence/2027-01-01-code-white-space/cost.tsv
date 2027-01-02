@@ -1,0 +1,7 @@
+case	median before (ns/op)	median after (ns/op)	change	allocs before	allocs after
+Patient	104782	103817	-0.9%	1582	1582
+Bundle of 16,000 entries	930228438	935081364	+0.5%	13935666	13935663
+CodeSystem of 20,000 concepts	4766804104	4787418709	+0.4%	4797625	4797621
+text of 900,000 bytes, no irregular white space (ValidateSinglePrimitive)	5341916	5802964	+8.6%	0	0
+text of 900,000 bytes with line feeds (ValidateSinglePrimitive)	5519685	5498119	-0.4%	0	0
+short code (ValidateSinglePrimitive)	226	236	+4.2%	0	0

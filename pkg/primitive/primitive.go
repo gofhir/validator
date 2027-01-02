@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/gofhir/validator/v2/internal/defcache"
@@ -29,6 +30,7 @@ const (
 	typeUnsignedInt = "unsignedInt"
 	typeDecimal     = "decimal"
 	typeString      = "string"
+	typeCode        = "code"
 	typeMarkdown    = "markdown"
 )
 
@@ -507,8 +509,7 @@ func (v *Validator) validatePrimitiveValue(
 		strVal, ok := value.(string)
 		// A coerced value was not written as a string: its text has no characters or length to judge.
 		if ok && v.validateStringFormat(strVal, typeName, fhirPath, result) && !coerced {
-			v.validateCharacters(strVal, typeName, fhirPath, result)
-			v.validateLength(strVal, typeName, fhirPath, result)
+			v.validateText(strVal, typeName, fhirPath, result)
 		}
 	}
 
@@ -633,8 +634,8 @@ func jsonTypeName(t jsonType) string {
 }
 
 // validateStringFormat validates a value's text against what the SD of its type asks: the regex
-// pattern and, for dates, times and base64, what the regex does not check. A value gets one format error. It
-// reports whether the text is valid.
+// pattern and, for dates, times and base64, what the regex does not check. A value gets one format error, from here
+// or, if its format is right here, from validateWhiteSpace. It reports whether the text is valid.
 func (v *Validator) validateStringFormat(value, typeName, fhirPath string, result *issue.Result) bool {
 	format := v.formatOfType(typeName)
 
@@ -642,11 +643,74 @@ func (v *Validator) validateStringFormat(value, typeName, fhirPath string, resul
 	if (format.regex == nil || format.regex.MatchString(value)) && format.temporal.accepts(value) && format.padding.accepts(value) {
 		return true
 	}
+	addFormatError(value, typeName, fhirPath, result)
+	return false
+}
+
+// addFormatError reports that value does not have the format of its type.
+func addFormatError(value, typeName, fhirPath string, result *issue.Result) {
 	result.AddErrorWithID(
 		issue.DiagTypeInvalidFormat,
 		map[string]any{"value": truncateValue(value), "type": typeName},
 		fhirPath,
 	)
+}
+
+// validateText judges a text whose format is right by the rules its regex does not hold: the white space of a code,
+// the control characters of a string and the length. It returns false only if it added an error.
+func (v *Validator) validateText(value, typeName, fhirPath string, result *issue.Result) bool {
+	// The control characters are not reported beside the error of the white space, which may be the same character.
+	characters := v.validateWhiteSpace(value, typeName, fhirPath, result) &&
+		v.validateCharacters(value, typeName, fhirPath, result)
+	return v.validateLength(value, typeName, fhirPath, result) && characters
+}
+
+// validateWhiteSpace reports a value of code, or of a type that derives from it, that is empty or has white space
+// other than single spaces between other characters (datatypes.html#code, ADR-013), with the error of its format. It
+// returns false if it added it. Only a text that a code could not have asks for the ancestry of the type.
+func (v *Validator) validateWhiteSpace(value, typeName, fhirPath string, result *issue.Result) bool {
+	if singleSpaced(value) || !v.isCode(typeName) {
+		return true
+	}
+	addFormatError(value, typeName, fhirPath, result)
+	return false
+}
+
+// singleSpaced reports whether text has at least one character and no white space, the Unicode property White_Space,
+// but single spaces (U+0020) between characters that are not.
+func singleSpaced(text string) bool {
+	spaceAllowed := false // the character before is one that is not white space
+	for i := 0; i < len(text); i++ {
+		switch c := text[i]; {
+		case c >= utf8.RuneSelf:
+			r, size := utf8.DecodeRuneInString(text[i:])
+			if unicode.IsSpace(r) {
+				return false
+			}
+			i += size - 1
+			spaceAllowed = true
+		case c == ' ':
+			if !spaceAllowed {
+				return false
+			}
+			spaceAllowed = false
+		case c >= '\t' && c <= '\r': // tab, LF, VT, FF and CR
+			return false
+		default:
+			spaceAllowed = true
+		}
+	}
+	return spaceAllowed
+}
+
+// isCode reports whether the type is the primitive code or derives from it. The name alone could be that of a logical
+// model.
+func (v *Validator) isCode(typeName string) bool {
+	for sd := range v.ancestry(typeName) {
+		if sd.Kind == registry.KindPrimitiveType && sd.Type == typeCode {
+			return true
+		}
+	}
 	return false
 }
 
@@ -823,12 +887,17 @@ func isInlineContainer(typ string, snapshot *registry.Snapshot) bool {
 	return true
 }
 
-// truncateValue truncates a value for display in error messages.
+// truncateValue truncates a value for display in error messages: over 50 bytes, to the characters that fit whole in
+// the first 47.
 func truncateValue(value string) string {
-	if len(value) > 50 {
-		return value[:47] + "..."
+	if len(value) <= 50 {
+		return value
 	}
-	return value
+	end := 47
+	for end > 0 && !utf8.RuneStart(value[end]) {
+		end--
+	}
+	return value[:end] + "..."
 }
 
 // ValidateSinglePrimitive validates a single primitive value against its expected FHIR type.
@@ -861,9 +930,7 @@ func (v *Validator) ValidateSinglePrimitive(value any, typeName, fhirPath string
 		if !v.validateStringFormat(strVal, typeName, fhirPath, result) {
 			return false
 		}
-		// Both are evaluated: a text can have control characters and be too long.
-		characters := v.validateCharacters(strVal, typeName, fhirPath, result)
-		return v.validateLength(strVal, typeName, fhirPath, result) && characters
+		return v.validateText(strVal, typeName, fhirPath, result)
 	}
 
 	// For numeric types, validate regex

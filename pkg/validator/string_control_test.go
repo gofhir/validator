@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"unicode"
 
 	"github.com/gofhir/validator/v2/pkg/issue"
 )
@@ -88,12 +89,12 @@ func TestControlCharactersOneByOne(t *testing.T) {
 				// An id admits none of these (datatypes.html#id): only its format error.
 				check(c, ctlExtension("valueId", text), slFormatAt(value+"Id"))
 
-				// The format of code admits some of them. Accepting them is the known false acceptance of the plan
-				// (#325), not conformance: R4 and R4B admit tab, LF, FF and CR by their regex, and the three
-				// U+000B, because RE2's \s has no U+000B.
+				// A code has no white space but single spaces (datatypes.html#code, ADR-013): with another white space
+				// character, U+0085 and U+2028 among them, it has the format error and no warning. Until #325 the
+				// regex alone judged it, and some of these were accepted.
 				var code []string
 				switch {
-				case version == "5.0.0" && (c == '\t' || c == '\n' || c == '\f' || c == '\r'):
+				case c != ' ' && unicode.IsSpace(c):
 					code = []string{slFormatAt(value + "Code")}
 				case reported:
 					code = []string{ctlString(value + "Code")}

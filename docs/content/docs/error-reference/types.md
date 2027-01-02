@@ -197,7 +197,7 @@ FHIR id values must match the regex `[A-Za-z0-9\-\.]{1,64}`.
 
 ### TYPE_INVALID_CODE
 
-FHIR code values must match the regex `[^\s]+(\s[^\s]+)*`. They cannot have leading or trailing whitespace, and cannot contain consecutive whitespace characters.
+A `code`, or a value of a type that derives from it, has at least one character, no leading or trailing white space, and no white space other than single spaces in its contents ([datatypes, code](https://hl7.org/fhir/R4/datatypes.html#code)). White space is the Unicode property `White_Space`: tab, line feed, carriage return, form feed, U+000B, U+0085, the no-break space (U+00A0), U+2028 and the other Unicode spaces. U+200B and U+FEFF are not white space. A value that breaks the rule is reported as `TYPE_INVALID_FORMAT`, once; it has no `TYPE_STRING_CONTROL_CHARACTER` warning, and its length is still checked. The published regex of `code` is applied too.
 
 ### TYPE_INVALID_BASE64
 
@@ -285,7 +285,7 @@ A text has more characters than its primitive type allows. Strings SHALL NOT exc
 
 The unit is characters, counted as Unicode code points, not bytes or UTF-16 units: an emoji is one character. The HL7 validator (7.0.11) counts UTF-16 units and checks only `string`.
 
-Only a value written as a JSON string is judged, and only after its format: a value of the wrong format gets that error alone. An `id` over 64 characters is such a case. The `maxLength` that a profile declares on an element is not checked.
+Only a value written as a JSON string is judged, and only after its format: a value that does not match the regex of its type gets that error alone. An `id` over 64 characters is such a case. A `code` with white space it may not have gets both errors only if it also matches the published regex of its type and is over the limit; one that the regex rejects gets the format error alone. The `maxLength` that a profile declares on an element is not checked.
 
 ---
 

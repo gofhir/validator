@@ -229,12 +229,14 @@ func TestStringLengthMessage(t *testing.T) {
 	}
 }
 
-// The tab is admitted by the format of code in R4 and R4B, so those are too long; R5's format rejects it.
+// A code with a tab is wrong in the three versions. In R4 and R4B the regex of code admits the tab, so its
+// length is judged too, and both errors come out; R5's regex rejects it, and that is the only error (ADR-013).
 func TestStringLengthOfACodeWithATab(t *testing.T) {
 	const path = "Patient.extension[0].valueCode"
 	body := slPatient(`"extension":[{"url":"http://example.org/e","valueCode":"a\t` + slA(slMax-1) + `"}]`)
-	for version, want := range map[string]string{"4.0.1": slAt(path), "4.3.0": slAt(path), "5.0.0": slFormatAt(path)} {
-		if got := slErrors(t, crValidator(t, version), body); !slices.Equal(got, []string{want}) {
+	both := []string{slFormatAt(path), slAt(path)}
+	for version, want := range map[string][]string{"4.0.1": both, "4.3.0": both, "5.0.0": {slFormatAt(path)}} {
+		if got := slErrors(t, crValidator(t, version), body); !slices.Equal(got, want) {
 			t.Errorf("%s: %.300q, want %q", version, got, want)
 		}
 	}

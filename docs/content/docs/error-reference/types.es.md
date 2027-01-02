@@ -197,7 +197,7 @@ Los valores id de FHIR deben coincidir con la regex `[A-Za-z0-9\-\.]{1,64}`.
 
 ### TYPE_INVALID_CODE
 
-Los valores code de FHIR deben coincidir con la regex `[^\s]+(\s[^\s]+)*`. No pueden tener espacios en blanco al inicio o al final, y no pueden contener caracteres de espacio en blanco consecutivos.
+Un `code`, o un valor de un tipo que deriva de él, tiene al menos un carácter, no tiene espacios en blanco al inicio ni al final, y en su contenido no hay otro espacio en blanco que espacios simples ([datatypes, code](https://hl7.org/fhir/R4/datatypes.html#code)). Espacio en blanco es la propiedad Unicode `White_Space`: tabulación, salto de línea, retorno de carro, salto de página, U+000B, U+0085, el espacio de no separación (U+00A0), U+2028 y los demás espacios Unicode. U+200B y U+FEFF no son espacios en blanco. Un valor que incumple la regla se informa como `TYPE_INVALID_FORMAT`, una vez; no recibe la advertencia `TYPE_STRING_CONTROL_CHARACTER`, y su largo se revisa igual. La regex publicada de `code` también se aplica.
 
 ### TYPE_INVALID_BASE64
 
@@ -285,7 +285,7 @@ Un texto tiene más caracteres de los que admite su tipo primitivo. Una cadena N
 
 La unidad es el carácter, contado como punto de código Unicode, no bytes ni unidades UTF-16: un emoji es un carácter. El validador de HL7 (7.0.11) cuenta unidades UTF-16 y solo revisa `string`.
 
-Solo se juzga un valor escrito como cadena JSON, y solo después de su formato: un valor con formato incorrecto recibe únicamente ese error. Es el caso de un `id` de más de 64 caracteres. El `maxLength` que un perfil declara en un elemento no se revisa.
+Solo se juzga un valor escrito como cadena JSON, y solo después de su formato: un valor que no cumple la regex de su tipo recibe únicamente ese error. Es el caso de un `id` de más de 64 caracteres. Un `code` con espacios en blanco que no puede tener recibe los dos errores solo si además cumple la regex publicada de su tipo y supera el límite; uno que la regex rechaza recibe únicamente el error de formato. El `maxLength` que un perfil declara en un elemento no se revisa.
 
 ---
 
