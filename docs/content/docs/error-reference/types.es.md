@@ -421,3 +421,26 @@ Attachment.hash no es el SHA-1 de los bytes del `data` incluido, escrito en base
 ### TYPE_ATTACHMENT_HASH_NOT_CHECKED
 
 La plataforma no permite SHA-1, el algoritmo que FHIR define para `Attachment.hash`, así que un hash de 20 bytes, el largo de un SHA-1, no se comparó con los datos. Uno de otro largo sigue siendo un `TYPE_ATTACHMENT_HASH_MISMATCH`. Ocurre cuando el programa corre en el modo FIPS 140 exclusivo de Go (`GODEBUG=fips140=only`). El recurso no está mal por eso; para comprobar el hash, valídalo sin ese modo.
+
+## URI absolutas
+
+| MessageID | Severidad | Code | Mensaje |
+|---|---|---|---|
+| `VALUESET_SYSTEM_NOT_ABSOLUTE` | error | `invalid` | the system '{system}' is not an absolute URI |
+| `CANONICAL_URL_NOT_ABSOLUTE` | error | `invalid` | the url '{url}' is not an absolute URI |
+
+Una URI absoluta empieza con un esquema y `:` (RFC 3986), como `http://…` o `urn:uuid:…`.
+
+- `VALUESET_SYSTEM_NOT_ABSOLUTE`: el `system` de un `ValueSet.compose.include` o `exclude`, o de un `expansion.contains`, es relativo, como `CodeSystem/c1` o `#c1`. Un sistema de códigos contenido se nombra por su `url`, no por un fragmento.
+- `CANONICAL_URL_NOT_ABSOLUTE`: el `url` de un recurso canónico, o de un `Contract`, `Composition` (R5) o `ResearchStudy` (R5), es relativo.
+
+**Corrección:**
+
+```json
+{
+  "resourceType": "ValueSet",
+  "url": "http://example.org/fhir/ValueSet/a",
+  "status": "active",
+  "compose": { "include": [ { "system": "http://example.org/fhir/CodeSystem/c1" } ] }
+}
+```

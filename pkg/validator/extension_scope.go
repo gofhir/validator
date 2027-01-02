@@ -14,10 +14,12 @@ import (
 
 type extensionScopeKey struct{}
 
-// extensionScope is the set of instances whose extensions one validation has checked.
+// extensionScope is the set of instances whose extensions one validation has checked, and of those whose resources
+// it has judged by the rules of a resource.
 type extensionScope struct {
 	mu      sync.Mutex
 	checked map[uintptr]bool
+	ruled   map[uintptr]bool
 }
 
 // withExtensionScope returns a context in which an instance's extensions are checked once, however
@@ -25,12 +27,22 @@ type extensionScope struct {
 // check whose issues are discarded (a slice's conformance check) needs a scope of its own, so that
 // it checks the extensions of the value it decides on.
 func withExtensionScope(ctx context.Context) context.Context {
-	return context.WithValue(ctx, extensionScopeKey{}, &extensionScope{checked: map[uintptr]bool{}})
+	return context.WithValue(ctx, extensionScopeKey{}, &extensionScope{checked: map[uintptr]bool{}, ruled: map[uintptr]bool{}})
 }
 
 // firstExtensionCheck reports whether the extensions of data have not been checked yet in the
 // context's scope, and records that they now are. Without a scope, they are always checked.
 func firstExtensionCheck(ctx context.Context, data map[string]any) bool {
+	return firstInScope(ctx, data, func(s *extensionScope) map[uintptr]bool { return s.checked })
+}
+
+// firstResourceRules is firstExtensionCheck for the rules of a resource and of those it holds (typerules), which
+// depend on no profile either.
+func firstResourceRules(ctx context.Context, data map[string]any) bool {
+	return firstInScope(ctx, data, func(s *extensionScope) map[uintptr]bool { return s.ruled })
+}
+
+func firstInScope(ctx context.Context, data map[string]any, set func(*extensionScope) map[uintptr]bool) bool {
 	scope, _ := ctx.Value(extensionScopeKey{}).(*extensionScope)
 	if scope == nil {
 		return true
@@ -38,10 +50,11 @@ func firstExtensionCheck(ctx context.Context, data map[string]any) bool {
 	key := reflect.ValueOf(data).Pointer()
 	scope.mu.Lock()
 	defer scope.mu.Unlock()
-	if scope.checked[key] {
+	seen := set(scope)
+	if seen[key] {
 		return false
 	}
-	scope.checked[key] = true
+	seen[key] = true
 	return true
 }
 

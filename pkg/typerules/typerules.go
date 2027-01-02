@@ -1,6 +1,8 @@
 // Package typerules comprueba las reglas de un tipo de dato que ninguna definición lleva en forma calculable:
 // salen del texto de la especificación, cada una justificada por un ADR (docs/adr/ADR-007).
 //
+// Also the rules of a resource that depend on no profile (resource.go, ADR-015).
+//
 // Un solo recorrido por los valores de la instancia (modelado sobre el de binding: los hijos `_x` de
 // un primitivo, la definición propia de una extensión, las capas de un valor) aplica una tabla de
 // reglas por tipo. La primera: Identifier.system debe ser una referencia absoluta.
@@ -84,7 +86,7 @@ func (v *Validator) ValidateDataContext(ctx context.Context, data map[string]any
 	if resourceType == "" {
 		return
 	}
-	r := &run{v: v, result: result}
+	r := &run{v: v, result: result, resourceRulesWanted: judgesResourceRules(ctx)}
 	r.steps = r.stack[:0]
 	r.resource(ctx, data, sd, resourceType)
 	if !r.holdsResource {
@@ -105,9 +107,11 @@ type run struct {
 	seen          seenSet
 	result        *issue.Result
 	holdsResource bool // un elemento que contiene recursos tuvo un valor en el recorrido
-	root          string
-	steps         []segment
-	stack         [8]segment // lugar para los primeros pasos, así un recorrido poco profundo no asigna memoria
+	// resourceRulesWanted tells whether this walk judges the rules of each resource (WithResourceRules).
+	resourceRulesWanted bool
+	root                string
+	steps               []segment
+	stack               [8]segment // lugar para los primeros pasos, así un recorrido poco profundo no asigna memoria
 }
 
 // segment es un paso de una ruta: una propiedad y, para un ítem, su índice (-1 si no tiene).
@@ -140,6 +144,9 @@ func (r *run) path() string {
 
 func (r *run) resource(ctx context.Context, data map[string]any, sd *registry.StructureDefinition, fhirPath string) {
 	r.root, r.steps = fhirPath, r.steps[:0]
+	if r.resourceRulesWanted {
+		r.resourceRules(data, sd)
+	}
 	if root := sd.Tree().Root(); root != nil {
 		r.walk(ctx, registry.ResourceOwner(data), sd, root, "", registry.PrimitiveValue{}, data, nil)
 	}
