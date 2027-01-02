@@ -1,0 +1,19 @@
+n	mutation	package	tests (go test -overlay -failfast -run)	result
+1	only ASCII white space	./pkg/primitive	TestCodeWhiteSpace(ByAncestry|OfASinglePrimitive)	killed
+2	only tab	./pkg/validator	TestCodeWhiteSpaceOneByOne	killed
+3	U+000B left out	./pkg/primitive	TestCodeWhiteSpaceOfASinglePrimitive	killed
+4	U+001C to U+001F taken as white space	./pkg/primitive	TestCodeWhiteSpaceOfASinglePrimitive	killed
+5	two spaces accepted	./pkg/primitive	TestCodeWhiteSpaceAndTheRegex	killed
+6	the start not checked	./pkg/primitive	TestCodeWhiteSpaceAndTheRegex	killed (survived TestCodeWhiteSpaceOneByOne: the published regex already refuses a space at an end; killed once the regex-less and laxer-regex cases were added)
+7	the end not checked	./pkg/primitive	TestCodeWhiteSpaceAndTheRegex	killed (survived TestCodeWhiteSpaceOneByOne: the published regex already refuses a space at an end; killed once the regex-less and laxer-regex cases were added)
+8	a value of only white space accepted	./pkg/validator	TestCodeWhiteSpaceOneByOne	killed
+9	the empty string accepted	./pkg/primitive	TestCodeWhiteSpaceAndTheRegex	killed
+10	applied to string	./pkg/primitive	TestCodeWhiteSpaceByAncestry	killed
+11	derived types skipped	./pkg/primitive	TestCodeWhiteSpaceByAncestry	killed
+12	the name without the kind	./pkg/primitive	TestCodeWhiteSpaceByAncestry	killed
+13	the answer cached	./pkg/primitive	TestCodeWhiteSpaceFollowsTheBase	killed
+14	the regex no longer applied to a code	./pkg/primitive	TestCodeWhiteSpaceAndTheRegex	killed
+15	the length no longer judged	./pkg/primitive	TestCodeWhiteSpaceOfASinglePrimitive	killed
+16	the control character warning beside the error	./pkg/primitive	TestCodeWhiteSpaceOfASinglePrimitive	killed
+17	only in R4	./pkg/validator	TestCodeWhiteSpaceOneByOne	killed
+18	the coercion guard removed	./pkg/primitive	TestCodeWhiteSpaceOfACoercedValue	killed

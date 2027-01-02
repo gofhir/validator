@@ -29,7 +29,7 @@ check:
 	go vet ./...
 	$(LINT) run
 	go test -race -short ./...
-	go test -run DoesNotAllocate ./internal/objectkeys
+	go test -run DoesNotAllocate ./internal/objectkeys ./pkg/primitive
 
 # compare-baseline exige que ningún resultado cambie respecto de BASE: corpusrun de la base y del
 # árbol de trabajo sobre todo el manifiesto de hl7diff, las mismas líneas (hl7diff same).
