@@ -73,7 +73,7 @@ var contextExtensions = [][]byte{
 
 // An extension is used only on a target its context of use names (defining-extensions.html#context):
 // an element context names the element the target instantiates, its type or one of the type's
-// ancestors, or its path through data types; an extension context names the extension that holds
+// ancestors, or its path through data types, and Element a DomainResource too; an extension context names the extension that holds
 // it; and every context invariant holds on the target.
 func TestExtensionContextOfUse(t *testing.T) {
 	v := profileValidator(t)
@@ -92,7 +92,7 @@ func TestExtensionContextOfUse(t *testing.T) {
 		{"a data type's element elsewhere", onName("given"), []string{"EXTENSION_INVALID_CONTEXT @ Patient.name[0]"}},
 		{"a primitive type", onGiven("string"), nil},
 		{"Element on an element", onName("element"), nil},
-		{"Element on a resource's root (B-D2)", onRoot("element"), []string{"EXTENSION_INVALID_CONTEXT @ Patient"}},
+		{"Element on a DomainResource's root (ADR-018)", onRoot("element"), nil},
 		{"an ancestor of the resource's type", onRoot("domainresource"), nil},
 		{"an ancestor of the resource's type on an element", onName("domainresource"), []string{"EXTENSION_INVALID_CONTEXT @ Patient.name[0]"}},
 		{"the element an element is based on", `"text":{"status":"generated","div":"<div xmlns=\"http://www.w3.org/1999/xhtml\">x</div>","extension":[` + ext("text") + `]}`, nil},

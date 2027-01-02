@@ -590,15 +590,13 @@ func (r *Registry) fhirRank(sd *StructureDefinition) int {
 // buildTypeClassificationCaches pre-computes type classifications for O(1) lookups.
 // Called once after loading all packages.
 func (r *Registry) buildTypeClassificationCaches() {
-	domainResourceURL := "http://hl7.org/fhir/StructureDefinition/DomainResource"
-
 	for typeName, sd := range r.byType {
 		if sd.Kind != KindResource {
 			continue
 		}
 
 		// Check if DomainResource (inherits from DomainResource)
-		if r.inheritsFromUnlocked(sd, domainResourceURL) {
+		if r.inheritsFromUnlocked(sd, DomainResourceURL) {
 			r.domainResources[typeName] = true
 		}
 	}
@@ -978,6 +976,9 @@ func (r *Registry) derives(typeName string, is func(*StructureDefinition) bool) 
 	}
 	return false
 }
+
+// DomainResourceURL is the canonical URL of DomainResource.
+const DomainResourceURL = "http://hl7.org/fhir/StructureDefinition/DomainResource"
 
 // GetElementDefinition returns the ElementDefinition for a given path.
 // The path should be in the format "ResourceType.element.subelement".

@@ -23,7 +23,8 @@ func TestAncestorsOfABaseCycle(t *testing.T) {
 	if err := r.LoadFromPackages([]*loader.Package{{Name: "cycle", Version: "1.0.0", Resources: resources}}); err != nil {
 		t.Fatal(err)
 	}
-	if got, want := (&Validator{registry: r}).typeAndAncestors("P"), []string{"P", "A", "B"}; !slices.Equal(got, want) {
+	got, _ := (&Validator{registry: r}).definitionAndAncestors(r.GetByType("P"))
+	if want := []string{"P", "A", "B"}; !slices.Equal(got, want) {
 		t.Errorf("ancestors = %v, want %v", got, want)
 	}
 }

@@ -702,6 +702,7 @@ func (v *Validator) Validate(ctx context.Context, resource []byte, opts ...Valid
 	written := resource
 	var locate, express func(i int, path string) string
 	ctx, resource, locate, express = v.normalize(ctx, data, resource, coreSD, result, result.Issues[:nDuplicates])
+	ctx = withTypeDefinition(ctx, coreSD)
 
 	// Extract meta.profile if present
 	metaProfiles := extractMetaProfiles(data)

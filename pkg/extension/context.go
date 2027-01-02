@@ -23,7 +23,10 @@ import (
 //     instantiates and the element that one is based on (base.path), the element a contentReference
 //     points to, the root of its type and of each of the type's ancestors, and its path from the
 //     resource through the data types it is in (Patient.name.given), which the extensions packages
-//     write for elements of data types (decisions B-D2 to B-D5);
+//     write for elements of data types (decisions B-D3 to B-D5);
+//   - Element also names a resource that derives from DomainResource ("By convention, and for legacy
+//     reasons, a type of element and a expression of "Element" means that the extension can appear on
+//     any element and also on any DomainResource", ADR-018);
 //   - an extension context is the url of the extension that holds it, or url#code for a
 //     sub-extension of a complex extension;
 //   - a fhirpath context selects the target: it is one of the nodes the expression returns,
@@ -125,7 +128,7 @@ type place struct {
 // checkContexts checks the context of use of every extension in resource, an instance of sd, its
 // type's definition (nil checks none), and in the resources it holds, resource being where in says.
 func (v *Validator) checkContexts(ctx context.Context, sd *registry.StructureDefinition, resource map[string]any, location string, in place, result *issue.Result) {
-	if sd == nil || sd.Snapshot == nil {
+	if sd == nil {
 		return
 	}
 	t, ok := v.rootTarget(ctx, sd, resource, location, in)
@@ -172,9 +175,9 @@ func (v *Validator) ValidateDatatypeContexts(ctx context.Context, d Data, at Dat
 		return
 	}
 	rt, _ := d.Resource[resourceTypeKey].(string)
-	base := v.registry.GetByType(rt)
+	base, _, _ := v.registry.RootResourceDefinition(rt)
 	root := profile.Tree().Root()
-	if base == nil || base.Snapshot == nil || root == nil {
+	if base == nil || root == nil {
 		return
 	}
 	in := place{root: ScopeRoot{Raw: d.Raw, Bundle: d.Bundle, Outer: d.Outer, Exact: d.Exact}, exact: d.Exact}
@@ -317,7 +320,7 @@ func (v *Validator) walkLayer(ctx context.Context, t target, layer registry.Laye
 func (v *Validator) checkHeld(ctx context.Context, t target, child *registry.ElementNode, cv elementvalues.Value, res map[string]any, result *issue.Result) {
 	location := elementvalues.ItemPath(child, cv, t.location)
 	rt, _ := res[resourceTypeKey].(string)
-	sd, _ := v.registry.ResourceDefinition(rt)
+	sd, _, _ := v.registry.RootResourceDefinition(rt)
 	if t.scope == nil {
 		v.checkContexts(ctx, sd, res, location, place{exact: t.exact}, result)
 		return
@@ -484,6 +487,9 @@ func undecided(ctx context.Context, err error, expression string, t target, resu
 // resource it holds takes its container as %rootResource (fhirpath.html#variables).
 const containedBase = "DomainResource.contained"
 
+// elementName is the context that names every element, and every DomainResource (ADR-018).
+const elementName = "Element"
+
 // extensionType is the type of an extension.
 const extensionType = "Extension"
 
@@ -542,27 +548,39 @@ func (v *Validator) targetNames(t target) []string {
 			typed = ref
 		}
 	}
+	// A resource's root element is its type, which the definition walked defines: a lookup by the
+	// type's name would give whichever definition of that name was loaded first.
 	code := v.valueTypeOf(typed, t.typeCode)
-	if code == "" && typed.Parent == nil {
-		code = t.sd.Type // a resource's root element is its type
+	root := code == "" && typed.Parent == nil
+	var sd *registry.StructureDefinition
+	if root {
+		sd = t.sd
+	} else {
+		sd = v.registry.GetByType(code)
 	}
-	for _, ancestor := range v.typeAndAncestors(code) {
+	ancestors, domainResource := v.definitionAndAncestors(sd)
+	for _, ancestor := range ancestors {
 		add(ancestor)
 	}
 	// A resource is also named by the interfaces its type implements (CanonicalResource).
-	for _, iface := range v.registry.Interfaces(v.registry.GetByType(code)) {
+	for _, iface := range v.registry.Interfaces(sd) {
 		add(iface)
+	}
+	// Element also names a resource that derives from DomainResource; last, as it is no ancestor of it.
+	if root && domainResource && sd.Kind == registry.KindResource {
+		add(elementName)
 	}
 	return names
 }
 
-// typeAndAncestors are a type and the types it derives from, through baseDefinition: Patient,
-// DomainResource, Resource.
-func (v *Validator) typeAndAncestors(code string) []string {
-	var out []string
+// definitionAndAncestors are the type sd defines and the types it derives from, through
+// baseDefinition, a canonical: Patient, DomainResource, Resource. It also reports whether one of those
+// definitions is DomainResource's.
+func (v *Validator) definitionAndAncestors(sd *registry.StructureDefinition) (out []string, domainResource bool) {
 	seen := map[*registry.StructureDefinition]bool{} // una cadena de bases en ciclo termina
-	for sd := v.registry.GetByType(code); sd != nil && !seen[sd]; {
+	for sd != nil && !seen[sd] {
 		seen[sd] = true
+		domainResource = domainResource || sd.URL == registry.DomainResourceURL
 		if root := sd.Tree().Root(); root != nil {
 			out = append(out, root.Def.ID)
 		}
@@ -572,7 +590,7 @@ func (v *Validator) typeAndAncestors(code string) []string {
 		base, _ := v.registry.ResolveCanonical(sd.BaseDefinition)
 		sd = base
 	}
-	return out
+	return out, domainResource
 }
 
 // valueTypeOf is the type of a value of node: typeCode, or else the element's only type.

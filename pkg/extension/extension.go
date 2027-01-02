@@ -97,8 +97,12 @@ func (v *Validator) checkResourceContexts(ctx context.Context, d Data, resourceT
 		container := v.fhirpath.Scope(ctx, ScopeRoot{Resource: d.Container, Bundle: d.Bundle, Outer: d.Outer, Exact: d.Exact})
 		in = place{local: d.At, parent: container, contained: true, exact: d.Exact}
 	}
-	rt, _ := d.Resource[resourceTypeKey].(string)
-	v.checkContexts(ctx, v.registry.GetByType(rt), d.Resource, resourceType, in, result)
+	sd := d.Definition
+	if sd == nil {
+		rt, _ := d.Resource[resourceTypeKey].(string)
+		sd, _, _ = v.registry.RootResourceDefinition(rt)
+	}
+	v.checkContexts(ctx, sd, d.Resource, resourceType, in, result)
 }
 
 // ValidateData validates all extensions in a pre-parsed FHIR resource.
@@ -113,6 +117,10 @@ func (v *Validator) ValidateData(ctx context.Context, resource map[string]any, s
 type Data struct {
 	// Resource is the resource, as parsed.
 	Resource map[string]any
+	// Definition is the definition of Resource's type the validation selected, whatever profiles
+	// Resource is validated against: the contexts of use at Resource's root are checked with it.
+	// Nil selects it by the resource's type (registry.Registry.RootResourceDefinition).
+	Definition *registry.StructureDefinition
 	// Exact returns an object of Resource (or of Bundle or Container) decoded with its numbers as the
 	// JSON spells them (json.Decoder.UseNumber), or nil when it has none: the FHIRPath expressions
 	// of contexts of use read it, so that a decimal keeps its precision (1.50 is not 1.5,
