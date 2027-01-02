@@ -216,6 +216,12 @@ const (
 	DiagTypeAttachmentHashNotChecked    DiagnosticID = "TYPE_ATTACHMENT_HASH_NOT_CHECKED"
 )
 
+// Diagnostic IDs for the URIs the specification requires to be absolute (ADR-015).
+const (
+	DiagValueSetSystemNotAbsolute DiagnosticID = "VALUESET_SYSTEM_NOT_ABSOLUTE"
+	DiagCanonicalURLNotAbsolute   DiagnosticID = "CANONICAL_URL_NOT_ABSOLUTE"
+)
+
 // Diagnostic IDs for primitive type validation (M3).
 const (
 	DiagTypeInvalidBoolean     DiagnosticID = "TYPE_INVALID_BOOLEAN"
@@ -852,6 +858,19 @@ var diagnosticTemplates = map[DiagnosticID]DiagnosticTemplate{
 		Severity: SeverityError,
 		Code:     CodeCodeInvalid,
 		Template: "Identifier.system must be an absolute reference, not a local reference",
+	},
+	// The system of a ValueSet's include, exclude and expansion, and the url of a canonical resource, are
+	// absolute URIs (ADR-015). HL7: VALUESET_INCLUDE_SYSTEM_ABSOLUTE(_FRAG) and
+	// TYPE_SPECIFIC_CHECKS_CANONICAL_ABSOLUTE(_CONTAINED), errors of code invalid.
+	DiagValueSetSystemNotAbsolute: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "the system '{system}' is not an absolute URI{hint}",
+	},
+	DiagCanonicalURLNotAbsolute: {
+		Severity: SeverityError,
+		Code:     CodeInvalid,
+		Template: "the url '{url}' is not an absolute URI",
 	},
 	// The size and hash of an Attachment against its inline data (ADR-009), reported at the Attachment with
 	// the code HL7 uses: structure.

@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/gofhir/validator/v2/internal/bundleref"
+	"github.com/gofhir/validator/v2/internal/uri"
 	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/registry"
 )
@@ -87,18 +88,6 @@ func (v *Validator) isConditional(requestURL string) bool {
 
 // isAbsolute reports whether s starts with a scheme (RFC 3986 §3.1), ":" and something more.
 func isAbsolute(s string) bool {
-	colon := strings.IndexByte(s, ':')
-	if colon < 1 || colon == len(s)-1 {
-		return false
-	}
-	for i := 0; i < colon; i++ {
-		c := s[i]
-		switch {
-		case 'a' <= c && c <= 'z' || 'A' <= c && c <= 'Z':
-		case i > 0 && ('0' <= c && c <= '9' || c == '+' || c == '-' || c == '.'):
-		default:
-			return false
-		}
-	}
-	return true
+	_, rest, ok := uri.Scheme(s)
+	return ok && rest != ""
 }

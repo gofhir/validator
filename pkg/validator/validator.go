@@ -1006,6 +1006,9 @@ func (v *Validator) typeRulesPhase(ctx context.Context, data map[string]any, sd 
 			}
 		}
 	}
+	// Said either way: the context of a conformance check comes from the walk that reaches it, which may be one
+	// that does not judge them.
+	ctx = typerules.WithResourceRules(ctx, firstResourceRules(ctx, data))
 	v.typeRules.ValidateDataContext(ctx, data, sd, result)
 }
 

@@ -449,6 +449,28 @@
       ]
     },
     {
+      "name": "valueset-system-absolute",
+      "rule": "equal",
+      "gofhir": [
+        "VALUESET_SYSTEM_NOT_ABSOLUTE"
+      ],
+      "hl7": [
+        "VALUESET_INCLUDE_SYSTEM_ABSOLUTE",
+        "VALUESET_INCLUDE_SYSTEM_ABSOLUTE_FRAG"
+      ]
+    },
+    {
+      "name": "canonical-url-absolute",
+      "rule": "equal",
+      "gofhir": [
+        "CANONICAL_URL_NOT_ABSOLUTE"
+      ],
+      "hl7": [
+        "TYPE_SPECIFIC_CHECKS_CANONICAL_ABSOLUTE",
+        "TYPE_SPECIFIC_CHECKS_CANONICAL_CONTAINED"
+      ]
+    },
+    {
       "name": "attachment-size",
       "rule": "equal",
       "gofhir": [

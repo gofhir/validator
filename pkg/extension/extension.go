@@ -10,6 +10,7 @@ import (
 	"github.com/gofhir/validator/v2/internal/elementvalues"
 	"github.com/gofhir/validator/v2/internal/exactjson"
 	"github.com/gofhir/validator/v2/internal/reslang"
+	"github.com/gofhir/validator/v2/internal/uri"
 	"github.com/gofhir/validator/v2/pkg/issue"
 	"github.com/gofhir/validator/v2/pkg/primitive"
 	"github.com/gofhir/validator/v2/pkg/registry"
@@ -323,9 +324,9 @@ func (v *Validator) validateExtensionArray(ctx context.Context, extensions any, 
 // never reach this function: they are resolved by name against the parent's
 // definition in validateNestedExtensions.
 func absoluteURLDefect(url string) string {
-	scheme, rest, found := strings.Cut(url, ":")
+	scheme, rest, found := uri.Scheme(url)
 	switch {
-	case !found, !isValidURIScheme(scheme):
+	case !found:
 		// Both are the same defect seen from two angles. Per RFC 3986 a colon
 		// only delimits a scheme when what precedes it is spelled like one, so
 		// `StructureDefinition/my:ext` has no scheme either — calling that an
@@ -338,23 +339,6 @@ func absoluteURLDefect(url string) string {
 	default:
 		return ""
 	}
-}
-
-// isValidURIScheme applies RFC 3986 §3.1: ALPHA *( ALPHA / DIGIT / "+" / "-" / "." ).
-func isValidURIScheme(scheme string) bool {
-	if scheme == "" {
-		return false
-	}
-	for i := 0; i < len(scheme); i++ {
-		c := scheme[i]
-		switch {
-		case c >= 'a' && c <= 'z', c >= 'A' && c <= 'Z':
-		case i > 0 && (c >= '0' && c <= '9' || c == '+' || c == '-' || c == '.'):
-		default:
-			return false
-		}
-	}
-	return true
 }
 
 // validateSingleExtension validates a single extension.
