@@ -45,6 +45,14 @@ func firstExtensionCheck(ctx context.Context, data map[string]any) bool {
 	return true
 }
 
+type typeDefinitionKey struct{}
+
+// withTypeDefinition returns a context holding sd, the definition of the type of the resource
+// validated (coreDefinition).
+func withTypeDefinition(ctx context.Context, sd *registry.StructureDefinition) context.Context {
+	return context.WithValue(ctx, typeDefinitionKey{}, sd)
+}
+
 // contextScopes has the constraint phase evaluate the expressions of extension contexts
 // (extension.FHIRPathEvaluator).
 type contextScopes struct{ constraints *constraint.Validator }
@@ -71,7 +79,8 @@ const (
 	bundleType      = "Bundle"
 )
 
-// extensionData is data for the extension phase: its exact twins (exactOf), decoded when an
+// extensionData is data for the extension phase: for the resource validated (vs nil), the
+// definition of its type, which no profile changes; its exact twins (exactOf), decoded when an
 // expression needs them, and, in a slice's conformance check (vs not nil), the Bundle being
 // validated and the container of a contained resource, as the constraint phase has them
 // (valueScope.constraintOptions).
@@ -79,6 +88,7 @@ func (v *Validator) extensionData(ctx context.Context, data map[string]any, raw 
 	d := extension.Data{Resource: data, Exact: exactIn(ctx)}
 	if vs == nil {
 		d.Raw = raw // the resource validated: raw is the JSON it was parsed from
+		d.Definition, _ = ctx.Value(typeDefinitionKey{}).(*registry.StructureDefinition)
 		return d
 	}
 	if rt, _ := vs.scope.Container[resourceTypeKey].(string); rt == bundleType {
